@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -389,10 +390,30 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 };
 
 // code
+static bool32 IsWhiteoutCutscene(void);
+
 void DoWhiteOut(void)
 {
+    u8 action = Nuzlocke_BeginWhiteout();
+
     RunScriptImmediately(EventScript_WhiteOut);
-    HealPlayerParty();
+    if (action == NUZ_WO_NORMAL)
+        HealPlayerParty();
+
+    if (!IsWhiteoutCutscene())
+    {
+        if (action == NUZ_WO_TITLE)
+        {
+            Nuzlocke_SoftReset();
+            return;
+        }
+        if (action == NUZ_WO_DESK || action == NUZ_WO_PROMPT)
+        {
+            Nuzlocke_ResetToSchoolDesk();
+            return;
+        }
+    }
+
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
     WarpIntoMap();
@@ -991,6 +1012,7 @@ static void LoadMapFromWarp(bool32 a1)
         UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
         InitSecretBaseAppearance(TRUE);
     }
+    Nuzlocke_OnMapLoad();
 }
 
 void ResetInitialPlayerAvatarState(void)

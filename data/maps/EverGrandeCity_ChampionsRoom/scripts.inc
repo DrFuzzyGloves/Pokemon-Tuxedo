@@ -37,11 +37,32 @@ EverGrandeCity_ChampionsRoom_Movement_PlayerApproachWallace:
 	walk_up
 	step_end
 
+@ - KKKK35 - Boss Battles - Champion Wallace
 EverGrandeCity_ChampionsRoom_EventScript_Wallace::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq EverGrandeCity_ChampionsRoom_EventScript_Wallace_Single
+	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
+	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 3
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq EverGrandeCity_ChampionsRoom_EventScript_Wallace_Double
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WALLACE, EverGrandeCity_ChampionsRoom_Text_Defeat
+	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_ChampionsRoom_EventScript_Wallace_Single::
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
 	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WALLACE, EverGrandeCity_ChampionsRoom_Text_Defeat
 	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_ChampionsRoom_EventScript_Wallace_Double::
+	trainerbattle_double TRAINER_WALLACE, Text_BossRoster_LetsBattle, EverGrandeCity_ChampionsRoom_Text_Defeat, EverGrandeCity_ChampionsRoom_Text_NeedTwoMons, EverGrandeCity_ChampionsRoom_EventScript_Defeated, NO_MUSIC
+	release
 	end
 
 EverGrandeCity_ChampionsRoom_EventScript_Defeated::
@@ -241,6 +262,11 @@ EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
 	.string "Who can most elegantly dance with\n"
 	.string "their POKéMON in HOENN?\p"
 	.string "Show me right here and now!$"
+
+EverGrandeCity_ChampionsRoom_Text_NeedTwoMons:
+	.string "A champion's trial can be fought with\n"
+	.string "two partners. Please return when you\l"
+	.string "have at least two POKéMON.$"
 
 EverGrandeCity_ChampionsRoom_Text_Defeat:
 	.string "I, the CHAMPION, fall in defeat…\p"

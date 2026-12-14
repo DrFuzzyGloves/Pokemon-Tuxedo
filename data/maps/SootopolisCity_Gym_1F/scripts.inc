@@ -79,79 +79,137 @@ SootopolisCity_Gym_1F_Movement_FallThroughIce:
 	set_invisible
 	step_end
 
+@ - KKKK30 - Boss Battles - Juan
 SootopolisCity_Gym_1F_EventScript_Juan::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SootopolisCity_Gym_1F_EventScript_JuanClassic
+	goto_if_unset FLAG_DEFEATED_SOOTOPOLIS_GYM, SootopolisCity_Gym_1F_EventScript_JuanRosterChallenge
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanRosterRematch
+	goto SootopolisCity_Gym_1F_EventScript_Juan_PostBattle
+
+SootopolisCity_Gym_1F_EventScript_JuanRosterChallenge::
+	setvar VAR_TEMP_4, 0
+	msgbox SootopolisCity_Gym_1F_Text_JuanIntro, MSGBOX_DEFAULT
+	goto SootopolisCity_Gym_1F_EventScript_JuanAskFormat
+
+SootopolisCity_Gym_1F_EventScript_JuanRosterRematch::
+	setvar VAR_TEMP_4, 1
+	msgbox SootopolisCity_Gym_1F_Text_JuanPreRematch, MSGBOX_DEFAULT
+	goto SootopolisCity_Gym_1F_EventScript_JuanAskFormat
+
+SootopolisCity_Gym_1F_EventScript_JuanAskFormat::
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SootopolisCity_Gym_1F_EventScript_JuanRosterDouble
+	compare VAR_TEMP_4, 1
+	goto_if_eq SootopolisCity_Gym_1F_EventScript_JuanRematchSingle
+	trainerbattle_single TRAINER_JUAN_1, Text_BossRoster_LetsBattle, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
+	release
+	end
+
+SootopolisCity_Gym_1F_EventScript_JuanRosterDouble::
+	compare VAR_TEMP_4, 1
+	goto_if_eq SootopolisCity_Gym_1F_EventScript_JuanRematchDouble
+	trainerbattle_double TRAINER_JUAN_1, Text_BossRoster_LetsBattle, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_Text_JuanNeedTwoMons, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
+	release
+	end
+
+SootopolisCity_Gym_1F_EventScript_JuanRematchSingle::
+	trainerbattle_rematch TRAINER_JUAN_1, Text_BossRoster_LetsBattle, SootopolisCity_Gym_1F_Text_JuanRematchDefeat
+	msgbox SootopolisCity_Gym_1F_Text_JuanPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+SootopolisCity_Gym_1F_EventScript_JuanRematchDouble::
+	trainerbattle_rematch_double TRAINER_JUAN_1, Text_BossRoster_LetsBattle, SootopolisCity_Gym_1F_Text_JuanRematchDefeat, SootopolisCity_Gym_1F_Text_JuanRematchNeedTwoMons
+	msgbox SootopolisCity_Gym_1F_Text_JuanPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+@ Classic keeps the original single battle and double rematch.
+SootopolisCity_Gym_1F_EventScript_JuanClassic::
 	trainerbattle_single TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanIntro, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanRematch
-	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
-	goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
-	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanClassicRematch
+
+@ --- The Post-Battle Hub ---
+SootopolisCity_Gym_1F_EventScript_Juan_PostBattle::
+    goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
+    goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
+    msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
+    release
+    end
 
 SootopolisCity_Gym_1F_EventScript_JuanDefeated::
-	message SootopolisCity_Gym_1F_Text_ReceivedRainBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_SOOTOPOLIS_GYM
-	setflag FLAG_BADGE08_GET
-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS
-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN
-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE
-	setvar VAR_SOOTOPOLIS_CITY_STATE, 6
-	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
-	setvar VAR_0x8008, 8
-	call Common_EventScript_SetGymTrainers
-	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox SootopolisCity_Gym_1F_Text_RegisteredJuan, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_JUAN_MATCH_CALL
-	release
-	end
+    message SootopolisCity_Gym_1F_Text_ReceivedRainBadge
+    waitmessage
+    call Common_EventScript_PlayGymBadgeFanfare
+    msgbox SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis, MSGBOX_DEFAULT
+    setflag FLAG_DEFEATED_SOOTOPOLIS_GYM
+    setflag FLAG_BADGE08_GET
+    setflag FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS
+    setflag FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN
+    setflag FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE
+    setvar VAR_SOOTOPOLIS_CITY_STATE, 6
+    clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
+    setvar VAR_0x8008, 8
+    call Common_EventScript_SetGymTrainers
+    call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
+    closemessage
+    delay 30
+    playfanfare MUS_REGISTER_MATCH_CALL
+    msgbox SootopolisCity_Gym_1F_Text_RegisteredJuan, MSGBOX_DEFAULT
+    waitfanfare
+    closemessage
+    delay 30
+    setflag FLAG_ENABLE_JUAN_MATCH_CALL
+    release
+    end
 
 SootopolisCity_Gym_1F_EventScript_GiveWaterPulse::
-	giveitem ITEM_TM_WATER_PULSE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_WATER_PULSE
-	return
+    giveitem ITEM_TM_WATER_PULSE
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+    msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_WATER_PULSE
+    return
 
 SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
-	giveitem ITEM_TM_WATER_PULSE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_WATER_PULSE
-	release
-	end
+    giveitem ITEM_TM_WATER_PULSE
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_WATER_PULSE
+    release
+    end
 
 SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge::
-	msgbox SootopolisCity_Gym_1F_Text_GoGetFortreeBadge, MSGBOX_DEFAULT
-	release
-	end
+    msgbox SootopolisCity_Gym_1F_Text_GoGetFortreeBadge, MSGBOX_DEFAULT
+    release
+    end
 
-SootopolisCity_Gym_1F_EventScript_JuanRematch::
+SootopolisCity_Gym_1F_EventScript_JuanClassicRematch::
 	trainerbattle_rematch_double TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanPreRematch, SootopolisCity_Gym_1F_Text_JuanRematchDefeat, SootopolisCity_Gym_1F_Text_JuanRematchNeedTwoMons
 	msgbox SootopolisCity_Gym_1F_Text_JuanPostRematch, MSGBOX_AUTOCLOSE
 	end
 
+@ --- Gym Guide ---
 SootopolisCity_Gym_1F_EventScript_GymGuide::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_SOOTOPOLIS_GYM, SootopolisCity_Gym_1F_EventScript_GymGuidePostVictory
-	msgbox SootopolisCity_Gym_1F_Text_GymGuideAdvice, MSGBOX_DEFAULT
-	release
-	end
+    lock
+    faceplayer
+    goto_if_set FLAG_DEFEATED_SOOTOPOLIS_GYM, SootopolisCity_Gym_1F_EventScript_GymGuidePostVictory
+    msgbox SootopolisCity_Gym_1F_Text_GymGuideAdvice, MSGBOX_DEFAULT
+    release
+    end
 
 SootopolisCity_Gym_1F_EventScript_GymGuidePostVictory::
-	msgbox SootopolisCity_Gym_1F_Text_GymGuidePostVictory, MSGBOX_DEFAULT
-	release
-	end
+    msgbox SootopolisCity_Gym_1F_Text_GymGuidePostVictory, MSGBOX_DEFAULT
+    release
+    end
+
+@ --- Dynamic Battle Text Strings ---
+SootopolisCity_Gym_1F_Text_JuanNeedTwoMons:
+    .string "Ah, if you desire a double battle with\n"
+    .string "me, you must bring at least two POKéMON.$"
 
 SootopolisCity_Gym_1F_EventScript_LeftGymStatue::
 	lockall

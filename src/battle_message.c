@@ -1,4 +1,5 @@
 #include "global.h"
+#include "legend_hunt.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_record.h"
@@ -67,6 +68,7 @@ EWRAM_DATA struct BattleMsgData *gBattleMsgDataPtr = NULL;
 
 // todo: make some of those names less vague: attacker/target vs pkmn, etc.
 
+static const u8 sText_LegendRanOff[] = _("{B_SCR_NAME_WITH_PREFIX} ran off!\p");
 static const u8 sText_EmptyString4[] = _("");
 
 const u8 gText_PkmnShroudedInMist[] = _("{B_ATK_TEAM1} team became shrouded in mist!");
@@ -2892,7 +2894,10 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         else
         {
-            stringPtr = gBattleStringsTable[stringID];
+            if (stringID == STRINGID_BATTLERFAINTED && LegendHunt_FoeShouldRunOff(gBattlerFainted))
+                stringPtr = sText_LegendRanOff;
+            else
+                stringPtr = gBattleStringsTable[stringID];
         }
         break;
     }

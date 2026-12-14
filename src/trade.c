@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_interface.h"
@@ -4861,6 +4862,12 @@ static void CB2_FreeTradeAnim(void)
 
 void DoInGameTradeScene(void)
 {
+    if (Nuzlocke_TradesBlocked())
+    {
+        Nuzlocke_DeclineTrade();
+        return;
+    }
+
     LockPlayerFieldControls();
     CreateTask(Task_InGameTrade, 10);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);

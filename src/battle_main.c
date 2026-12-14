@@ -1,4 +1,5 @@
 #include "global.h"
+#include "legend_hunt.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_util.h"
@@ -16,6 +17,8 @@
 #include "battle_scripts.h"
 #include "battle_setup.h"
 #include "boss_roster.h"
+#include "enemy_rosters.h"
+
 #include "battle_tower.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
@@ -2104,6 +2107,27 @@ static enum BattleTrainer GetBattlerTrainerFromParty(struct Pokemon *party)
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u8 retVal;
+
+    // - KKKK17 - Boss Battles Hook
+    // The last trainer id stays saved after the fight. A wild battle must keep
+    // the Pokémon it already generated, or the last boss party replaces it.
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return 0;
+
+    if (gSaveBlock2Ptr->diffBossRosters > 0)
+    {
+        u8 leaderId = GetLeaderIdFromTrainerId(trainerNum);
+
+        if (leaderId != 0xFF) // 0xFF means "Not a boss"
+        {
+            u8 bossType = BOSS_TYPE_NORMAL;
+
+            // An unfilled pool returns FALSE and the stock party is built below.
+            if (BuildDynamicBossParty(leaderId, bossType, trainerNum, party))
+                return 0;
+        }
+    }
+
     bool32 halfTeam = (BattleSideHasTwoTrainers(GetBattlerTrainerFromParty(party) & BIT_SIDE) && !AreMultiPartiesFullTeams());
 
     if (trainerNum == TRAINER_SECRET_BASE)
@@ -2126,6 +2150,10 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     {
         retVal = CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum), halfTeam, gBattleTypeFlags);
     }
+
+    // - VVVV - Enemy Rosters hook. Species-only; levels stay. Classic is a no-op.
+    TryApplyEnemyRosters(party, trainerNum, retVal);
+
     return retVal;
 }
 
@@ -5597,6 +5625,7 @@ static void HandleEndTurn_FinishBattle(void)
 {
     if (gCurrentActionFuncId == B_ACTION_TRY_FINISH || gCurrentActionFuncId == B_ACTION_FINISHED)
     {
+        LegendHunt_OnBattleEnd();
         if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK
                                   | BATTLE_TYPE_RECORDED_LINK
                                   | BATTLE_TYPE_FIRST_BATTLE

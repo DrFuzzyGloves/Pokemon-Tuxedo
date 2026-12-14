@@ -1,3 +1,4 @@
+@ - KKKK32 - Boss Battles - Elite 4 Phoebe
 EverGrandeCity_PhoebesRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, EverGrandeCity_PhoebesRoom_OnLoad
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, EverGrandeCity_PhoebesRoom_OnWarp
@@ -39,11 +40,33 @@ EverGrandeCity_PhoebesRoom_EventScript_CloseDoor::
 EverGrandeCity_PhoebesRoom_EventScript_Phoebe::
 	lock
 	faceplayer
+	
+	@ 1. The Bouncer
 	goto_if_set FLAG_DEFEATED_ELITE_4_PHOEBE, EverGrandeCity_PhoebesRoom_EventScript_PostBattleSpeech
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq EverGrandeCity_PhoebesRoom_EventScript_Phoebe_Single
+	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
+	msgbox EverGrandeCity_PhoebesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq EverGrandeCity_PhoebesRoom_EventScript_Phoebe_Double
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_PHOEBE, EverGrandeCity_PhoebesRoom_Text_Defeat
+	goto EverGrandeCity_PhoebesRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_PhoebesRoom_EventScript_Phoebe_Single::
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox EverGrandeCity_PhoebesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_PHOEBE, EverGrandeCity_PhoebesRoom_Text_Defeat
 	goto EverGrandeCity_PhoebesRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_PhoebesRoom_EventScript_Phoebe_Double::
+	trainerbattle_double TRAINER_PHOEBE, Text_BossRoster_LetsBattle, EverGrandeCity_PhoebesRoom_Text_Defeat, EverGrandeCity_PhoebesRoom_Text_NeedTwoMons, EverGrandeCity_PhoebesRoom_EventScript_Defeated, NO_MUSIC
+	release
 	end
 
 EverGrandeCity_PhoebesRoom_EventScript_PostBattleSpeech::
@@ -58,6 +81,7 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	release
 	end
 
+@ --- Dynamic Battle Text Strings ---
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
 	.string "Ahahaha!\p"
 	.string "I'm PHOEBE of the ELITE FOUR.\n"
@@ -81,4 +105,9 @@ EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
 	.string "Yup, I'd like to see how far your bond\n"
 	.string "will carry you.\p"
 	.string "Go ahead, move on to the next room.$"
+
+EverGrandeCity_PhoebesRoom_Text_NeedTwoMons:
+	.string "Ahahaha! You want to face my GHOSTs\n"
+	.string "in a double battle, but you don't have\l"
+	.string "at least two POKéMON with you!$"
 

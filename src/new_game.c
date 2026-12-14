@@ -1,4 +1,10 @@
 #include "global.h"
+#include "legend_hunt.h"
+#include "event_scripts.h"
+#include "constants/flags.h"
+#include "constants/vars.h"
+#include "constants/maps.h"
+#include "strings.h"
 #include "new_game.h"
 #include "random.h"
 #include "pokemon.h"
@@ -275,4 +281,136 @@ static void ResetDexNav(void)
     memset(gSaveBlock3Ptr->dexNavSearchLevels, 0, sizeof(gSaveBlock3Ptr->dexNavSearchLevels));
 #endif
     gSaveBlock3Ptr->dexNavChain = 0;
+}
+
+void SyncDifficultyToSaveBlock(void)
+{
+    // Grab the variable from the scratchpad (school form: 1 Rookie .. 6 Expert)
+    u16 difficultyChoice = VarGet(VAR_0x8004);
+    u8 shopVal;
+
+    // A nuzlocke reset already restored these. The form still asks, once.
+    if (gSaveBlock2Ptr->preserveOptions)
+    {
+        gSaveBlock2Ptr->preserveOptions = FALSE;
+        return;
+    }
+
+    // AI / Levels stay on the named difficulty scale (0 Classic .. 6 Expert).
+    gSaveBlock2Ptr->diffAI = difficultyChoice;
+    gSaveBlock2Ptr->diffLevel = difficultyChoice;
+
+    // Shop prices use their own 0-7 scale. Named diffs map as:
+    // Rookie -75%, Novice -50%, Average NORMAL, Experienced +50%,
+    // Veteran +100%, Expert +200%. Classic/unknown -> NORMAL.
+    switch (difficultyChoice)
+    {
+    case 1: shopVal = 1; break; // Rookie      -> -75%
+    case 2: shopVal = 2; break; // Novice      -> -50%
+    case 3: shopVal = 0; break; // Average     -> NORMAL
+    case 4: shopVal = 3; break; // Experienced -> +50%
+    case 5: shopVal = 4; break; // Veteran     -> +100%
+    case 6: shopVal = 6; break; // Expert      -> +200%
+    default: shopVal = 0; break; // Classic / fallback -> NORMAL
+    }
+    gSaveBlock2Ptr->diffShop = shopVal;
+
+    // Boss roster from the master choice
+    if (difficultyChoice == 0)
+    {
+        gSaveBlock2Ptr->diffBossRosters = 0; // Classic
+    }
+    else if (difficultyChoice >= 1 && difficultyChoice <= 3) // Covers 1, 2, and 3
+    {
+        gSaveBlock2Ptr->diffBossRosters = 1; // Seeded
+    }
+    else if (difficultyChoice >= 4) // Covers 4, 5, and 6
+    {
+        gSaveBlock2Ptr->diffBossRosters = 2; // Dynamic
+    }
+
+    // Check if the player locked their difficulty.
+    if(FlagGet(FLAG_DIFF_LOCKED))
+    {
+        gSaveBlock2Ptr->isDifficultyLocked = TRUE; // Somewhere, somehow, Mr. T knew it was his time to shine
+    }
+    else
+    {
+        gSaveBlock2Ptr->isDifficultyLocked = FALSE;
+    }
+}
+
+void ResetPlusInitData(void)
+{
+    // --- 1. THE SNAPSHOT ---
+    bool8 keepPokemonGet = FlagGet(FLAG_SYS_POKEMON_GET);
+    bool8 keepPokenav = FlagGet(FLAG_SYS_POKENAV_GET);
+    bool8 keepBMenu = FlagGet(FLAG_SYS_B_DASH);
+
+
+    // --- 2. THE SAFE NUKE & CLEANUP ---
+    InitEventData(); // Wipes flags and vars to 0
+    
+    ClearTVShowData();
+    ResetGabbyAndTy();
+    ClearSecretBases();
+    ClearBerryTrees();
+    ResetLinkContestBoolean();
+    DeactivateAllRoamers();
+    ClearPokeblocks();
+    ClearDecorationInventories();
+    InitDewfordTrend();
+    ResetFanClub();
+    ResetLotteryCorner();
+    
+    // THE CURE FOR THE TWILIGHT ZONE:
+    RunScriptImmediately(EventScript_ResetAllMapFlags); 
+
+
+    InitMatchCallCounters();
+    ClearMysteryGift();
+    ResetItemFlags();
+    ResetDexNav();
+    ClearFollowerNPCData();
+
+
+    // --- 3. THE RESTORE ---
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    EnableNationalPokedex();
+    if (keepPokemonGet)  FlagSet(FLAG_SYS_POKEMON_GET);
+    if (keepPokenav)     FlagSet(FLAG_SYS_POKENAV_GET);
+    if (keepBMenu)       FlagSet(FLAG_SYS_B_DASH);
+
+
+    // --- 4. THE SAFE INTRO BYPASS ---
+    if (gSaveBlock2Ptr->playerGender == MALE)
+    {
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL);
+        VarSet(VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 1);
+    }
+    else
+    {
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL);
+        VarSet(VAR_LITTLEROOT_HOUSES_STATE_MAY, 1);
+    }
+
+
+    // Drop them securely at State 3 just like the Trainer School does
+    VarSet(VAR_LITTLEROOT_TOWN_STATE, 1);
+    VarSet(VAR_LITTLEROOT_INTRO_STATE, 5);
+    LegendHunt_OnStoryReset();
 }

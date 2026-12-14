@@ -1,3 +1,4 @@
+@ - KKKK34 - Boss Battles - Elite 4 Drake
 EverGrandeCity_DrakesRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_DrakesRoom_OnFrame
 	map_script MAP_SCRIPT_ON_LOAD, EverGrandeCity_DrakesRoom_OnLoad
@@ -40,11 +41,33 @@ EverGrandeCity_DrakesRoom_EventScript_CloseDoor::
 EverGrandeCity_DrakesRoom_EventScript_Drake::
 	lock
 	faceplayer
+	
+	@ 1. The Bouncer
 	goto_if_set FLAG_DEFEATED_ELITE_4_DRAKE, EverGrandeCity_DrakesRoom_EventScript_PostBattleSpeech
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq EverGrandeCity_DrakesRoom_EventScript_Drake_Single
+	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
+	msgbox EverGrandeCity_DrakesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq EverGrandeCity_DrakesRoom_EventScript_Drake_Double
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_DRAKE, EverGrandeCity_DrakesRoom_Text_Defeat
+	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_DrakesRoom_EventScript_Drake_Single::
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox EverGrandeCity_DrakesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_DRAKE, EverGrandeCity_DrakesRoom_Text_Defeat
 	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_DrakesRoom_EventScript_Drake_Double::
+	trainerbattle_double TRAINER_DRAKE, Text_BossRoster_LetsBattle, EverGrandeCity_DrakesRoom_Text_Defeat, EverGrandeCity_DrakesRoom_Text_NeedTwoMons, EverGrandeCity_DrakesRoom_EventScript_Defeated, NO_MUSIC
+	release
 	end
 
 EverGrandeCity_DrakesRoom_EventScript_PostBattleSpeech::
@@ -61,6 +84,7 @@ EverGrandeCity_DrakesRoom_EventScript_Defeated::
 	release
 	end
 
+@ --- Dynamic Battle Text Strings ---
 EverGrandeCity_DrakesRoom_Text_IntroSpeech:
 	.string "I am the last of the POKéMON LEAGUE\n"
 	.string "ELITE FOUR, DRAKE the DRAGON master!\p"
@@ -89,4 +113,8 @@ EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
 	.string "TRAINERS and grow strong.\p"
 	.string "Go! Go onwards!\n"
 	.string "The CHAMPION is waiting!$"
+
+EverGrandeCity_DrakesRoom_Text_NeedTwoMons:
+	.string "Do you know what is needed to face me\n"
+	.string "with two partners? Bring at least two!$"
 

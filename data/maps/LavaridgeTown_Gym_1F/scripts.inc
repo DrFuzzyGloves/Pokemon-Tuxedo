@@ -43,60 +43,117 @@ LavaridgeTown_Gym_1F_EventScript_CheckBuryDanielle::
 LavaridgeTown_Gym_1F_EventScript_EndCheckBuryTrainers::
 	return
 
+@ - KKKK26 - Boss Battles - Flannery
 LavaridgeTown_Gym_1F_EventScript_Flannery::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq LavaridgeTown_Gym_1F_EventScript_FlanneryClassic
+	goto_if_unset FLAG_DEFEATED_LAVARIDGE_GYM, LavaridgeTown_Gym_1F_EventScript_FlanneryRosterChallenge
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_Gym_1F_EventScript_FlanneryRosterRematch
+	goto LavaridgeTown_Gym_1F_EventScript_Flannery_PostBattle
+
+LavaridgeTown_Gym_1F_EventScript_FlanneryRosterChallenge::
+	setvar VAR_TEMP_4, 0
+	msgbox LavaridgeTown_Gym_1F_Text_FlanneryIntro, MSGBOX_DEFAULT
+	goto LavaridgeTown_Gym_1F_EventScript_FlanneryAskFormat
+
+LavaridgeTown_Gym_1F_EventScript_FlanneryRosterRematch::
+	setvar VAR_TEMP_4, 1
+	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPreRematch, MSGBOX_DEFAULT
+	goto LavaridgeTown_Gym_1F_EventScript_FlanneryAskFormat
+
+LavaridgeTown_Gym_1F_EventScript_FlanneryAskFormat::
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq LavaridgeTown_Gym_1F_EventScript_FlanneryRosterDouble
+	compare VAR_TEMP_4, 1
+	goto_if_eq LavaridgeTown_Gym_1F_EventScript_FlanneryRematchSingle
+	trainerbattle_single TRAINER_FLANNERY_1, Text_BossRoster_LetsBattle, LavaridgeTown_Gym_1F_Text_FlanneryDefeat, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated, NO_MUSIC
+	release
+	end
+
+LavaridgeTown_Gym_1F_EventScript_FlanneryRosterDouble::
+	compare VAR_TEMP_4, 1
+	goto_if_eq LavaridgeTown_Gym_1F_EventScript_FlanneryRematchDouble
+	trainerbattle_double TRAINER_FLANNERY_1, Text_BossRoster_LetsBattle, LavaridgeTown_Gym_1F_Text_FlanneryDefeat, LavaridgeTown_Gym_1F_Text_FlanneryNeedTwoMons, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated, NO_MUSIC
+	release
+	end
+
+LavaridgeTown_Gym_1F_EventScript_FlanneryRematchSingle::
+	trainerbattle_rematch TRAINER_FLANNERY_1, Text_BossRoster_LetsBattle, LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat
+	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+LavaridgeTown_Gym_1F_EventScript_FlanneryRematchDouble::
+	trainerbattle_rematch_double TRAINER_FLANNERY_1, Text_BossRoster_LetsBattle, LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat, LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons
+	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+@ Classic keeps the original single battle and double rematch.
+LavaridgeTown_Gym_1F_EventScript_FlanneryClassic::
 	trainerbattle_single TRAINER_FLANNERY_1, LavaridgeTown_Gym_1F_Text_FlanneryIntro, LavaridgeTown_Gym_1F_Text_FlanneryDefeat, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_Gym_1F_EventScript_FlanneryRematch
-	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, LavaridgeTown_Gym_1F_EventScript_GiveOverheat2
-	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_Gym_1F_EventScript_FlanneryClassicRematch
+
+@ --- The Post-Battle Hub ---
+LavaridgeTown_Gym_1F_EventScript_Flannery_PostBattle::
+    goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, LavaridgeTown_Gym_1F_EventScript_GiveOverheat2
+    msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostBattle, MSGBOX_DEFAULT
+    release
+    end
 
 LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
-	message LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_WHITEOUT_TO_LAVARIDGE
-	setflag FLAG_DEFEATED_LAVARIDGE_GYM
-	setflag FLAG_BADGE04_GET
-	addvar VAR_PETALBURG_GYM_STATE, 1
-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
-	setvar VAR_0x8008, 4
-	call Common_EventScript_SetGymTrainers
-	setflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY
-	setvar VAR_LAVARIDGE_TOWN_STATE, 1
-	call LavaridgeTown_Gym_1F_EventScript_GiveOverheat
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox LavaridgeTown_Gym_1F_Text_RegisteredFlannery, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_FLANNERY_MATCH_CALL
-	release
-	end
+    message LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge
+    waitmessage
+    call Common_EventScript_PlayGymBadgeFanfare
+    msgbox LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis, MSGBOX_DEFAULT
+    setflag FLAG_WHITEOUT_TO_LAVARIDGE
+    setflag FLAG_DEFEATED_LAVARIDGE_GYM
+    setflag FLAG_BADGE04_GET
+    addvar VAR_PETALBURG_GYM_STATE, 1
+    call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+    setvar VAR_0x8008, 4
+    call Common_EventScript_SetGymTrainers
+    setflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY
+    setvar VAR_LAVARIDGE_TOWN_STATE, 1
+    call LavaridgeTown_Gym_1F_EventScript_GiveOverheat
+    closemessage
+    delay 30
+    playfanfare MUS_REGISTER_MATCH_CALL
+    msgbox LavaridgeTown_Gym_1F_Text_RegisteredFlannery, MSGBOX_DEFAULT
+    waitfanfare
+    closemessage
+    delay 30
+    setflag FLAG_ENABLE_FLANNERY_MATCH_CALL
+    release
+    end
 
 LavaridgeTown_Gym_1F_EventScript_GiveOverheat2::
-	giveitem ITEM_TM_OVERHEAT
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_OVERHEAT
-	release
-	end
+    giveitem ITEM_TM_OVERHEAT
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    msgbox LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_OVERHEAT
+    release
+    end
 
 LavaridgeTown_Gym_1F_EventScript_GiveOverheat::
-	giveitem ITEM_TM_OVERHEAT
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_OVERHEAT
-	return
+    giveitem ITEM_TM_OVERHEAT
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+    msgbox LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_OVERHEAT
+    return
 
-LavaridgeTown_Gym_1F_EventScript_FlanneryRematch::
+LavaridgeTown_Gym_1F_EventScript_FlanneryClassicRematch::
 	trainerbattle_rematch_double TRAINER_FLANNERY_1, LavaridgeTown_Gym_1F_Text_FlanneryPreRematch, LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat, LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons
 	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostRematch, MSGBOX_AUTOCLOSE
 	end
+
+@ --- Dynamic Battle Text Strings ---
+LavaridgeTown_Gym_1F_Text_FlanneryNeedTwoMons:
+    .string "I… I can't do a double battle with you\n"
+    .string "if you only have one POKéMON!$"
 
 LavaridgeTown_Gym_1F_EventScript_Cole::
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, LOCALID_COLE, TRAINER_COLE, LavaridgeTown_Gym_1F_Text_ColeIntro, LavaridgeTown_Gym_1F_Text_ColeDefeat, LavaridgeTown_Gym_EventScript_CheckTrainerScript, OBJ_ID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE

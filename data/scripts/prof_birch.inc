@@ -57,6 +57,22 @@ ProfBirch_EventScript_ShowRatingMessage::
 	waitbuttonpress
 	return
 
+
+ProfBirch_EventScript_RateNationalPokedex::
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, ScriptGetPokedexInfo
+	copyvar VAR_0x8008, VAR_0x8005
+	copyvar VAR_0x8009, VAR_0x8006
+	buffernumberstring STR_VAR_1, VAR_0x8008
+	buffernumberstring STR_VAR_2, VAR_0x8009
+	msgbox gBirchDexRatingText_SoYouveSeenAndCaught, MSGBOX_DEFAULT
+	copyvar VAR_0x8004, VAR_0x8009
+	setvar VAR_0x8007, 1
+	special ShowPokedexRatingMessage
+	waitmessage
+	waitbuttonpress
+	return
+
 ProfBirch_EventScript_RatePokedex::
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, ScriptGetPokedexInfo

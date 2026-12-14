@@ -792,6 +792,7 @@ u8 CopyMonToPC(struct Pokemon *mon);
 u8 CalculatePlayerPartyCount(void);
 bool8 ItemIsFromRegion(u16 item, enum Region region);
 void RecalculatePlayerPartyStats(void);
+void LockAllBoxedPokemon(void);
 void UnlockAllBoxedPokemon(void);
 u8 CalculateEnemyPartyCount(void);
 u8 GetMonsStateToDoubles(void);

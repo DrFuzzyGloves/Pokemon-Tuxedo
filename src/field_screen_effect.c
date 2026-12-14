@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "cable_club.h"
 #include "event_data.h"
 #include "fieldmap.h"
@@ -1442,7 +1443,7 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
         break;
     case WHITEOUT_CUTSCENE_PRINT_MSG:
     {
-        const u8 *recoveryMessage = GenerateRecoveryMessage(taskId);
+        const u8 *recoveryMessage = Nuzlocke_WhiteoutText(GenerateRecoveryMessage(taskId));
 
         if (PrintWhiteOutRecoveryMessage(taskId, recoveryMessage, 2, 8))
         {
@@ -1462,8 +1463,25 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
     case WHITEOUT_CUTSCENE_HEAL_SCRIPT:
         if (WaitForWeatherFadeIn() == TRUE)
         {
+            bool32 playerHouse = gTasks[taskId].tIsPlayerHouse;
+
             DestroyTask(taskId);
-            if (gTasks[taskId].tIsPlayerHouse)
+            switch (Nuzlocke_WhiteoutAction())
+            {
+            case NUZ_WO_CONTINUE:
+                UnlockPlayerFieldControls();
+                return;
+            case NUZ_WO_TITLE:
+                Nuzlocke_SoftReset();
+                return;
+            case NUZ_WO_DESK:
+                Nuzlocke_ResetToSchoolDesk();
+                return;
+            case NUZ_WO_PROMPT:
+                ScriptContext_SetupScript(EventScript_NuzlockeRunOverAsk);
+                return;
+            }
+            if (playerHouse)
             {
                 if (isFrlg)
                     StringCopy(gStringVar1, COMPOUND_STRING("PROF. OAK"));

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -6813,6 +6814,11 @@ u32 GiveScriptedMonToPlayer(struct Pokemon *mon, u8 slot)
 {
     u32 sentToPc;
     u32 i = 0;
+
+    if (Nuzlocke_GiftBlocked())
+        return MON_CANT_GIVE;
+    Nuzlocke_PrepareGiftMon(mon);
+
     if (slot < PARTY_SIZE)
     {
         CopyMon(&gParties[B_TRAINER_0][slot], mon, sizeof(struct Pokemon));
@@ -6838,6 +6844,7 @@ u32 GiveScriptedMonToPlayer(struct Pokemon *mon, u8 slot)
     }
     if (sentToPc != MON_CANT_GIVE)
     {
+        Nuzlocke_OnGiftGiven();
         HandleSetPokedexFlagFromMon(mon, FLAG_SET_SEEN);
         HandleSetPokedexFlagFromMon(mon, FLAG_SET_CAUGHT);
     }
@@ -6860,6 +6867,22 @@ bool32 HasShedinjaHPHandling(enum Species species)
     if (P_BASE_HP_1_SHEDINJA_HANDLING && GetSpeciesBaseHP(species) == 1)
         return TRUE;
     return FALSE;
+}
+
+void LockAllBoxedPokemon(void)
+{
+    int i, j;
+
+
+    // The hidden archive box is item storage, so it is never locked.
+    for (i = 0; i < PLAYER_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            if (gPokemonStoragePtr->boxes[i][j].hasSpecies)
+                gPokemonStoragePtr->boxes[i][j].isResetLocked = 1;
+        }
+    }
 }
 
 void UnlockAllBoxedPokemon(void)

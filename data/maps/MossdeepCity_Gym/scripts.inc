@@ -53,63 +53,102 @@ MossdeepCity_Gym_EventScript_SetSwitch4Metatiles::
 	setmetatile 5, 24, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	end
 
+@ - KKKK29 - Boss Battles - Tate and Liza
+@ They fight together, so this battle stays a double in every mode.
 MossdeepCity_Gym_EventScript_TateAndLiza::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq MossdeepCity_Gym_EventScript_TateAndLizaClassic
+	goto_if_unset FLAG_DEFEATED_MOSSDEEP_GYM, MossdeepCity_Gym_EventScript_TateAndLizaRosterChallenge
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_TateAndLizaRosterRematch
+	goto MossdeepCity_Gym_EventScript_TateAndLiza_PostBattle
+
+MossdeepCity_Gym_EventScript_TateAndLizaRosterChallenge::
+	setvar VAR_TEMP_4, 0
+	msgbox MossdeepCity_Gym_Text_TateAndLizaIntro, MSGBOX_DEFAULT
+	goto MossdeepCity_Gym_EventScript_TateAndLizaAskDouble
+
+MossdeepCity_Gym_EventScript_TateAndLizaRosterRematch::
+	setvar VAR_TEMP_4, 1
+	msgbox MossdeepCity_Gym_Text_TateAndLizaPreRematch, MSGBOX_DEFAULT
+	goto MossdeepCity_Gym_EventScript_TateAndLizaAskDouble
+
+MossdeepCity_Gym_EventScript_TateAndLizaAskDouble::
+	setvar VAR_0x8004, 2
+	call EventScript_BossRoster_Setup
+	compare VAR_TEMP_4, 1
+	goto_if_eq MossdeepCity_Gym_EventScript_TateAndLizaRematchDouble
+	trainerbattle_double TRAINER_TATE_AND_LIZA_1, Text_BossRoster_LetsBattle, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, MossdeepCity_Gym_EventScript_TateAndLizaDefeated, NO_MUSIC
+	release
+	end
+
+MossdeepCity_Gym_EventScript_TateAndLizaRematchDouble::
+	trainerbattle_rematch_double TRAINER_TATE_AND_LIZA_1, Text_BossRoster_LetsBattle, MossdeepCity_Gym_Text_TateAndLizaRematchDefeat, MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons
+	msgbox MossdeepCity_Gym_Text_TateAndLizaPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+@ Classic keeps the original double battle and double rematch.
+MossdeepCity_Gym_EventScript_TateAndLizaClassic::
 	trainerbattle_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaIntro, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, MossdeepCity_Gym_EventScript_TateAndLizaDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_TateAndLizaRematch
-	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveCalmMind2
-	msgbox MossdeepCity_Gym_Text_TateAndLizaPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_TateAndLizaClassicRematch
+
+@ --- The Post-Battle Hub ---
+MossdeepCity_Gym_EventScript_TateAndLiza_PostBattle::
+    goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveCalmMind2
+    msgbox MossdeepCity_Gym_Text_TateAndLizaPostBattle, MSGBOX_DEFAULT
+    release
+    end
 
 MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
-	message MossdeepCity_Gym_Text_ReceivedMindBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_MOSSDEEP_GYM
-	setflag FLAG_BADGE07_GET
-	setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
-	clearflag FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY
-	clearflag FLAG_UNKNOWN_0x393
-	setvar VAR_0x8008, 7
-	call Common_EventScript_SetGymTrainers
-	clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS
-	clearflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA
-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA
-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA
-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_STEVEN
-	setvar VAR_MOSSDEEP_CITY_STATE, 1
-	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN
-	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
-	call MossdeepCity_Gym_EventScript_GiveCalmMind
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox MossdeepCity_Gym_Text_RegisteredTateAndLiza, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL
-	release
-	end
-
-MossdeepCity_Gym_EventScript_GiveCalmMind2::
-	giveitem ITEM_TM_CALM_MIND
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_CALM_MIND
-	release
-	end
+    message MossdeepCity_Gym_Text_ReceivedMindBadge
+    waitmessage
+    call Common_EventScript_PlayGymBadgeFanfare
+    msgbox MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis, MSGBOX_DEFAULT
+    setflag FLAG_DEFEATED_MOSSDEEP_GYM
+    setflag FLAG_BADGE07_GET
+    setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
+    clearflag FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY
+    clearflag FLAG_UNKNOWN_0x393
+    setvar VAR_0x8008, 7
+    call Common_EventScript_SetGymTrainers
+    clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS
+    clearflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA
+    clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA
+    clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA
+    clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_STEVEN
+    setvar VAR_MOSSDEEP_CITY_STATE, 1
+    setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN
+    setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
+    call MossdeepCity_Gym_EventScript_GiveCalmMind
+    closemessage
+    delay 30
+    playfanfare MUS_REGISTER_MATCH_CALL
+    msgbox MossdeepCity_Gym_Text_RegisteredTateAndLiza, MSGBOX_DEFAULT
+    waitfanfare
+    closemessage
+    delay 30
+    setflag FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL
+    release
+    end
 
 MossdeepCity_Gym_EventScript_GiveCalmMind::
-	giveitem ITEM_TM_CALM_MIND
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_CALM_MIND
-	return
+    giveitem ITEM_TM_CALM_MIND
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+    msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_CALM_MIND
+    return
 
-MossdeepCity_Gym_EventScript_TateAndLizaRematch::
+MossdeepCity_Gym_EventScript_GiveCalmMind2::
+    giveitem ITEM_TM_CALM_MIND
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_CALM_MIND
+    release
+    end
+
+MossdeepCity_Gym_EventScript_TateAndLizaClassicRematch::
 	trainerbattle_rematch_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaPreRematch, MossdeepCity_Gym_Text_TateAndLizaRematchDefeat, MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons
 	msgbox MossdeepCity_Gym_Text_TateAndLizaPostRematch, MSGBOX_AUTOCLOSE
 	end

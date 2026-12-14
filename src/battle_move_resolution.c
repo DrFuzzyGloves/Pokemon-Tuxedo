@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "battle.h"
 #include "battle_environment.h"
 #include "battle_hold_effects.h"
@@ -2655,6 +2656,7 @@ static enum MoveEndResult MoveEndFaintBlock(void)
             gBattleStruct->eventState.faintedAction = 0;
             if (IsOnPlayerSide(gBattlerTarget))
             {
+                Nuzlocke_OnPlayerFaint(gBattlerTarget);
                 gHitMarker |= HITMARKER_PLAYER_FAINTED;
                 if (gBattleResults.playerFaintCounter < 255)
                     gBattleResults.playerFaintCounter++;

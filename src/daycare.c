@@ -2,9 +2,10 @@
 #include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
+#include "reset_system.h"
+#include "mail.h"
 #include "string_util.h"
 #include "caps.h"
-#include "mail.h"
 #include "pokemon_storage_system.h"
 #include "event_data.h"
 #include "random.h"
@@ -477,7 +478,7 @@ static void ClearDaycareMon(struct DaycareMon *daycareMon)
     ClearDaycareMonMail(&daycareMon->mail);
 }
 
-static void UNUSED ClearAllDaycareData(struct DayCare *daycare)
+static void ClearAllDaycareData(struct DayCare *daycare)
 {
     u8 i;
 
@@ -1654,4 +1655,115 @@ u16 TakePokemonFromRoute5Daycare(void)
         return TakeSelectedPokemonFromDaycare(&gSaveBlock1Ptr->route5DayCareMon);
     else
         return SPECIES_NONE;
+}
+
+static u16 CountFreeVisibleBoxSlots(void)
+{
+    u32 box, slot;
+    u16 count = 0;
+
+    for (box = 0; box < PLAYER_BOXES_COUNT; box++)
+    {
+        for (slot = 0; slot < IN_BOX_COUNT; slot++)
+        {
+            struct BoxPokemon *mon = &gPokemonStoragePtr->boxes[box][slot];
+
+            if (!GetBoxMonData(mon, MON_DATA_SANITY_HAS_SPECIES)
+             && !GetBoxMonData(mon, MON_DATA_SANITY_IS_EGG))
+                count++;
+        }
+    }
+
+    return count;
+}
+
+static u8 CountFreePcMailSlots(void)
+{
+    u8 i, count = 0;
+
+    for (i = PARTY_SIZE; i < MAIL_COUNT; i++)
+    {
+        if (gSaveBlock1Ptr->mail[i].itemId == ITEM_NONE)
+            count++;
+    }
+
+    return count;
+}
+
+static void PrepareDaycareMonForStorage(struct DaycareMon *daycareMon, struct Pokemon *pokemon)
+{
+    u32 experience;
+
+    BoxMonToMon(&daycareMon->mon, pokemon);
+    TryFormChange(pokemon, FORM_CHANGE_WITHDRAW, B_TRAINER_PLAYER);
+
+    if (GetMonData(pokemon, MON_DATA_LEVEL) < GetCurrentLevelCap())
+    {
+        experience = GetMonData(pokemon, MON_DATA_EXP) + daycareMon->steps;
+        if (experience > GetExpAtLevelCap(pokemon))
+            experience = GetExpAtLevelCap(pokemon);
+        SetMonData(pokemon, MON_DATA_EXP, &experience);
+        ApplyDaycareExperience(pokemon);
+    }
+}
+
+
+void Special_DaycareHasMons(void)
+{
+    gSpecialVar_Result = CountPokemonInDaycare(&gSaveBlock1Ptr->daycare) != 0;
+}
+
+void Special_MoveDaycareMonsToPc(void)
+{
+    struct DayCare *daycare = &gSaveBlock1Ptr->daycare;
+    u8 i;
+    u8 monCount = 0;
+    u8 mailCount = 0;
+
+    ResetArchive_Settle();
+
+    for (i = 0; i < DAYCARE_MON_COUNT; i++)
+    {
+        if (GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+
+        monCount++;
+        if (daycare->mons[i].mail.message.itemId != ITEM_NONE)
+            mailCount++;
+    }
+
+    if (CountFreeVisibleBoxSlots() < monCount || CountFreePcMailSlots() < mailCount)
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+
+    for (i = 0; i < DAYCARE_MON_COUNT; i++)
+    {
+        struct Pokemon pokemon;
+
+        if (GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+
+        PrepareDaycareMonForStorage(&daycare->mons[i], &pokemon);
+
+        if (daycare->mons[i].mail.message.itemId != ITEM_NONE)
+            SaveMailToPC(&daycare->mons[i].mail.message);
+
+        if (CopyMonToPC(&pokemon) != MON_GIVEN_TO_PC)
+        {
+            gSpecialVar_Result = FALSE;
+            return;
+        }
+
+        ClearDaycareMon(&daycare->mons[i]);
+    }
+
+    ClearAllDaycareData(daycare);
+    gSpecialVar_Result = TRUE;
+}
+
+void Special_ClearDaycare(void)
+{
+    ClearAllDaycareData(&gSaveBlock1Ptr->daycare);
 }

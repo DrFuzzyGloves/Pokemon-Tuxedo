@@ -1,3 +1,4 @@
+@ - KKKK33 - Boss Battles - Elite 4 Glacia
 EverGrandeCity_GlaciasRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_GlaciasRoom_OnFrame
 	map_script MAP_SCRIPT_ON_LOAD, EverGrandeCity_GlaciasRoom_OnLoad
@@ -39,11 +40,33 @@ EverGrandeCity_GlaciasRoom_EventScript_CloseDoor::
 EverGrandeCity_GlaciasRoom_EventScript_Glacia::
 	lock
 	faceplayer
+	
+	@ 1. The Bouncer
 	goto_if_set FLAG_DEFEATED_ELITE_4_GLACIA, EverGrandeCity_GlaciasRoom_EventScript_PostBattleSpeech
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq EverGrandeCity_GlaciasRoom_EventScript_Glacia_Single
+	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
+	msgbox EverGrandeCity_GlaciasRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq EverGrandeCity_GlaciasRoom_EventScript_Glacia_Double
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_GLACIA, EverGrandeCity_GlaciasRoom_Text_Defeat
+	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_GlaciasRoom_EventScript_Glacia_Single::
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox EverGrandeCity_GlaciasRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_GLACIA, EverGrandeCity_GlaciasRoom_Text_Defeat
 	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_GlaciasRoom_EventScript_Glacia_Double::
+	trainerbattle_double TRAINER_GLACIA, Text_BossRoster_LetsBattle, EverGrandeCity_GlaciasRoom_Text_Defeat, EverGrandeCity_GlaciasRoom_Text_NeedTwoMons, EverGrandeCity_GlaciasRoom_EventScript_Defeated, NO_MUSIC
+	release
 	end
 
 EverGrandeCity_GlaciasRoom_EventScript_PostBattleSpeech::
@@ -58,6 +81,7 @@ EverGrandeCity_GlaciasRoom_EventScript_Defeated::
 	release
 	end
 
+@ --- Dynamic Battle Text Strings ---
 EverGrandeCity_GlaciasRoom_Text_IntroSpeech:
 	.string "Welcome, my name is GLACIA\n"
 	.string "of the ELITE FOUR.\p"
@@ -80,4 +104,9 @@ EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech:
 	.string "Advance to the next room.\p"
 	.string "And there, confirm the truly fearsome\n"
 	.string "side of the POKéMON LEAGUE.$"
+
+EverGrandeCity_GlaciasRoom_Text_NeedTwoMons:
+	.string "You wish to test your burning spirit\n"
+	.string "in a double battle? Then you must bring\l"
+	.string "at least two POKéMON with you!$"
 

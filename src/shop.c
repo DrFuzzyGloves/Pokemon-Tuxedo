@@ -13,6 +13,8 @@
 #include "graphics.h"
 #include "international_string_util.h"
 #include "item.h"
+#include "player_shop.h"
+#include "player_level.h"
 #include "item_icon.h"
 #include "item_menu.h"
 #include "list_menu.h"
@@ -83,6 +85,34 @@ enum
     ANIM_NUM,
     LAYER_TYPE
 };
+
+// - UUUU8 - Player Level Shop - Price overrides from the level catalog
+// diffShop (0-7): 0 NORMAL, 1 -75%, 2 -50%, 3 +50%, 4 +100%, 5 +150%, 6 +200%, 7 FREE
+static u32 GetDynamicItemPrice(u16 itemId)
+{
+    u32 basePrice = GetItemPrice(itemId);
+    u32 levelPrice;
+    u8 diffShop = gSaveBlock2Ptr->diffShop;
+
+    // - UUUU8 - Prefer the player-level catalog price when set.
+    levelPrice = PlayerShop_GetPriceOverride(itemId);
+    if (levelPrice != 0)
+        basePrice = levelPrice;
+
+    switch (diffShop)
+    {
+    case 0: return basePrice;                   // NORMAL
+    case 1: return (basePrice * 25) / 100;       // -75%
+    case 2: return (basePrice * 50) / 100;       // -50%
+    case 3: return (basePrice * 150) / 100;      // +50%
+    case 4: return basePrice * 2;                // +100%
+    case 5: return (basePrice * 250) / 100;      // +150%
+    case 6: return basePrice * 3;                // +200%
+    case 7: return 0;                           // FREE (-100%)
+    }
+
+    return basePrice;
+}
 
 struct MartInfo
 {
@@ -453,6 +483,7 @@ static void Task_HandleShopMenuQuit(u8 taskId)
 {
     ClearStdWindowAndFrameToTransparent(sMartInfo.windowId, 2); // Incorrect use, making it not copy it to vram.
     RemoveWindow(sMartInfo.windowId);
+    PlayerShop_ClearState(); // - UUUU7 -
     TryPutSmartShopperOnAir();
     UnlockPlayerFieldControls();
     DestroyTask(taskId);
@@ -644,7 +675,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
         {
             ConvertIntToDecimalStringN(
                 gStringVar1,
-                GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT),
+                GetDynamicItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT),
                 STR_CONV_MODE_LEFT_ALIGN,
                 6);
         }
@@ -1017,7 +1048,7 @@ static void Task_BuyMenu(u8 taskId)
             BuyMenuPrintCursor(tListTaskId, COLORID_GRAY_CURSOR);
 
             if (sMartInfo.martType == MART_TYPE_NORMAL)
-                sShopData->totalCost = (GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
+                sShopData->totalCost = (GetDynamicItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
             else
                 sShopData->totalCost = gDecorations[itemId].price;
 
@@ -1037,7 +1068,7 @@ static void Task_BuyMenu(u8 taskId)
                         ConvertIntToDecimalStringN(gStringVar2, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, 6);
                         StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
                         tItemCount = 1;
-                        sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+                        sShopData->totalCost = (GetDynamicItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
                         BuyMenuDisplayMessage(taskId, gStringVar4, BuyMenuConfirmPurchase);
                     }
                     else if (GetItemPocket(itemId) == POCKET_TM_HM)
@@ -1104,7 +1135,7 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 
     if (AdjustQuantityAccordingToDPadInput(&tItemCount, sShopData->maxQuantity) == TRUE)
     {
-        sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+        sShopData->totalCost = (GetDynamicItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
         BuyMenuPrintItemQuantityAndPrice(taskId);
     }
     else
@@ -1313,6 +1344,7 @@ static void RecordItemPurchase(u8 taskId)
 
 void CreatePokemartMenu(const u16 *itemsForSale)
 {
+    PlayerShop_ClearState(); // - UUUU7 - fresh clerk visit
     CreateShopMenu(MART_TYPE_NORMAL);
     SetShopItemsForSale(itemsForSale);
     ClearItemPurchases();
@@ -1335,7 +1367,10 @@ void CreateDecorationShop2Menu(const u16 *itemsForSale)
 
 void Shop_OpenBuyMenuWithItems(const u16 *items)
 {
-    CreatePokemartMenu(items);
+    // - UUUU7 - Open the standard buy UI with a filtered catalog list.
+    SetShopItemsForSale(items);
+    gMain.state = 0;
+    SetMainCallback2(CB2_InitBuyMenu);
 }
 
 void Shop_AttachMainMenuToTask(u8 taskId)

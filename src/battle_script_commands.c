@@ -67,6 +67,7 @@
 #include "constants/trainers.h"
 #include "test/battle.h"
 #include "battle_util.h"
+#include "player_level.h"
 #include "constants/pokemon.h"
 #include "config/battle.h"
 #include "data/battle_move_effects.h"
@@ -10518,6 +10519,12 @@ static void FinalizeCapture(void)
         u32 friendship = (B_FRIEND_BALL_MODIFIER >= GEN_8 ? 150 : 200);
         SetMonData(caughtMon, MON_DATA_FRIENDSHIP, &friendship);
     }
+
+    // - UUUU3 - Player Level XP on catch
+    if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
+        AwardPlayerXp(PLAYER_XP_CATCH_LEGEND);
+    else
+        AwardPlayerXp(PLAYER_XP_CATCH);
 }
 
 struct BallData
@@ -12005,6 +12012,40 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
             value = maxAllowedExp;
 
         *expAmount = (s32)value;
+    }
+}
+
+
+// - UUUU9 - Skip player XP dialog when Classic / max level / nothing awarded
+void BS_JumpIfNoPlayerXpAwarded(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+    u16 awarded = GetLastAwardedPlayerXp();
+
+    if (awarded == 0)
+    {
+        gBattlescriptCurrInstr = cmd->jumpInstr;
+    }
+    else
+    {
+        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, awarded);
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    }
+}
+
+// - UUUU9 - After XP line, optionally print "{Player} grew to Lv. X!" like Pokémon
+void BS_JumpIfNoPlayerLevelUp(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+
+    if (!DidPlayerLevelUpFromLastXp())
+    {
+        gBattlescriptCurrInstr = cmd->jumpInstr;
+    }
+    else
+    {
+        PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff2, 2, GetPlayerLevel());
+        gBattlescriptCurrInstr = cmd->nextInstr;
     }
 }
 

@@ -18,6 +18,8 @@
 #include "strings.h"
 #include "string_util.h"
 #include "trainer_card.h"
+#include "player_level.h"
+#include "player_skills_screen.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "pokedex.h"
@@ -375,6 +377,14 @@ static void CloseTrainerCard(u8 taskId)
 #define STATE_CLOSE_CARD          14
 #define STATE_WAIT_LINK_PARTNER   15
 #define STATE_CLOSE_CARD_LINK     16
+#define STATE_OPEN_PLAYER_SKILLS  17
+
+static EWRAM_DATA MainCallback sSkillsReturnCallback = NULL;
+
+static void CB2_ReshowTrainerCardAfterSkills(void)
+{
+    ShowPlayerTrainerCard(sSkillsReturnCallback);
+}
 
 static void Task_TrainerCard(u8 taskId)
 {
@@ -451,6 +461,15 @@ static void Task_TrainerCard(u8 taskId)
             PlaySE(SE_RG_CARD_FLIP);
             sData->mainState = STATE_WAIT_FLIP_TO_BACK;
         }
+        else if (JOY_NEW(L_BUTTON) && !sData->isLink && IsPlayerLevelSystemActive())
+        {
+            // - UUUU9 - Open Player Skills; return to this card afterward.
+            MainCallback returnCb = sData->callback2;
+            PlaySE(SE_SELECT);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sData->blendColor);
+            sData->callback2 = returnCb;
+            sData->mainState = STATE_OPEN_PLAYER_SKILLS;
+        }
         else if (JOY_NEW(B_BUTTON))
         {
             if (gReceivedRemoteLinkPlayers && sData->isLink && InUnionRoom() == TRUE)
@@ -520,6 +539,17 @@ static void Task_TrainerCard(u8 taskId)
     case STATE_CLOSE_CARD:
         if (!UpdatePaletteFade())
             CloseTrainerCard(taskId);
+        break;
+    case STATE_OPEN_PLAYER_SKILLS:
+        if (!UpdatePaletteFade())
+        {
+            // Resume the trainer card after Player Skills closes (B/A).
+            sSkillsReturnCallback = sData->callback2;
+            FreeAllWindowBuffers();
+            FREE_AND_SET_NULL(sData);
+            DestroyTask(taskId);
+            ShowPlayerSkillsScreen(CB2_ReshowTrainerCardAfterSkills);
+        }
         break;
     case STATE_WAIT_FLIP_TO_FRONT:
         if (IsCardFlipTaskActive() && Overworld_IsRecvQueueAtMax() != TRUE)
@@ -1022,6 +1052,58 @@ static void BufferTextsVarsForCardPage2(void)
     BufferBattleFacilityStats();
 }
 
+// - UUUU4 - Player Level on the trainer card
+static void PrintPlayerLevelOnCard(void)
+{
+    u8 buffer[16];
+    u8 *txtPtr;
+    u16 intoLevel;
+    u16 toNext;
+    u32 fillWidth;
+    u8 nameY;
+    u8 barY;
+    u8 barX;
+    // Span the full name underline; money values right-align at x=128.
+    u8 barMaxWidth = 112;
+
+    if (sData->isLink || !IsPlayerLevelSystemActive())
+        return;
+
+    nameY = (sData->cardType == CARD_TYPE_FRLG) ? 28 : 33;
+    // Sit above NAME (same x span as the underline); leave the star row alone.
+    barY = nameY - 7;
+    barX = (sData->cardType == CARD_TYPE_FRLG) ? 20 : 16;
+    if (sData->cardType == CARD_TYPE_FRLG)
+        barMaxWidth = 108; // right-align column is 144; keep clear of the pic
+
+    txtPtr = StringCopy(buffer, COMPOUND_STRING("Lv:"));
+    ConvertIntToDecimalStringN(txtPtr, GetEffectivePlayerLevel(), STR_CONV_MODE_LEFT_ALIGN, 2);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NARROW, 108, nameY, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
+
+    // L INFO — half the prior lift so it sits between header bottom and ball.
+    {
+        u8 lift = (GetFontAttribute(FONT_NARROW, FONTATTR_MAX_LETTER_HEIGHT) + 1) / 2;
+        u8 infoY = nameY - lift;
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NARROW, 148, infoY,
+                                     sTrainerCardTextColors, TEXT_SKIP_DRAW,
+                                     COMPOUND_STRING("{L_BUTTON} INFO"));
+    }
+
+    // Crude XP bar above NAME. Outline in dark gray, fill in light gray.
+    FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(2), barX, barY, barMaxWidth, 5);
+    FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(1), barX + 1, barY + 1, barMaxWidth - 2, 3);
+
+    intoLevel = GetPlayerXpIntoLevel();
+    toNext = GetPlayerXpToNextLevel();
+    if (GetPlayerLevel() >= PLAYER_LEVEL_MAX || toNext == 0)
+        fillWidth = barMaxWidth - 2;
+    else
+        fillWidth = (intoLevel * (barMaxWidth - 2)) / toNext;
+
+    if (fillWidth > 0)
+        FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(3), barX + 1, barY + 1, fillWidth, 3);
+}
+
 static void PrintNameOnCardFront(void)
 {
     u8 buffer[32];
@@ -1033,6 +1115,7 @@ static void PrintNameOnCardFront(void)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 28, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
     else
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, 33, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
+    PrintPlayerLevelOnCard();
 }
 
 static void PrintIdOnCard(void)

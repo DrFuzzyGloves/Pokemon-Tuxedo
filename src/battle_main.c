@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_util.h"
+#include "player_level.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
 #include "battle_arena.h"
@@ -5426,13 +5427,19 @@ static void HandleEndTurn_BattleWon(void)
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && !(gBattleTypeFlags & BATTLE_TYPE_LINK))
     {
-        BattleStopLowHpSound();
-        gBattlescriptCurrInstr = BattleScript_LocalTrainerBattleWon;
+        u16 awardedXp;
 
+        BattleStopLowHpSound();
+
+        // - UUUU3 - Player Level XP awards by trainer class
         switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
         {
         case TRAINER_CLASS_ELITE_FOUR:
+            awardedXp = AwardPlayerXp(PLAYER_XP_WIN_ELITE);
+            PlayBGM(MUS_VICTORY_LEAGUE);
+            break;
         case TRAINER_CLASS_CHAMPION:
+            awardedXp = AwardPlayerXp(PLAYER_XP_WIN_CHAMP);
             PlayBGM(MUS_VICTORY_LEAGUE);
             break;
         case TRAINER_CLASS_TEAM_AQUA:
@@ -5441,19 +5448,49 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_ADMIN:
         case TRAINER_CLASS_MAGMA_LEADER:
+            awardedXp = AwardPlayerXp(PLAYER_XP_WIN_TEAM);
             PlayBGM(MUS_VICTORY_AQUA_MAGMA);
             break;
         case TRAINER_CLASS_LEADER:
+            awardedXp = AwardPlayerXp(PLAYER_XP_WIN_GYM);
             PlayBGM(MUS_VICTORY_GYM_LEADER);
             break;
-        default:
+        case TRAINER_CLASS_RIVAL:
+        case TRAINER_CLASS_RIVAL_EARLY_FRLG:
+        case TRAINER_CLASS_RIVAL_LATE_FRLG:
+            awardedXp = AwardPlayerXp(PLAYER_XP_WIN_RIVAL);
             PlayBGM(MUS_VICTORY_TRAINER);
             break;
+        default:
+            awardedXp = AwardPlayerXp(PLAYER_XP_WIN_TRAINER);
+            PlayBGM(MUS_VICTORY_TRAINER);
+            break;
+        }
+
+        // - UUUU9 - After mon EXP lines, show "{Player} gained X Exp. Points!"
+        if (awardedXp > 0)
+        {
+            PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, awardedXp);
+            gBattlescriptCurrInstr = BattleScript_PlayerGainedXpThenTrainerWon;
+        }
+        else
+        {
+            gBattlescriptCurrInstr = BattleScript_LocalTrainerBattleWon;
         }
     }
     else
     {
-        gBattlescriptCurrInstr = BattleScript_PayDayMoneyAndPickUpItems;
+        u16 awardedXp = AwardPlayerXp(PLAYER_XP_WIN_WILD);
+
+        if (awardedXp > 0)
+        {
+            PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, awardedXp);
+            gBattlescriptCurrInstr = BattleScript_PlayerGainedXpThenWildWon;
+        }
+        else
+        {
+            gBattlescriptCurrInstr = BattleScript_PayDayMoneyAndPickUpItems;
+        }
     }
 
     gBattleMainFunc = HandleEndTurn_FinishBattle;

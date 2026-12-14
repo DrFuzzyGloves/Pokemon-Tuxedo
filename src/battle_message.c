@@ -893,6 +893,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_LIGHTSCREENWOREOFF]                   = COMPOUND_STRING("{B_DEF_TEAM1} team's Light Screen wore off!"),
     [STRINGID_AURORAVEILWOREOFF]                    = COMPOUND_STRING("{B_DEF_TEAM1} team's Aurora Veil wore off!"),
     [STRINGID_STICKYWEBDISAPPEAREDFROMYOU]          = COMPOUND_STRING("The sticky web has disappeared from the ground around you!"),
+    [STRINGID_PLAYERGAINEDEXP]                      = COMPOUND_STRING("{B_PLAYER_NAME} gained {B_BUFF3} Exp. Points!\p"),
+    [STRINGID_PLAYERGREWTOLV]                       = COMPOUND_STRING("{B_PLAYER_NAME} grew to Lv. {B_BUFF2}!{WAIT_SE}\p"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =

@@ -2225,3 +2225,13 @@
 	.macro trywakebattlersuproar
 	callnative BS_TryWakeBattlersUproar
 	.endm
+
+	.macro jumpifnoplayerxp jumpInstr:req
+	callnative BS_JumpIfNoPlayerXpAwarded
+	.4byte \jumpInstr
+	.endm
+
+	.macro jumpifnoplayerlevelup jumpInstr:req
+	callnative BS_JumpIfNoPlayerLevelUp
+	.4byte \jumpInstr
+	.endm

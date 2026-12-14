@@ -249,7 +249,8 @@ void NewGameInitData(void)
     gSaveBlock2Ptr->diffAI = 3;
     gSaveBlock2Ptr->diffLevel = 3;
     gSaveBlock2Ptr->diffBossRosters = 1;
-    gSaveBlock2Ptr->enemyRosters = ENEMY_ROSTERS_CLASSIC;
+    gSaveBlock2Ptr->enemyRosters = ENEMY_ROSTERS_SEEDED;
+    gSaveBlock2Ptr->diffStatEvolve = 1; // Rebalanced
     gSaveBlock2Ptr->isDifficultyLocked = FALSE;
     SetWildEncounterMode(WILD_ENCOUNTER_HABITAT);
     gSaveBlock3Ptr->physSpecSplit = PHYS_SPEC_ON;

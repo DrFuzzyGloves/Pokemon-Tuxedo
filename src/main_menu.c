@@ -232,6 +232,7 @@ static void Task_NewGameBirchSpeech_CreateNameYesNo(u8);
 static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8);
 static void Task_NewGameBirchSpeech_AfterSurvey(u8);
 static void Task_NewGameRegionSelect(u8);
+static void Task_NewGameRegionSelect_Redraw(u8);
 static void Task_NewGameRegionSelect_HandleInput(u8);
 void CreateYesNoMenuParameterized(u8, u8, u16, u16, u8, u8);
 static void Task_NewGameBirchSpeech_SlidePlatformAway2(u8);
@@ -1726,26 +1727,55 @@ static void Task_NewGameRegionSelect(u8 taskId)
     CopyWindowToVram(0, COPYWIN_FULL);
 
     DrawStdFrameWithCustomTileAndPalette(1, FALSE, MAIN_MENU_BORDER_TILE, 15);
-    FillWindowPixelBuffer(1, PIXEL_FILL(1));
-    AddTextPrinterParameterized(1, FONT_NORMAL, sText_RegionKanto, 8, 1, TEXT_SKIP_DRAW, NULL);
-    AddTextPrinterParameterized(1, FONT_NORMAL, sText_RegionHoenn, 8, 17, TEXT_SKIP_DRAW, NULL);
     InitMenuNormal(1, FONT_NORMAL, 0, 1, 16, 2, 0);
-    PutWindowTilemap(1);
-    CopyWindowToVram(1, COPYWIN_FULL);
+    gTasks[taskId].data[0] = 0;
+    Task_NewGameRegionSelect_Redraw(0);
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].func = Task_NewGameRegionSelect_HandleInput;
 }
 
+static void Task_NewGameRegionSelect_Redraw(u8 cursor)
+{
+    static const u8 sRegionCursor[] = _("▶");
+    static const u8 sRegionColorsSel[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
+    static const u8 sRegionColorsNorm[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
+
+    FillWindowPixelBuffer(1, PIXEL_FILL(1));
+    if (cursor == 0)
+        FillWindowPixelRect(1, PIXEL_FILL(2), 1, 0, 62, 15);
+    else
+        FillWindowPixelRect(1, PIXEL_FILL(2), 1, 16, 62, 15);
+    if (cursor == 0)
+        AddTextPrinterParameterized4(1, FONT_NORMAL, 2, 1, 0, 0, sRegionColorsSel, TEXT_SKIP_DRAW, sRegionCursor);
+    AddTextPrinterParameterized4(1, FONT_NORMAL, 14, 1, 0, 0, cursor == 0 ? sRegionColorsSel : sRegionColorsNorm, TEXT_SKIP_DRAW, sText_RegionKanto);
+    if (cursor == 1)
+        AddTextPrinterParameterized4(1, FONT_NORMAL, 2, 17, 0, 0, sRegionColorsSel, TEXT_SKIP_DRAW, sRegionCursor);
+    AddTextPrinterParameterized4(1, FONT_NORMAL, 14, 17, 0, 0, cursor == 1 ? sRegionColorsSel : sRegionColorsNorm, TEXT_SKIP_DRAW, sText_RegionHoenn);
+    PutWindowTilemap(1);
+    CopyWindowToVram(1, COPYWIN_FULL);
+}
+
 static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
 {
     s8 input;
+    u8 cursor;
 
     if (gPaletteFade.active)
         return;
 
     input = Menu_ProcessInputNoWrap();
-    if (input == MENU_NOTHING_CHOSEN || input == MENU_B_PRESSED)
+    cursor = Menu_GetCursorPos();
+    if (input == MENU_NOTHING_CHOSEN)
+    {
+        if (gTasks[taskId].data[0] != cursor)
+        {
+            gTasks[taskId].data[0] = cursor;
+            Task_NewGameRegionSelect_Redraw(cursor);
+        }
+        return;
+    }
+    if (input == MENU_B_PRESSED)
         return;
 
     PlaySE(SE_SELECT);

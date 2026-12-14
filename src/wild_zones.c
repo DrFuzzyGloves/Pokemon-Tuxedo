@@ -1,11 +1,13 @@
 #include "global.h"
 #include "random.h"
 #include "pokemon.h"
+#include "pokedex.h"
 #include "gameplay_data.h"
 #include "wild_encounter.h"
 #include "wild_families.h"
 #include "constants/wild_families.h"
 #include "constants/wild_zones.h"
+#include "constants/pokedex.h"
 #include "data/wild_zones.h"
 
 static u16 GetCurrentZoneMap(void)
@@ -147,10 +149,30 @@ static u8 NextWildTier(u8 tier, u8 tried, u8 maxTier)
 // A type line of 0 is not tagged, so it does not filter.
 // A tagged line is the types from the original table for that battle.
 // The family must share at least one of them.
+// T5–T7 (sub-legend / legend / mythical): once caught, leave the wild roll pool
+// so habitat/random modes treat them as one-ofs. Empty tiers still fall via
+// NextWildTier (T7→T6→…→T4).
+static bool8 FamilyLegendCaught(const struct WildFamilyInfo *family)
+{
+    enum NationalDexOrder num;
+
+    if (family->tier < T_5)
+        return FALSE;
+
+    num = SpeciesToNationalPokedexNum(GET_BASE_SPECIES_ID(family->spawn));
+    if (num == NATIONAL_DEX_NONE || num > NATIONAL_DEX_COUNT)
+        return FALSE;
+
+    return GetSetPokedexFlag(num, FLAG_GET_CAUGHT) != 0;
+}
+
 static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat)
 {
     // Gen cap applies to habitat and random; classic/expanded tables ignore this path.
     if (!IsSpeciesAllowedByGenCap(family->spawn))
+        return FALSE;
+
+    if (FamilyLegendCaught(family))
         return FALSE;
 
     if (ignoreHabitat)

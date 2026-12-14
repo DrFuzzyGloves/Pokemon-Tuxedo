@@ -74,10 +74,17 @@ static EWRAM_DATA u8 sSurveyCursor;
 static EWRAM_DATA u8 sSurveyChoiceCount;
 static EWRAM_DATA u8 sSurveyWildChoices[WILD_ENCOUNTER_COUNT];
 static EWRAM_DATA u16 sSurveyBorderTile;
+static EWRAM_DATA const u8 *const *sSurveyMenuLabels;
+static EWRAM_DATA bool8 sSurveyMenuIsWild;
 
 #define SURVEY_DIALOG_WINDOW 0
 #define SURVEY_MENU_BASE_BLOCK 0x200
 #define SURVEY_DESC_BASE_BLOCK 0x280
+
+static const u8 sText_MenuCursor[] = _("▶");
+static const u8 sText_MenuPad[] = _(" ");
+static const u8 sSurveyColorNormal[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
+static const u8 sSurveyColorSelected[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 
 static const u8 sText_NuzlockeAsk[] = _("Interested in a nuzlocke?");
 static const u8 sText_NuzModeAsk[] = _("How would you like to play?");
@@ -135,15 +142,16 @@ static const u8 *const sExperienceLabels[] =
     sText_Expert,
 };
 
+// Top-to-bottom: 1-9 first so the default cursor lands on the usual pick.
 static const u8 *const sGenLabels[] =
 {
-    sText_Gen13,
-    sText_Gen14,
-    sText_Gen15,
-    sText_Gen16,
-    sText_Gen17,
-    sText_Gen18,
     sText_Gen19,
+    sText_Gen18,
+    sText_Gen17,
+    sText_Gen16,
+    sText_Gen15,
+    sText_Gen14,
+    sText_Gen13,
 };
 
 static const u8 *const sWildDescs[] =
@@ -222,9 +230,50 @@ static void Survey_PrintQuestion(const u8 *str);
 static void Survey_ShowYesNo(void);
 static void Survey_ShowMenu(const u8 *const *labels, u8 count);
 static void Survey_ShowWildMenu(void);
+static void Survey_RedrawMenuChoices(void);
 static void Survey_UpdateWildDesc(void);
 static void Survey_MapWildToRosters(u8 wildMode);
 static void Survey_Finish(u8 taskId);
+
+// Highlight the current row so Hoenn/Oak intro backgrounds still show selection.
+static void Survey_RedrawMenuChoices(void)
+{
+    u8 i;
+    u8 font = sSurveyMenuIsWild ? FONT_NARROW : FONT_NORMAL;
+    u8 winW;
+
+    if (sSurveyMenuWindowId == WINDOW_NONE || sSurveyChoiceCount == 0)
+        return;
+
+    winW = GetWindowAttribute(sSurveyMenuWindowId, WINDOW_WIDTH) * 8;
+    FillWindowPixelBuffer(sSurveyMenuWindowId, PIXEL_FILL(1));
+    for (i = 0; i < sSurveyChoiceCount; i++)
+    {
+        const u8 *label;
+        const u8 *colors;
+        u8 y = 1 + i * 16;
+
+        if (sSurveyMenuIsWild)
+            label = sWildLabels[sSurveyWildChoices[i]];
+        else
+            label = sSurveyMenuLabels[i];
+
+        if (i == sSurveyCursor)
+        {
+            colors = sSurveyColorSelected;
+            FillWindowPixelRect(sSurveyMenuWindowId, PIXEL_FILL(2), 1, y - 1, winW - 2, 14);
+            AddTextPrinterParameterized4(sSurveyMenuWindowId, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, sText_MenuCursor);
+        }
+        else
+        {
+            colors = sSurveyColorNormal;
+            AddTextPrinterParameterized4(sSurveyMenuWindowId, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, sText_MenuPad);
+        }
+        AddTextPrinterParameterized4(sSurveyMenuWindowId, font, 14, y, 0, 0, colors, TEXT_SKIP_DRAW, label);
+    }
+    PutWindowTilemap(sSurveyMenuWindowId);
+    CopyWindowToVram(sSurveyMenuWindowId, COPYWIN_FULL);
+}
 
 bool8 NewGameSurvey_HasStagedAnswers(void)
 {
@@ -331,24 +380,29 @@ static void Survey_ShowYesNo(void)
 
 static void Survey_ShowMenu(const u8 *const *labels, u8 count)
 {
-    u8 i;
-    u8 height = (count > 6) ? 12 : (count * 2);
+    u8 height = count * 2;
     struct WindowTemplate template = sSurveyMenuTemplate;
+
+    if (height > 16)
+        height = 16;
+    // Keep the menu on-screen when it grows (e.g. 7 gen rows).
+    if (template.tilemapTop + height > 18)
+        template.tilemapTop = 18 - height;
 
     Survey_CloseMenuWindows();
     template.height = height;
+    // Wider for the ▶ marker + labels.
+    template.width = 10;
+    template.tilemapLeft = 19;
     sSurveyMenuWindowId = AddWindow(&template);
     DrawStdFrameWithCustomTileAndPalette(sSurveyMenuWindowId, FALSE, sSurveyBorderTile, 14);
-    FillWindowPixelBuffer(sSurveyMenuWindowId, PIXEL_FILL(1));
-    for (i = 0; i < count; i++)
-    {
-        AddTextPrinterParameterized(sSurveyMenuWindowId, FONT_NORMAL, labels[i], 8, 1 + i * 16, TEXT_SKIP_DRAW, NULL);
-    }
-    InitMenuNormal(sSurveyMenuWindowId, FONT_NORMAL, 0, 1, 16, count, 0);
-    PutWindowTilemap(sSurveyMenuWindowId);
-    CopyWindowToVram(sSurveyMenuWindowId, COPYWIN_FULL);
+    sSurveyMenuLabels = labels;
+    sSurveyMenuIsWild = FALSE;
     sSurveyChoiceCount = count;
     sSurveyCursor = 0;
+    Survey_RedrawMenuChoices();
+    // Invisible system cursor; row highlight is drawn by Survey_RedrawMenuChoices.
+    InitMenuNormal(sSurveyMenuWindowId, FONT_NORMAL, 0, 1, 16, count, 0);
 }
 
 static void Survey_BuildWildChoices(void)
@@ -379,7 +433,6 @@ static void Survey_UpdateWildDesc(void)
 
 static void Survey_ShowWildMenu(void)
 {
-    u8 i;
     u8 height;
     struct WindowTemplate menuTemplate = sSurveyMenuTemplate;
     struct WindowTemplate descTemplate = sSurveyDescTemplate;
@@ -397,19 +450,14 @@ static void Survey_ShowWildMenu(void)
 
     sSurveyMenuWindowId = AddWindow(&menuTemplate);
     DrawStdFrameWithCustomTileAndPalette(sSurveyMenuWindowId, FALSE, sSurveyBorderTile, 14);
-    FillWindowPixelBuffer(sSurveyMenuWindowId, PIXEL_FILL(1));
-    for (i = 0; i < sSurveyChoiceCount; i++)
-    {
-        AddTextPrinterParameterized(sSurveyMenuWindowId, FONT_NARROW, sWildLabels[sSurveyWildChoices[i]],
-                                    8, 1 + i * 16, TEXT_SKIP_DRAW, NULL);
-    }
+    sSurveyMenuLabels = NULL;
+    sSurveyMenuIsWild = TRUE;
+    sSurveyCursor = 0;
+    Survey_RedrawMenuChoices();
     InitMenuNormal(sSurveyMenuWindowId, FONT_NARROW, 0, 1, 16, sSurveyChoiceCount, 0);
-    PutWindowTilemap(sSurveyMenuWindowId);
-    CopyWindowToVram(sSurveyMenuWindowId, COPYWIN_FULL);
 
     sSurveyDescWindowId = AddWindow(&descTemplate);
     DrawStdFrameWithCustomTileAndPalette(sSurveyDescWindowId, FALSE, sSurveyBorderTile, 14);
-    sSurveyCursor = 0;
     Survey_UpdateWildDesc();
 }
 
@@ -596,7 +644,8 @@ static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
         }
         break;
     case SURVEY_STEP_GENERATION:
-        sSurveyStaging.gen1To = choice; // GEN1_TO_3 .. GEN1_TO_9
+        // Menu is shown 1-9 .. 1-3; map cursor back to GEN1_TO_* values.
+        sSurveyStaging.gen1To = GEN1_TO_9 - choice;
         sSurveyStep = SURVEY_STEP_WILD;
         break;
     case SURVEY_STEP_WILD:
@@ -661,14 +710,13 @@ static void Task_NewGameSurvey(u8 taskId)
         input = Menu_ProcessInputNoWrap();
         if (input == MENU_NOTHING_CHOSEN)
         {
-            if (sSurveyStep == SURVEY_STEP_WILD)
+            u8 newCursor = Menu_GetCursorPos();
+            if (newCursor != sSurveyCursor && newCursor < sSurveyChoiceCount)
             {
-                u8 newCursor = Menu_GetCursorPos();
-                if (newCursor != sSurveyCursor && newCursor < sSurveyChoiceCount)
-                {
-                    sSurveyCursor = newCursor;
+                sSurveyCursor = newCursor;
+                Survey_RedrawMenuChoices();
+                if (sSurveyStep == SURVEY_STEP_WILD)
                     Survey_UpdateWildDesc();
-                }
             }
             return;
         }

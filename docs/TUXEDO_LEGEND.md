@@ -18,7 +18,7 @@ Search the four-letter form in code comments (`GGGG`, `HHHH`, `XXXX`, `YYYY`, `Z
 | Q | HM field use |
 | R | RESET |
 | T | Legend hunt |
-| U | Player level |
+| U | Player level (Buy → buy-menu catalog with money/desc/SELECT; not field list) |
 | V | Enemy rosters |
 | W | Battle speed |
 | X | Gameplay Data (phys/spec + gen cap) |

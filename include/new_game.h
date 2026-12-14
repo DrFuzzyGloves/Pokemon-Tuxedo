@@ -13,4 +13,7 @@ void NewGameInitData(void);
 void ResetMenuAndMonGlobals(void);
 void Sav2_ClearSetDefault(void);
 
+void SyncDifficultyToSaveBlock(void);
+void ResetPlusInitData(void);
+
 #endif // GUARD_NEW_GAME_H

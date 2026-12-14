@@ -21,6 +21,8 @@
 #include "oak_speech.h"
 #include "option_menu.h"
 #include "overworld.h"
+#include "new_game_survey.h"
+#include "constants/regions.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokeball.h"
@@ -228,6 +230,9 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8);
 static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void);
 static void Task_NewGameBirchSpeech_CreateNameYesNo(u8);
 static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8);
+static void Task_NewGameBirchSpeech_AfterSurvey(u8);
+static void Task_NewGameRegionSelect(u8);
+static void Task_NewGameRegionSelect_HandleInput(u8);
 void CreateYesNoMenuParameterized(u8, u8, u16, u16, u8, u8);
 static void Task_NewGameBirchSpeech_SlidePlatformAway2(u8);
 static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8);
@@ -1077,23 +1082,15 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         {
         case ACTION_NEW_GAME:
         default:
-            if (isFrlgInt)
-            {
-                DestroyTask(taskId);
-                FreeAllWindowBuffers();
-                if (action != ACTION_OPTION)
-                    sCurrItemAndOptionMenuCheck = 0;
-                else
-                    sCurrItemAndOptionMenuCheck |= OPTION_MENU_FLAG;  // entering the options menu
-                StartNewGameSceneFrlg();
-                gSaveBlock2Ptr->playerRegion = REGION_KANTO;
-                return;
-            }
-
+            // Region picker is authoritative (title SELECT no longer skips it).
+            FreeAllWindowBuffers();
+            if (action != ACTION_OPTION)
+                sCurrItemAndOptionMenuCheck = 0;
+            else
+                sCurrItemAndOptionMenuCheck |= OPTION_MENU_FLAG;
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
-            gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
-            gSaveBlock2Ptr->playerRegion = REGION_HOENN;
+            gTasks[taskId].func = Task_NewGameRegionSelect;
             break;
         case ACTION_CONTINUE:
             gPlttBufferUnfaded[0] = RGB_BLACK;
@@ -1665,15 +1662,111 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     {
     case 0:
         PlaySE(SE_SELECT);
-        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
-        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;
+        StartNewGameSurvey(taskId, Task_NewGameBirchSpeech_AfterSurvey, 0xF3);
         break;
     case MENU_B_PRESSED:
     case 1:
         PlaySE(SE_SELECT);
         gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;
+    }
+}
+
+static void Task_NewGameBirchSpeech_AfterSurvey(u8 taskId)
+{
+    gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+    NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+    NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;
+}
+
+static const u8 sText_WhichRegion[] = _("Which region?");
+static const u8 sText_RegionKanto[] = _("KANTO");
+static const u8 sText_RegionHoenn[] = _("HOENN");
+
+static const struct WindowTemplate sRegionSelectWindows[] =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 2,
+        .tilemapTop = 7,
+        .width = 26,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 1,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 11,
+        .tilemapTop = 12,
+        .width = 8,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 0x80,
+    },
+    DUMMY_WIN_TEMPLATE
+};
+
+static void Task_NewGameRegionSelect(u8 taskId)
+{
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sMainMenuBgTemplates, ARRAY_COUNT(sMainMenuBgTemplates));
+    InitWindows(sRegionSelectWindows);
+    DeactivateAllTextPrinters();
+    LoadPalette(sMainMenuBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    LoadPalette(sMainMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    LoadMainMenuWindowFrameTiles(0, MAIN_MENU_BORDER_TILE);
+    FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+    ShowBg(0);
+
+    DrawStdFrameWithCustomTileAndPalette(0, FALSE, MAIN_MENU_BORDER_TILE, 15);
+    FillWindowPixelBuffer(0, PIXEL_FILL(1));
+    AddTextPrinterParameterized(0, FONT_NORMAL, sText_WhichRegion, 8, 4, TEXT_SKIP_DRAW, NULL);
+    PutWindowTilemap(0);
+    CopyWindowToVram(0, COPYWIN_FULL);
+
+    DrawStdFrameWithCustomTileAndPalette(1, FALSE, MAIN_MENU_BORDER_TILE, 15);
+    FillWindowPixelBuffer(1, PIXEL_FILL(1));
+    AddTextPrinterParameterized(1, FONT_NORMAL, sText_RegionKanto, 8, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(1, FONT_NORMAL, sText_RegionHoenn, 8, 17, TEXT_SKIP_DRAW, NULL);
+    InitMenuNormal(1, FONT_NORMAL, 0, 1, 16, 2, 0);
+    PutWindowTilemap(1);
+    CopyWindowToVram(1, COPYWIN_FULL);
+
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    gTasks[taskId].func = Task_NewGameRegionSelect_HandleInput;
+}
+
+static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
+{
+    s8 input;
+
+    if (gPaletteFade.active)
+        return;
+
+    input = Menu_ProcessInputNoWrap();
+    if (input == MENU_NOTHING_CHOSEN || input == MENU_B_PRESSED)
+        return;
+
+    PlaySE(SE_SELECT);
+    FreeAllWindowBuffers();
+
+    if (input == 0) // KANTO
+    {
+        isFrlg = 1;
+        isFrlgInt = 1;
+        gSaveBlock2Ptr->playerRegion = REGION_KANTO;
+        DestroyTask(taskId);
+        StartNewGameSceneFrlg();
+    }
+    else // HOENN
+    {
+        isFrlg = 0;
+        isFrlgInt = 0;
+        gSaveBlock2Ptr->playerRegion = REGION_HOENN;
+        gPlttBufferUnfaded[0] = RGB_BLACK;
+        gPlttBufferFaded[0] = RGB_BLACK;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
     }
 }
 

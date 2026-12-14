@@ -6,6 +6,7 @@
 #include "constants/maps.h"
 #include "strings.h"
 #include "new_game.h"
+#include "new_game_survey.h"
 #include "random.h"
 #include "pokemon.h"
 #include "roamer.h"
@@ -267,6 +268,9 @@ void NewGameInitData(void)
     FlagSet(FLAG_SYS_B_DASH);
     FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
     FlagSet(FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY);
+
+    // Survey answers staged during intro; apply after defaults so they stick.
+    ApplyStagedNewGameSurvey();
 }
 
 static void ResetMiniGamesRecords(void)

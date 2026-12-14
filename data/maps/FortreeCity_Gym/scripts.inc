@@ -17,57 +17,116 @@ FortreeCity_Gym_EventScript_InitRotatingGates::
 	special RotatingGate_InitPuzzleAndGraphics
 	end
 
+@ - KKKK28 - Boss Battles - Winona
 FortreeCity_Gym_EventScript_Winona::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq FortreeCity_Gym_EventScript_WinonaClassic
+	goto_if_unset FLAG_DEFEATED_FORTREE_GYM, FortreeCity_Gym_EventScript_WinonaRosterChallenge
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaRosterRematch
+	goto FortreeCity_Gym_EventScript_Winona_PostBattle
+
+FortreeCity_Gym_EventScript_WinonaRosterChallenge::
+	setvar VAR_TEMP_4, 0
+	msgbox FortreeCity_Gym_Text_WinonaIntro, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_EventScript_WinonaAskFormat
+
+FortreeCity_Gym_EventScript_WinonaRosterRematch::
+	setvar VAR_TEMP_4, 1
+	msgbox FortreeCity_Gym_Text_WinonaPreRematch, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_EventScript_WinonaAskFormat
+
+FortreeCity_Gym_EventScript_WinonaAskFormat::
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq FortreeCity_Gym_EventScript_WinonaRosterDouble
+	compare VAR_TEMP_4, 1
+	goto_if_eq FortreeCity_Gym_EventScript_WinonaRematchSingle
+	trainerbattle_single TRAINER_WINONA_1, Text_BossRoster_LetsBattle, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
+	release
+	end
+
+FortreeCity_Gym_EventScript_WinonaRosterDouble::
+	compare VAR_TEMP_4, 1
+	goto_if_eq FortreeCity_Gym_EventScript_WinonaRematchDouble
+	trainerbattle_double TRAINER_WINONA_1, Text_BossRoster_LetsBattle, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_Text_WinonaNeedTwoMons, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
+	release
+	end
+
+FortreeCity_Gym_EventScript_WinonaRematchSingle::
+	trainerbattle_rematch TRAINER_WINONA_1, Text_BossRoster_LetsBattle, FortreeCity_Gym_Text_WinonaRematchDefeat
+	msgbox FortreeCity_Gym_Text_WinonaPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+FortreeCity_Gym_EventScript_WinonaRematchDouble::
+	trainerbattle_rematch_double TRAINER_WINONA_1, Text_BossRoster_LetsBattle, FortreeCity_Gym_Text_WinonaRematchDefeat, FortreeCity_Gym_Text_WinonaRematchNeedTwoMons
+	msgbox FortreeCity_Gym_Text_WinonaPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+@ Classic keeps the original single battle and double rematch.
+@ VAR_TEMP_4 is used here because this gym's gates already use VAR_TEMP_0.
+FortreeCity_Gym_EventScript_WinonaClassic::
 	trainerbattle_single TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaRematch
-	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveAerialAce2
-	msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaClassicRematch
+
+@ --- The Post-Battle Hub ---
+FortreeCity_Gym_EventScript_Winona_PostBattle::
+    goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveAerialAce2
+    msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
+    release
+    end
 
 FortreeCity_Gym_EventScript_WinonaDefeated::
-	message FortreeCity_Gym_Text_ReceivedFeatherBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_FORTREE_GYM
-	setflag FLAG_BADGE06_GET
-	setvar VAR_0x8008, 6
-	call Common_EventScript_SetGymTrainers
-	call FortreeCity_Gym_EventScript_GiveAerialAce
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox FortreeCity_Gym_Text_RegisteredWinona, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_WINONA_MATCH_CALL
-	setvar VAR_SCOTT_FORTREE_CALL_STEP_COUNTER, 0
-	setflag FLAG_SCOTT_CALL_FORTREE_GYM
-	release
-	end
+    message FortreeCity_Gym_Text_ReceivedFeatherBadge
+    waitmessage
+    call Common_EventScript_PlayGymBadgeFanfare
+    msgbox FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis, MSGBOX_DEFAULT
+    setflag FLAG_DEFEATED_FORTREE_GYM
+    setflag FLAG_BADGE06_GET
+    setvar VAR_0x8008, 6
+    call Common_EventScript_SetGymTrainers
+    call FortreeCity_Gym_EventScript_GiveAerialAce
+    closemessage
+    delay 30
+    playfanfare MUS_REGISTER_MATCH_CALL
+    msgbox FortreeCity_Gym_Text_RegisteredWinona, MSGBOX_DEFAULT
+    waitfanfare
+    closemessage
+    delay 30
+    setflag FLAG_ENABLE_WINONA_MATCH_CALL
+    setvar VAR_SCOTT_FORTREE_CALL_STEP_COUNTER, 0
+    setflag FLAG_SCOTT_CALL_FORTREE_GYM
+    release
+    end
 
 FortreeCity_Gym_EventScript_GiveAerialAce2::
-	giveitem ITEM_TM_AERIAL_ACE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_AERIAL_ACE
-	release
-	end
+    giveitem ITEM_TM_AERIAL_ACE
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_AERIAL_ACE
+    release
+    end
 
 FortreeCity_Gym_EventScript_GiveAerialAce::
-	giveitem ITEM_TM_AERIAL_ACE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_AERIAL_ACE
-	return
+    giveitem ITEM_TM_AERIAL_ACE
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+    msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_AERIAL_ACE
+    return
 
-FortreeCity_Gym_EventScript_WinonaRematch::
+FortreeCity_Gym_EventScript_WinonaClassicRematch::
 	trainerbattle_rematch_double TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaPreRematch, FortreeCity_Gym_Text_WinonaRematchDefeat, FortreeCity_Gym_Text_WinonaRematchNeedTwoMons
 	msgbox FortreeCity_Gym_Text_WinonaPostRematch, MSGBOX_AUTOCLOSE
 	end
+
+@ --- Dynamic Battle Text Strings ---
+FortreeCity_Gym_Text_WinonaNeedTwoMons:
+    .string "If you wish to face me in a double\n"
+    .string "battle, you must return with at least\l"
+    .string "two POKéMON!$"
 
 FortreeCity_Gym_EventScript_Jared::
 	trainerbattle_single TRAINER_JARED, FortreeCity_Gym_Text_JaredIntro, FortreeCity_Gym_Text_JaredDefeat

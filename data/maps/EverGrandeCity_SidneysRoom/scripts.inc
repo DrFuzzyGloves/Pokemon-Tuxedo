@@ -1,3 +1,4 @@
+@ - KKKK31 - Boss Battles - Elite 4 Sidney
 EverGrandeCity_SidneysRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, EverGrandeCity_SidneysRoom_OnLoad
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, EverGrandeCity_SidneysRoom_OnWarp
@@ -45,11 +46,33 @@ EverGrandeCity_SidneysRoom_EventScript_WalkInCloseDoor::
 EverGrandeCity_SidneysRoom_EventScript_Sidney::
 	lock
 	faceplayer
+	
+	@ 1. The Bouncer
 	goto_if_set FLAG_DEFEATED_ELITE_4_SIDNEY, EverGrandeCity_SidneysRoom_EventScript_PostBattleSpeech
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq EverGrandeCity_SidneysRoom_EventScript_Sidney_Single
+	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
+	msgbox EverGrandeCity_SidneysRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq EverGrandeCity_SidneysRoom_EventScript_Sidney_Double
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SIDNEY, EverGrandeCity_SidneysRoom_Text_Defeat
+	goto EverGrandeCity_SidneysRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_SidneysRoom_EventScript_Sidney_Single::
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox EverGrandeCity_SidneysRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_SIDNEY, EverGrandeCity_SidneysRoom_Text_Defeat
 	goto EverGrandeCity_SidneysRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_SidneysRoom_EventScript_Sidney_Double::
+	trainerbattle_double TRAINER_SIDNEY, Text_BossRoster_LetsBattle, EverGrandeCity_SidneysRoom_Text_Defeat, EverGrandeCity_SidneysRoom_Text_NeedTwoMons, EverGrandeCity_SidneysRoom_EventScript_Defeated, NO_MUSIC
+	release
 	end
 
 EverGrandeCity_SidneysRoom_EventScript_PostBattleSpeech::
@@ -64,6 +87,7 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	release
 	end
 
+@ --- Dynamic Battle Text Strings ---
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
 	.string "Welcome, challenger!\n"
 	.string "I'm SIDNEY of the ELITE FOUR.\p"
@@ -84,4 +108,9 @@ EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
 	.string "You've got what it takes to go far.\n"
 	.string "Now, go on to the next room and enjoy\l"
 	.string "your next battle!$"
+
+EverGrandeCity_SidneysRoom_Text_NeedTwoMons:
+	.string "You want to go two-on-two? I like your\n"
+	.string "style! But you're going to need at\l"
+	.string "least two POKéMON for that!$"
 

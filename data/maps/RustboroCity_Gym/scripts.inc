@@ -1,13 +1,71 @@
 RustboroCity_Gym_MapScripts::
 	.byte 0
 
+@ - KKKK23 - Boss Battles - Roxanne
 RustboroCity_Gym_EventScript_Roxanne::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq RustboroCity_Gym_EventScript_RoxanneClassic
+	goto_if_unset FLAG_DEFEATED_RUSTBORO_GYM, RustboroCity_Gym_EventScript_RoxanneRosterChallenge
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_RoxanneRosterRematch
+	goto RustboroCity_Gym_EventScript_RoxannePostBattle
+
+RustboroCity_Gym_EventScript_RoxanneRosterChallenge::
+	setvar VAR_TEMP_0, 0
+	msgbox RustboroCity_Gym_Text_RoxanneIntro, MSGBOX_DEFAULT
+	msgbox RustboroCity_Gym_Text_RoxanneFormatIntro, MSGBOX_DEFAULT
+	msgbox RustboroCity_Gym_Text_RoxanneFormatRules, MSGBOX_DEFAULT
+	goto RustboroCity_Gym_EventScript_RoxanneAskFormat
+
+RustboroCity_Gym_EventScript_RoxanneRosterRematch::
+	setvar VAR_TEMP_0, 1
+	msgbox RustboroCity_Gym_Text_RoxannePreRematch, MSGBOX_DEFAULT
+	goto RustboroCity_Gym_EventScript_RoxanneAskFormat
+
+RustboroCity_Gym_EventScript_RoxanneAskFormat::
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq RustboroCity_Gym_EventScript_RoxanneRosterDouble
+	compare VAR_TEMP_0, 1
+	goto_if_eq RustboroCity_Gym_EventScript_RoxanneRematchSingle
+	trainerbattle_single TRAINER_ROXANNE_1, Text_BossRoster_LetsBattle, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
+	release
+	end
+
+RustboroCity_Gym_EventScript_RoxanneRosterDouble::
+	compare VAR_TEMP_0, 1
+	goto_if_eq RustboroCity_Gym_EventScript_RoxanneRematchDouble
+	trainerbattle_double TRAINER_ROXANNE_1, Text_BossRoster_LetsBattle, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_Text_RoxanneNeedTwoMons, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
+	release
+	end
+
+RustboroCity_Gym_EventScript_RoxanneRematchSingle::
+	trainerbattle_rematch TRAINER_ROXANNE_1, Text_BossRoster_LetsBattle, RustboroCity_Gym_Text_RoxanneRematchDefeat
+	msgbox RustboroCity_Gym_Text_RoxannePostRematch, MSGBOX_AUTOCLOSE
+	end
+
+RustboroCity_Gym_EventScript_RoxanneRematchDouble::
+	trainerbattle_rematch_double TRAINER_ROXANNE_1, Text_BossRoster_LetsBattle, RustboroCity_Gym_Text_RoxanneRematchDefeat, RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons
+	msgbox RustboroCity_Gym_Text_RoxannePostRematch, MSGBOX_AUTOCLOSE
+	end
+
+@ Classic keeps the original single battle and double rematch.
+RustboroCity_Gym_EventScript_RoxanneClassic::
 	trainerbattle_single TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_RoxanneRematch
+	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_RoxanneClassicRematch
+
+RustboroCity_Gym_EventScript_RoxannePostBattle::
 	goto_if_unset FLAG_RECEIVED_TM_ROCK_TOMB, RustboroCity_Gym_EventScript_GiveRockTomb
 	msgbox RustboroCity_Gym_Text_RoxannePostBattle, MSGBOX_DEFAULT
 	release
+	end
+
+RustboroCity_Gym_EventScript_RoxanneClassicRematch::
+	trainerbattle_rematch_double TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxannePreRematch, RustboroCity_Gym_Text_RoxanneRematchDefeat, RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons
+	msgbox RustboroCity_Gym_Text_RoxannePostRematch, MSGBOX_AUTOCLOSE
 	end
 
 RustboroCity_Gym_EventScript_RoxanneDefeated::
@@ -31,11 +89,6 @@ RustboroCity_Gym_EventScript_GiveRockTomb::
 	setflag FLAG_RECEIVED_TM_ROCK_TOMB
 	msgbox RustboroCity_Gym_Text_ExplainRockTomb, MSGBOX_DEFAULT
 	release
-	end
-
-RustboroCity_Gym_EventScript_RoxanneRematch::
-	trainerbattle_rematch_double TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxannePreRematch, RustboroCity_Gym_Text_RoxanneRematchDefeat, RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons
-	msgbox RustboroCity_Gym_Text_RoxannePostRematch, MSGBOX_AUTOCLOSE
 	end
 
 RustboroCity_Gym_EventScript_Josh::
@@ -184,6 +237,16 @@ RustboroCity_Gym_Text_RoxanneIntro:
 	.string "Would you kindly demonstrate how you\n"
 	.string "battle, and with which POKéMON?$"
 
+RustboroCity_Gym_Text_RoxanneFormatIntro:
+	.string "Before we battle, you can challenge\n"
+	.string "GYM LEADERS in the format you choose.$"
+
+RustboroCity_Gym_Text_RoxanneFormatRules:
+	.string "SINGLE is a party of 3 in a\n"
+	.string "1-on-1 battle.\p"
+	.string "DOUBLE is a party of 4 in a\n"
+	.string "2-on-2 battle.$"
+
 RustboroCity_Gym_Text_RoxanneDefeat:
 	.string "So…\n"
 	.string "I lost…\p"
@@ -269,6 +332,12 @@ RustboroCity_Gym_Text_RoxannePostRematch:
 	.string "when it comes to battling POKéMON.\p"
 	.string "That awareness makes me love battling\n"
 	.string "all that much more!$"
+
+RustboroCity_Gym_Text_RoxanneNeedTwoMons:
+	.string "ROXANNE: Oh, no…\n"
+	.string "You only have one POKéMON with you?\p"
+	.string "Please return with at least one more\n"
+	.string "POKéMON.$"
 
 RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons:
 	.string "ROXANNE: I'm so glad to see you again.\n"

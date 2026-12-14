@@ -73,65 +73,117 @@ MauvilleCity_Gym_EventScript_DeactivatePuzzle::
 	special MauvilleGymDeactivatePuzzle
 	end
 
+@ - KKKK25 - Boss Battles - Wattson
 MauvilleCity_Gym_EventScript_Wattson::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq MauvilleCity_Gym_EventScript_WattsonClassic
+	goto_if_unset FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_WattsonRosterChallenge
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRosterRematch
+	goto MauvilleCity_Gym_EventScript_Wattson_PostBattle
+
+MauvilleCity_Gym_EventScript_WattsonRosterChallenge::
+	setvar VAR_TEMP_4, 0
+	msgbox MauvilleCity_Gym_Text_WattsonIntro, MSGBOX_DEFAULT
+	goto MauvilleCity_Gym_EventScript_WattsonAskFormat
+
+MauvilleCity_Gym_EventScript_WattsonRosterRematch::
+	setvar VAR_TEMP_4, 1
+	msgbox MauvilleCity_Gym_Text_WattsonPreRematch, MSGBOX_DEFAULT
+	goto MauvilleCity_Gym_EventScript_WattsonAskFormat
+
+MauvilleCity_Gym_EventScript_WattsonAskFormat::
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq MauvilleCity_Gym_EventScript_WattsonRosterDouble
+	compare VAR_TEMP_4, 1
+	goto_if_eq MauvilleCity_Gym_EventScript_WattsonRematchSingle
+	trainerbattle_single TRAINER_WATTSON_1, Text_BossRoster_LetsBattle, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
+	release
+	end
+
+MauvilleCity_Gym_EventScript_WattsonRosterDouble::
+	compare VAR_TEMP_4, 1
+	goto_if_eq MauvilleCity_Gym_EventScript_WattsonRematchDouble
+	trainerbattle_double TRAINER_WATTSON_1, Text_BossRoster_LetsBattle, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_Text_WattsonNeedTwoMons, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
+	release
+	end
+
+MauvilleCity_Gym_EventScript_WattsonRematchSingle::
+	trainerbattle_rematch TRAINER_WATTSON_1, Text_BossRoster_LetsBattle, MauvilleCity_Gym_Text_WattsonRematchDefeat
+	msgbox MauvilleCity_Gym_Text_WattsonPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+MauvilleCity_Gym_EventScript_WattsonRematchDouble::
+	trainerbattle_rematch_double TRAINER_WATTSON_1, Text_BossRoster_LetsBattle, MauvilleCity_Gym_Text_WattsonRematchDefeat, MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons
+	msgbox MauvilleCity_Gym_Text_WattsonPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+@ Classic keeps the original single battle and double rematch.
+MauvilleCity_Gym_EventScript_WattsonClassic::
 	trainerbattle_single TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRematch
-	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveShockWave2
-	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_Gym_EventScript_CompletedNewMauville
-	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonClassicRematch
+
+@ --- The Post-Battle Hub ---
+MauvilleCity_Gym_EventScript_Wattson_PostBattle::
+    goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveShockWave2
+    goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_Gym_EventScript_CompletedNewMauville
+    msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
+    release
+    end
 
 MauvilleCity_Gym_EventScript_WattsonDefeated::
-	message MauvilleCity_Gym_Text_ReceivedDynamoBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis, MSGBOX_DEFAULT
-	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 3
-	clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
-	setflag FLAG_DEFEATED_MAUVILLE_GYM
-	setflag FLAG_BADGE03_GET
-	addvar VAR_PETALBURG_GYM_STATE, 1
-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
-	setvar VAR_0x8008, 3
-	call Common_EventScript_SetGymTrainers
-	special MauvilleGymDeactivatePuzzle
-	special DrawWholeMapView
-	playse SE_UNLOCK
-	call MauvilleCity_Gym_EventScript_GiveShockWave
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox MauvilleCity_Gym_Text_RegisteredWattson, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_WATTSON_MATCH_CALL
-	release
-	end
+    message MauvilleCity_Gym_Text_ReceivedDynamoBadge
+    waitmessage
+    call Common_EventScript_PlayGymBadgeFanfare
+    msgbox MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis, MSGBOX_DEFAULT
+    setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 3
+    clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
+    setflag FLAG_DEFEATED_MAUVILLE_GYM
+    setflag FLAG_BADGE03_GET
+    addvar VAR_PETALBURG_GYM_STATE, 1
+    call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+    setvar VAR_0x8008, 3
+    call Common_EventScript_SetGymTrainers
+    special MauvilleGymDeactivatePuzzle
+    special DrawWholeMapView
+    playse SE_UNLOCK
+    call MauvilleCity_Gym_EventScript_GiveShockWave
+    closemessage
+    delay 30
+    playfanfare MUS_REGISTER_MATCH_CALL
+    msgbox MauvilleCity_Gym_Text_RegisteredWattson, MSGBOX_DEFAULT
+    waitfanfare
+    closemessage
+    delay 30
+    setflag FLAG_ENABLE_WATTSON_MATCH_CALL
+    release
+    end
 
 MauvilleCity_Gym_EventScript_GiveShockWave2::
-	giveitem ITEM_TM_SHOCK_WAVE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
-	release
-	end
+    giveitem ITEM_TM_SHOCK_WAVE
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_SHOCK_WAVE
+    release
+    end
 
 MauvilleCity_Gym_EventScript_GiveShockWave::
-	giveitem ITEM_TM_SHOCK_WAVE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
-	return
+    giveitem ITEM_TM_SHOCK_WAVE
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+    msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
+    setflag FLAG_RECEIVED_TM_SHOCK_WAVE
+    return
 
 MauvilleCity_Gym_EventScript_CompletedNewMauville::
-	msgbox MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor, MSGBOX_DEFAULT
-	release
-	end
+    msgbox MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor, MSGBOX_DEFAULT
+    release
+    end
 
-MauvilleCity_Gym_EventScript_WattsonRematch::
+MauvilleCity_Gym_EventScript_WattsonClassicRematch::
 	trainerbattle_rematch_double TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonPreRematch, MauvilleCity_Gym_Text_WattsonRematchDefeat, MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons
 	msgbox MauvilleCity_Gym_Text_WattsonPostRematch, MSGBOX_AUTOCLOSE
 	end
@@ -419,3 +471,8 @@ MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
 	.string "Come see me with two or more\n"
 	.string "POKéMON, all right?$"
 
+@ - KKKK - Boss Battles - Dialog
+MauvilleCity_Gym_Text_WattsonNeedTwoMons:
+    .string "Ha! If you want to challenge me to a\n"
+    .string "double battle, you'll need to bring\n"
+    .string "at least two POKéMON!$"

@@ -38,6 +38,8 @@
 #include "battle_pyramid.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
+#include "legend_hunt.h"
+#include "nuzlocke.h"
 #include "field_control_avatar.h"
 #include "mirage_tower.h"
 #include "field_screen_effect.h"
@@ -268,7 +270,10 @@ static void Task_BattleStart(u8 taskId)
 
 static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
 {
-    u8 taskId = CreateTask(Task_BattleStart, 1);
+    u8 taskId;
+
+    Nuzlocke_ResetBattleItemCount();
+    taskId = CreateTask(Task_BattleStart, 1);
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
@@ -350,6 +355,9 @@ void BattleSetup_StartBattlePikeWildBattle(void)
 
 static void DoStandardWildBattle(bool32 isDouble)
 {
+    if (LegendHunt_ClaimWildBattle())
+        return;
+
     LockPlayerFieldControls();
     FreezeObjectEvents();
     StopPlayerAvatar();
@@ -371,6 +379,7 @@ static void DoStandardWildBattle(bool32 isDouble)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(FALSE);
 }
 
 void DoStandardWildBattle_Debug(void)
@@ -404,6 +413,7 @@ void BattleSetup_StartRoamerBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(FALSE);
 }
 
 static void DoSafariBattle(void)
@@ -427,6 +437,7 @@ static void DoGhostBattle(void)
     SetMonData(&gParties[B_TRAINER_1][0], MON_DATA_NICKNAME, gText_Ghost);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    Nuzlocke_NoteWildEncounter(FALSE);
 }
 
 static void DoBattlePikeWildBattle(void)
@@ -445,6 +456,7 @@ static void DoBattlePikeWildBattle(void)
 
 static void DoTrainerBattle(void)
 {
+    Nuzlocke_OnTrainerBattle();
     CreateBattleStartTask(GetTrainerBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
@@ -492,6 +504,7 @@ void BattleSetup_StartScriptedWildBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void BattleSetup_StartScriptedDoubleWildBattle(void)
@@ -504,6 +517,7 @@ void BattleSetup_StartScriptedDoubleWildBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void StartMarowakBattle(void)
@@ -523,6 +537,7 @@ void StartMarowakBattle(void)
     SetMonData(&gParties[B_TRAINER_1][0], MON_DATA_NICKNAME, gText_Ghost);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void BattleSetup_StartLatiBattle(void)
@@ -535,12 +550,24 @@ void BattleSetup_StartLatiBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void BattleSetup_StartLegendaryBattle(void)
 {
     LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
+    // A hunt starts from a wild step, not from a script. Continuing a script
+    // here runs whatever bytes were left after the last script and can reset.
+    if (LegendHunt_IsHuntBattle())
+    {
+        FreezeObjectEvents();
+        StopPlayerAvatar();
+        gMain.savedCallback = CB2_EndWildBattle;
+    }
+    else
+    {
+        gMain.savedCallback = CB2_EndScriptedWildBattle;
+    }
     gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
 
     switch (GetMonData(&gParties[B_TRAINER_1][0], MON_DATA_SPECIES))
@@ -577,6 +604,7 @@ void BattleSetup_StartLegendaryBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(LegendHunt_IsHuntBattle() == FALSE);
 }
 
 void StartGroudonKyogreBattle(void)
@@ -594,6 +622,7 @@ void StartGroudonKyogreBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void StartRegiBattle(void)
@@ -627,6 +656,7 @@ void StartRegiBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 static void DowngradeBadPoison(void)
@@ -644,6 +674,7 @@ static void DowngradeBadPoison(void)
 
 static void CB2_EndWildBattle(void)
 {
+    Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
@@ -670,6 +701,7 @@ static void CB2_EndWildBattle(void)
 
 static void CB2_EndScriptedWildBattle(void)
 {
+    Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
@@ -689,6 +721,7 @@ static void CB2_EndScriptedWildBattle(void)
 
 static void CB2_EndMarowakBattle(void)
 {
+    Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
     CpuFill16(0, (void *)BG_PLTT, BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
@@ -992,6 +1025,7 @@ static void CB2_StartFirstBattle(void)
 
 static void CB2_EndFirstBattle(void)
 {
+    Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
     Overworld_ClearSavedMusic();
     DowngradeBadPoison();
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
@@ -1361,6 +1395,10 @@ void BattleSetup_StartTrainerBattle(void)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     }
 
+    // The roster party is trimmed here, after the "need two Pokémon" check
+    // and before either side's battle party is built.
+    TryTrimPlayerPartyForBossRoster();
+
     sNoOfPossibleTrainerRetScripts = gNoOfApproachingTrainers;
     gNoOfApproachingTrainers = 0;
     sShouldCheckTrainerBScript = FALSE;
@@ -1428,7 +1466,15 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    if (!(GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL
+        && (GetRivalBattleFlags() & RIVAL_BATTLE_HEAL_AFTER)))
+        Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
+
+    // - KKKK20 - A limited-team loss still whiteouts
+    bool8 bossRosterLoss = (IsPlayerDefeated(gBattleOutcome) == TRUE && BossRosterBattleLimitedTheParty());
+
     HandleBattleVariantEndParty();
+    RestorePartyAfterBossRosterBattle();
 
     gIsDebugBattle = FALSE;
     if (FollowerNPCIsBattlePartner())
@@ -1475,9 +1521,9 @@ static void CB2_EndTrainerBattle(void)
         else
             SetMainCallback2(CB2_WhiteOut);
     }
-    else if (IsPlayerDefeated(gBattleOutcome) == TRUE)
+    else if (IsPlayerDefeated(gBattleOutcome) == TRUE || bossRosterLoss)
     {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge() || (!NoAliveMonsForPlayer()) || FlagGet(B_FLAG_NO_WHITEOUT))
+        if (!bossRosterLoss && (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge() || (!NoAliveMonsForPlayer()) || FlagGet(B_FLAG_NO_WHITEOUT)))
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else
             SetMainCallback2(CB2_WhiteOut);
@@ -1496,6 +1542,9 @@ static void CB2_EndTrainerBattle(void)
 
 static void CB2_EndRematchBattle(void)
 {
+    Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
+    RestorePartyAfterBossRosterBattle();
+
     if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
     {
         DowngradeBadPoison();
@@ -1518,6 +1567,7 @@ static void CB2_EndRematchBattle(void)
 void BattleSetup_StartRematchBattle(void)
 {
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    TryTrimPlayerPartyForBossRoster();
     gMain.savedCallback = CB2_EndRematchBattle;
     DoTrainerBattle();
     ScriptContext_Stop();

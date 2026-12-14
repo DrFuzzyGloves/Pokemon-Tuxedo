@@ -340,10 +340,10 @@ PetalburgCity_Gym_EventScript_GiveFacade2::
 	release
 	end
 
-PetalburgCity_Gym_EventScript_NormanRematch::
-	trainerbattle_rematch_double TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanPreRematch, PetalburgCity_Gym_Text_NormanRematchDefeat, PetalburgCity_Gym_Text_NormanRematchNeedTwoMons
-	msgbox PetalburgCity_Gym_Text_NormanPostRematch, MSGBOX_AUTOCLOSE
-	end
+@ PetalburgCity_Gym_EventScript_NormanRematch::
+@	trainerbattle_rematch_double TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanPreRematch, PetalburgCity_Gym_Text_NormanRematchDefeat, PetalburgCity_Gym_Text_NormanRematchNeedTwoMons
+@	msgbox PetalburgCity_Gym_Text_NormanPostRematch, MSGBOX_AUTOCLOSE
+@	end
 
 PetalburgCity_Gym_EventScript_ShouldGiveEnigmaBerry::
 	specialvar VAR_RESULT, IsEnigmaBerryValid
@@ -368,45 +368,108 @@ PetalburgCity_Gym_EventScript_GiveEnigmaBerry::
 	release
 	end
 
+@ - KKKK27 - Boss Battles - Norman
 PetalburgCity_Gym_EventScript_NormanBattle::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq PetalburgCity_Gym_EventScript_NormanClassic
+	setvar VAR_TEMP_4, 0
 	msgbox PetalburgCity_Gym_Text_NormanIntro, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanDefeat
-	message PetalburgCity_Gym_Text_ReceivedBalanceBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_PETALBURG_GYM
-	setvar VAR_PETALBURG_GYM_STATE, 7
-	setflag FLAG_BADGE05_GET
-	special ResetHealLocationFromDewford
-	call EventScript_HideMrBriney
-	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
-	clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
-	setvar VAR_0x8008, 5
-	call Common_EventScript_SetGymTrainers
-	clearflag FLAG_HIDE_DEWFORD_HALL_SLUDGE_BOMB_MAN
-	call PetalburgCity_Gym_EventScript_UnlockAllDoors
-	special DrawWholeMapView
-	call PetalburgCity_Gym_EventScript_GiveFacade
-	delay 30
-	msgbox PetalburgCity_Gym_Text_DadHappyAndSad, MSGBOX_DEFAULT
-	closemessage
-	delay 40
-	playse SE_DOOR
-	delay 10
-	addobject LOCALID_PETALBURG_GYM_WALLYS_DAD
-	switch VAR_FACING
-	case DIR_NORTH, PetalburgCity_Gym_EventScript_WallysDadArrivesNorth
-	case DIR_WEST, PetalburgCity_Gym_EventScript_WallysDadArrivesWest
-	case DIR_EAST, PetalburgCity_Gym_EventScript_WallysDadArrivesEast
+	goto PetalburgCity_Gym_EventScript_NormanAskFormat
+
+@ Norman's story uses gym state 8 for the rematch, instead of the normal post-battle check.
+PetalburgCity_Gym_EventScript_NormanRematch::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq PetalburgCity_Gym_EventScript_NormanClassicRematch
+	setvar VAR_TEMP_4, 1
+	msgbox PetalburgCity_Gym_Text_NormanPreRematch, MSGBOX_DEFAULT
+	goto PetalburgCity_Gym_EventScript_NormanAskFormat
+
+PetalburgCity_Gym_EventScript_NormanAskFormat::
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq PetalburgCity_Gym_EventScript_NormanRosterDouble
+	compare VAR_TEMP_4, 1
+	goto_if_eq PetalburgCity_Gym_EventScript_NormanRematchSingle
+	trainerbattle_single TRAINER_NORMAN_1, Text_BossRoster_LetsBattle, PetalburgCity_Gym_Text_NormanDefeat, PetalburgCity_Gym_EventScript_NormanDefeated, NO_MUSIC
+	release
 	end
 
+PetalburgCity_Gym_EventScript_NormanRosterDouble::
+	compare VAR_TEMP_4, 1
+	goto_if_eq PetalburgCity_Gym_EventScript_NormanRematchDouble
+	trainerbattle_double TRAINER_NORMAN_1, Text_BossRoster_LetsBattle, PetalburgCity_Gym_Text_NormanDefeat, PetalburgCity_Gym_Text_NormanNeedTwoMons, PetalburgCity_Gym_EventScript_NormanDefeated, NO_MUSIC
+	release
+	end
+
+PetalburgCity_Gym_EventScript_NormanRematchSingle::
+	trainerbattle_rematch TRAINER_NORMAN_1, Text_BossRoster_LetsBattle, PetalburgCity_Gym_Text_NormanRematchDefeat
+	msgbox PetalburgCity_Gym_Text_NormanPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+PetalburgCity_Gym_EventScript_NormanRematchDouble::
+	trainerbattle_rematch_double TRAINER_NORMAN_1, Text_BossRoster_LetsBattle, PetalburgCity_Gym_Text_NormanRematchDefeat, PetalburgCity_Gym_Text_NormanRematchNeedTwoMons
+	msgbox PetalburgCity_Gym_Text_NormanPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+@ Classic keeps the original speech, single battle, and double rematch.
+PetalburgCity_Gym_EventScript_NormanClassic::
+	msgbox PetalburgCity_Gym_Text_NormanIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanDefeat
+	goto PetalburgCity_Gym_EventScript_NormanDefeated
+
+PetalburgCity_Gym_EventScript_NormanClassicRematch::
+	trainerbattle_rematch_double TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanPreRematch, PetalburgCity_Gym_Text_NormanRematchDefeat, PetalburgCity_Gym_Text_NormanRematchNeedTwoMons
+	msgbox PetalburgCity_Gym_Text_NormanPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+@ --- Defeated / Item Setup ---
+@ (Created a dedicated label here so the Double battle macro can successfully jump to it)
+PetalburgCity_Gym_EventScript_NormanDefeated::
+    message PetalburgCity_Gym_Text_ReceivedBalanceBadge
+    waitmessage
+    call Common_EventScript_PlayGymBadgeFanfare
+    msgbox PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis, MSGBOX_DEFAULT
+    setflag FLAG_DEFEATED_PETALBURG_GYM
+    setvar VAR_PETALBURG_GYM_STATE, 7
+    setflag FLAG_BADGE05_GET
+    special ResetHealLocationFromDewford
+    call EventScript_HideMrBriney
+    setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
+    clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
+    setvar VAR_0x8008, 5
+    call Common_EventScript_SetGymTrainers
+    clearflag FLAG_HIDE_DEWFORD_HALL_SLUDGE_BOMB_MAN
+    call PetalburgCity_Gym_EventScript_UnlockAllDoors
+    special DrawWholeMapView
+    call PetalburgCity_Gym_EventScript_GiveFacade
+    delay 30
+    msgbox PetalburgCity_Gym_Text_DadHappyAndSad, MSGBOX_DEFAULT
+    closemessage
+    delay 40
+    playse SE_DOOR
+    delay 10
+    addobject LOCALID_PETALBURG_GYM_WALLYS_DAD
+    switch VAR_FACING
+    case DIR_NORTH, PetalburgCity_Gym_EventScript_WallysDadArrivesNorth
+    case DIR_WEST, PetalburgCity_Gym_EventScript_WallysDadArrivesWest
+    case DIR_EAST, PetalburgCity_Gym_EventScript_WallysDadArrivesEast
+    end
+
 PetalburgCity_Gym_EventScript_GiveFacade::
-	giveitem ITEM_TM_FACADE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	setflag FLAG_RECEIVED_TM_FACADE
-	msgbox PetalburgCity_Gym_Text_ExplainFacade, MSGBOX_DEFAULT
-	return
+    giveitem ITEM_TM_FACADE
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+    setflag FLAG_RECEIVED_TM_FACADE
+    msgbox PetalburgCity_Gym_Text_ExplainFacade, MSGBOX_DEFAULT
+    return
+
+
+@ --- Dynamic Battle Text Strings ---
+PetalburgCity_Gym_Text_NormanNeedTwoMons:
+    .string "If we are to have a Double Battle,\n"
+    .string "you must bring at least two POKéMON.$"
 
 PetalburgCity_Gym_EventScript_WallysDadArrivesNorth::
 	setvar VAR_0x8008, 1
@@ -1096,7 +1159,6 @@ PetalburgCity_Gym_EventScript_SetOHKORoomDoorMetatiles::
 
 PetalburgCity_Gym_EventScript_SlideOpenRoomDoors::
 	special PetalburgGymSlideOpenRoomDoors
-	waitstate
 	return
 
 PetalburgCity_Gym_EventScript_UnlockRoomDoors::

@@ -99,6 +99,7 @@ static void MovePlayerNotOnBike(enum Direction, u16);
 static u8 CheckMovementInputNotOnBike(enum Direction);
 static void PlayerNotOnBikeNotMoving(enum Direction, u16);
 static void PlayerNotOnBikeTurningInPlace(enum Direction, u16);
+static bool8 PlayerShouldRun(u16 heldKeys);
 static void PlayerNotOnBikeMoving(enum Direction, u16);
 static enum Collision CheckForPlayerAvatarCollision(enum Direction);
 static enum Collision CheckForPlayerAvatarStaticCollision(enum Direction);
@@ -878,6 +879,13 @@ static void PlayerNotOnBikeTurningInPlace(enum Direction direction, u16 heldKeys
     PlayerTurnInPlace(direction);
 }
 
+static bool8 PlayerShouldRun(u16 heldKeys)
+{
+    if (gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)
+        return (heldKeys & B_BUTTON) == 0;
+    return (heldKeys & B_BUTTON) != 0;
+}
+
 static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
 {
     enum Collision collision = CheckForPlayerAvatarCollision(direction);
@@ -943,7 +951,7 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
     }
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
-     && (heldKeys & B_BUTTON)
+     && PlayerShouldRun(heldKeys)
      && FlagGet(FLAG_SYS_B_DASH)
      && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == 0
      && !FollowerNPCComingThroughDoor()

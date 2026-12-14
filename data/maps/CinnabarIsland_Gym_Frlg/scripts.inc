@@ -47,7 +47,31 @@ CinnabarIsland_Gym_OnLoadOpenDoor6::
 
 CinnabarIsland_Gym_EventScript_Blaine::
 	famechecker FAMECHECKER_BLAINE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq CinnabarIsland_Gym_EventScript_BlaineClassic
+	goto_if_set FLAG_DEFEATED_BLAINE, CinnabarIsland_Gym_EventScript_BlainePostBattle
+	msgbox CinnabarIsland_Gym_Text_BlaineIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq CinnabarIsland_Gym_EventScript_BlaineRosterDouble
+	trainerbattle_single TRAINER_LEADER_BLAINE, Text_BossRoster_LetsBattle, CinnabarIsland_Gym_Text_BlaineDefeat, CinnabarIsland_Gym_EventScript_DefeatedBlaine, NO_MUSIC
+	release
+	end
+
+CinnabarIsland_Gym_EventScript_BlaineRosterDouble::
+	trainerbattle_double TRAINER_LEADER_BLAINE, Text_BossRoster_LetsBattle, CinnabarIsland_Gym_Text_BlaineDefeat, Text_BossRoster_NeedTwoMons, CinnabarIsland_Gym_EventScript_DefeatedBlaine, NO_MUSIC
+	release
+	end
+
+CinnabarIsland_Gym_EventScript_BlaineClassic::
 	trainerbattle_single TRAINER_LEADER_BLAINE, CinnabarIsland_Gym_Text_BlaineIntro, CinnabarIsland_Gym_Text_BlaineDefeat, CinnabarIsland_Gym_EventScript_DefeatedBlaine, NO_MUSIC
+	goto_if_unset FLAG_GOT_TM38_FROM_BLAINE, CinnabarIsland_Gym_EventScript_GiveTM38
+	msgbox CinnabarIsland_Gym_Text_BlainePostBattle
+	release
+	end
+CinnabarIsland_Gym_EventScript_BlainePostBattle::
 	goto_if_unset FLAG_GOT_TM38_FROM_BLAINE, CinnabarIsland_Gym_EventScript_GiveTM38
 	msgbox CinnabarIsland_Gym_Text_BlainePostBattle
 	release

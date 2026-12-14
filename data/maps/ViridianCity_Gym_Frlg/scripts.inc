@@ -3,7 +3,35 @@ ViridianCity_Gym_Frlg_MapScripts::
 
 ViridianCity_Gym_EventScript_Giovanni::
 	famechecker FAMECHECKER_GIOVANNI, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq ViridianCity_Gym_EventScript_GiovanniClassic
+	goto_if_set FLAG_DEFEATED_LEADER_GIOVANNI, ViridianCity_Gym_EventScript_GiovanniPostBattle
+	msgbox ViridianCity_Gym_Text_GiovanniIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq ViridianCity_Gym_EventScript_GiovanniRosterDouble
+	trainerbattle_single TRAINER_LEADER_GIOVANNI, Text_BossRoster_LetsBattle, ViridianCity_Gym_Text_GiovanniDefeat, ViridianCity_Gym_EventScript_DefeatedGiovanni, NO_MUSIC
+	release
+	end
+
+ViridianCity_Gym_EventScript_GiovanniRosterDouble::
+	trainerbattle_double TRAINER_LEADER_GIOVANNI, Text_BossRoster_LetsBattle, ViridianCity_Gym_Text_GiovanniDefeat, Text_BossRoster_NeedTwoMons, ViridianCity_Gym_EventScript_DefeatedGiovanni, NO_MUSIC
+	release
+	end
+
+ViridianCity_Gym_EventScript_GiovanniClassic::
 	trainerbattle_single TRAINER_LEADER_GIOVANNI, ViridianCity_Gym_Text_GiovanniIntro, ViridianCity_Gym_Text_GiovanniDefeat, ViridianCity_Gym_EventScript_DefeatedGiovanni, NO_MUSIC
+	goto_if_unset FLAG_GOT_TM26_FROM_GIOVANNI, ViridianCity_Gym_EventScript_GiveTM26
+	msgbox ViridianCity_Gym_Text_GiovanniPostBattle
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_VIRIDIAN_GIOVANNI
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+ViridianCity_Gym_EventScript_GiovanniPostBattle::
 	goto_if_unset FLAG_GOT_TM26_FROM_GIOVANNI, ViridianCity_Gym_EventScript_GiveTM26
 	msgbox ViridianCity_Gym_Text_GiovanniPostBattle
 	closemessage

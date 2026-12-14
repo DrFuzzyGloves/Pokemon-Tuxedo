@@ -68,15 +68,72 @@ SSAnne_2F_Corridor_EventScript_RivalApproachRight::
 	return
 
 SSAnne_2F_Corridor_EventScript_RivalSquirtle::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SSAnne_2F_Corridor_EventScript_RivalSquirtleClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SSAnne_2F_Corridor_EventScript_RivalSquirtleDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_SS_ANNE_SQUIRTLE, SSAnne_2F_Corridor_Text_RivalDefeat
 	return
 
+SSAnne_2F_Corridor_EventScript_RivalSquirtleClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_SS_ANNE_SQUIRTLE, SSAnne_2F_Corridor_Text_RivalDefeat
+	return
+
+SSAnne_2F_Corridor_EventScript_RivalSquirtleDouble::
+	trainerbattle_double TRAINER_RIVAL_SS_ANNE_SQUIRTLE, Text_BossRoster_LetsBattle, SSAnne_2F_Corridor_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, SSAnne_2F_Corridor_EventScript_RivalSquirtleDoubleDone, NO_MUSIC
+	return
+
+SSAnne_2F_Corridor_EventScript_RivalSquirtleDoubleDone::
+	return
+
 SSAnne_2F_Corridor_EventScript_RivalBulbasaur::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SSAnne_2F_Corridor_EventScript_RivalBulbasaurClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SSAnne_2F_Corridor_EventScript_RivalBulbasaurDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_SS_ANNE_BULBASAUR, SSAnne_2F_Corridor_Text_RivalDefeat
 	return
 
+SSAnne_2F_Corridor_EventScript_RivalBulbasaurClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_SS_ANNE_BULBASAUR, SSAnne_2F_Corridor_Text_RivalDefeat
+	return
+
+SSAnne_2F_Corridor_EventScript_RivalBulbasaurDouble::
+	trainerbattle_double TRAINER_RIVAL_SS_ANNE_BULBASAUR, Text_BossRoster_LetsBattle, SSAnne_2F_Corridor_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, SSAnne_2F_Corridor_EventScript_RivalBulbasaurDoubleDone, NO_MUSIC
+	return
+
+SSAnne_2F_Corridor_EventScript_RivalBulbasaurDoubleDone::
+	return
+
 SSAnne_2F_Corridor_EventScript_RivalCharmander::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SSAnne_2F_Corridor_EventScript_RivalCharmanderClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SSAnne_2F_Corridor_EventScript_RivalCharmanderDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_SS_ANNE_CHARMANDER, SSAnne_2F_Corridor_Text_RivalDefeat
+	return
+
+SSAnne_2F_Corridor_EventScript_RivalCharmanderClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_SS_ANNE_CHARMANDER, SSAnne_2F_Corridor_Text_RivalDefeat
+	return
+
+SSAnne_2F_Corridor_EventScript_RivalCharmanderDouble::
+	trainerbattle_double TRAINER_RIVAL_SS_ANNE_CHARMANDER, Text_BossRoster_LetsBattle, SSAnne_2F_Corridor_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, SSAnne_2F_Corridor_EventScript_RivalCharmanderDoubleDone, NO_MUSIC
+	return
+
+SSAnne_2F_Corridor_EventScript_RivalCharmanderDoubleDone::
 	return
 
 SSAnne_2F_Corridor_EventScript_RivalExitLeft::

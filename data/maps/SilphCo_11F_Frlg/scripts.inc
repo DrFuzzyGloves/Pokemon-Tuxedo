@@ -65,7 +65,26 @@ SilphCo_11F_EventScript_BattleGiovanni::
 	call_if_eq VAR_TEMP_1, 0, SilphCo_11F_EventScript_GiovanniApproachLeft
 	call_if_eq VAR_TEMP_1, 1, SilphCo_11F_EventScript_GiovanniApproachRight
 	setvar VAR_LAST_TALKED, LOCALID_SILPH_CO_GIOVANNI
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SilphCo_11F_EventScript_GiovanniClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SilphCo_11F_EventScript_GiovanniDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_BOSS_GIOVANNI_2, SilphCo_11F_Text_GiovanniDefeat
+	goto SilphCo_11F_EventScript_GiovanniAfterBattle
+
+SilphCo_11F_EventScript_GiovanniClassic::
+	trainerbattle_no_intro TRAINER_BOSS_GIOVANNI_2, SilphCo_11F_Text_GiovanniDefeat
+	goto SilphCo_11F_EventScript_GiovanniAfterBattle
+
+SilphCo_11F_EventScript_GiovanniDouble::
+	trainerbattle_double TRAINER_BOSS_GIOVANNI_2, Text_BossRoster_LetsBattle, SilphCo_11F_Text_GiovanniDefeat, Text_BossRoster_NeedTwoMons, SilphCo_11F_EventScript_GiovanniAfterBattle, NO_MUSIC
+	goto SilphCo_11F_EventScript_GiovanniAfterBattle
+
+SilphCo_11F_EventScript_GiovanniAfterBattle::
 	msgbox SilphCo_11F_Text_GiovanniPostBattle
 	closemessage
 	fadescreen FADE_TO_BLACK

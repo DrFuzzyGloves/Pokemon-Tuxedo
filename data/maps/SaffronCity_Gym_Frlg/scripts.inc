@@ -3,7 +3,31 @@ SaffronCity_Gym_Frlg_MapScripts::
 
 SaffronCity_Gym_EventScript_Sabrina::
 	famechecker FAMECHECKER_SABRINA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SaffronCity_Gym_EventScript_SabrinaClassic
+	goto_if_set FLAG_DEFEATED_SABRINA, SaffronCity_Gym_EventScript_SabrinaPostBattle
+	msgbox SaffronCity_Gym_Text_SabrinaIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SaffronCity_Gym_EventScript_SabrinaRosterDouble
+	trainerbattle_single TRAINER_LEADER_SABRINA, Text_BossRoster_LetsBattle, SaffronCity_Gym_Text_SabrinaDefeat, SaffronCity_Gym_EventScript_DefeatedSabrina, NO_MUSIC
+	release
+	end
+
+SaffronCity_Gym_EventScript_SabrinaRosterDouble::
+	trainerbattle_double TRAINER_LEADER_SABRINA, Text_BossRoster_LetsBattle, SaffronCity_Gym_Text_SabrinaDefeat, Text_BossRoster_NeedTwoMons, SaffronCity_Gym_EventScript_DefeatedSabrina, NO_MUSIC
+	release
+	end
+
+SaffronCity_Gym_EventScript_SabrinaClassic::
 	trainerbattle_single TRAINER_LEADER_SABRINA, SaffronCity_Gym_Text_SabrinaIntro, SaffronCity_Gym_Text_SabrinaDefeat, SaffronCity_Gym_EventScript_DefeatedSabrina, NO_MUSIC
+	goto_if_unset FLAG_GOT_TM04_FROM_SABRINA, SaffronCity_Gym_EventScript_GiveTM04
+	msgbox SaffronCity_Gym_Text_ExplainTM04
+	release
+	end
+SaffronCity_Gym_EventScript_SabrinaPostBattle::
 	goto_if_unset FLAG_GOT_TM04_FROM_SABRINA, SaffronCity_Gym_EventScript_GiveTM04
 	msgbox SaffronCity_Gym_Text_ExplainTM04
 	release

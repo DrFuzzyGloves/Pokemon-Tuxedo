@@ -67,6 +67,20 @@ extern const struct BossRosterPool gMattBossPool;
 extern const struct BossRosterPool gShellyBossPool;
 extern const struct BossRosterPool gTabithaBossPool;
 extern const struct BossRosterPool gStevenBossPool;
+extern const struct BossRosterPool gBrockBossPool;
+extern const struct BossRosterPool gMistyBossPool;
+extern const struct BossRosterPool gLtSurgeBossPool;
+extern const struct BossRosterPool gErikaBossPool;
+extern const struct BossRosterPool gKogaBossPool;
+extern const struct BossRosterPool gSabrinaBossPool;
+extern const struct BossRosterPool gBlaineBossPool;
+extern const struct BossRosterPool gGiovanniBossPool;
+extern const struct BossRosterPool gLoreleiBossPool;
+extern const struct BossRosterPool gBrunoKantoBossPool;
+extern const struct BossRosterPool gAgathaBossPool;
+extern const struct BossRosterPool gLanceKantoBossPool;
+extern const struct BossRosterPool gRivalKantoBossPool;
+extern const struct BossRosterPool gChampionKantoBossPool;
 
 // Gym, Elite Four, and the Champion use the original draft.
 // The rival, Wally, and the team bosses share the other one.
@@ -97,6 +111,21 @@ enum BossRosterId {
     BOSS_ROSTER_SHELLY,
     BOSS_ROSTER_TABITHA,
     BOSS_ROSTER_STEVEN,
+    // Kanto / FRLG
+    BOSS_ROSTER_BROCK,
+    BOSS_ROSTER_MISTY,
+    BOSS_ROSTER_LT_SURGE,
+    BOSS_ROSTER_ERIKA,
+    BOSS_ROSTER_KOGA,
+    BOSS_ROSTER_SABRINA,
+    BOSS_ROSTER_BLAINE,
+    BOSS_ROSTER_GIOVANNI,
+    BOSS_ROSTER_LORELEI,
+    BOSS_ROSTER_BRUNO_KANTO,
+    BOSS_ROSTER_AGATHA,
+    BOSS_ROSTER_LANCE_KANTO,
+    BOSS_ROSTER_RIVAL_KANTO,
+    BOSS_ROSTER_CHAMPION_KANTO,
 };
 
 // - HHHH8 - Level Scaling - Stand-in levels for a listed 0

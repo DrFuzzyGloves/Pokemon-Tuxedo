@@ -3,7 +3,31 @@ CeruleanCity_Gym_Frlg_MapScripts::
 
 CeruleanCity_Gym_EventScript_Misty::
 	famechecker FAMECHECKER_MISTY, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq CeruleanCity_Gym_EventScript_MistyClassic
+	goto_if_set FLAG_DEFEATED_MISTY, CeruleanCity_Gym_EventScript_MistyPostBattle
+	msgbox CeruleanCity_Gym_Text_MistyIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq CeruleanCity_Gym_EventScript_MistyRosterDouble
+	trainerbattle_single TRAINER_LEADER_MISTY, Text_BossRoster_LetsBattle, CeruleanCity_Gym_Text_MistyDefeat, CeruleanCity_Gym_EventScript_MistyDefeated, NO_MUSIC
+	release
+	end
+
+CeruleanCity_Gym_EventScript_MistyRosterDouble::
+	trainerbattle_double TRAINER_LEADER_MISTY, Text_BossRoster_LetsBattle, CeruleanCity_Gym_Text_MistyDefeat, Text_BossRoster_NeedTwoMons, CeruleanCity_Gym_EventScript_MistyDefeated, NO_MUSIC
+	release
+	end
+
+CeruleanCity_Gym_EventScript_MistyClassic::
 	trainerbattle_single TRAINER_LEADER_MISTY, CeruleanCity_Gym_Text_MistyIntro, CeruleanCity_Gym_Text_MistyDefeat, CeruleanCity_Gym_EventScript_MistyDefeated, NO_MUSIC
+	goto_if_unset FLAG_GOT_TM03_FROM_MISTY, CeruleanCity_Gym_EventScript_GiveTM03
+	msgbox CeruleanCity_Gym_Text_ExplainTM03
+	release
+	end
+CeruleanCity_Gym_EventScript_MistyPostBattle::
 	goto_if_unset FLAG_GOT_TM03_FROM_MISTY, CeruleanCity_Gym_EventScript_GiveTM03
 	msgbox CeruleanCity_Gym_Text_ExplainTM03
 	release

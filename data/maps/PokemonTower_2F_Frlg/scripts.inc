@@ -57,15 +57,72 @@ PokemonTower_2F_EventScript_RivalFacePlayerDown::
 	return
 
 PokemonTower_2F_EventScript_RivalSquirtle::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq PokemonTower_2F_EventScript_RivalSquirtleClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq PokemonTower_2F_EventScript_RivalSquirtleDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE, PokemonTower_2F_Text_RivalDefeat
 	return
 
+PokemonTower_2F_EventScript_RivalSquirtleClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE, PokemonTower_2F_Text_RivalDefeat
+	return
+
+PokemonTower_2F_EventScript_RivalSquirtleDouble::
+	trainerbattle_double TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE, Text_BossRoster_LetsBattle, PokemonTower_2F_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, PokemonTower_2F_EventScript_RivalSquirtleDoubleDone, NO_MUSIC
+	return
+
+PokemonTower_2F_EventScript_RivalSquirtleDoubleDone::
+	return
+
 PokemonTower_2F_EventScript_RivalBulbasaur::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq PokemonTower_2F_EventScript_RivalBulbasaurClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq PokemonTower_2F_EventScript_RivalBulbasaurDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR, PokemonTower_2F_Text_RivalDefeat
 	return
 
+PokemonTower_2F_EventScript_RivalBulbasaurClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR, PokemonTower_2F_Text_RivalDefeat
+	return
+
+PokemonTower_2F_EventScript_RivalBulbasaurDouble::
+	trainerbattle_double TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR, Text_BossRoster_LetsBattle, PokemonTower_2F_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, PokemonTower_2F_EventScript_RivalBulbasaurDoubleDone, NO_MUSIC
+	return
+
+PokemonTower_2F_EventScript_RivalBulbasaurDoubleDone::
+	return
+
 PokemonTower_2F_EventScript_RivalCharmander::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq PokemonTower_2F_EventScript_RivalCharmanderClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq PokemonTower_2F_EventScript_RivalCharmanderDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER, PokemonTower_2F_Text_RivalDefeat
+	return
+
+PokemonTower_2F_EventScript_RivalCharmanderClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER, PokemonTower_2F_Text_RivalDefeat
+	return
+
+PokemonTower_2F_EventScript_RivalCharmanderDouble::
+	trainerbattle_double TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER, Text_BossRoster_LetsBattle, PokemonTower_2F_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, PokemonTower_2F_EventScript_RivalCharmanderDoubleDone, NO_MUSIC
+	return
+
+PokemonTower_2F_EventScript_RivalCharmanderDoubleDone::
 	return
 
 PokemonTower_2F_EventScript_RivalExitRight::

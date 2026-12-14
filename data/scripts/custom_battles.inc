@@ -97,3 +97,7 @@ Text_BossRoster_Double:
 
 Text_BossRoster_LetsBattle:
     .string "Let's battle!$"
+
+Text_BossRoster_NeedTwoMons:
+    .string "You need at least two POKéMON\n"
+    .string "for a double battle.$"

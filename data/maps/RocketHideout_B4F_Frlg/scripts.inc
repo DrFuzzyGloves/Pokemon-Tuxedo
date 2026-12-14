@@ -23,7 +23,26 @@ RocketHideout_B4F_EventScript_Giovanni::
 	waitmessage
 	playbgm MUS_RG_ENCOUNTER_ROCKET, 0
 	waitbuttonpress
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq RocketHideout_B4F_EventScript_GiovanniClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq RocketHideout_B4F_EventScript_GiovanniDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_BOSS_GIOVANNI, RocketHideout_B4F_Text_GiovanniDefeat
+	goto RocketHideout_B4F_EventScript_GiovanniAfter
+
+RocketHideout_B4F_EventScript_GiovanniClassic::
+	trainerbattle_no_intro TRAINER_BOSS_GIOVANNI, RocketHideout_B4F_Text_GiovanniDefeat
+	goto RocketHideout_B4F_EventScript_GiovanniAfter
+
+RocketHideout_B4F_EventScript_GiovanniDouble::
+	trainerbattle_double TRAINER_BOSS_GIOVANNI, Text_BossRoster_LetsBattle, RocketHideout_B4F_Text_GiovanniDefeat, Text_BossRoster_NeedTwoMons, RocketHideout_B4F_EventScript_GiovanniAfter, NO_MUSIC
+	goto RocketHideout_B4F_EventScript_GiovanniAfter
+
+RocketHideout_B4F_EventScript_GiovanniAfter::
 	msgbox RocketHideout_B4F_Text_GiovanniPostBattle
 	fadescreen FADE_TO_BLACK
 	closemessage

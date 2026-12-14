@@ -3,7 +3,31 @@ PewterCity_Gym_Frlg_MapScripts::
 
 PewterCity_Gym_EventScript_Brock::
 	famechecker FAMECHECKER_BROCK, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq PewterCity_Gym_EventScript_BrockClassic
+	goto_if_set FLAG_DEFEATED_BROCK, PewterCity_Gym_EventScript_BrockPostBattle
+	msgbox PewterCity_Gym_Text_BrockIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq PewterCity_Gym_EventScript_BrockRosterDouble
+	trainerbattle_single TRAINER_LEADER_BROCK, Text_BossRoster_LetsBattle, PewterCity_Gym_Text_BrockDefeat, PewterCity_Gym_EventScript_DefeatedBrock, NO_MUSIC
+	release
+	end
+
+PewterCity_Gym_EventScript_BrockRosterDouble::
+	trainerbattle_double TRAINER_LEADER_BROCK, Text_BossRoster_LetsBattle, PewterCity_Gym_Text_BrockDefeat, Text_BossRoster_NeedTwoMons, PewterCity_Gym_EventScript_DefeatedBrock, NO_MUSIC
+	release
+	end
+
+PewterCity_Gym_EventScript_BrockClassic::
 	trainerbattle_single TRAINER_LEADER_BROCK, PewterCity_Gym_Text_BrockIntro, PewterCity_Gym_Text_BrockDefeat, PewterCity_Gym_EventScript_DefeatedBrock, NO_MUSIC
+	goto_if_unset FLAG_GOT_TM39_FROM_BROCK, PewterCity_Gym_EventScript_GiveTM39
+	msgbox PewterCity_Gym_Text_BrockPostBattle
+	release
+	end
+PewterCity_Gym_EventScript_BrockPostBattle::
 	goto_if_unset FLAG_GOT_TM39_FROM_BROCK, PewterCity_Gym_EventScript_GiveTM39
 	msgbox PewterCity_Gym_Text_BrockPostBattle
 	release

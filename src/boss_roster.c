@@ -281,6 +281,73 @@ u8 GetLeaderIdFromTrainerId(u16 trainerId)
         case TRAINER_STEVEN:
             return BOSS_ROSTER_STEVEN;
 
+        // Kanto / FRLG gym leaders
+        case TRAINER_LEADER_BROCK:
+            return BOSS_ROSTER_BROCK;
+        case TRAINER_LEADER_MISTY:
+            return BOSS_ROSTER_MISTY;
+        case TRAINER_LEADER_LT_SURGE:
+            return BOSS_ROSTER_LT_SURGE;
+        case TRAINER_LEADER_ERIKA:
+            return BOSS_ROSTER_ERIKA;
+        case TRAINER_LEADER_KOGA:
+            return BOSS_ROSTER_KOGA;
+        case TRAINER_LEADER_SABRINA:
+            return BOSS_ROSTER_SABRINA;
+        case TRAINER_LEADER_BLAINE:
+            return BOSS_ROSTER_BLAINE;
+
+        // Giovanni: Rocket hideout, Silph, and Viridian Gym share one pool
+        case TRAINER_BOSS_GIOVANNI:
+        case TRAINER_BOSS_GIOVANNI_2:
+        case TRAINER_LEADER_GIOVANNI:
+            return BOSS_ROSTER_GIOVANNI;
+
+        case TRAINER_ELITE_FOUR_LORELEI:
+        case TRAINER_ELITE_FOUR_LORELEI_2:
+            return BOSS_ROSTER_LORELEI;
+        case TRAINER_ELITE_FOUR_BRUNO:
+        case TRAINER_ELITE_FOUR_BRUNO_2:
+            return BOSS_ROSTER_BRUNO_KANTO;
+        case TRAINER_ELITE_FOUR_AGATHA:
+        case TRAINER_ELITE_FOUR_AGATHA_2:
+            return BOSS_ROSTER_AGATHA;
+        case TRAINER_ELITE_FOUR_LANCE:
+        case TRAINER_ELITE_FOUR_LANCE_2:
+            return BOSS_ROSTER_LANCE_KANTO;
+
+        // Blue / rival — suffix names the rival's starter
+        case TRAINER_RIVAL_OAKS_LAB_SQUIRTLE:
+        case TRAINER_RIVAL_OAKS_LAB_BULBASAUR:
+        case TRAINER_RIVAL_OAKS_LAB_CHARMANDER:
+        case TRAINER_RIVAL_ROUTE22_EARLY_SQUIRTLE:
+        case TRAINER_RIVAL_ROUTE22_EARLY_BULBASAUR:
+        case TRAINER_RIVAL_ROUTE22_EARLY_CHARMANDER:
+        case TRAINER_RIVAL_CERULEAN_SQUIRTLE:
+        case TRAINER_RIVAL_CERULEAN_BULBASAUR:
+        case TRAINER_RIVAL_CERULEAN_CHARMANDER:
+        case TRAINER_RIVAL_SS_ANNE_SQUIRTLE:
+        case TRAINER_RIVAL_SS_ANNE_BULBASAUR:
+        case TRAINER_RIVAL_SS_ANNE_CHARMANDER:
+        case TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE:
+        case TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR:
+        case TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER:
+        case TRAINER_RIVAL_SILPH_SQUIRTLE:
+        case TRAINER_RIVAL_SILPH_BULBASAUR:
+        case TRAINER_RIVAL_SILPH_CHARMANDER:
+        case TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE:
+        case TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR:
+        case TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER:
+            return BOSS_ROSTER_RIVAL_KANTO;
+
+        case TRAINER_CHAMPION_FIRST_SQUIRTLE:
+        case TRAINER_CHAMPION_FIRST_BULBASAUR:
+        case TRAINER_CHAMPION_FIRST_CHARMANDER:
+        case TRAINER_CHAMPION_REMATCH_SQUIRTLE:
+        case TRAINER_CHAMPION_REMATCH_BULBASAUR:
+        case TRAINER_CHAMPION_REMATCH_CHARMANDER:
+            return BOSS_ROSTER_CHAMPION_KANTO;
+
         default: return 0xFF; // 0xFF means "This is just a normal route trainer"
     }
 }
@@ -664,6 +731,9 @@ static void ShuffleIndices(u8 *indices, u8 count, u8 mode)
 // Ace rows on the shared rival sheet: 0 Treecko, 1 Torchic, 2 Mudkip.
 // The trainer id is named for the player's starter. The rival picked the
 // one with the advantage: Torchic, Mudkip, then Treecko. Those are ace slots 1, 2, and 0.
+//
+// Kanto / FRLG: suffix names the rival's starter. Ace rows are
+// 0 Bulbasaur, 1 Charmander, 2 Squirtle.
 static u8 RivalStarterAceSlot(u16 trainerId)
 {
     switch (trainerId)
@@ -701,6 +771,39 @@ static u8 RivalStarterAceSlot(u16 trainerId)
     case TRAINER_MAY_RUSTBORO_MUDKIP:
     case TRAINER_MAY_LILYCOVE_MUDKIP:
         return 0;
+
+    // Kanto rival / champion — suffix is the rival's starter
+    case TRAINER_RIVAL_OAKS_LAB_BULBASAUR:
+    case TRAINER_RIVAL_ROUTE22_EARLY_BULBASAUR:
+    case TRAINER_RIVAL_CERULEAN_BULBASAUR:
+    case TRAINER_RIVAL_SS_ANNE_BULBASAUR:
+    case TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR:
+    case TRAINER_RIVAL_SILPH_BULBASAUR:
+    case TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR:
+    case TRAINER_CHAMPION_FIRST_BULBASAUR:
+    case TRAINER_CHAMPION_REMATCH_BULBASAUR:
+        return 0;
+    case TRAINER_RIVAL_OAKS_LAB_CHARMANDER:
+    case TRAINER_RIVAL_ROUTE22_EARLY_CHARMANDER:
+    case TRAINER_RIVAL_CERULEAN_CHARMANDER:
+    case TRAINER_RIVAL_SS_ANNE_CHARMANDER:
+    case TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER:
+    case TRAINER_RIVAL_SILPH_CHARMANDER:
+    case TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER:
+    case TRAINER_CHAMPION_FIRST_CHARMANDER:
+    case TRAINER_CHAMPION_REMATCH_CHARMANDER:
+        return 1;
+    case TRAINER_RIVAL_OAKS_LAB_SQUIRTLE:
+    case TRAINER_RIVAL_ROUTE22_EARLY_SQUIRTLE:
+    case TRAINER_RIVAL_CERULEAN_SQUIRTLE:
+    case TRAINER_RIVAL_SS_ANNE_SQUIRTLE:
+    case TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE:
+    case TRAINER_RIVAL_SILPH_SQUIRTLE:
+    case TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE:
+    case TRAINER_CHAMPION_FIRST_SQUIRTLE:
+    case TRAINER_CHAMPION_REMATCH_SQUIRTLE:
+        return 2;
+
     default:
         return 0;
     }
@@ -831,6 +934,20 @@ static bool8 GetBossRosterInfo(u8 leaderId, struct BossRosterInfo *info)
         case BOSS_ROSTER_SHELLY:         team.pool = &gShellyBossPool; *info = team; return TRUE;
         case BOSS_ROSTER_TABITHA:        team.pool = &gTabithaBossPool; *info = team; return TRUE;
         case BOSS_ROSTER_STEVEN:         team.pool = &gStevenBossPool; *info = team; return TRUE;
+        case BOSS_ROSTER_BROCK:          leader.pool = &gBrockBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_MISTY:          leader.pool = &gMistyBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_LT_SURGE:       leader.pool = &gLtSurgeBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_ERIKA:          leader.pool = &gErikaBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_KOGA:           leader.pool = &gKogaBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_SABRINA:        leader.pool = &gSabrinaBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_BLAINE:         leader.pool = &gBlaineBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_GIOVANNI:       team.pool = &gGiovanniBossPool; *info = team; return TRUE;
+        case BOSS_ROSTER_LORELEI:        leader.pool = &gLoreleiBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_BRUNO_KANTO:    leader.pool = &gBrunoKantoBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_AGATHA:         leader.pool = &gAgathaBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_LANCE_KANTO:    leader.pool = &gLanceKantoBossPool; *info = leader; return TRUE;
+        case BOSS_ROSTER_RIVAL_KANTO:    rivalStarter.pool = &gRivalKantoBossPool; *info = rivalStarter; return TRUE;
+        case BOSS_ROSTER_CHAMPION_KANTO: rivalStarter.pool = &gChampionKantoBossPool; *info = rivalStarter; return TRUE;
         default: return FALSE;
     }
 }
@@ -912,7 +1029,7 @@ static inline u8 GetBestBossMonCounter(struct Pokemon *playerMon, struct Pokemon
     return fallbackIdx;
 }
 
-// First rival on Route 103: keep levels at or under the player's band.
+// First rival on Route 103 / Oak's Lab: keep levels at or under the player's band.
 // Experienced–Expert: player average. Rookie–Average: player average − 1.
 static bool8 IsRoute103Rival(u16 trainerId)
 {
@@ -924,6 +1041,9 @@ static bool8 IsRoute103Rival(u16 trainerId)
     case TRAINER_MAY_ROUTE_103_TREECKO:
     case TRAINER_MAY_ROUTE_103_TORCHIC:
     case TRAINER_MAY_ROUTE_103_MUDKIP:
+    case TRAINER_RIVAL_OAKS_LAB_SQUIRTLE:
+    case TRAINER_RIVAL_OAKS_LAB_BULBASAUR:
+    case TRAINER_RIVAL_OAKS_LAB_CHARMANDER:
         return TRUE;
     default:
         return FALSE;
@@ -5807,3 +5927,5 @@ const struct BossRosterPool gStevenBossPool = {
 
 #undef BOSS_BLANK_ENTRY
 #undef BOSS_BLANK_POOL
+
+#include "data/boss_rosters_kanto.h"

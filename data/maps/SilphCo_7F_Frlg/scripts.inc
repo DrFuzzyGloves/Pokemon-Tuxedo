@@ -68,15 +68,72 @@ SilphCo_7F_EventScript_RivalApproachBottom::
 	return
 
 SilphCo_7F_EventScript_RivalSquirtle::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SilphCo_7F_EventScript_RivalSquirtleClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SilphCo_7F_EventScript_RivalSquirtleDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_SILPH_SQUIRTLE, SilphCo_7F_Text_RivalDefeat
 	return
 
+SilphCo_7F_EventScript_RivalSquirtleClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_SILPH_SQUIRTLE, SilphCo_7F_Text_RivalDefeat
+	return
+
+SilphCo_7F_EventScript_RivalSquirtleDouble::
+	trainerbattle_double TRAINER_RIVAL_SILPH_SQUIRTLE, Text_BossRoster_LetsBattle, SilphCo_7F_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, SilphCo_7F_EventScript_RivalSquirtleDoubleDone, NO_MUSIC
+	return
+
+SilphCo_7F_EventScript_RivalSquirtleDoubleDone::
+	return
+
 SilphCo_7F_EventScript_RivalBulbasaur::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SilphCo_7F_EventScript_RivalBulbasaurClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SilphCo_7F_EventScript_RivalBulbasaurDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_SILPH_BULBASAUR, SilphCo_7F_Text_RivalDefeat
 	return
 
+SilphCo_7F_EventScript_RivalBulbasaurClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_SILPH_BULBASAUR, SilphCo_7F_Text_RivalDefeat
+	return
+
+SilphCo_7F_EventScript_RivalBulbasaurDouble::
+	trainerbattle_double TRAINER_RIVAL_SILPH_BULBASAUR, Text_BossRoster_LetsBattle, SilphCo_7F_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, SilphCo_7F_EventScript_RivalBulbasaurDoubleDone, NO_MUSIC
+	return
+
+SilphCo_7F_EventScript_RivalBulbasaurDoubleDone::
+	return
+
 SilphCo_7F_EventScript_RivalCharmander::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq SilphCo_7F_EventScript_RivalCharmanderClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq SilphCo_7F_EventScript_RivalCharmanderDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_SILPH_CHARMANDER, SilphCo_7F_Text_RivalDefeat
+	return
+
+SilphCo_7F_EventScript_RivalCharmanderClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_SILPH_CHARMANDER, SilphCo_7F_Text_RivalDefeat
+	return
+
+SilphCo_7F_EventScript_RivalCharmanderDouble::
+	trainerbattle_double TRAINER_RIVAL_SILPH_CHARMANDER, Text_BossRoster_LetsBattle, SilphCo_7F_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, SilphCo_7F_EventScript_RivalCharmanderDoubleDone, NO_MUSIC
+	return
+
+SilphCo_7F_EventScript_RivalCharmanderDoubleDone::
 	return
 
 SilphCo_7F_EventScript_RivalExitTop::

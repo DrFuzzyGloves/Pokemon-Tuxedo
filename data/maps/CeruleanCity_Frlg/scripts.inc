@@ -66,15 +66,72 @@ CeruleanCity_EventScript_Rival::
 	end
 
 CeruleanCity_EventScript_RivalSquirtle::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq CeruleanCity_EventScript_RivalSquirtleClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq CeruleanCity_EventScript_RivalSquirtleDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_SQUIRTLE, CeruleanCity_Text_RivalDefeat
 	return
 
+CeruleanCity_EventScript_RivalSquirtleClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_SQUIRTLE, CeruleanCity_Text_RivalDefeat
+	return
+
+CeruleanCity_EventScript_RivalSquirtleDouble::
+	trainerbattle_double TRAINER_RIVAL_CERULEAN_SQUIRTLE, Text_BossRoster_LetsBattle, CeruleanCity_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, CeruleanCity_EventScript_RivalSquirtleDoubleDone, NO_MUSIC
+	return
+
+CeruleanCity_EventScript_RivalSquirtleDoubleDone::
+	return
+
 CeruleanCity_EventScript_RivalBulbasaur::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq CeruleanCity_EventScript_RivalBulbasaurClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq CeruleanCity_EventScript_RivalBulbasaurDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_BULBASAUR, CeruleanCity_Text_RivalDefeat
 	return
 
+CeruleanCity_EventScript_RivalBulbasaurClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_BULBASAUR, CeruleanCity_Text_RivalDefeat
+	return
+
+CeruleanCity_EventScript_RivalBulbasaurDouble::
+	trainerbattle_double TRAINER_RIVAL_CERULEAN_BULBASAUR, Text_BossRoster_LetsBattle, CeruleanCity_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, CeruleanCity_EventScript_RivalBulbasaurDoubleDone, NO_MUSIC
+	return
+
+CeruleanCity_EventScript_RivalBulbasaurDoubleDone::
+	return
+
 CeruleanCity_EventScript_RivalCharmander::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq CeruleanCity_EventScript_RivalCharmanderClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq CeruleanCity_EventScript_RivalCharmanderDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_CHARMANDER, CeruleanCity_Text_RivalDefeat
+	return
+
+CeruleanCity_EventScript_RivalCharmanderClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_CHARMANDER, CeruleanCity_Text_RivalDefeat
+	return
+
+CeruleanCity_EventScript_RivalCharmanderDouble::
+	trainerbattle_double TRAINER_RIVAL_CERULEAN_CHARMANDER, Text_BossRoster_LetsBattle, CeruleanCity_Text_RivalDefeat, Text_BossRoster_NeedTwoMons, CeruleanCity_EventScript_RivalCharmanderDoubleDone, NO_MUSIC
+	return
+
+CeruleanCity_EventScript_RivalCharmanderDoubleDone::
 	return
 
 CeruleanCity_EventScript_RivalStartExit::

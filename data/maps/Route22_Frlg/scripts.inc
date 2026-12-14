@@ -208,15 +208,72 @@ Route22_EventScript_LateRivalApproachBottom::
 	return
 
 Route22_EventScript_LateRivalSquirtle::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq Route22_EventScript_LateRivalSquirtleClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq Route22_EventScript_LateRivalSquirtleDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE, Route22_Text_LateRivalDefeat
 	return
 
+Route22_EventScript_LateRivalSquirtleClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE, Route22_Text_LateRivalDefeat
+	return
+
+Route22_EventScript_LateRivalSquirtleDouble::
+	trainerbattle_double TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE, Text_BossRoster_LetsBattle, Route22_Text_LateRivalDefeat, Text_BossRoster_NeedTwoMons, Route22_EventScript_LateRivalSquirtleDoubleDone, NO_MUSIC
+	return
+
+Route22_EventScript_LateRivalSquirtleDoubleDone::
+	return
+
 Route22_EventScript_LateRivalBulbasaur::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq Route22_EventScript_LateRivalBulbasaurClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq Route22_EventScript_LateRivalBulbasaurDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR, Route22_Text_LateRivalDefeat
 	return
 
+Route22_EventScript_LateRivalBulbasaurClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR, Route22_Text_LateRivalDefeat
+	return
+
+Route22_EventScript_LateRivalBulbasaurDouble::
+	trainerbattle_double TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR, Text_BossRoster_LetsBattle, Route22_Text_LateRivalDefeat, Text_BossRoster_NeedTwoMons, Route22_EventScript_LateRivalBulbasaurDoubleDone, NO_MUSIC
+	return
+
+Route22_EventScript_LateRivalBulbasaurDoubleDone::
+	return
+
 Route22_EventScript_LateRivalCharmander::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq Route22_EventScript_LateRivalCharmanderClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq Route22_EventScript_LateRivalCharmanderDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER, Route22_Text_LateRivalDefeat
+	return
+
+Route22_EventScript_LateRivalCharmanderClassic::
+	trainerbattle_no_intro TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER, Route22_Text_LateRivalDefeat
+	return
+
+Route22_EventScript_LateRivalCharmanderDouble::
+	trainerbattle_double TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER, Text_BossRoster_LetsBattle, Route22_Text_LateRivalDefeat, Text_BossRoster_NeedTwoMons, Route22_EventScript_LateRivalCharmanderDoubleDone, NO_MUSIC
+	return
+
+Route22_EventScript_LateRivalCharmanderDoubleDone::
 	return
 
 Route22_Movement_LateRivalExit::

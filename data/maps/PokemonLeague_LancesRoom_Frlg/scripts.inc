@@ -122,11 +122,49 @@ PokemonLeague_LancesRoom_EventScript_RematchIntro::
 	return
 
 PokemonLeague_LancesRoom_EventScript_Battle::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq PokemonLeague_LancesRoom_EventScript_BattleClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq PokemonLeague_LancesRoom_EventScript_BattleDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_ELITE_FOUR_LANCE, PokemonLeague_LancesRoom_Text_Defeat
 	return
 
+PokemonLeague_LancesRoom_EventScript_BattleClassic::
+	trainerbattle_no_intro TRAINER_ELITE_FOUR_LANCE, PokemonLeague_LancesRoom_Text_Defeat
+	return
+
+PokemonLeague_LancesRoom_EventScript_BattleDouble::
+	trainerbattle_double TRAINER_ELITE_FOUR_LANCE, Text_BossRoster_LetsBattle, PokemonLeague_LancesRoom_Text_Defeat, Text_BossRoster_NeedTwoMons, PokemonLeague_LancesRoom_EventScript_BattleDoubleDone, NO_MUSIC
+	return
+
+PokemonLeague_LancesRoom_EventScript_BattleDoubleDone::
+	return
+
 PokemonLeague_LancesRoom_EventScript_Rematch::
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq PokemonLeague_LancesRoom_EventScript_RematchClassic
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq PokemonLeague_LancesRoom_EventScript_RematchDouble
+	msgbox Text_BossRoster_LetsBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_ELITE_FOUR_LANCE_2, PokemonLeague_LancesRoom_Text_Defeat
+	return
+
+PokemonLeague_LancesRoom_EventScript_RematchClassic::
+	trainerbattle_no_intro TRAINER_ELITE_FOUR_LANCE_2, PokemonLeague_LancesRoom_Text_Defeat
+	return
+
+PokemonLeague_LancesRoom_EventScript_RematchDouble::
+	trainerbattle_double TRAINER_ELITE_FOUR_LANCE_2, Text_BossRoster_LetsBattle, PokemonLeague_LancesRoom_Text_Defeat, Text_BossRoster_NeedTwoMons, PokemonLeague_LancesRoom_EventScript_RematchDoubleDone, NO_MUSIC
+	return
+
+PokemonLeague_LancesRoom_EventScript_RematchDoubleDone::
 	return
 
 PokemonLeague_LancesRoom_EventScript_PostBattle::

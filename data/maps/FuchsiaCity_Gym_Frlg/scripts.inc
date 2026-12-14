@@ -3,7 +3,31 @@ FuchsiaCity_Gym_Frlg_MapScripts::
 
 FuchsiaCity_Gym_EventScript_Koga::
 	famechecker FAMECHECKER_KOGA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq FuchsiaCity_Gym_EventScript_KogaClassic
+	goto_if_set FLAG_DEFEATED_KOGA, FuchsiaCity_Gym_EventScript_KogaPostBattle
+	msgbox FuchsiaCity_Gym_Text_KogaIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq FuchsiaCity_Gym_EventScript_KogaRosterDouble
+	trainerbattle_single TRAINER_LEADER_KOGA, Text_BossRoster_LetsBattle, FuchsiaCity_Gym_Text_KogaDefeat, FuchsiaCity_Gym_EventScript_DefeatedKoga, NO_MUSIC
+	release
+	end
+
+FuchsiaCity_Gym_EventScript_KogaRosterDouble::
+	trainerbattle_double TRAINER_LEADER_KOGA, Text_BossRoster_LetsBattle, FuchsiaCity_Gym_Text_KogaDefeat, Text_BossRoster_NeedTwoMons, FuchsiaCity_Gym_EventScript_DefeatedKoga, NO_MUSIC
+	release
+	end
+
+FuchsiaCity_Gym_EventScript_KogaClassic::
 	trainerbattle_single TRAINER_LEADER_KOGA, FuchsiaCity_Gym_Text_KogaIntro, FuchsiaCity_Gym_Text_KogaDefeat, FuchsiaCity_Gym_EventScript_DefeatedKoga, NO_MUSIC
+	goto_if_unset FLAG_GOT_TM06_FROM_KOGA, FuchsiaCity_Gym_EventScript_GiveTM06
+	msgbox FuchsiaCity_Gym_Text_KogaPostBattle
+	release
+	end
+FuchsiaCity_Gym_EventScript_KogaPostBattle::
 	goto_if_unset FLAG_GOT_TM06_FROM_KOGA, FuchsiaCity_Gym_EventScript_GiveTM06
 	msgbox FuchsiaCity_Gym_Text_KogaPostBattle
 	release

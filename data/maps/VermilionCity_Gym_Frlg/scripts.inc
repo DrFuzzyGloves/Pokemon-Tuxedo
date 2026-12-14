@@ -203,7 +203,31 @@ VermilionCity_Gym_EventScript_SetBeamsOn::
 
 VermilionCity_Gym_EventScript_LtSurge::
 	famechecker FAMECHECKER_LTSURGE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
+	callnative Special_GetBossRosterSetting
+	compare VAR_RESULT, 0
+	goto_if_eq VermilionCity_Gym_EventScript_LtSurgeClassic
+	goto_if_set FLAG_DEFEATED_LT_SURGE, VermilionCity_Gym_EventScript_LtSurgePostBattle
+	msgbox VermilionCity_Gym_Text_LtSurgeIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call EventScript_BossRoster_Setup
+	compare VAR_0x8009, 1
+	goto_if_eq VermilionCity_Gym_EventScript_LtSurgeRosterDouble
+	trainerbattle_single TRAINER_LEADER_LT_SURGE, Text_BossRoster_LetsBattle, VermilionCity_Gym_Text_LtSurgeDefeat, VermilionCity_Gym_EventScript_DefeatedLtSurge, NO_MUSIC
+	release
+	end
+
+VermilionCity_Gym_EventScript_LtSurgeRosterDouble::
+	trainerbattle_double TRAINER_LEADER_LT_SURGE, Text_BossRoster_LetsBattle, VermilionCity_Gym_Text_LtSurgeDefeat, Text_BossRoster_NeedTwoMons, VermilionCity_Gym_EventScript_DefeatedLtSurge, NO_MUSIC
+	release
+	end
+
+VermilionCity_Gym_EventScript_LtSurgeClassic::
 	trainerbattle_single TRAINER_LEADER_LT_SURGE, VermilionCity_Gym_Text_LtSurgeIntro, VermilionCity_Gym_Text_LtSurgeDefeat, VermilionCity_Gym_EventScript_DefeatedLtSurge, NO_MUSIC
+	goto_if_unset FLAG_GOT_TM34_FROM_SURGE, VermilionCity_Gym_EventScript_GiveTM34
+	msgbox VermilionCity_Gym_Text_LtSurgePostBattle
+	release
+	end
+VermilionCity_Gym_EventScript_LtSurgePostBattle::
 	goto_if_unset FLAG_GOT_TM34_FROM_SURGE, VermilionCity_Gym_EventScript_GiveTM34
 	msgbox VermilionCity_Gym_Text_LtSurgePostBattle
 	release

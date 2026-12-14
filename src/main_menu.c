@@ -230,7 +230,7 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8);
 static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void);
 static void Task_NewGameBirchSpeech_CreateNameYesNo(u8);
 static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8);
-static void Task_NewGameBirchSpeech_AfterSurvey(u8);
+static void Task_NewGameSurvey_ContinueToIntro(u8);
 static void Task_NewGameRegionSelect(u8);
 static void Task_NewGameRegionSelect_Redraw(u8);
 static void Task_NewGameRegionSelect_HandleInput(u8);
@@ -1663,21 +1663,16 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     {
     case 0:
         PlaySE(SE_SELECT);
-        StartNewGameSurvey(taskId, Task_NewGameBirchSpeech_AfterSurvey, 0xF3);
+        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;
         break;
     case MENU_B_PRESSED:
     case 1:
         PlaySE(SE_SELECT);
         gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;
     }
-}
-
-static void Task_NewGameBirchSpeech_AfterSurvey(u8 taskId)
-{
-    gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-    NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
-    NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
-    gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;
 }
 
 static const u8 sText_WhichRegion[] = _("Which region?");
@@ -1786,14 +1781,29 @@ static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
         isFrlg = 1;
         isFrlgInt = 1;
         gSaveBlock2Ptr->playerRegion = REGION_KANTO;
-        DestroyTask(taskId);
-        StartNewGameSceneFrlg();
     }
     else // HOENN
     {
         isFrlg = 0;
         isFrlgInt = 0;
         gSaveBlock2Ptr->playerRegion = REGION_HOENN;
+    }
+
+    // Survey on its own clean screen — not inside Birch/Oak intros (those shred VRAM).
+    gPlttBufferUnfaded[0] = RGB_BLACK;
+    gPlttBufferFaded[0] = RGB_BLACK;
+    StartNewGameSurvey(taskId, Task_NewGameSurvey_ContinueToIntro, MAIN_MENU_BORDER_TILE);
+}
+
+static void Task_NewGameSurvey_ContinueToIntro(u8 taskId)
+{
+    if (gSaveBlock2Ptr->playerRegion == REGION_KANTO)
+    {
+        DestroyTask(taskId);
+        StartNewGameSceneFrlg();
+    }
+    else
+    {
         gPlttBufferUnfaded[0] = RGB_BLACK;
         gPlttBufferFaded[0] = RGB_BLACK;
         gTasks[taskId].func = Task_NewGameBirchSpeech_Init;

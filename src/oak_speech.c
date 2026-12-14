@@ -8,7 +8,6 @@
 #include "math_util.h"
 #include "menu.h"
 #include "naming_screen.h"
-#include "new_game_survey.h"
 #include "overworld.h"
 #include "menu.h"
 #include "palette.h"
@@ -90,7 +89,6 @@ static void Task_OakSpeech_FadeInRivalPic(u8);
 static void Task_OakSpeech_AskRivalsName(u8);
 static void Task_OakSpeech_ReshowPlayersPic(u8);
 static void Task_OakSpeech_LetsGo(u8);
-static void Task_OakSpeech_RunSurvey(u8);
 static void Task_OakSpeech_FadeOutBGM(u8);
 static void Task_OakSpeech_SetUpExitAnimation(u8);
 static void Task_OakSpeech_SetUpShrinkPlayerPic(u8);
@@ -1592,20 +1590,16 @@ static void Task_OakSpeech_ReshowPlayersPic(u8 taskId)
             gSpriteCoordOffsetX = 0;
             ChangeBgX(2, 0, BG_COORD_SET);
             CreateFadeOutTask(taskId, 2);
-            gTasks[taskId].func = Task_OakSpeech_RunSurvey;
+            gTasks[taskId].func = Task_OakSpeech_LetsGo;
         }
     }
 }
 
-static void Task_OakSpeech_RunSurvey(u8 taskId)
-{
-    if (gTasks[taskId].tTrainerPicFadeState != 0)
-        StartNewGameSurvey(taskId, Task_OakSpeech_LetsGo, STD_WINDOW_BASE_TILE_NUM);
-}
-
 static void Task_OakSpeech_LetsGo(u8 taskId)
 {
-    // Survey resumes here; print closing line then exit.
+    // Survey already ran on the standalone screen before this intro.
+    if (gTasks[taskId].tTrainerPicFadeState == 0)
+        return;
     StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_LetsGo);
     OakSpeechPrintMessage(gStringVar4, sOakSpeechResources->textSpeed, TRUE);
     gTasks[taskId].tTimer = 30;

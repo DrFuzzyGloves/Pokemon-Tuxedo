@@ -13,6 +13,7 @@
 #include "palette.h"
 #include "scanline_effect.h"
 #include "sound.h"
+#include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
@@ -27,6 +28,9 @@
 #include "constants/songs.h"
 #include "constants/vars.h"
 #include "constants/wild_encounter.h"
+
+// Runs as its own menu screen (after region select, before Birch/Oak intro).
+// Embedding inside those intros fights their BG/VRAM layout and produces garbage tiles.
 
 enum {
     SURVEY_STEP_NUZLOCKE,
@@ -46,6 +50,12 @@ enum {
     SURVEY_PHASE_PRINT,
     SURVEY_PHASE_YESNO,
     SURVEY_PHASE_MENU,
+};
+
+enum {
+    WIN_SURVEY_DIALOG,
+    WIN_SURVEY_MENU,
+    WIN_SURVEY_DESC,
 };
 
 struct NewGameSurveyStaging
@@ -68,9 +78,6 @@ static EWRAM_DATA struct NewGameSurveyStaging sSurveyStaging;
 static EWRAM_DATA TaskFunc sSurveyResumeFunc;
 static EWRAM_DATA u8 sSurveyStep;
 static EWRAM_DATA u8 sSurveyPhase;
-static EWRAM_DATA u8 sSurveyDialogWindowId;
-static EWRAM_DATA u8 sSurveyMenuWindowId;
-static EWRAM_DATA u8 sSurveyDescWindowId;
 static EWRAM_DATA u8 sSurveyCursor;
 static EWRAM_DATA u8 sSurveyChoiceCount;
 static EWRAM_DATA u8 sSurveyWildChoices[WILD_ENCOUNTER_COUNT];
@@ -78,11 +85,11 @@ static EWRAM_DATA u16 sSurveyBorderTile;
 static EWRAM_DATA const u8 *const *sSurveyMenuLabels;
 static EWRAM_DATA bool8 sSurveyMenuIsWild;
 static EWRAM_DATA bool8 sSurveyYesNoActive;
+static EWRAM_DATA bool8 sSurveyMenuVisible;
+static EWRAM_DATA bool8 sSurveyDescVisible;
 
-// Dedicated VRAM blocks so Hoenn/Kanto intro windows are not reused mid-survey.
-#define SURVEY_DIALOG_BASE_BLOCK 0x180
-#define SURVEY_MENU_BASE_BLOCK   0x200
-#define SURVEY_DESC_BASE_BLOCK   0x2C0
+#define SURVEY_BORDER_TILE 0x1D5
+#define SURVEY_YESNO_BASE_BLOCK 0x170
 
 static const u8 sText_MenuCursor[] = _("▶");
 static const u8 sText_MenuPad[] = _(" ");
@@ -193,40 +200,56 @@ static const u8 sWildOrderAll[] =
     WILD_ENCOUNTER_RANDOM_ALL,
 };
 
-// Question strip along the bottom (same for Hoenn + Kanto).
-static const struct WindowTemplate sSurveyDialogTemplate =
+static const u16 sSurveyBgPal[] = INCBIN_U16("graphics/interface/main_menu_bg.gbapal");
+static const u16 sSurveyTextPal[] = INCBIN_U16("graphics/interface/main_menu_text.gbapal");
+
+static const struct BgTemplate sSurveyBgTemplates[] =
 {
-    .bg = 0,
-    .tilemapLeft = 2,
-    .tilemapTop = 15,
-    .width = 26,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = SURVEY_DIALOG_BASE_BLOCK,
+    {
+        .bg = 0,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0
+    }
 };
 
-// Multiselect always anchors upper-left.
-static const struct WindowTemplate sSurveyMenuTemplate =
+// Fixed windows (no AddWindow against an intro scene).
+static const struct WindowTemplate sSurveyWindowTemplates[] =
 {
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 14,
-    .height = 12,
-    .paletteNum = 15,
-    .baseBlock = SURVEY_MENU_BASE_BLOCK,
-};
-
-// Wild-mode description sits to the right of the menu, still above the dialog.
-static const struct WindowTemplate sSurveyDescTemplate =
-{
-    .bg = 0,
-    .tilemapLeft = 16,
-    .tilemapTop = 1,
-    .width = 13,
-    .height = 6,
-    .paletteNum = 15,
-    .baseBlock = SURVEY_DESC_BASE_BLOCK,
+    [WIN_SURVEY_DIALOG] =
+    {
+        .bg = 0,
+        .tilemapLeft = 2,
+        .tilemapTop = 15,
+        .width = 26,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 1,
+    },
+    [WIN_SURVEY_MENU] =
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 1,
+        .width = 14,
+        .height = 13,
+        .paletteNum = 15,
+        .baseBlock = 0x69,
+    },
+    [WIN_SURVEY_DESC] =
+    {
+        .bg = 0,
+        .tilemapLeft = 16,
+        .tilemapTop = 1,
+        .width = 13,
+        .height = 6,
+        .paletteNum = 15,
+        .baseBlock = 0x11F,
+    },
+    DUMMY_WIN_TEMPLATE
 };
 
 static const struct WindowTemplate sSurveyYesNoTemplate =
@@ -237,14 +260,12 @@ static const struct WindowTemplate sSurveyYesNoTemplate =
     .width = 6,
     .height = 4,
     .paletteNum = 15,
-    .baseBlock = SURVEY_MENU_BASE_BLOCK,
+    .baseBlock = SURVEY_YESNO_BASE_BLOCK,
 };
 
 static void Task_NewGameSurvey(u8 taskId);
 static void Survey_BeginStep(u8 taskId);
-static void Survey_EnsureTopLayer(void);
 static void Survey_CloseChoiceUi(void);
-static void Survey_CloseAllSurveyWindows(void);
 static void Survey_PrintQuestion(const u8 *str);
 static void Survey_ShowYesNo(void);
 static void Survey_ShowMenu(const u8 *const *labels, u8 count);
@@ -253,18 +274,16 @@ static void Survey_RedrawMenuChoices(void);
 static void Survey_UpdateWildDesc(void);
 static void Survey_MapWildToRosters(u8 wildMode);
 static void Survey_Finish(u8 taskId);
+static void Survey_LoadFrameTiles(void);
 
-// Intro scenes leave blend / sprite priority in messy states. Force BG0 text on top.
-static void Survey_EnsureTopLayer(void)
+static void Survey_LoadFrameTiles(void)
 {
-    SetGpuReg(REG_OFFSET_BLDCNT, 0);
-    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-    SetGpuReg(REG_OFFSET_BLDY, 0);
-    SetBgAttribute(0, BG_ATTR_PRIORITY, 0);
-    ShowBg(0);
+    // Match main-menu / region-select: frame tiles + pal slot 2, draw with pal 15 text colors.
+    LoadBgTiles(0, GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->tiles, 0x120, SURVEY_BORDER_TILE);
+    LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+    sSurveyBorderTile = SURVEY_BORDER_TILE;
 }
 
-// Drop every choice widget (menu, desc, yes/no) so nothing ghosts into the next step.
 static void Survey_CloseChoiceUi(void)
 {
     if (sSurveyYesNoActive)
@@ -272,43 +291,26 @@ static void Survey_CloseChoiceUi(void)
         EraseYesNoWindow();
         sSurveyYesNoActive = FALSE;
     }
-    if (sSurveyMenuWindowId != WINDOW_NONE)
+    if (sSurveyMenuVisible)
     {
-        ClearStdWindowAndFrameToTransparent(sSurveyMenuWindowId, FALSE);
-        ClearWindowTilemap(sSurveyMenuWindowId);
-        RemoveWindow(sSurveyMenuWindowId);
-        sSurveyMenuWindowId = WINDOW_NONE;
+        ClearStdWindowAndFrameToTransparent(WIN_SURVEY_MENU, FALSE);
+        ClearWindowTilemap(WIN_SURVEY_MENU);
+        sSurveyMenuVisible = FALSE;
     }
-    if (sSurveyDescWindowId != WINDOW_NONE)
+    if (sSurveyDescVisible)
     {
-        ClearStdWindowAndFrameToTransparent(sSurveyDescWindowId, FALSE);
-        ClearWindowTilemap(sSurveyDescWindowId);
-        RemoveWindow(sSurveyDescWindowId);
-        sSurveyDescWindowId = WINDOW_NONE;
+        ClearStdWindowAndFrameToTransparent(WIN_SURVEY_DESC, FALSE);
+        ClearWindowTilemap(WIN_SURVEY_DESC);
+        sSurveyDescVisible = FALSE;
     }
     CopyBgTilemapBufferToVram(0);
 }
 
-static void Survey_CloseAllSurveyWindows(void)
-{
-    Survey_CloseChoiceUi();
-    if (sSurveyDialogWindowId != WINDOW_NONE)
-    {
-        ClearStdWindowAndFrameToTransparent(sSurveyDialogWindowId, FALSE);
-        ClearWindowTilemap(sSurveyDialogWindowId);
-        RemoveWindow(sSurveyDialogWindowId);
-        sSurveyDialogWindowId = WINDOW_NONE;
-        CopyBgTilemapBufferToVram(0);
-    }
-}
-
 static u8 Survey_RowHeight(void)
 {
-    // Compact rows when the list would otherwise collide with the bottom dialog.
     return (sSurveyChoiceCount > 6) ? 12 : 16;
 }
 
-// Highlight the current row so Hoenn/Oak intro backgrounds still show selection.
 static void Survey_RedrawMenuChoices(void)
 {
     u8 i;
@@ -316,11 +318,11 @@ static void Survey_RedrawMenuChoices(void)
     u8 winW;
     u8 rowH = Survey_RowHeight();
 
-    if (sSurveyMenuWindowId == WINDOW_NONE || sSurveyChoiceCount == 0)
+    if (!sSurveyMenuVisible || sSurveyChoiceCount == 0)
         return;
 
-    winW = GetWindowAttribute(sSurveyMenuWindowId, WINDOW_WIDTH) * 8;
-    FillWindowPixelBuffer(sSurveyMenuWindowId, PIXEL_FILL(1));
+    winW = GetWindowAttribute(WIN_SURVEY_MENU, WINDOW_WIDTH) * 8;
+    FillWindowPixelBuffer(WIN_SURVEY_MENU, PIXEL_FILL(1));
     for (i = 0; i < sSurveyChoiceCount; i++)
     {
         const u8 *label;
@@ -335,18 +337,18 @@ static void Survey_RedrawMenuChoices(void)
         if (i == sSurveyCursor)
         {
             colors = sSurveyColorSelected;
-            FillWindowPixelRect(sSurveyMenuWindowId, PIXEL_FILL(2), 1, y - 1, winW - 2, rowH - 2);
-            AddTextPrinterParameterized4(sSurveyMenuWindowId, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, sText_MenuCursor);
+            FillWindowPixelRect(WIN_SURVEY_MENU, PIXEL_FILL(2), 1, y - 1, winW - 2, rowH - 2);
+            AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, sText_MenuCursor);
         }
         else
         {
             colors = sSurveyColorNormal;
-            AddTextPrinterParameterized4(sSurveyMenuWindowId, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, sText_MenuPad);
+            AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, sText_MenuPad);
         }
-        AddTextPrinterParameterized4(sSurveyMenuWindowId, font, 14, y, 0, 0, colors, TEXT_SKIP_DRAW, label);
+        AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 14, y, 0, 0, colors, TEXT_SKIP_DRAW, label);
     }
-    PutWindowTilemap(sSurveyMenuWindowId);
-    CopyWindowToVram(sSurveyMenuWindowId, COPYWIN_FULL);
+    PutWindowTilemap(WIN_SURVEY_MENU);
+    CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_FULL);
 }
 
 bool8 NewGameSurvey_HasStagedAnswers(void)
@@ -392,12 +394,12 @@ void ApplyStagedNewGameSurvey(void)
 
 void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
 {
+    (void)borderTile;
+
     memset(&sSurveyStaging, 0, sizeof(sSurveyStaging));
-    sSurveyBorderTile = borderTile;
-    sSurveyDialogWindowId = WINDOW_NONE;
-    sSurveyMenuWindowId = WINDOW_NONE;
-    sSurveyDescWindowId = WINDOW_NONE;
     sSurveyYesNoActive = FALSE;
+    sSurveyMenuVisible = FALSE;
+    sSurveyDescVisible = FALSE;
     sSurveyStaging.valid = TRUE;
     sSurveyStaging.nuzlockeOn = FALSE;
     sSurveyStaging.nuzlockePreset = 0;
@@ -416,63 +418,64 @@ void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
     sSurveyPhase = SURVEY_PHASE_PRINT;
     sSurveyCursor = 0;
 
-    // Hide whatever intro dialog was on window 0 (Oak's huge box / Birch bottom box)
-    // so only the survey's own bottom strip and upper-left menus own the screen.
-    ClearWindowTilemap(0);
-    ClearDialogWindowAndFrameToTransparent(0, FALSE);
-    CopyBgTilemapBufferToVram(0);
-    Survey_EnsureTopLayer();
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+    SetGpuReg(REG_OFFSET_BLDY, 0);
+    ScanlineEffect_Stop();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sSurveyBgTemplates, ARRAY_COUNT(sSurveyBgTemplates));
+    InitWindows(sSurveyWindowTemplates);
+    DeactivateAllTextPrinters();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
 
-    sSurveyDialogWindowId = AddWindow(&sSurveyDialogTemplate);
-    DrawStdFrameWithCustomTileAndPalette(sSurveyDialogWindowId, FALSE, sSurveyBorderTile, 14);
+    LoadPalette(sSurveyBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    LoadPalette(sSurveyTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    Survey_LoadFrameTiles();
+    FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+    ShowBg(0);
 
+    DrawStdFrameWithCustomTileAndPalette(WIN_SURVEY_DIALOG, FALSE, sSurveyBorderTile, 15);
+    FillWindowPixelBuffer(WIN_SURVEY_DIALOG, PIXEL_FILL(1));
+    PutWindowTilemap(WIN_SURVEY_DIALOG);
+    CopyWindowToVram(WIN_SURVEY_DIALOG, COPYWIN_FULL);
+
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].func = Task_NewGameSurvey;
     Survey_BeginStep(taskId);
 }
 
 static void Survey_PrintQuestion(const u8 *str)
 {
-    if (sSurveyDialogWindowId == WINDOW_NONE)
-        return;
-    Survey_EnsureTopLayer();
-    FillWindowPixelBuffer(sSurveyDialogWindowId, PIXEL_FILL(1));
-    AddTextPrinterParameterized2(sSurveyDialogWindowId, FONT_NORMAL, str, 0, NULL,
+    FillWindowPixelBuffer(WIN_SURVEY_DIALOG, PIXEL_FILL(1));
+    AddTextPrinterParameterized2(WIN_SURVEY_DIALOG, FONT_NORMAL, str, 0, NULL,
                                   TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-    PutWindowTilemap(sSurveyDialogWindowId);
-    CopyWindowToVram(sSurveyDialogWindowId, COPYWIN_FULL);
+    PutWindowTilemap(WIN_SURVEY_DIALOG);
+    CopyWindowToVram(WIN_SURVEY_DIALOG, COPYWIN_FULL);
 }
 
 static void Survey_ShowYesNo(void)
 {
     Survey_CloseChoiceUi();
-    Survey_EnsureTopLayer();
-    CreateYesNoMenu(&sSurveyYesNoTemplate, sSurveyBorderTile, 14, 0);
+    CreateYesNoMenu(&sSurveyYesNoTemplate, sSurveyBorderTile, 15, 0);
     sSurveyYesNoActive = TRUE;
 }
 
 static void Survey_ShowMenu(const u8 *const *labels, u8 count)
 {
     u8 rowH;
-    u8 height;
-    struct WindowTemplate template = sSurveyMenuTemplate;
 
     Survey_CloseChoiceUi();
-    Survey_EnsureTopLayer();
     sSurveyMenuLabels = labels;
     sSurveyMenuIsWild = FALSE;
     sSurveyChoiceCount = count;
     sSurveyCursor = 0;
     rowH = Survey_RowHeight();
-    height = (count * rowH + 7) / 8; // pixels → tiles, rounded up
-    if (height < 2)
-        height = 2;
-    if (template.tilemapTop + height > 14)
-        height = 14 - template.tilemapTop;
-    template.height = height;
-    sSurveyMenuWindowId = AddWindow(&template);
-    DrawStdFrameWithCustomTileAndPalette(sSurveyMenuWindowId, FALSE, sSurveyBorderTile, 14);
-    // Init first (draws the stock arrow), then overwrite with our highlight so selection is readable.
-    InitMenuNormal(sSurveyMenuWindowId, FONT_NORMAL, 0, 1, rowH, count, 0);
+
+    DrawStdFrameWithCustomTileAndPalette(WIN_SURVEY_MENU, FALSE, sSurveyBorderTile, 15);
+    sSurveyMenuVisible = TRUE;
+    InitMenuNormal(WIN_SURVEY_MENU, FONT_NORMAL, 0, 1, rowH, count, 0);
     Survey_RedrawMenuChoices();
 }
 
@@ -494,43 +497,33 @@ static void Survey_BuildWildChoices(void)
 static void Survey_UpdateWildDesc(void)
 {
     u8 mode = sSurveyWildChoices[sSurveyCursor];
-    if (sSurveyDescWindowId == WINDOW_NONE)
+    if (!sSurveyDescVisible)
         return;
-    FillWindowPixelBuffer(sSurveyDescWindowId, PIXEL_FILL(1));
-    AddTextPrinterParameterized(sSurveyDescWindowId, FONT_NORMAL, sWildDescs[mode], 2, 1, TEXT_SKIP_DRAW, NULL);
-    PutWindowTilemap(sSurveyDescWindowId);
-    CopyWindowToVram(sSurveyDescWindowId, COPYWIN_FULL);
+    FillWindowPixelBuffer(WIN_SURVEY_DESC, PIXEL_FILL(1));
+    AddTextPrinterParameterized(WIN_SURVEY_DESC, FONT_NORMAL, sWildDescs[mode], 2, 1, TEXT_SKIP_DRAW, NULL);
+    PutWindowTilemap(WIN_SURVEY_DESC);
+    CopyWindowToVram(WIN_SURVEY_DESC, COPYWIN_FULL);
 }
 
 static void Survey_ShowWildMenu(void)
 {
-    u8 height;
-    struct WindowTemplate menuTemplate = sSurveyMenuTemplate;
-    struct WindowTemplate descTemplate = sSurveyDescTemplate;
+    u8 rowH;
 
     Survey_BuildWildChoices();
     Survey_CloseChoiceUi();
-    Survey_EnsureTopLayer();
 
     sSurveyMenuLabels = NULL;
     sSurveyMenuIsWild = TRUE;
     sSurveyCursor = 0;
-    {
-        u8 rowH = Survey_RowHeight();
-        height = (sSurveyChoiceCount * rowH + 7) / 8;
-        if (height < 2)
-            height = 2;
-        if (menuTemplate.tilemapTop + height > 14)
-            height = 14 - menuTemplate.tilemapTop;
-        menuTemplate.height = height;
-        sSurveyMenuWindowId = AddWindow(&menuTemplate);
-        DrawStdFrameWithCustomTileAndPalette(sSurveyMenuWindowId, FALSE, sSurveyBorderTile, 14);
-        InitMenuNormal(sSurveyMenuWindowId, FONT_NARROW, 0, 1, rowH, sSurveyChoiceCount, 0);
-        Survey_RedrawMenuChoices();
-    }
+    rowH = Survey_RowHeight();
 
-    sSurveyDescWindowId = AddWindow(&descTemplate);
-    DrawStdFrameWithCustomTileAndPalette(sSurveyDescWindowId, FALSE, sSurveyBorderTile, 14);
+    DrawStdFrameWithCustomTileAndPalette(WIN_SURVEY_MENU, FALSE, sSurveyBorderTile, 15);
+    sSurveyMenuVisible = TRUE;
+    InitMenuNormal(WIN_SURVEY_MENU, FONT_NARROW, 0, 1, rowH, sSurveyChoiceCount, 0);
+    Survey_RedrawMenuChoices();
+
+    DrawStdFrameWithCustomTileAndPalette(WIN_SURVEY_DESC, FALSE, sSurveyBorderTile, 15);
+    sSurveyDescVisible = TRUE;
     Survey_UpdateWildDesc();
 }
 
@@ -563,7 +556,6 @@ static void Survey_MapWildToRosters(u8 wildMode)
 static void Survey_BeginStep(u8 taskId)
 {
     Survey_CloseChoiceUi();
-    Survey_EnsureTopLayer();
     sSurveyPhase = SURVEY_PHASE_PRINT;
 
     switch (sSurveyStep)
@@ -649,7 +641,6 @@ static void Survey_AdvanceAfterPrint(u8 taskId)
         break;
     }
     case SURVEY_STEP_HINT:
-        // Wait for A on printed hint.
         sSurveyPhase = SURVEY_PHASE_PRINT;
         break;
     default:
@@ -751,10 +742,11 @@ static void Survey_Finish(u8 taskId)
 {
     TaskFunc resume = sSurveyResumeFunc;
 
-    Survey_CloseAllSurveyWindows();
-    // Leave intro window 0 tilemap clear; callers redraw their own dialog.
-    ClearWindowTilemap(0);
+    Survey_CloseChoiceUi();
+    ClearStdWindowAndFrameToTransparent(WIN_SURVEY_DIALOG, FALSE);
+    ClearWindowTilemap(WIN_SURVEY_DIALOG);
     CopyBgTilemapBufferToVram(0);
+    FreeAllWindowBuffers();
     sSurveyResumeFunc = NULL;
     if (resume != NULL)
         gTasks[taskId].func = resume;
@@ -764,10 +756,13 @@ static void Task_NewGameSurvey(u8 taskId)
 {
     s8 input;
 
+    if (gPaletteFade.active)
+        return;
+
     switch (sSurveyPhase)
     {
     case SURVEY_PHASE_PRINT:
-        if (sSurveyDialogWindowId != WINDOW_NONE && IsTextPrinterActiveOnWindow(sSurveyDialogWindowId))
+        if (IsTextPrinterActiveOnWindow(WIN_SURVEY_DIALOG))
             return;
         if (sSurveyStep == SURVEY_STEP_HINT)
         {

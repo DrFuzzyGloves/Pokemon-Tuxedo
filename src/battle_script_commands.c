@@ -2130,6 +2130,9 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = cmd->time;
+            // - WWWW2 - FAST halves script waits (~B_WAIT_TIME / 2).
+            if (IsBattleSpeedFast() && toWait > 1)
+                toWait = (toWait + 1) / 2;
             if (gTestRunnerHeadless)
                 gPauseCounterBattle = toWait;
             if (++gPauseCounterBattle >= toWait)
@@ -4972,6 +4975,9 @@ static void Cmd_pause(void)
     if (gBattleControllerExecFlags == 0)
     {
         u16 value = cmd->frames;
+        // - WWWW2 - FAST halves script pauses (see Cmd_waitmessage).
+        if (IsBattleSpeedFast() && value > 1)
+            value = (value + 1) / 2;
         if (gTestRunnerHeadless)
             gPauseCounterBattle = value;
         if (++gPauseCounterBattle >= value)
@@ -5452,6 +5458,8 @@ static void Cmd_jumpifcantswitch(void)
 // Note that this is not used by the Switch action, only replacing fainted Pokémon or Baton Pass
 static void ChooseMonToSendOut(enum BattlerId battler, u8 slotId)
 {
+    // - WWWW1 - Faint/Baton Pass party replace → send-out at Classic.
+    BattleSpeed_HoldClassicForSwitch();
     gBattleStruct->battlerPartyIndexes[battler] = gBattlerPartyIndexes[battler];
     gBattleStruct->monToSwitchIntoId[battler] = PARTY_SIZE;
     gBattleStruct->field_93 &= ~(1u << battler);

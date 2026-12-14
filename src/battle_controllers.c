@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_ai_main.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -2000,6 +2001,11 @@ void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 
     struct Pokemon *mon = GetBattlerMon(battler);
     u32 sendoutType;
 
+    // - WWWW1 - Any ball send-out (intro + mid-battle) runs at Classic.
+    // Double ExtraFrame desyncs the throw/ball state machines; trainer
+    // intro slides still get Double until this is called.
+    BattleSpeed_HoldClassicForSwitch();
+
     if (IsOnPlayerSide(battler))
     {
         if (doSlideIn)
@@ -2061,6 +2067,8 @@ static void Controller_ReturnMonToBall(enum BattlerId battler)
     switch (gBattleSpritesDataPtr->healthBoxesData[battler].animationState)
     {
     case 0:
+        // - WWWW1 - Hold Classic through return-to-ball + following send-out.
+        BattleSpeed_HoldClassicForSwitch();
         if (gBattleSpritesDataPtr->battlerData[battler].behindSubstitute)
             InitAndLaunchSpecialAnimation(battler, battler, battler, B_ANIM_SUBSTITUTE_TO_MON);
 

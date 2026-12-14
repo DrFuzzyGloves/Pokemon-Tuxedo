@@ -9522,7 +9522,11 @@ bool32 IsGen6ExpShareEnabled(void)
 
 
 
-// Battle Speed. Classic = stock. FAST = fast HP/EXP bars + snappy intro visuals.
+// - WWWW - Battle Speed. Classic = stock. FAST = fast HP/EXP bars + snappy
+// intro visuals only (ExtraFrame for BG/party slides; faster player mon
+// slide-in). Mid-battle waits/anims stay at normal pace — wait-halving was
+// leaping HP when the next anim started. Link/recorded stay Classic.
+// Hold/Release still gates intro ExtraFrame around ball send-outs.
 EWRAM_DATA static bool8 sBattleSpeedForceClassic = FALSE;
 
 void BattleSpeed_HoldClassicForSwitch(void)

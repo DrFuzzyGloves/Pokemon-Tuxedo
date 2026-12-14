@@ -406,6 +406,10 @@ static void Task_DoPokeballSendOutAnim(u8 taskId)
     u32 throwXoffset = (B_ENEMY_THROW_BALLS >= GEN_6 && !gTestRunnerHeadless) ? 24 : 0;
     s32 throwYoffset = (B_ENEMY_THROW_BALLS >= GEN_6 && !gTestRunnerHeadless) ? -16 : 24;
 
+    // - WWWW1 - Extra battle-speed task ticks must not double-start a send-out.
+    if (gBattleAnimExtraFrame)
+        return;
+
     if (gTasks[taskId].tFrames == 0)
     {
         gTasks[taskId].tFrames++;
@@ -1360,10 +1364,33 @@ static void SpriteCB_HealthboxSlideInDelayed(struct Sprite *sprite)
 
 static void SpriteCB_HealthboxSlideIn(struct Sprite *sprite)
 {
+    // - WWWW1 - Snap when we reach/cross 0. ExtraFrame (intro FAST) can step
+    // past exact 0; the old x2 == 0 check then never fired.
     sprite->x2 -= sprite->sSpeedX;
     sprite->y2 -= sprite->sSpeedY;
-    if (sprite->x2 == 0 && sprite->y2 == 0)
+
+    if (sprite->sSpeedX > 0)
+    {
+        if (sprite->x2 <= 0)
+        {
+            sprite->x2 = 0;
+            sprite->y2 = 0;
+            sprite->callback = SpriteCallbackDummy;
+        }
+    }
+    else if (sprite->sSpeedX < 0)
+    {
+        if (sprite->x2 >= 0)
+        {
+            sprite->x2 = 0;
+            sprite->y2 = 0;
+            sprite->callback = SpriteCallbackDummy;
+        }
+    }
+    else if (sprite->x2 == 0 && sprite->y2 == 0)
+    {
         sprite->callback = SpriteCallbackDummy;
+    }
 }
 
 #undef sSpeedX

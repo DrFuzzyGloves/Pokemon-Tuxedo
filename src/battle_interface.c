@@ -1,6 +1,7 @@
 #include "global.h"
 #include "malloc.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "pokemon.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
@@ -809,6 +810,11 @@ static void TryToggleHealboxVisibility(u32 priority, u32 healthboxLeftSpriteId, 
 
 void UpdateOamPriorityInAllHealthboxes(u8 priority, bool32 hideHPBoxes)
 {
+    // - WWWW - Under FAST, hiding boxes mid-drain lets the next anim flash the
+    // old HP then snap. Keep them visible; bars are already sped up.
+    if (IsBattleSpeedFast())
+        hideHPBoxes = FALSE;
+
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
     {
         u8 healthboxLeftSpriteId = gHealthboxSpriteIds[i];
@@ -1632,6 +1638,7 @@ static void SpriteCB_StatusSummaryBalls_Enter(struct Sprite *sprite)
             sprite->x2 = 0;
     }
 
+    // - WWWW1 - After clamp, always stop (ExtraFrame can leave x2==0 mid-step).
     if (sprite->x2 == 0)
     {
         pan = SOUND_PAN_TARGET;
@@ -2055,7 +2062,8 @@ s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8 
 
     if (whichBar == HEALTH_BAR) // health bar
     {
-        u16 hpFraction = B_FAST_HP_DRAIN == FALSE ? 1 : max(gBattleSpritesDataPtr->battleBars[battler].maxValue / (B_HEALTHBAR_PIXELS / 2), 1);
+        // - WWWW - FAST: expansion B_FAST_HP_DRAIN pacing. Classic = 1 px/step.
+        u16 hpFraction = !IsBattleSpeedFast() ? 1 : max(gBattleSpritesDataPtr->battleBars[battler].maxValue / (B_HEALTHBAR_PIXELS / 2), 1);
         currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
                     gBattleSpritesDataPtr->battleBars[battler].oldValue,
                     gBattleSpritesDataPtr->battleBars[battler].receivedValue,
@@ -2299,7 +2307,8 @@ static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8
     s32 newVal, result;
     s8 oldToMax, newToMax;
 
-    scale *= (B_FAST_EXP_GROW) ? 2 : 8;
+    // - WWWW - FAST: expansion B_FAST_EXP_GROW pacing. Classic = stock *8.
+    scale *= IsBattleSpeedFast() ? 2 : 8;
     newVal = SubtractClamped(HP_EMPTY, maxValue, oldValue, receivedValue);
 
     oldToMax = oldValue * scale / maxValue;

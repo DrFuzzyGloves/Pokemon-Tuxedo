@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_util.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
 #include "battle_arena.h"
@@ -1745,6 +1746,57 @@ static void CB2_HandleStartMultiBattle(void)
     }
 }
 
+// - WWWW1 - ExtraFrame only for early intro slide visuals (BG / trainers /
+// party tray). Cut before the first mon send-out and never during text waits
+// or mid-battle — wait double-time was leaping HP when the next anim started.
+static bool32 ShouldRunIntroExtraFrame(void)
+{
+    enum BattlerId b;
+    enum BattleIntroStates intro;
+
+    if (!IsBattleSpeedIntroExtraFrame() || gBattleMainFunc != DoBattleIntro)
+        return FALSE;
+
+    intro = gBattleStruct->eventState.battleIntro;
+    switch (intro)
+    {
+    case BATTLE_INTRO_STATE_PREPARE_BG_SLIDE:
+    case BATTLE_INTRO_STATE_WAIT_FOR_BG_SLIDE:
+    case BATTLE_INTRO_STATE_DRAW_SPRITES:
+    case BATTLE_INTRO_STATE_DRAW_PARTY_SUMMARY:
+    case BATTLE_INTRO_STATE_WAIT_FOR_PARTY_SUMMARY:
+        break;
+    default:
+        // First mon send-out and all text/wait states: normal pace.
+        return FALSE;
+    }
+
+    if (gDoingBattleAnim)
+        return FALSE;
+
+    if (gBattleSpritesDataPtr == NULL)
+        return TRUE;
+
+    for (b = 0; b < gBattlersCount; b++)
+    {
+        if (gBattleSpritesDataPtr->healthBoxesData[b].ballAnimActive
+         || gBattleSpritesDataPtr->healthBoxesData[b].specialAnimActive
+         || gBattleSpritesDataPtr->healthBoxesData[b].statusAnimActive)
+            return FALSE;
+
+        if (gBattlerControllerFuncs[b] == Controller_WaitForHealthBar)
+            return FALSE;
+
+        if (gHealthboxSpriteIds[b] < MAX_SPRITES
+         && gSprites[gHealthboxSpriteIds[b]].inUse
+         && gSprites[gHealthboxSpriteIds[b]].callback != SpriteCallbackDummy
+         && gSprites[gHealthboxSpriteIds[b]].x2 != 0)
+            return FALSE;
+    }
+
+    return TRUE;
+}
+
 void BattleMainCB2(void)
 {
     AnimateSprites();
@@ -1752,6 +1804,17 @@ void BattleMainCB2(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
+
+    if (ShouldRunIntroExtraFrame())
+    {
+        gBattleAnimExtraFrame = TRUE;
+        AnimateSprites();
+        RunTasks();
+        RunTextPrinters();
+        UpdatePaletteFade();
+        BuildOamBuffer();
+        gBattleAnimExtraFrame = FALSE;
+    }
 
     if (JOY_HELD(B_BUTTON) && gBattleTypeFlags & BATTLE_TYPE_RECORDED && RecordedBattle_CanStopPlayback())
     {
@@ -1774,6 +1837,7 @@ static void FreeRestoreBattleData(void)
     FreeBattleSpritesData();
     FreeBattleResources();
     ResetDynamicAiFunctions();
+    BattleSpeed_ReleaseClassicForSwitch(); // - WWWW1 -
 }
 
 void CB2_QuitRecordedBattle(void)
@@ -2927,6 +2991,14 @@ void SpriteCB_PlayerMonFromBall(struct Sprite *sprite)
 
 void SpriteCB_PlayerMonSlideIn(struct Sprite *sprite)
 {
+    // - WWWW1 - FAST: bigger steps for a snappy player mon slide-in. ExtraFrame
+    // is already cut before send-out; do not double-step if it somehow runs.
+    s16 step = IsBattleSpeedFast() ? 8 : 4;
+    s16 endAt = IsBattleSpeedFast() ? 15 : 27;
+
+    if (gBattleAnimExtraFrame)
+        return;
+
     if (sprite->data[3] == 0)
     {
         PlaySE(SE_BALL_TRAY_ENTER);
@@ -2941,9 +3013,9 @@ void SpriteCB_PlayerMonSlideIn(struct Sprite *sprite)
         sprite->invisible = FALSE;
         sprite->data[3]++;
     }
-    else if (sprite->data[3] < 27)
+    else if (sprite->data[3] < endAt)
     {
-        sprite->x += 4;
+        sprite->x += step;
         sprite->data[3]++;
     }
     else

@@ -532,6 +532,8 @@ bool8 TryHandleLaunchBattleTableAnimation(u8 activeBattler, u8 atkBattler, u8 de
 
 static void Task_ClearBitWhenBattleTableAnimDone(u8 taskId)
 {
+    if (gBattleAnimExtraFrame)
+        return;
     gAnimScriptCallback();
     if (!gAnimScriptActive)
     {
@@ -581,6 +583,8 @@ void InitAndLaunchSpecialAnimation(enum BattlerId activeBattler, enum BattlerId 
 
 static void Task_ClearBitWhenSpecialAnimDone(u8 taskId)
 {
+    if (gBattleAnimExtraFrame)
+        return;
     gAnimScriptCallback();
     if (!gAnimScriptActive)
     {

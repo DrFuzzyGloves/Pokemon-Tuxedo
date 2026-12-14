@@ -3908,6 +3908,7 @@ static void Cmd_tryfaintmon(void)
             gBattlescriptCurrInstr = BattleScript_FaintBattler;
             if (IsOnPlayerSide(battler))
             {
+                Nuzlocke_OnPlayerFaint(battler);
                 gHitMarker |= HITMARKER_PLAYER_FAINTED;
                 if (gBattleResults.playerFaintCounter < 255)
                     gBattleResults.playerFaintCounter++;
@@ -11068,7 +11069,21 @@ static void Cmd_givecaughtmon(void)
                 break;
         }
 
-        if (GiveCapturedMonToPlayer(caughtMon) != MON_GIVEN_TO_PARTY
+        u32 giveResult = GiveCapturedMonToPlayer(caughtMon);
+        if (giveResult == MON_GIVEN_TO_PARTY && Nuzlocke_ShouldSendCatchToBox(caughtMon))
+        {
+            if (emptySlot < PARTY_SIZE
+             && CopyMonToPC(&gParties[B_TRAINER_0][emptySlot]) != MON_CANT_GIVE)
+            {
+                ZeroMonData(&gParties[B_TRAINER_0][emptySlot]);
+                if (gPartiesCount[B_TRAINER_0] > 0)
+                    gPartiesCount[B_TRAINER_0]--;
+                giveResult = MON_GIVEN_TO_PC;
+                emptySlot = PARTY_SIZE;
+            }
+        }
+
+        if (giveResult != MON_GIVEN_TO_PARTY
          && gBattleCommunication[MULTISTRING_CHOOSER] != B_MSG_SWAPPED_INTO_PARTY)
         {
             if (!ShouldShowBoxWasFullMessage())
@@ -11264,6 +11279,18 @@ static void Cmd_trygivecaughtmonnick(void)
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
+        if (Nuzlocke_NicknameIsRandom())
+        {
+            Nuzlocke_ApplyRandomNickname(GetBattlerMon(gBattlerTarget));
+            gBattleCommunication[MULTIUSE_STATE] = 4;
+            break;
+        }
+        if (Nuzlocke_NicknameIsForced())
+        {
+            BeginFastPaletteFade(3);
+            gBattleCommunication[MULTIUSE_STATE] = 2;
+            break;
+        }
         HandleBattleWindow(YESNOBOX_X_Y, 0);
         BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
         gBattleCommunication[MULTIUSE_STATE]++;

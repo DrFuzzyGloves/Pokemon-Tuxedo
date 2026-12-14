@@ -763,7 +763,7 @@ void Nuzlocke_ResetToSchoolDesk(void)
     gSaveBlock3Ptr->physSpecSplit = physSpecSplit;
     gSaveBlock3Ptr->gen1To = gen1To;
 
-    SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB), MAP_NUM(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB), WARP_ID_NONE, 3, 10);
+    SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_2F), WARP_ID_NONE, 6, 4);
     WarpIntoMap();
     PlayTimeCounter_Start();
     SetMainCallback2(CB2_LoadMap);

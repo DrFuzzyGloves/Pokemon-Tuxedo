@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "item_menu.h"
 #include "battle.h"
 #include "battle_controllers.h"
@@ -2094,6 +2095,13 @@ static void ItemMenu_UseInBattle(u8 taskId)
     enum ItemType type = GetItemType(gSpecialVar_ItemId);
     if (!GetItemBattleUsage(gSpecialVar_ItemId))
         return;
+
+    if (GetItemPocket(gSpecialVar_ItemId) != POCKET_POKE_BALLS && !Nuzlocke_AllowBattleItem())
+    {
+        RemoveContextWindow();
+        DisplayItemMessage(taskId, FONT_NORMAL, gText_NuzlockeNoBattleItem, HandleErrorMessage);
+        return;
+    }
 
     RemoveContextWindow();
     if (type == ITEM_USE_BAG_MENU || (type == ITEM_USE_BATTLER && !IsDoubleBattle()))

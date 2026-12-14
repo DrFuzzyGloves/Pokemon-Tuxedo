@@ -14,6 +14,7 @@
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
+#include "boss_roster.h"
 #include "battle_tower.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
@@ -604,6 +605,20 @@ static void CB2_InitBattleInternal(void)
             CalculateEnemyPartyCount();
         }
     }
+
+    // - HHHH - Level Scaling -
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    {
+        if (GetLeaderIdFromTrainerId(TRAINER_BATTLE_PARAM.opponentA) == 0xFF)
+            ApplyDynamicTrainerScaling(gParties[B_TRAINER_1]);
+
+        if ((gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS) && !BATTLE_TWO_VS_ONE_OPPONENT)
+        {
+            if (GetLeaderIdFromTrainerId(TRAINER_BATTLE_PARAM.opponentB) == 0xFF)
+                ApplyDynamicTrainerScaling(gParties[B_TRAINER_3]);
+        }
+    }
+    // ---------------------------------
 
     gMain.inBattle = TRUE;
     gSaveBlock2Ptr->frontier.disableRecordBattle = FALSE;

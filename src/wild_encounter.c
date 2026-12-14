@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_setup.h"
+#include "boss_roster.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "event_data.h"
@@ -384,6 +385,49 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
     return wildMonIndex;
 }
 
+// --- HHHH5 Level Scaling Wild Level Modifier
+static u8 ApplyWildLevelScaling(u8 level)
+{
+    if (gSaveBlock2Ptr->diffLevel == 0)     // If classic skip level scaling
+        return level;
+
+    // Fetch bounding data and difficulty setting
+    {
+        u8 playerAvg = GetPlayerEffectiveAverage();
+        u8 diffLevel = gSaveBlock2Ptr->diffLevel;
+
+        // Map the difficulty tiers
+        // Index: 0 = Classic, 1 = Rookie, 2 = Novice, 3 = Average, 4 = Experienced, 5 = Veteran, 6 = Expert
+        u8 boundPercents[7] = {0, 20, 20, 20, 20, 20, 20};
+        s8 levelShifts[7]   = {0, -7, -4, -2, 1, 3, 5};
+
+        // Calculate Dynamic Bounds
+        u8 currentPercent = boundPercents[diffLevel];
+        u8 minBound = ((u32)playerAvg * (100 - currentPercent)) / 100;
+        u8 maxBound = ((u32)playerAvg * (100 + currentPercent)) / 100;
+
+        // Convert to signed 16-bit integer to safely allow negative math
+        s16 targetLevel = (s16)level;
+
+        // First Clamp: Move to nearest bound if outside
+        if (targetLevel < minBound) targetLevel = minBound;
+        else if (targetLevel > maxBound) targetLevel = maxBound;
+
+        // Apply flat difficulty modifier
+        targetLevel += levelShifts[diffLevel];
+
+        // Second Clamp: Strict bounds enforcement
+        if (targetLevel < minBound) targetLevel = minBound;
+        else if (targetLevel > maxBound) targetLevel = maxBound;
+
+        // The Hard Limits
+        if (targetLevel < 1) targetLevel = 1;
+        if (targetLevel > MAX_LEVEL) targetLevel = MAX_LEVEL;
+
+        return (u8)targetLevel;
+    }
+}
+
 static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
 {
     u8 min;
@@ -414,22 +458,22 @@ static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIn
             if (ability == ABILITY_HUSTLE || ability == ABILITY_VITAL_SPIRIT || ability == ABILITY_PRESSURE)
             {
                 if (Random() % 2 == 0)
-                    return max;
+                    return ApplyWildLevelScaling(max);
 
                 if (rand != 0)
                     rand--;
             }
         }
-        return min + rand;
+        return ApplyWildLevelScaling(min + rand);
     }
     else
     {
         // Looks for the max level of all slots that share the same species as the selected slot.
         max = GetMaxLevelOfSpeciesInWildTable(wildPokemon, wildPokemon[wildMonIndex].species, area);
         if (max > 0)
-            return max + 1;
+            return ApplyWildLevelScaling(max + 1);
         else // Failsafe
-            return wildPokemon[wildMonIndex].maxLevel + 1;
+            return ApplyWildLevelScaling(wildPokemon[wildMonIndex].maxLevel + 1);
     }
 }
 
@@ -571,7 +615,8 @@ static u8 ChooseZoneWildLevel(u8 minLevel, u8 maxLevel)
     else if (level > MAX_LEVEL)
         level = MAX_LEVEL;
 
-    return level;
+    // - OOOO5 / HHHH5 - Classic NPC levels keep this roll. Anything else scales it.
+    return ApplyWildLevelScaling(level);
 }
 
 static u8 FieldEncounterRate(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area)
@@ -622,7 +667,15 @@ void CreateWildMon(enum Species species, u8 level)
 {
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
+
+    // 1. Generate the base Pokémon (PV, IVs, and base stats)
     CreateMonWithIVs(&gParties[B_TRAINER_1][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+
+    // - HHHH6 - Level Scaling - Wild evolution
+    if (gSaveBlock2Ptr->diffLevel != 0)
+        ApplyDynamicEvolution(&gParties[B_TRAINER_1][0], EVO_ZERO_LEVEL_WILD);
+
+    // 2. Grant the moveset
     GiveMonInitialMoveset(&gParties[B_TRAINER_1][0]);
 }
 

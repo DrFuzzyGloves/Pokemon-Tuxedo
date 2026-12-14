@@ -51,6 +51,7 @@ extern u16 gPartnerTrainerId;
 #define TRAINER_BATTLE_PARAM gTrainerBattleParameter.params
 
 u8 GetPlayerEffectiveAverage(void);
+void ApplyDynamicTrainerScaling(struct Pokemon *party); // - HHHH2 -
 void BattleSetup_StartWildBattle(void);
 void BattleSetup_StartDoubleWildBattle(void);
 void BattleSetup_StartBattlePikeWildBattle(void);

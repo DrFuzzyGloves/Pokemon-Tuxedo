@@ -4213,13 +4213,28 @@ static void Cmd_getexp(void)
                 gBattleStruct->expGettersOrder[orderId] = PARTY_SIZE;
 
             calculatedExp = gSpeciesInfo[gBattleMons[gBattlerFainted].species].expYield * gBattleMons[gBattlerFainted].level;
-            if (B_SCALED_EXP >= GEN_5 && B_SCALED_EXP != GEN_6)
-                calculatedExp /= 5;
-            else
-                calculatedExp /= 7;
+            // - IIII1 / GGGG5 - Smooth/Steep keep the raw yield (divide in ApplyExperienceMultipliers).
+            // Classic/Flat restore the stock /5 or /7 before bonuses.
+            {
+                u8 xpRate = gSaveBlock2Ptr->xpRate;
+                bool8 customXpScale = (xpRate == OPTIONS_XP_RATE_SMOOTH || xpRate == OPTIONS_XP_RATE_STEEP);
 
-            if (B_TRAINER_EXP_MULTIPLIER <= GEN_7 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-                calculatedExp = (calculatedExp * 150) / 100;
+                if (!customXpScale)
+                {
+                    if (B_SCALED_EXP >= GEN_5 && B_SCALED_EXP != GEN_6)
+                        calculatedExp /= 5;
+                    else
+                        calculatedExp /= 7;
+                }
+
+                if (B_TRAINER_EXP_MULTIPLIER <= GEN_7 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                {
+                    if (customXpScale)
+                        calculatedExp = (calculatedExp * 120) / 100; // GGGG blunt (1.2x)
+                    else
+                        calculatedExp = (calculatedExp * 150) / 100; // stock 1.5x
+                }
+            }
 
             if (B_SPLIT_EXP < GEN_6)
             {
@@ -4304,17 +4319,8 @@ static void Cmd_getexp(void)
 
                     ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
 
-                    if (B_EXP_CAP_TYPE == EXP_CAP_HARD && gBattleStruct->battlerExpReward != 0)
-                    {
-                        enum GrowthRate growthRate = gSpeciesInfo[GetMonData(&gParties[B_TRAINER_0][*expMonId], MON_DATA_SPECIES)].growthRate;
-                        u32 currentExp = GetMonData(&gParties[B_TRAINER_0][*expMonId], MON_DATA_EXP);
-                        u32 levelCap = GetCurrentLevelCap();
-
-                        if (GetMonData(&gParties[B_TRAINER_0][*expMonId], MON_DATA_LEVEL) >= levelCap)
-                            gBattleStruct->battlerExpReward = 0;
-                        else if (gExperienceTables[growthRate][levelCap] < currentExp + gBattleStruct->battlerExpReward)
-                            gBattleStruct->battlerExpReward = gExperienceTables[growthRate][levelCap] - currentExp;
-                    }
+                    // - GGGG7 - Hard XP Cap (Options) or stock B_EXP_CAP_HARD
+                    ApplyHardXpCapToReward(&gParties[B_TRAINER_0][*expMonId], &gBattleStruct->battlerExpReward);
 
                     if (IsTradedMon(&gParties[B_TRAINER_0][*expMonId]))
                     {
@@ -11897,33 +11903,108 @@ u8 GetFirstFaintedPartyIndex(enum BattlerId battler)
     return PARTY_SIZE;
 }
 
+//--- GGGG Experience modifer ---
+// GGGG5 modes: Smooth (current), Steep (harsher K/blunt), Classic (stock scaled), Flat (stock raw, no level scale).
 void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBattler)
 {
+    u8 xpRate = gSaveBlock2Ptr->xpRate;
     enum HoldEffect holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_0][expGetterMonId]);
 
-    if (IsTradedMon(&gParties[B_TRAINER_0][expGetterMonId]))
-        *expAmount = (*expAmount * 150) / 100;
-    if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
-        *expAmount = (*expAmount * 150) / 100;
-    if (B_UNEVOLVED_EXP_MULTIPLIER >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_0][expGetterMonId]))
-        *expAmount = (*expAmount * 4915) / 4096;
-    if (B_AFFECTION_MECHANICS == TRUE && GetMonAffectionHearts(&gParties[B_TRAINER_0][expGetterMonId]) >= AFFECTION_FOUR_HEARTS)
-        *expAmount = (*expAmount * 4915) / 4096;
-    if (CheckBagHasItem(ITEM_EXP_CHARM, 1)) //is also for other exp boosting Powers if/when implemented
-        *expAmount = (*expAmount * 150) / 100;
-
-    if (B_SCALED_EXP >= GEN_5 && B_SCALED_EXP != GEN_6)
+    // Classic / Flat: stock multiplicative bonuses. Classic then applies Gen5+ level scale; Flat skips it.
+    if (xpRate == OPTIONS_XP_RATE_CLASSIC || xpRate == OPTIONS_XP_RATE_FLAT)
     {
-        // Note: There is an edge case where if a Pokémon receives a large amount of exp, it wouldn't be properly calculated
-        //       because of multiplying by scaling factor(the value would simply be larger than an u32 can hold). Hence u64 is needed.
-        u64 value = *expAmount;
-        u8 faintedLevel = gBattleMons[faintedBattler].level;
-        u8 expGetterLevel = GetMonData(&gParties[B_TRAINER_0][expGetterMonId], MON_DATA_LEVEL);
+        if (IsTradedMon(&gParties[B_TRAINER_0][expGetterMonId]))
+            *expAmount = (*expAmount * 150) / 100;
+        if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
+            *expAmount = (*expAmount * 150) / 100;
+        if (B_UNEVOLVED_EXP_MULTIPLIER >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_0][expGetterMonId]))
+            *expAmount = (*expAmount * 4915) / 4096;
+        if (B_AFFECTION_MECHANICS == TRUE && GetMonAffectionHearts(&gParties[B_TRAINER_0][expGetterMonId]) >= AFFECTION_FOUR_HEARTS)
+            *expAmount = (*expAmount * 4915) / 4096;
+        if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
+            *expAmount = (*expAmount * 150) / 100;
 
-        value *= sExperienceScalingFactors[(faintedLevel * 2) + 10];
-        value /= sExperienceScalingFactors[faintedLevel + expGetterLevel + 10];
+        if (xpRate == OPTIONS_XP_RATE_CLASSIC
+         && B_SCALED_EXP >= GEN_5 && B_SCALED_EXP != GEN_6)
+        {
+            u64 value = *expAmount;
+            u8 faintedLevel = gBattleMons[faintedBattler].level;
+            u8 expGetterLevel = GetMonData(&gParties[B_TRAINER_0][expGetterMonId], MON_DATA_LEVEL);
 
-        *expAmount = value + 1;
+            value *= sExperienceScalingFactors[(faintedLevel * 2) + 10];
+            value /= sExperienceScalingFactors[faintedLevel + expGetterLevel + 10];
+            *expAmount = value + 1;
+        }
+
+        if (*expAmount < 1)
+            *expAmount = 1;
+        return;
+    }
+
+    // 1. GGGG1 XP Modifier Additive Adjustment (Smooth / Steep)
+    {
+        u32 modifierPool = 100; // Base EXP is 100%
+
+        if (IsTradedMon(&gParties[B_TRAINER_0][expGetterMonId]))
+            modifierPool += 30;      // +30% (1.3x)
+        if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
+            modifierPool += 30;      // +30% (1.3x)
+        if (B_UNEVOLVED_EXP_MULTIPLIER >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_0][expGetterMonId]))
+            modifierPool += 20;      // +20% (1.2x)
+        if (B_AFFECTION_MECHANICS == TRUE && GetMonAffectionHearts(&gParties[B_TRAINER_0][expGetterMonId]) >= AFFECTION_FOUR_HEARTS)
+            modifierPool += 20;      // +20% (1.2x)
+        if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
+            modifierPool += 30;      // +30% (1.3x)
+
+        *expAmount = (*expAmount * modifierPool) / 100;
+    }
+
+    // 2. GGGG2 XP Modifier Dynamic Scaling
+    {
+        s64 value = *expAmount;
+        s64 baseNormalizedExp;
+        s64 levelNpc;
+        s64 levelPlayer;
+        s64 bluntedPlayer;
+        s64 smoothK;
+        s64 bluntPct;
+        s64 maxAllowedExp;
+
+        // Normalize the raw base xp (replacing the existing divisor)
+        value = value / 7;
+        baseNormalizedExp = value;
+
+        levelNpc = gBattleMons[faintedBattler].level;
+        levelPlayer = GetMonData(&gParties[B_TRAINER_0][expGetterMonId], MON_DATA_LEVEL);
+
+        // GGGG3 XP Modifier Blunting Factor
+        // Smooth: K=30, blunt=115. Steep: K=12, blunt=145 (5+ levels ahead crawls).
+        if (xpRate == OPTIONS_XP_RATE_STEEP)
+        {
+            smoothK = 12;
+            bluntPct = 145;
+        }
+        else
+        {
+            smoothK = 30;
+            bluntPct = 115;
+        }
+
+        bluntedPlayer = (levelPlayer * bluntPct) / 100;
+        if (bluntedPlayer < 1)
+            bluntedPlayer = 1;
+
+        value = (value * ((smoothK * levelNpc) + (bluntedPlayer * (levelNpc - levelPlayer)))) / (smoothK * bluntedPlayer);
+
+        // GGGG4 Xp Modifier Safety Bounds
+        if (value < 1)
+            value = 1;
+
+        maxAllowedExp = baseNormalizedExp * 3;
+        if (value > maxAllowedExp)
+            value = maxAllowedExp;
+
+        *expAmount = (s32)value;
     }
 }
 

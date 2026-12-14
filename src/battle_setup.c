@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "load_save.h"
 #include "battle_setup.h"
+#include "boss_roster.h"
 #include "battle_tower.h"
 #include "battle_transition.h"
 #include "main.h"
@@ -2161,5 +2162,88 @@ u8 GetPlayerEffectiveAverage(void)
         if (averageLevel < antiCheeseFloor)
             return antiCheeseFloor;
         return averageLevel;
+    }
+}
+
+// - HHHH2 - Level Scaling - Enemy Adjust Start
+void ApplyDynamicTrainerScaling(struct Pokemon *party)
+{
+    u8 i;
+
+    // 1. Classic Bypass
+    if (gSaveBlock2Ptr->diffLevel == 0)
+        return;
+
+    // 2. Fetch Player Anchor and Calculate Dynamic Bounds
+    {
+        u8 playerAvg = GetPlayerEffectiveAverage();
+        u8 diffLevel = gSaveBlock2Ptr->diffLevel;
+
+        // Map the difficulty tiers.
+        // Var:{0, 1, 2, 3, 4, 5, 6} Diff Name:{Classic, Rookie, Novice, Average, Experienced, Veteran, Expert}
+        u8 boundPercents[7] = {0, 15, 15, 15, 15, 15, 15};
+        s8 levelShifts[7]   = {0, -2, -1, 0, 1, 2, 3};
+        s8 percentShifts[7] = {0, -4, -2, 0, 3, 7, 10};
+
+        u8 currentPercent = boundPercents[diffLevel];
+        u8 minBound = ((u32)playerAvg * (100 - currentPercent)) / 100;
+        u8 maxBound = ((u32)playerAvg * (100 + currentPercent)) / 100;
+
+        // 3. Process Each Enemy Pokemon Individually in the passed party
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE &&
+                !GetMonData(&party[i], MON_DATA_IS_EGG))
+            {
+                s16 currentLevel = GetMonData(&party[i], MON_DATA_LEVEL);
+                s16 targetLevel = currentLevel;
+
+                // First clamp: Move to nearest bound if outside
+                if (targetLevel < minBound) targetLevel = minBound;
+                else if (targetLevel > maxBound) targetLevel = maxBound;
+
+                // Calculate flat and percent bonuses independently based on the clamped targetLevel
+                {
+                    s16 flatBonus = levelShifts[diffLevel];
+                    s16 percentBonus = (targetLevel * percentShifts[diffLevel]) / 100;
+
+                    // Apply both individual bonuses to the level
+                    targetLevel = targetLevel + flatBonus + percentBonus;
+                }
+
+                // Second clamp: Strict bounds enforcement
+                if (targetLevel < minBound) targetLevel = minBound;
+                else if (targetLevel > maxBound) targetLevel = maxBound;
+
+                // The Hard Limits
+                if (targetLevel < 1) targetLevel = 1;
+                if (targetLevel > MAX_LEVEL) targetLevel = MAX_LEVEL;
+
+                // Save the new level back to the Pokemon
+                {
+                    u8 finalLevel = (u8)targetLevel;
+                    SetMonData(&party[i], MON_DATA_LEVEL, &finalLevel);
+
+                    // - HHHH3 - Level Scaling - XP Update
+                    {
+                        u16 species = GetMonData(&party[i], MON_DATA_SPECIES);
+                        u32 newExp = gExperienceTables[gSpeciesInfo[species].growthRate][finalLevel];
+                        SetMonData(&party[i], MON_DATA_EXP, &newExp);
+                    }
+
+                    // - HHHH4 - Level Scaling - Updating Stats
+                    CalculateMonStats(&party[i]);
+
+                    // Set current HP to match new calculated MAX_HP
+                    {
+                        u16 maxHP = GetMonData(&party[i], MON_DATA_MAX_HP);
+                        SetMonData(&party[i], MON_DATA_HP, &maxHP);
+                    }
+
+                    // - HHHH9 - Level Scaling - Regular trainer evolution
+                    ApplyDynamicEvolution(&party[i], EVO_ZERO_LEVEL_TRAINER);
+                }
+            }
+        }
     }
 }

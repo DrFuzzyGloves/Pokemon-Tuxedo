@@ -3008,6 +3008,26 @@ u8 CalculatePlayerPartyCount(void)
     return gPartiesCount[B_TRAINER_0];
 }
 
+void RecalculatePlayerPartyStats(void)
+{
+    u32 i;
+    u32 count = gPartiesCount[B_TRAINER_0];
+
+    if (count > PARTY_SIZE)
+        count = PARTY_SIZE;
+
+    for (i = 0; i < count; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_0][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        if (GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        CalculateMonStats(mon);
+    }
+}
+
 u8 CalculateEnemyPartyCount(void)
 {
     gPartiesCount[B_TRAINER_1] = CalculatePartyCount(B_TRAINER_1);
@@ -4438,6 +4458,10 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             break;
         case IF_NOT_REGION:
             if (GetCurrentRegion() != params[i].arg1)
+                currentCondition = TRUE;
+            break;
+        case IF_HOLD_REGION_ITEM:
+            if (ItemIsFromRegion(heldItem, params[i].arg1))
                 currentCondition = TRUE;
             break;
         case CONDITIONS_END:
@@ -6835,5 +6859,23 @@ bool32 HasShedinjaHPHandling(enum Species species)
         return TRUE;
     if (P_BASE_HP_1_SHEDINJA_HANDLING && GetSpeciesBaseHP(species) == 1)
         return TRUE;
+    return FALSE;
+}
+
+void UnlockAllBoxedPokemon(void)
+{
+    u32 box, pos;
+
+    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+            gPokemonStoragePtr->boxes[box][pos].isResetLocked = FALSE;
+    }
+}
+
+bool8 ItemIsFromRegion(u16 item, enum Region region)
+{
+    (void)item;
+    (void)region;
     return FALSE;
 }

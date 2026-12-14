@@ -73,6 +73,7 @@
 #include "test/battle.h"
 #include "follower_npc.h"
 #include "load_save.h"
+#include "nuzlocke.h"
 
 // Helper for accessing command arguments and advancing gBattlescriptCurrInstr.
 //
@@ -10851,6 +10852,18 @@ static void Cmd_handleballthrow(void)
     else
     {
         gBallToDisplay = gLastThrownBall = gLastUsedItem;
+        if (Nuzlocke_BlockCurrentCatch())
+        {
+            if (!gHasFetchedBall)
+                gLastUsedBall = gLastUsedItem;
+            gBattleCommunication[MULTISTRING_CHOOSER] = 0;
+            BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, 0);
+            MarkBattlerForControllerExec(gBattlerAttacker);
+            gBattlescriptCurrInstr = BattleScript_ShakeBallThrow;
+            return;
+        }
+        // Consume the catch key on a real throw (bag path also calls this; Mark is idempotent).
+        Nuzlocke_OnBallThrown();
         u32 odds = ComputeCaptureOdds(gBattlerTarget, gBattlerAttacker);
         if (gTestRunnerEnabled)
             TestRunner_Battle_RecordCatchChance(odds);

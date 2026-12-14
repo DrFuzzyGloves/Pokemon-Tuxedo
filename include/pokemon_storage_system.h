@@ -2,6 +2,8 @@
 #define GUARD_POKEMON_STORAGE_SYSTEM_H
 
 #define TOTAL_BOXES_COUNT       14
+#define RESET_ARCHIVE_BOX_ID    (TOTAL_BOXES_COUNT - 1)
+#define PLAYER_BOXES_COUNT      (TOTAL_BOXES_COUNT - 1)
 #define IN_BOX_ROWS             5 // Number of rows, 6 Pokémon per row
 #define IN_BOX_COLUMNS          6 // Number of columns, 5 Pokémon per column
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)

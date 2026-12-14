@@ -2443,4 +2443,7 @@
 #endif // TESTING
 
 
+#define FLAG_DIFF_LOCKED 0 // stub until dedicated flag banked
+#define FLAG_REGISTERED_RESEARCHER_IAN 0 // stub
+
 #endif // GUARD_CONSTANTS_FLAGS_H

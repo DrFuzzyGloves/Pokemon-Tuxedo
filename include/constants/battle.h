@@ -85,6 +85,12 @@ enum __attribute__((packed)) BattleTrainer
     MAX_BATTLE_TRAINERS,
 };
 
+// Compatibility aliases for systems ported from pokeemerald-expansion naming.
+#define B_TRAINER_PLAYER     B_TRAINER_0
+#define B_TRAINER_OPPONENT_A B_TRAINER_1
+#define B_TRAINER_PARTNER    B_TRAINER_2
+#define B_TRAINER_OPPONENT_B B_TRAINER_3
+
 // These macros can be used with either battler ID or positions to get the partner or the opposite mon
 #define BATTLE_OPPOSITE(id) ((id) ^ BIT_SIDE)
 #define BATTLE_PARTNER(id) ((id) ^ BIT_FLANK)

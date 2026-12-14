@@ -1332,3 +1332,13 @@ void CreateDecorationShop2Menu(const u16 *itemsForSale)
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
 }
+
+void Shop_OpenBuyMenuWithItems(const u16 *items)
+{
+    CreatePokemartMenu(items);
+}
+
+void Shop_AttachMainMenuToTask(u8 taskId)
+{
+    (void)taskId;
+}

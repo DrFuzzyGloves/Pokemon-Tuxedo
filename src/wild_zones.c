@@ -1,0 +1,378 @@
+#include "global.h"
+#include "random.h"
+#include "pokemon.h"
+#include "gameplay_data.h"
+#include "wild_encounter.h"
+#include "wild_families.h"
+#include "constants/wild_families.h"
+#include "constants/wild_zones.h"
+#include "data/wild_zones.h"
+
+static u16 GetCurrentZoneMap(void)
+{
+    return (u8)gSaveBlock1Ptr->location.mapNum | ((u8)gSaveBlock1Ptr->location.mapGroup << 8);
+}
+
+static const struct WildZoneInfo *GetCurrentWildZone(void)
+{
+    u16 map = GetCurrentZoneMap();
+    u32 i;
+
+    for (i = 0; i < gWildZoneCount; i++)
+    {
+        if (gWildZones[i].map == map)
+            return &gWildZones[i];
+    }
+
+    return NULL;
+}
+
+static const struct WildZonePool *GetZonePool(const struct WildZoneInfo *zone, enum WildPokemonArea area)
+{
+    if (zone == NULL)
+        return NULL;
+
+    switch (area)
+    {
+    case WILD_AREA_LAND:
+        return zone->land;
+    case WILD_AREA_WATER:
+        return zone->water;
+    case WILD_AREA_FISHING:
+        return zone->fishing;
+    case WILD_AREA_ROCKS:
+        return zone->rock;
+    default:
+        return NULL;
+    }
+}
+
+bool8 TryGetZoneEncounterRate(enum WildPokemonArea area, u8 *encounterRate)
+{
+    const struct WildZonePool *pool = GetZonePool(GetCurrentWildZone(), area);
+
+    if (pool == NULL)
+        return FALSE;
+
+    *encounterRate = pool->encounterRate;
+    return TRUE;
+}
+
+static u8 PopCount16(u16 bits)
+{
+    u8 count = 0;
+
+    while (bits != 0)
+    {
+        count += bits & 1;
+        bits >>= 1;
+    }
+
+    return count;
+}
+
+static u8 WildEncounterMaxTier(void)
+{
+    switch (GetWildEncounterMode())
+    {
+    case WILD_ENCOUNTER_HABITAT_LEGEND:
+    case WILD_ENCOUNTER_RANDOM_LEGEND:
+        return T_6;
+    case WILD_ENCOUNTER_HABITAT_ALL:
+    case WILD_ENCOUNTER_RANDOM_ALL:
+        return T_7;
+    default:
+        return T_4;
+    }
+}
+
+// Second roll, only after the first roll landed on T4.
+static u8 RollLegendTier(u8 maxTier)
+{
+    u16 roll = Random() & WILD_FORM_LAST;
+
+    if (maxTier <= T_6)
+    {
+        if (roll <= WILD_LEGEND_T4_END)
+            return T_4;
+        if (roll <= WILD_LEGEND_T5_END)
+            return T_5;
+        return T_6;
+    }
+
+    if (roll <= WILD_ALL_T4_END)
+        return T_4;
+    if (roll <= WILD_ALL_T5_END)
+        return T_5;
+    if (roll <= WILD_ALL_T6_END)
+        return T_6;
+    return T_7;
+}
+
+// - OOOO2 - Wild tables - Tier roll
+static u8 RollWildTier(u8 maxTier)
+{
+    u16 roll = Random() & WILD_FORM_LAST;
+
+    if (roll <= WILD_TIER_1_END)
+        return T_1;
+    if (roll <= WILD_TIER_2_END)
+        return T_2;
+    if (roll <= WILD_TIER_3_END)
+        return T_3;
+    if (maxTier <= T_4)
+        return T_4;
+    return RollLegendTier(maxTier);
+}
+
+// - OOOO4 - Wild tables - Empty tier walks down, then up through the mode's max tier.
+static u8 NextWildTier(u8 tier, u8 tried, u8 maxTier)
+{
+    u8 next;
+
+    if (tier > T_1 && (tried & (1 << (tier - 1))) == 0)
+        return tier - 1;
+
+    for (next = T_1; next <= maxTier; next++)
+    {
+        if ((tried & (1 << next)) == 0)
+            return next;
+    }
+
+    return T_0;
+}
+
+// - OOOO3 - Wild tables - Habitat roster
+// - OOOO6 - Wild tables - Zone type filter
+// A type line of 0 is not tagged, so it does not filter.
+// A tagged line is the types from the original table for that battle.
+// The family must share at least one of them.
+static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat)
+{
+    // Gen cap applies to habitat and random; classic/expanded tables ignore this path.
+    if (!IsSpeciesAllowedByGenCap(family->spawn))
+        return FALSE;
+
+    if (ignoreHabitat)
+        return TRUE;
+
+    if ((family->habitat & pool->exclude.habitats) != 0)
+        return FALSE;
+    if ((family->types & pool->exclude.types) != 0)
+        return FALSE;
+    if ((family->habitat & pool->habitats) == 0)
+        return FALSE;
+    if (pool->types != 0 && (family->types & pool->types) == 0)
+        return FALSE;
+
+    return TRUE;
+}
+
+static u8 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat)
+{
+    u8 tickets;
+
+    // Random mode: flat 1 ticket, no habitat or home-region bias.
+    if (ignoreHabitat)
+        return 1;
+
+    // - OOOO3 - Matching habitats each add a ticket.
+    tickets = PopCount16(family->habitat & pool->habitats);
+    if (tickets == 0)
+        return 0;
+
+    // - OOOO7 - Home-region families (gen→region) get 3x tickets. Hoenn-only for now.
+    tickets *= GetRegionHomeTicketMult(family->spawn);
+    return tickets;
+}
+
+static u16 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat)
+{
+    u32 i;
+    u16 total = 0;
+
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        const struct WildFamilyInfo *family = &gWildFamilies[i];
+
+        if (family->tier != tier)
+            continue;
+        if (!FamilyFitsZone(family, pool, ignoreHabitat))
+            continue;
+
+        total += FamilyTickets(family, pool, ignoreHabitat);
+    }
+
+    return total;
+}
+
+static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, u16 total)
+{
+    u32 i;
+    u16 roll = Random() % total;
+
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        const struct WildFamilyInfo *family = &gWildFamilies[i];
+        u8 tickets;
+
+        if (family->tier != tier)
+            continue;
+        if (!FamilyFitsZone(family, pool, ignoreHabitat))
+            continue;
+
+        tickets = FamilyTickets(family, pool, ignoreHabitat);
+        if (roll < tickets)
+            return family;
+
+        roll -= tickets;
+    }
+
+    return NULL;
+}
+
+static enum Species RollFormList(const struct WildFamilyForm *forms, enum Species fallback)
+{
+    u16 roll;
+
+    if (forms == NULL)
+        return fallback;
+
+    roll = Random() & WILD_FORM_LAST;
+    while (forms->species != SPECIES_NONE)
+    {
+        if (roll >= forms->start && roll <= forms->end)
+            return forms->species;
+        forms++;
+    }
+
+    return fallback;
+}
+
+static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat)
+{
+    if (family->tier < T_1 || family->tier > maxTier)
+        return FALSE;
+    return FamilyFitsZone(family, pool, ignoreHabitat);
+}
+
+// Weights off: every family the mode allows is one ticket. Habitat still filters.
+// Random ignores habitat, so the ticket is the whole tier range.
+static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat)
+{
+    u32 i;
+    u16 total = 0;
+    u16 roll;
+
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat))
+            total++;
+    }
+    if (total == 0)
+        return NULL;
+
+    roll = Random() % total;
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat))
+            continue;
+        if (roll == 0)
+            return &gWildFamilies[i];
+        roll--;
+    }
+    return NULL;
+}
+
+u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out)
+{
+    const struct WildZonePool *pool = GetZonePool(GetCurrentWildZone(), area);
+    u8 maxTier = WildEncounterMaxTier();
+    u8 tier;
+    u8 tried = 0;
+
+    if (pool == NULL)
+        return WILD_ZONE_NONE;
+
+    if (WildEncounterWeightsOff())
+    {
+        const struct WildFamilyInfo *family = PickFlatFamily(pool, maxTier, ignoreHabitat);
+
+        if (family == NULL)
+            return WILD_ZONE_EMPTY;
+        out->minLevel = pool->minLevel;
+        out->maxLevel = pool->maxLevel;
+        out->family = family;
+        out->species = RollFormList(family->forms, family->spawn);
+        return WILD_ZONE_ROLLED;
+    }
+
+    // - OOOO2 - Wild tables - Tier first, then the roster for that tier
+    tier = RollWildTier(maxTier);
+    while (tier != T_0)
+    {
+        u16 total;
+
+        tried |= 1 << tier;
+        total = CountTierTickets(pool, tier, ignoreHabitat);
+        if (total != 0)
+        {
+            const struct WildFamilyInfo *family = PickTierFamily(pool, tier, ignoreHabitat, total);
+
+            if (family != NULL)
+            {
+                out->minLevel = pool->minLevel;
+                out->maxLevel = pool->maxLevel;
+                out->family = family;
+                out->species = RollFormList(family->forms, family->spawn);
+                return WILD_ZONE_ROLLED;
+            }
+        }
+
+        tier = NextWildTier(tier, tried, maxTier);
+    }
+
+    return WILD_ZONE_EMPTY;
+}
+
+void ApplyWildStageForm(const struct WildFamilyInfo *family)
+{
+    struct Pokemon *mon;
+    const struct WildFamilyStageForms *stage;
+    enum Species current;
+    enum Species formed;
+    u8 level;
+    u32 experience;
+
+    if (family == NULL || family->stageForms == NULL)
+        return;
+
+    mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    current = GetMonData(mon, MON_DATA_SPECIES);
+    formed = current;
+
+    for (stage = family->stageForms; stage->stage != SPECIES_NONE; stage++)
+    {
+        if (stage->stage == current)
+        {
+            formed = RollFormList(stage->forms, current);
+            break;
+        }
+    }
+
+    if (formed == current)
+        return;
+
+    level = GetMonData(mon, MON_DATA_LEVEL);
+    if (level < 1)
+        level = 1;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+
+    SetMonData(mon, MON_DATA_SPECIES, &formed);
+    experience = gExperienceTables[gSpeciesInfo[formed].growthRate][level];
+    SetMonData(mon, MON_DATA_EXP, &experience);
+    SetMonData(mon, MON_DATA_NICKNAME, GetSpeciesName(formed));
+    CalculateMonStats(mon);
+    GiveMonInitialMoveset(mon);
+}

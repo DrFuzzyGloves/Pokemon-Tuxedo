@@ -30,6 +30,11 @@ static u16 sFanfareCounter;
 
 COMMON_DATA bool8 gDisableMusic = 0;
 
+void ApplyOptionsMute(void)
+{
+    gDisableMusic = (gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->optionsMute);
+}
+
 extern struct ToneData gCryTable[];
 extern struct ToneData gCryTable_Reverse[];
 

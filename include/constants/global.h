@@ -201,6 +201,42 @@ enum Gender
 #define OPTIONS_BATTLE_STYLE_SHIFT 0
 #define OPTIONS_BATTLE_STYLE_SET 1
 
+#define OPTIONS_MUTE_OFF 0
+#define OPTIONS_MUTE_ON  1
+
+#define OPTIONS_GIMMICK_OFF 0
+#define OPTIONS_GIMMICK_ON  1
+
+#define OPTIONS_BATTLE_STYLE_SHIFT 0
+#define OPTIONS_BATTLE_STYLE_SET 1
+
+#define OPTIONS_BATTLE_SPEED_CLASSIC 0
+#define OPTIONS_BATTLE_SPEED_FAST    1 // was DOUBLE; value kept for save compat
+
+#define OPTIONS_RUN_B_TO_RUN 0
+#define OPTIONS_RUN_B_TO_WALK 1
+
+#define OPTIONS_PLAYER_LEVEL_CLASSIC  0
+#define OPTIONS_PLAYER_LEVEL_FAST     1
+#define OPTIONS_PLAYER_LEVEL_NORMAL   2
+#define OPTIONS_PLAYER_LEVEL_COMPLETE 3
+
+// - GGGG5 - XP Rate (Smooth = current curve, Steep = harsher, Classic = stock scaled, Flat = stock raw)
+#define OPTIONS_XP_RATE_SMOOTH   0
+#define OPTIONS_XP_RATE_STEEP    1
+#define OPTIONS_XP_RATE_CLASSIC  2
+#define OPTIONS_XP_RATE_FLAT     3
+
+// - GGGG7 - XP Cap vs next gym/champion ace. Classic off; others ace±offset.
+#define OPTIONS_XP_CAP_CLASSIC      0
+#define OPTIONS_XP_CAP_ROOKIE       1
+#define OPTIONS_XP_CAP_NOVICE       2
+#define OPTIONS_XP_CAP_AVERAGE      3
+#define OPTIONS_XP_CAP_EXPERIENCED  4
+#define OPTIONS_XP_CAP_VETERAN      5
+#define OPTIONS_XP_CAP_EXPERT       6
+
+
 enum __attribute__((packed)) Direction
 {
     DIR_NONE,

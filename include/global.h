@@ -23,6 +23,9 @@
 #include "constants/trainer_hill.h"
 #include "constants/trainer_tower.h"
 #include "constants/items.h"
+#include "constants/nuzlocke.h"
+#include "constants/gameplay_data.h"
+#include "constants/enemy_rosters.h"
 #include "constants/moves.h"
 #include "config/save.h"
 
@@ -251,6 +254,27 @@ struct NPCFollower
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+
+struct NuzlockeSave
+{
+    u8 faint:2;             // YYYY1 NUZ_FAINT_*
+    u8 wipe:2;              // NUZ_WIPE_*
+    u8 catchClause:2;       // NUZ_CATCH_*
+    u8 dupe:2;              // NUZ_DUPE_*
+    u8 graceBallGot:1;
+    u8 staticGift:2;        // NUZ_STATIC_*
+    u8 shiny:2;             // NUZ_SHINY_*
+    u8 grace:2;             // NUZ_GRACE_*
+    u8 nickname:2;          // NUZ_NICK_*
+    u8 resets:2;            // NUZ_RESET_*
+    u8 graceRivalDone:1;
+    u8 graceGymDone:1;
+    u8 starterGot:1;
+    u8 unused:2;
+    u8 caughtCount;
+    u16 caughtMaps[NUZ_CAUGHT_MAP_CAP];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -266,9 +290,14 @@ struct SaveBlock3
     u8 dexNavSearchLevels[NUM_SPECIES];
 #endif
     u8 dexNavChain;
+    struct NuzlockeSave nuzlocke; // YYYY1
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
+    // XXXX Gameplay Data (Options > Gameplay > Data)
+    u8 physSpecSplit:1; // PHYS_SPEC_OFF / PHYS_SPEC_ON
+    u8 gen1To:3;        // GEN1_TO_3 .. GEN1_TO_9
+    u8 unusedData:4;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -594,18 +623,43 @@ struct SaveBlock2
     /*0x10*/ u8 playTimeMinutes;
     /*0x11*/ u8 playTimeSeconds;
     /*0x12*/ u8 playTimeVBlanks;
-    /*0x13*/ u8 optionsButtonMode;  // OPTIONS_BUTTON_MODE_[NORMAL/LR/L_EQUALS_A]
-    /*0x14*/ u16 optionsTextSpeed:3; // OPTIONS_TEXT_SPEED_[SLOW/MID/FAST]
-             u16 optionsWindowFrameType:5; // Specifies one of the 20 decorative borders for text boxes
-             u16 optionsSound:1; // OPTIONS_SOUND_[MONO/STEREO]
-             u16 optionsBattleStyle:1; // OPTIONS_BATTLE_STYLE_[SHIFT/SET]
-             u16 optionsBattleSceneOff:1; // whether battle animations are disabled
-             u16 regionMapZoom:1; // whether the map is zoomed in
-             //u16 padding1:4;
-             //u16 padding2;
+    /*0x13*/ u8 optionsButtonMode;          // OPTIONS_BUTTON_MODE_[NORMAL/LR/L_EQUALS_A]
+    /*0x14*/ u16 optionsTextSpeed:3;        // OPTIONS_TEXT_SPEED_[SLOW/MID/FAST]
+             u16 optionsWindowFrameType:5;  // Specifies one of the 20 decorative borders for text boxes
+             u16 optionsSound:1;            // OPTIONS_SOUND_[MONO/STEREO]
+             u16 optionsBattleStyle:1;      // OPTIONS_BATTLE_STYLE_[SHIFT/SET]
+             u16 optionsBattleSceneOff:1;   // whether battle animations are disabled
+             u16 regionMapZoom:1;           // whether the map is zoomed in
+             u16 optionsBattleSpeed:1;      // WWWW OPTIONS_BATTLE_SPEED_[CLASSIC/FAST]
+             u16 optionsRunShoes:1;         // OPTIONS_RUN_[B_TO_RUN/B_TO_WALK]
+             u16 optionsMute:1;             // JJJJ13 OPTIONS_MUTE_[OFF/ON]
+             u16 paddingOptions:1;
     /*0x18*/ struct Pokedex pokedex;
-    /*0x90*/ u8 filler_90[0x8];
-    /*0x98*/ struct Time localTimeOffset;
+            // JJJJ / OOOO / UUUU / VVVV / GGGG packed options (offsets differ from expansion due to rivalName/playerRegion)
+             u16 diffShop:3;
+             u16 diffAI:3;
+             u16 diffStatEvolve:1;
+             u16 paddingDiff1:1;
+             u16 diffLevel:3;
+             u16 isDifficultyLocked:1;
+             u16 diffBossRosters:2;
+             u16 wildEncounter:2;            // OOOO1 low 2 bits
+             u8 diffClearRank;               // JJJJ9
+             u8 playerLevelMode:2;           // UUUU1
+             u8 playerLevel:6;
+             u16 playerXp;
+             u8 enemyRosters:2;              // VVVV
+             u8 xpRate:2;                    // GGGG5
+             u8 xpCap:3;                     // GGGG7
+             u8 preserveOptions:1;
+             u8 gimmickZMoves:1;             // JJJJ14
+             u8 gimmickMega:1;
+             u8 gimmickDynamax:1;
+             u8 gimmickTera:1;
+             u8 battleItems:2;               // YYYY / NUZ_ITEMS_*
+             u8 wildEncounterHi:1;           // OOOO1 high bit
+             u8 wildWeightsOff:1;
+    /*keep*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD
     /*0xAC*/ u32 encryptionKey;
@@ -1091,6 +1145,21 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+
+#define LEGEND_HUNT_NONE 0xFF
+#define LEGEND_HUNT_BIT_WORDS 4
+struct LegendHuntSave
+{
+    u32 caught[LEGEND_HUNT_BIT_WORDS];
+    u32 unlocked[LEGEND_HUNT_BIT_WORDS];
+    u16 pressure;
+    u16 zone;
+    u8 rating;
+    u8 active;
+    u8 magic;
+    u8 padding;
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1117,7 +1186,8 @@ struct SaveBlock1
     /*0x560*/ struct Bag bag;
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
 #if FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1 == FALSE
-    /*0x988*/ u8 filler1[0x34]; // Previously Dex Flags, feel free to remove.
+    /*0x988*/ struct LegendHuntSave legendHunt; // TTTT1
+    /*0x9B0*/ u8 seenFlagsFiller[0x0C];
 #endif //FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1
     /*0x9BC*/ u16 berryBlenderRecords[3];
     /*0x9C2*/ u8 unused_9C2[6];

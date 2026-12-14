@@ -2130,3 +2130,36 @@ void SetMultiTrainerBattle(struct ScriptContext *ctx)
     TRAINER_BATTLE_PARAM.defeatTextB = (u8*)ScriptReadWord(ctx);
     gPartnerTrainerId = TRAINER_PARTNER(ScriptReadHalfword(ctx));
 };
+
+u8 GetPlayerEffectiveAverage(void)
+{
+    u32 totalLevel = 0;
+    u8 validMons = 0;
+    u8 highestLevel = 0;
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_0][i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gParties[B_TRAINER_0][i], MON_DATA_IS_EGG))
+        {
+            u8 level = GetMonData(&gParties[B_TRAINER_0][i], MON_DATA_LEVEL);
+            totalLevel += level;
+            validMons++;
+            if (level > highestLevel)
+                highestLevel = level;
+        }
+    }
+
+    if (validMons == 0)
+        return 1;
+
+    {
+        u8 averageLevel = totalLevel / validMons;
+        u8 antiCheeseFloor = ((u32)highestLevel * 90) / 100;
+
+        if (averageLevel < antiCheeseFloor)
+            return antiCheeseFloor;
+        return averageLevel;
+    }
+}

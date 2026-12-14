@@ -8985,7 +8985,8 @@ enum DamageCategory GetBattleMoveCategory(enum Move move)
             return DAMAGE_CATEGORY_STATUS;
     }
 
-    if (B_PHYSICAL_SPECIAL_SPLIT < GEN_4)
+    // Save option overrides the compile-time default: OFF = Gen 1-3 type split.
+    if (gSaveBlock3Ptr->physSpecSplit == PHYS_SPEC_OFF)
         return gTypesInfo[GetBattleMoveType(move)].damageCategory;
 
     return GetMoveCategory(move);
@@ -9519,6 +9520,31 @@ bool32 IsGen6ExpShareEnabled(void)
     return FlagGet(I_EXP_SHARE_FLAG);
 }
 
+
+
+// Battle Speed. Classic = stock. FAST = fast HP/EXP bars + snappy intro visuals.
+EWRAM_DATA static bool8 sBattleSpeedForceClassic = FALSE;
+
+void BattleSpeed_HoldClassicForSwitch(void)
+{
+    sBattleSpeedForceClassic = TRUE;
+}
+
+void BattleSpeed_ReleaseClassicForSwitch(void)
+{
+    sBattleSpeedForceClassic = FALSE;
+}
+
+bool32 IsBattleSpeedFast(void)
+{
+    return gSaveBlock2Ptr->optionsBattleSpeed == OPTIONS_BATTLE_SPEED_FAST
+        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK));
+}
+
+bool32 IsBattleSpeedIntroExtraFrame(void)
+{
+    return IsBattleSpeedFast() && !sBattleSpeedForceClassic;
+}
 
 bool32 MoveHasAdditionalEffect(enum Move move, enum MoveEffect moveEffect)
 {

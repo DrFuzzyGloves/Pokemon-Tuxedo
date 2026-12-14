@@ -49,6 +49,7 @@
 #include "constants/map_groups.h"
 #include "constants/items.h"
 #include "difficulty.h"
+#include "wild_encounter.h"
 #include "follower_npc.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
@@ -105,6 +106,14 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
+    gSaveBlock2Ptr->optionsBattleSpeed = OPTIONS_BATTLE_SPEED_CLASSIC;
+    gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
+    gSaveBlock2Ptr->playerLevel = 1;
+    gSaveBlock2Ptr->playerXp = 0;
+    gSaveBlock2Ptr->xpRate = OPTIONS_XP_RATE_SMOOTH;
+    gSaveBlock2Ptr->xpCap = OPTIONS_XP_CAP_CLASSIC;
+    gSaveBlock2Ptr->battleItems = NUZ_ITEMS_CLASSIC;
+    gSaveBlock2Ptr->wildWeightsOff = FALSE;
 }
 
 static void ClearPokedexFlags(void)
@@ -227,6 +236,22 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    // Custom systems defaults (SaveBlock3 cleared above). Keep Crossroads rivalName/playerRegion/warps.
+    gSaveBlock2Ptr->diffShop = 0;
+    gSaveBlock2Ptr->diffAI = 3;
+    gSaveBlock2Ptr->diffLevel = 3;
+    gSaveBlock2Ptr->diffBossRosters = 1;
+    gSaveBlock2Ptr->enemyRosters = ENEMY_ROSTERS_CLASSIC;
+    gSaveBlock2Ptr->isDifficultyLocked = FALSE;
+    SetWildEncounterMode(WILD_ENCOUNTER_HABITAT);
+    gSaveBlock3Ptr->physSpecSplit = PHYS_SPEC_ON;
+    gSaveBlock3Ptr->gen1To = GEN1_TO_9;
+    gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
+    gSaveBlock2Ptr->playerLevel = 1;
+    gSaveBlock2Ptr->playerXp = 0;
+    gSaveBlock2Ptr->xpRate = OPTIONS_XP_RATE_SMOOTH;
+    gSaveBlock2Ptr->xpCap = OPTIONS_XP_CAP_CLASSIC;
+    gSaveBlock2Ptr->battleItems = NUZ_ITEMS_CLASSIC;
 }
 
 static void ResetMiniGamesRecords(void)

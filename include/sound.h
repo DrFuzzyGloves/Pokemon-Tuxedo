@@ -36,6 +36,7 @@ void StopCryAndClearCrySongs(void);
 void StopCry(void);
 bool8 IsCryPlayingOrClearCrySongs(void);
 bool8 IsCryPlaying(void);
+void ApplyOptionsMute(void);
 void PlayBGM(u16 songNum);
 void PlaySE(u16 songNum);
 void PlaySE12WithPanning(u16 songNum, s8 pan);

@@ -1,0 +1,28 @@
+# Tuxedo legend (comment tags)
+
+Full legend with subset numbers lives outside the repo:
+
+`G:\My Drive\Personal Rom Hack\read_me_tuxedo.txt`
+
+Search the four-letter form in code comments (`GGGG`, `HHHH`, `XXXX`, `YYYY`, `ZZZZ`, …). Add a digit for a subset (`HHHH1`).
+
+| Tag | System |
+|-----|--------|
+| G–I | XP / scaling / old XP factor |
+| J | Options / difficulty tree |
+| K | Boss battles |
+| L | Non-hunt legendaries |
+| M–N | Intro / start conditions |
+| O / S | Wild families, zones, encounter modes |
+| P | Region selection (Crossroads) |
+| Q | HM field use |
+| R | RESET |
+| T | Legend hunt |
+| U | Player level |
+| V | Enemy rosters |
+| W | Battle speed |
+| X | Gameplay Data (phys/spec + gen cap) |
+| Y | Nuzlocke |
+| Z | Crossroads dual-start / travel hooks |
+
+Scope: Hoenn + Kanto + Sevii. Birch Lab 2F is the only custom map.

@@ -6719,6 +6719,9 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     }
                     break;
                 }
+                case IF_HOLD_REGION_ITEM:
+                    StringAppend(gStringVar4, COMPOUND_STRING("region item"));
+                    break;
                 // Gen 8
                 case IF_NATURE:
                     StringCopy(gStringVar2, gNaturesInfo[evolutions[i].params[j].arg1].name);

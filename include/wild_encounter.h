@@ -45,6 +45,7 @@ struct WildPokemonHeader
 
 
 extern const struct WildPokemonHeader gWildMonHeaders[];
+extern const struct WildPokemonHeader gWildMonHeadersExpanded[];
 extern bool8 gIsFishingEncounter;
 extern bool8 gIsSurfingEncounter;
 extern u8 gChainFishingDexNavStreak;
@@ -68,5 +69,25 @@ u32 ChooseWildMonIndex_Rocks(void);
 u32 ChooseHiddenMonIndex(void);
 bool32 MapHasNoEncounterData(void);
 enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area);
+
+
+u8 GetWildEncounterMode(void);
+void SetWildEncounterMode(u8 mode);
+const struct WildPokemonHeader *GetWildMonHeaders(void);
+bool8 WildEncounterUsesZones(void);
+bool8 WildEncounterIgnoresHabitat(void);
+bool8 WildEncounterWeightsOff(void);
+
+struct WildFamilyInfo;
+struct WildZoneRoll
+{
+    u8 minLevel;
+    u8 maxLevel;
+    const struct WildFamilyInfo *family;
+    enum Species species;
+};
+u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out);
+void ApplyWildStageForm(const struct WildFamilyInfo *family);
+bool8 TryGetZoneEncounterRate(enum WildPokemonArea area, u8 *encounterRate);
 
 #endif // GUARD_WILD_ENCOUNTER_H

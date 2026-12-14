@@ -54,10 +54,18 @@ enum
     MENUITEM_ROOT_GAMESPEED,
     MENUITEM_ROOT_CONTROLS,
     MENUITEM_ROOT_SOUND,
-    MENUITEM_ROOT_FRAME,
+    MENUITEM_ROOT_APPEARANCE,
     MENUITEM_ROOT_GAMEPLAY,
     MENUITEM_ROOT_EXIT,
     MENUITEM_ROOT_COUNT,
+};
+
+// --- Appearance ---
+enum
+{
+    MENUITEM_APP_FRAME,
+    MENUITEM_APP_FOLLOWER,
+    MENUITEM_APP_COUNT,
 };
 
 // --- Game speed ---
@@ -191,6 +199,7 @@ enum
     DESC_MENU_GAMESPEED,
     DESC_MENU_CONTROLS,
     DESC_MENU_SOUND,
+    DESC_MENU_APPEARANCE,
     DESC_MENU_DIFFICULTY,
     DESC_MENU_EXPERIENCE,
     DESC_MENU_ENCOUNTERS,
@@ -227,6 +236,7 @@ static void Task_ShowRootMenu(u8 taskId);
 static void Task_ShowGameSpeedMenu(u8 taskId);
 static void Task_ShowControlsMenu(u8 taskId);
 static void Task_ShowSoundMenu(u8 taskId);
+static void Task_ShowAppearanceMenu(u8 taskId);
 static void Task_ShowGameplayMenu(u8 taskId);
 static void Task_ShowDifficultyMenu(u8 taskId);
 static void Task_ShowExperienceMenu(u8 taskId);
@@ -242,6 +252,7 @@ static void Task_RootMenuProcessInput(u8 taskId);
 static void Task_GameSpeedMenuProcessInput(u8 taskId);
 static void Task_ControlsMenuProcessInput(u8 taskId);
 static void Task_SoundMenuProcessInput(u8 taskId);
+static void Task_AppearanceMenuProcessInput(u8 taskId);
 static void Task_GameplayMenuProcessInput(u8 taskId);
 static void Task_DifficultyMenuProcessInput(u8 taskId);
 static void Task_ExperienceMenuProcessInput(u8 taskId);
@@ -282,6 +293,8 @@ static void DiffWild_DrawChoices(u8 selection);
 static void EnemyRosters_DrawChoices(u8 selection);
 static void Mute_DrawChoices(u8 selection);
 static u8 Mute_ProcessInput(u8 selection);
+static void Followers_DrawChoices(u8 selection);
+static u8 Followers_ProcessInput(u8 selection);
 static void GimmickToggle_DrawChoices(u8 selection, u8 yRow);
 static u8 OnOff_ProcessInput(u8 selection);
 static bool8 TryOptionExitShortcut(u8 taskId);
@@ -294,6 +307,7 @@ EWRAM_DATA static u8 sPrevStatEvolve = 0;
 EWRAM_DATA static u8 sXpRate = 0; // task data is full; menu working copy for GGGG5
 EWRAM_DATA static u8 sXpCap = 0;  // - GGGG7 -
 EWRAM_DATA static u8 sMute = 0;   // - JJJJ13 -
+EWRAM_DATA static u8 sFollowers = 0; // Appearance: overworld party lead
 EWRAM_DATA static u8 sGimmickZMoves = 0;
 EWRAM_DATA static u8 sGimmickMega = 0;
 EWRAM_DATA static u8 sGimmickDynamax = 0;
@@ -377,6 +391,7 @@ static const u8 sText_ShopPlus150[] = _("+150%");
 static const u8 sText_ShopPlus200[] = _("+200%");
 static const u8 sText_ShopFree[]    = _("FREE");
 
+static const u8 sText_HdrAppearance[] = _("APPEARANCE");
 static const u8 sText_HdrGameSpeed[]  = _("GAME SPEED");
 static const u8 sText_HdrControls[]   = _("CONTROLS");
 static const u8 sText_HdrSound[]      = _("SOUND");
@@ -396,12 +411,18 @@ static const u8 gText_MuteOff[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF"
 
 static const u8 *const sRootMenuNames[MENUITEM_ROOT_COUNT] =
 {
-    [MENUITEM_ROOT_GAMESPEED] = COMPOUND_STRING("GAME SPEED"),
-    [MENUITEM_ROOT_CONTROLS]  = COMPOUND_STRING("CONTROLS"),
-    [MENUITEM_ROOT_SOUND]     = COMPOUND_STRING("SOUND"),
-    [MENUITEM_ROOT_FRAME]     = COMPOUND_STRING("FRAME"),
-    [MENUITEM_ROOT_GAMEPLAY]  = COMPOUND_STRING("GAMEPLAY"),
-    [MENUITEM_ROOT_EXIT]      = COMPOUND_STRING("EXIT"),
+    [MENUITEM_ROOT_GAMESPEED]   = COMPOUND_STRING("GAME SPEED"),
+    [MENUITEM_ROOT_CONTROLS]    = COMPOUND_STRING("CONTROLS"),
+    [MENUITEM_ROOT_SOUND]       = COMPOUND_STRING("SOUND"),
+    [MENUITEM_ROOT_APPEARANCE]  = COMPOUND_STRING("APPEARANCE"),
+    [MENUITEM_ROOT_GAMEPLAY]    = COMPOUND_STRING("GAMEPLAY"),
+    [MENUITEM_ROOT_EXIT]        = COMPOUND_STRING("EXIT"),
+};
+
+static const u8 *const sAppearanceNames[MENUITEM_APP_COUNT] =
+{
+    [MENUITEM_APP_FRAME]    = COMPOUND_STRING("FRAME"),
+    [MENUITEM_APP_FOLLOWER] = COMPOUND_STRING("{PKMN} FOLLOWER"),
 };
 
 static const u8 *const sGameSpeedNames[MENUITEM_GS_COUNT] =
@@ -600,6 +621,12 @@ static const u8 *const sSoundDescs[] = { sDesc_SoundMono, sDesc_SoundStereo };
 static const u8 sDesc_MuteOff[] = _("Music and sound effects play.");
 static const u8 sDesc_MuteOn[] = _("Music and sound effects are silenced.");
 static const u8 *const sMuteDescs[] = { sDesc_MuteOff, sDesc_MuteOn };
+
+static const u8 sDesc_FrameType[] = _("Choose the window border style.");
+// Edit this line anytime — shown under {PKMN} FOLLOWER in Appearance.
+static const u8 sDesc_FollowerOn[] = _("Your lead {PKMN} walks behind you.");
+static const u8 sDesc_FollowerOff[] = _("Hide the overworld {PKMN} follower.");
+static const u8 *const sFollowerDescs[] = { sDesc_FollowerOn, sDesc_FollowerOff };
 
 static const u8 sDesc_ShopNormal[] = _("Standard shop prices.");
 static const u8 sDesc_ShopM75[] = _("Shop prices are cut by 75%.");
@@ -1053,6 +1080,13 @@ static const u8 *TryGetOptionDescription(u8 menu, u8 item, u8 level)
         case MENUITEM_SND_MUTE: return DescFrom(sMuteDescs, ARRAY_COUNT(sMuteDescs), level);
         }
         break;
+    case DESC_MENU_APPEARANCE:
+        switch (item)
+        {
+        case MENUITEM_APP_FRAME: return sDesc_FrameType;
+        case MENUITEM_APP_FOLLOWER: return DescFrom(sFollowerDescs, ARRAY_COUNT(sFollowerDescs), level);
+        }
+        break;
     case DESC_MENU_DIFFICULTY:
         switch (item)
         {
@@ -1175,6 +1209,14 @@ static const u8 *GetSelectedOptionLevelName(u8 taskId)
             return sMute ? sText_DescOn : sText_DescOff;
         }
         break;
+    case DESC_MENU_APPEARANCE:
+        switch (selection)
+        {
+        case MENUITEM_APP_FOLLOWER:
+            return sFollowers ? sText_DescOff : sText_DescOn;
+        default:
+            return sText_DescDash;
+        }
     case DESC_MENU_DIFFICULTY:
         switch (selection)
         {
@@ -1285,6 +1327,8 @@ static u8 GetSelectedOptionLevelIndex(u8 taskId)
         break;
     case DESC_MENU_SOUND:
         return (selection == MENUITEM_SND_SOUND) ? gTasks[taskId].tSound : sMute;
+    case DESC_MENU_APPEARANCE:
+        return (selection == MENUITEM_APP_FOLLOWER) ? sFollowers : 0;
     case DESC_MENU_GIMMICKS:
         switch (selection)
         {
@@ -1517,6 +1561,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tRunShoes = gSaveBlock2Ptr->optionsRunShoes;
         gTasks[taskId].tPlayerLevelMode = gSaveBlock2Ptr->playerLevelMode;
         sMute = gSaveBlock2Ptr->optionsMute;
+        sFollowers = gSaveBlock2Ptr->optionsFollowers;
         sGimmickZMoves = gSaveBlock2Ptr->gimmickZMoves;
         sGimmickMega = gSaveBlock2Ptr->gimmickMega;
         sGimmickDynamax = gSaveBlock2Ptr->gimmickDynamax;
@@ -1568,7 +1613,6 @@ static void Task_ShowRootMenu(u8 taskId)
     DrawHeaderText(gText_Option);
     SetOptionDescriptionMenu(DESC_MENU_NONE, NULL, 0);
     DrawMenuItemLabels(sRootMenuNames, MENUITEM_ROOT_COUNT);
-    FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
 
     if (gSaveBlock2Ptr->isDifficultyLocked)
         DrawDifficultyChoice(sText_Locked, (MENUITEM_ROOT_GAMEPLAY * 16) + 1);
@@ -1623,6 +1667,21 @@ static void Task_ShowSoundMenu(u8 taskId)
     DrawOptionDescription(taskId);
     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
     gTasks[taskId].func = Task_SoundMenuProcessInput;
+}
+
+static void Task_ShowAppearanceMenu(u8 taskId)
+{
+    FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
+    DrawHeaderText(sText_HdrAppearance);
+    SetOptionDescriptionMenu(DESC_MENU_APPEARANCE, sAppearanceNames, 0xFF);
+    DrawMenuItemLabels(sAppearanceNames, MENUITEM_APP_COUNT);
+    FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+    Followers_DrawChoices(sFollowers);
+    gTasks[taskId].tMenuSelection = 0;
+    HighlightOptionMenuItem(0);
+    DrawOptionDescription(taskId);
+    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+    gTasks[taskId].func = Task_AppearanceMenuProcessInput;
 }
 
 static void Task_ShowGameplayMenu(u8 taskId)
@@ -1811,6 +1870,11 @@ static void Task_RootMenuProcessInput(u8 taskId)
             sRootSelection = selection;
             Task_ShowSoundMenu(taskId);
             break;
+        case MENUITEM_ROOT_APPEARANCE:
+            PlaySE(SE_SELECT);
+            sRootSelection = selection;
+            Task_ShowAppearanceMenu(taskId);
+            break;
         case MENUITEM_ROOT_GAMEPLAY:
             if (gSaveBlock2Ptr->isDifficultyLocked)
             {
@@ -1828,18 +1892,6 @@ static void Task_RootMenuProcessInput(u8 taskId)
         return;
     }
 
-    if (selection == MENUITEM_ROOT_FRAME && (JOY_NEW(DPAD_LEFT) || JOY_NEW(DPAD_RIGHT)))
-    {
-        u8 previous = gTasks[taskId].tWindowFrameType;
-        gTasks[taskId].tWindowFrameType = FrameType_ProcessInput(gTasks[taskId].tWindowFrameType);
-        if (previous != gTasks[taskId].tWindowFrameType)
-        {
-            FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
-            sArrowPressed = FALSE;
-            PlaySE(SE_SELECT);
-            CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
-        }
-    }
 }
 
 static void Task_GameSpeedMenuProcessInput(u8 taskId)
@@ -2002,6 +2054,58 @@ static void Task_SoundMenuProcessInput(u8 taskId)
             PlaySE(SE_SELECT);
             RefreshOptionDescription(taskId);
         }
+    }
+}
+
+static void Task_AppearanceMenuProcessInput(u8 taskId)
+{
+    u8 selection = gTasks[taskId].tMenuSelection;
+    u8 previous;
+    bool8 redrawn = FALSE;
+
+    if (TryOptionExitShortcut(taskId))
+        return;
+
+    if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        Task_ShowRootMenu(taskId);
+        return;
+    }
+    if (ProcessVerticalCursor(taskId, MENUITEM_APP_COUNT - 1))
+        return;
+
+    if (!(JOY_NEW(DPAD_LEFT) || JOY_NEW(DPAD_RIGHT)))
+        return;
+
+    switch (selection)
+    {
+    case MENUITEM_APP_FRAME:
+        previous = gTasks[taskId].tWindowFrameType;
+        gTasks[taskId].tWindowFrameType = FrameType_ProcessInput(gTasks[taskId].tWindowFrameType);
+        if (previous != gTasks[taskId].tWindowFrameType)
+        {
+            FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+            redrawn = TRUE;
+        }
+        break;
+    case MENUITEM_APP_FOLLOWER:
+        previous = sFollowers;
+        sFollowers = Followers_ProcessInput(sFollowers);
+        if (previous != sFollowers)
+        {
+            Followers_DrawChoices(sFollowers);
+            redrawn = TRUE;
+        }
+        break;
+    }
+
+    if (redrawn)
+    {
+        sArrowPressed = FALSE;
+        PlaySE(SE_SELECT);
+        RefreshOptionDescription(taskId);
+        CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
     }
 }
 
@@ -2582,6 +2686,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsMute = sMute;
+    gSaveBlock2Ptr->optionsFollowers = sFollowers;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     gSaveBlock2Ptr->playerLevelMode = gTasks[taskId].tPlayerLevelMode;
@@ -2857,7 +2962,7 @@ static void FrameType_DrawChoices(u8 selection)
     u8 text[16] = {EOS};
     u8 n = selection + 1;
     u16 i;
-    u8 y = MENUITEM_ROOT_FRAME * 16;
+    u8 y = MENUITEM_APP_FRAME * 16;
 
     for (i = 0; gText_FrameTypeNumber[i] != EOS && i <= 5; i++)
         text[i] = gText_FrameTypeNumber[i];
@@ -2938,6 +3043,24 @@ static u8 OnOff_ProcessInput(u8 selection)
 static u8 Mute_ProcessInput(u8 selection)
 {
     return OnOff_ProcessInput(selection);
+}
+
+static u8 Followers_ProcessInput(u8 selection)
+{
+    return OnOff_ProcessInput(selection);
+}
+
+static void Followers_DrawChoices(u8 selection)
+{
+    u8 styles[2];
+    u8 y = MENUITEM_APP_FOLLOWER * 16;
+
+    styles[0] = 0;
+    styles[1] = 0;
+    styles[selection] = 1;
+    // OPTIONS_FOLLOWERS_ON=0 / OFF=1 — same OFF/ON layout as Mute.
+    DrawOptionMenuChoice(gText_MuteOn, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_MuteOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_MuteOff, 198), y, styles[1]);
 }
 
 static void Mute_DrawChoices(u8 selection)

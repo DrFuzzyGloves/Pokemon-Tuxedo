@@ -332,6 +332,8 @@ static void PrintTextOnWindowWithFont(u8 windowId, const u8 *string, u8 x, u8 y,
 static const u8 *GetLetterGrade(u32 stat);
 static u8 AddWindowFromTemplateList(const struct WindowTemplate *template, u8 templateId);
 static u8 IncrementSkillsStatsMode(u8 mode);
+static u8 HeldSkillsMode(void);
+static inline bool32 ShouldShowIvEvHoldHint(void);
 static void ClearStatLabel(u32 length, u32 statsCoordX, u32 statsCoordY);
 u32 GetAdjustedIvData(struct Pokemon *mon, u32 stat);
 static void UpdateMoveRelearnerState(bool32 goingDown);
@@ -778,6 +780,7 @@ static const u8 *const sRelearnTexts[MOVE_RELEARNER_COUNT] =
 };
 
 static const u8 sMemoNatureTextColor[] = _("{COLOR LIGHT_RED}{SHADOW GREEN}");
+static const u8 sText_IvEvHold[] = _("{L_BUTTON}IV {R_BUTTON}EV");
 static const u8 sMemoMiscTextColor[] = _("{COLOR WHITE}{SHADOW DARK_GRAY}"); // This is also affected by palettes, apparently
 static const u8 sStatsLeftColumnLayout[] = _("{DYNAMIC 0}/{DYNAMIC 1}\n{DYNAMIC 2}\n{DYNAMIC 3}");
 static const u8 sStatsLeftIVEVColumnLayout[] = _("{DYNAMIC 0}\n{DYNAMIC 1}\n{DYNAMIC 2}");
@@ -1830,7 +1833,27 @@ static void Task_HandleInput(u8 taskId)
         {
             HandleMoveRelearnerInput(taskId);
         }
+
+        // Hold L for IVs and R for EVs. Releasing returns to normal stats.
+        if (gTasks[taskId].func == Task_HandleInput
+         && sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS
+         && !sMonSummaryScreen->summary.isEgg)
+        {
+            u8 mode = HeldSkillsMode();
+
+            if (mode != sMonSummaryScreen->skillsPageMode)
+                ShowMonSkillsInfo(taskId, mode);
+        }
     }
+}
+
+static u8 HeldSkillsMode(void)
+{
+    if (JOY_HELD(L_BUTTON) && !JOY_HELD(R_BUTTON))
+        return SUMMARY_SKILLS_MODE_IVS;
+    if (JOY_HELD(R_BUTTON) && !JOY_HELD(L_BUTTON))
+        return SUMMARY_SKILLS_MODE_EVS;
+    return SUMMARY_SKILLS_MODE_STATS;
 }
 
 static u8 IncrementSkillsStatsMode(u8 mode)
@@ -4755,6 +4778,11 @@ static inline bool32 ShouldShowRename(void)
          && GetPlayerIDAsU32() == sMonSummaryScreen->summary.OTID);
 }
 
+static inline bool32 ShouldShowIvEvHoldHint(void)
+{
+    return !gMain.inBattle && !sMonSummaryScreen->summary.isEgg;
+}
+
 static inline bool32 ShouldShowIvEvPrompt(void)
 {
     if (P_SUMMARY_SCREEN_IV_EV_BOX_ONLY)
@@ -4786,7 +4814,9 @@ static inline void ShowUtilityPrompt(s16 mode)
     }
     else if (sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS)
     {
-        if (ShouldShowIvEvPrompt())
+        if (ShouldShowIvEvHoldHint())
+            promptText = sText_IvEvHold;
+        else if (ShouldShowIvEvPrompt())
         {
             if (mode == SUMMARY_SKILLS_MODE_STATS)
             {

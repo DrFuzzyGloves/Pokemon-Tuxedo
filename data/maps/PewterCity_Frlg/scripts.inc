@@ -681,6 +681,7 @@ PewterCity_EventScript_RunningShoesAideTriggerBottom::
 	end
 
 PewterCity_EventScript_AideGiveRunningShoes::
+	goto_if_set FLAG_SYS_B_DASH, PewterCity_EventScript_AideSkipRunningShoes
 	textcolor NPC_TEXT_COLOR_MALE
 	call_if_eq VAR_TEMP_1, 1, PewterCity_EventScript_AideNoticePlayer
 	call_if_eq VAR_TEMP_1, 2, PewterCity_EventScript_AideNoticePlayer
@@ -948,6 +949,13 @@ PewterCity_Text_AskedToDeliverThis::
 	.string "I've been asked to deliver this,\n"
 	.string "so here you go.$"
 
+
+PewterCity_EventScript_AideSkipRunningShoes::
+	removeobject LOCALID_PEWTER_AIDE
+	setflag FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
+	setvar VAR_MAP_SCENE_PEWTER_CITY, 2
+	release
+	end
 PewterCity_Text_ReceivedRunningShoesFromAide::
 	.string "{PLAYER} received the\n"
 	.string "RUNNING SHOES from the AIDE.$"

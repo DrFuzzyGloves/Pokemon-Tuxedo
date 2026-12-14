@@ -633,7 +633,7 @@ struct SaveBlock2
              u16 optionsBattleSpeed:1;      // WWWW OPTIONS_BATTLE_SPEED_[CLASSIC/FAST]
              u16 optionsRunShoes:1;         // OPTIONS_RUN_[B_TO_RUN/B_TO_WALK]
              u16 optionsMute:1;             // JJJJ13 OPTIONS_MUTE_[OFF/ON]
-             u16 paddingOptions:1;
+             u16 optionsFollowers:1;        // OPTIONS_FOLLOWERS_[OFF/ON] overworld party lead
     /*0x18*/ struct Pokedex pokedex;
             // JJJJ / OOOO / UUUU / VVVV / GGGG packed options (offsets differ from expansion due to rivalName/playerRegion)
              u16 diffShop:3;

@@ -466,6 +466,8 @@ LittlerootTown_EventScript_GiveRunningShoesTrigger5::
 	end
 
 LittlerootTown_EventScript_GiveRunningShoesTrigger::
+	@ Shoes already owned from new game — advance town state without the gift scene.
+	goto_if_set FLAG_RECEIVED_RUNNING_SHOES, LittlerootTown_EventScript_SkipRunningShoesGift
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_MomNoticePlayerMale
 	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_MomNoticePlayerFemale
@@ -869,6 +871,7 @@ LittlerootTown_Movement_MomExitThroughDoor:
 LittlerootTown_EventScript_Mom::
 	lock
 	faceplayer
+	goto_if_set FLAG_RECEIVED_RUNNING_SHOES, LittlerootTown_EventScript_SkipRunningShoesGift
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_SetHomeDoorCoordsMale
 	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_SetHomeDoorCoordsFemale
@@ -885,9 +888,17 @@ LittlerootTown_EventScript_Mom::
 	goto LittlerootTown_EventScript_SetReceivedRunningShoes
 	end
 
+LittlerootTown_EventScript_SkipRunningShoesGift::
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_SetHomeDoorCoordsMale
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_SetHomeDoorCoordsFemale
+	goto LittlerootTown_EventScript_SetReceivedRunningShoes
+	end
+
 LittlerootTown_EventScript_SetReceivedRunningShoes::
 	removeobject LOCALID_LITTLEROOT_MOM
 	setflag FLAG_SYS_B_DASH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
 	setvar VAR_LITTLEROOT_TOWN_STATE, 4
 	release
 	end

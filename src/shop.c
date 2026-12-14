@@ -1,4 +1,5 @@
 #include "global.h"
+#include <string.h>
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
@@ -458,6 +459,18 @@ static void Task_ShopMenu(u8 taskId)
 static void Task_HandleShopMenuBuy(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+
+    // Trainer Level ON: open the field category catalog instead of the
+    // clerk's stock list. B from the top category page restores Buy/Sell/Quit.
+    if (sMartInfo.martType == MART_TYPE_NORMAL && PlayerShop_ShouldOverrideMart())
+    {
+        ClearStdWindowAndFrameToTransparent(sMartInfo.windowId, TRUE);
+        RemoveWindow(sMartInfo.windowId);
+        sMartInfo.windowId = WINDOW_NONE;
+        PlayerShop_StartFromBuy(taskId);
+        return;
+    }
+
     tCallbackHi = (u32)CB2_InitBuyMenu >> 16;
     tCallbackLo = (u32)CB2_InitBuyMenu;
     gTasks[taskId].func = Task_GoToBuyOrSellMenu;
@@ -512,6 +525,10 @@ static void Task_ReturnToShopMenu(u8 taskId)
 {
     if (IsWeatherNotFadingIn() == TRUE)
     {
+        // Return into the trainer-level category page when that visit is live.
+        if (PlayerShop_TryReturnToCatalog(taskId))
+            return;
+        PlayerShop_OnReturnedFromBuyOrSell();
         if (sMartInfo.martType == MART_TYPE_DECOR2)
             DisplayItemMessageOnField(taskId, gText_CanIHelpWithAnythingElse, ShowShopMenuAfterExitingBuyOrSellMenu);
         else
@@ -1375,5 +1392,35 @@ void Shop_OpenBuyMenuWithItems(const u16 *items)
 
 void Shop_AttachMainMenuToTask(u8 taskId)
 {
-    (void)taskId;
+    int numMenuItems;
+    struct WindowTemplate winTemplate;
+
+    LockPlayerFieldControls();
+    if (sMartInfo.martType == MART_TYPE_NORMAL)
+    {
+        winTemplate = sShopMenuWindowTemplates[WIN_BUY_SELL_QUIT];
+        winTemplate.width = GetMaxWidthInMenuTable(sShopMenuActions_BuySellQuit, ARRAY_COUNT(sShopMenuActions_BuySellQuit));
+        sMartInfo.menuActions = sShopMenuActions_BuySellQuit;
+        numMenuItems = ARRAY_COUNT(sShopMenuActions_BuySellQuit);
+    }
+    else
+    {
+        winTemplate = sShopMenuWindowTemplates[WIN_BUY_QUIT];
+        winTemplate.width = GetMaxWidthInMenuTable(sShopMenuActions_BuyQuit, ARRAY_COUNT(sShopMenuActions_BuyQuit));
+        sMartInfo.menuActions = sShopMenuActions_BuyQuit;
+        numMenuItems = ARRAY_COUNT(sShopMenuActions_BuyQuit);
+    }
+
+    sMartInfo.windowId = AddWindow(&winTemplate);
+    SetStandardWindowBorderStyle(sMartInfo.windowId, FALSE);
+    PrintMenuTable(sMartInfo.windowId, numMenuItems, sMartInfo.menuActions);
+    InitMenuInUpperLeftCornerNormal(sMartInfo.windowId, numMenuItems, 0);
+    PutWindowTilemap(sMartInfo.windowId);
+    CopyWindowToVram(sMartInfo.windowId, COPYWIN_MAP);
+
+    // This B already closed the catalog — don't also Quit.
+    gMain.newKeys &= ~(B_BUTTON | A_BUTTON);
+    gMain.newAndRepeatedKeys &= ~(B_BUTTON | A_BUTTON);
+    memset(gTasks[taskId].data, 0, sizeof(gTasks[taskId].data));
+    gTasks[taskId].func = Task_ShopMenu;
 }

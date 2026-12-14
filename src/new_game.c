@@ -113,6 +113,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
     gSaveBlock2Ptr->optionsBattleSpeed = OPTIONS_BATTLE_SPEED_CLASSIC;
+    gSaveBlock2Ptr->optionsRunShoes = OPTIONS_RUN_B_TO_RUN;
     gSaveBlock2Ptr->optionsFollowers = OPTIONS_FOLLOWERS_ON;
     gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
     gSaveBlock2Ptr->playerLevel = 1;
@@ -264,6 +265,7 @@ void NewGameInitData(void)
     // Running shoes from the start. Narrative gift scripts skip when this is set.
     FlagSet(FLAG_SYS_B_DASH);
     FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
+    FlagSet(FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY);
 }
 
 static void ResetMiniGamesRecords(void)

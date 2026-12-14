@@ -15,7 +15,10 @@ PewterCity_Gym_EventScript_DefeatedBrock::
 	setflag FLAG_BADGE01_GET
 	setvar VAR_MAP_SCENE_PEWTER_CITY, 1
 	setflag FLAG_HIDE_PEWTER_CITY_GYM_GUIDE
+	@ Shoes-from-start runs already own them — do not unhide the aide.
+	goto_if_set FLAG_SYS_B_DASH, PewterCity_Gym_EventScript_AfterBrockNoAide
 	clearflag FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
+PewterCity_Gym_EventScript_AfterBrockNoAide::
 	set_gym_trainers_frlg 1
 	goto PewterCity_Gym_EventScript_GiveTM39
 	end

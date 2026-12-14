@@ -48,6 +48,7 @@
 #include "window.h"
 #include "apprentice.h"
 #include "battle_pike.h"
+#include "player_level_tms.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -934,6 +935,7 @@ static void LoadBagItemListBuffers(u8 pocketId)
 static void GetItemNameFromPocket(u8 *dest, enum Item itemId)
 {
     u8 *end;
+    u32 tmNumber;
     switch (gBagPosition.pocket)
     {
     case POCKET_TM_HM:
@@ -947,8 +949,13 @@ static void GetItemNameFromPocket(u8 *dest, enum Item itemId)
         }
         else
         {
-            // Get TM number
-            ConvertIntToDecimalStringN(gStringVar1, GetItemTMHMIndex(itemId), STR_CONV_MODE_LEADING_ZEROS, NUM_TECHNICAL_MACHINES >= 100 ? 3 : 2);
+            // Prefer ITEM_TM01..TM100 numbering so TM51-100 stay correct
+            // even though classic FOREACH_TM only covers 50 named aliases.
+            if (IsPlayerLevelTmItem(itemId))
+                tmNumber = GetPlayerLevelTmNumber(itemId);
+            else
+                tmNumber = GetItemTMHMIndex(itemId);
+            ConvertIntToDecimalStringN(gStringVar1, tmNumber, STR_CONV_MODE_LEADING_ZEROS, (tmNumber >= 100) ? 3 : 2);
             StringExpandPlaceholders(dest, gText_NumberItem_TMBerry);
         }
         break;

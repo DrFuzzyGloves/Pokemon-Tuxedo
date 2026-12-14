@@ -6,6 +6,7 @@
 #include "item_icon.h"
 #include "malloc.h"
 #include "move.h"
+#include "party_menu.h"
 #include "sprite.h"
 #include "constants/items.h"
 
@@ -180,7 +181,7 @@ const u16 *GetItemIconPalette(enum Item itemId)
     if (itemId >= ITEMS_COUNT)
         return gItemsInfo[0].iconPalette;
     if (gItemsInfo[itemId].pocket == POCKET_TM_HM)
-        return gTypesInfo[GetMoveType(GetItemTMHMMoveId(itemId))].paletteTMHM;
+        return gTypesInfo[GetMoveType(ItemIdToBattleMoveId(itemId))].paletteTMHM;
 
     return gItemsInfo[itemId].iconPalette;
 }

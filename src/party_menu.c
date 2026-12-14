@@ -48,6 +48,8 @@
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "player_level.h"
+#include "player_level_tms.h"
 #include "player_pc.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -5523,7 +5525,14 @@ void ItemUseCB_PPUp(u8 taskId, TaskFunc task)
 
 enum Move ItemIdToBattleMoveId(enum Item item)
 {
-    return (GetItemPocket(item) == POCKET_TM_HM) ? GetItemTMHMMoveId(item) : MOVE_NONE;
+    if (GetItemPocket(item) != POCKET_TM_HM)
+        return MOVE_NONE;
+
+    // Player Level uses the updated TM01-TM100 list; Classic keeps FOREACH_TM.
+    if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(item))
+        return GetPlayerLevelTmMove(item);
+
+    return GetItemTMHMMoveId(item);
 }
 
 bool8 MonKnowsMove(struct Pokemon *mon, enum Move move)

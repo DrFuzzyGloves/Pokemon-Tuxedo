@@ -1,0 +1,16 @@
+#ifndef GUARD_PLAYER_LEVEL_TMS_H
+#define GUARD_PLAYER_LEVEL_TMS_H
+
+#include "constants/items.h"
+#include "constants/moves.h"
+
+// Updated TM01-TM100 teach list used while Player Level is ON.
+// Classic FOREACH_TM stays for story gifts / Player Level Classic.
+#define PLAYER_LEVEL_TM_COUNT 100
+
+bool32 IsPlayerLevelTmItem(enum Item item);
+enum Move GetPlayerLevelTmMove(enum Item item);
+u32 GetPlayerLevelTmNumber(enum Item item);
+const u8 *BuildPlayerLevelTmDescription(enum Item item);
+
+#endif // GUARD_PLAYER_LEVEL_TMS_H

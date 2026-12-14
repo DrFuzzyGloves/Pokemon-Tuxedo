@@ -2957,6 +2957,6 @@ const struct WildZoneInfo gWildZones[] =
 .encounterRate = 10,
 ),
 },
-// Johto
+// Johto (dropped — not in Tuxedo Stage 1)
 };
 const u32 gWildZoneCount = ARRAY_COUNT(gWildZones);

@@ -122,30 +122,15 @@ static bool8 WildUsesClassicTable(void)
     return GetWildEncounterMode() == WILD_ENCOUNTER_CLASSIC;
 }
 
-// Expanded tables not generated yet — empty terminator stub keeps Classic working.
-const struct WildPokemonHeader gWildMonHeadersExpanded[] =
-{
-    {
-        .mapGroup = MAP_GROUP(MAP_UNDEFINED),
-        .mapNum = MAP_NUM(MAP_UNDEFINED),
-        .encounterTypes =
-        {
-            [TIME_MORNING] =
-            {
-                .landMonsInfo = NULL,
-                .waterMonsInfo = NULL,
-                .rockSmashMonsInfo = NULL,
-                .fishingMonsInfo = NULL,
-            },
-        },
-    },
-};
-
+// Expanded encounter header not generated for Stage 1 — non-Classic modes
+// fall back to the Classic Hoenn/Kanto/Sevii table. Habitat/zone modes use
+// wild_zones.h instead of these headers for rolling.
 const struct WildPokemonHeader *GetWildMonHeaders(void)
 {
     if (WildUsesClassicTable())
         return gWildMonHeaders;
-    return gWildMonHeadersExpanded;
+    // Filtered expanded JSON is kept for a later header emit; Classic fallback for now.
+    return gWildMonHeaders;
 }
 
 void DisableWildEncounters(bool8 disabled)

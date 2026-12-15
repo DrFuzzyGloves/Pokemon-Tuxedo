@@ -364,6 +364,8 @@ static bool32 Fishing_CheckMoreDots(struct Task *task)
 static bool32 Fishing_MonOnHook(struct Task *task)
 {
     AlignFishingAnimationFrames();
+    // Generate the mon and show OW sprite while the hook message is up.
+    PrepareFishingWildEncounter(task->tFishingRod);
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
     AddTextPrinterParameterized2(0, FONT_NORMAL, sText_PokemonOnHook, 1, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
     task->tStep = FISHING_START_ENCOUNTER;

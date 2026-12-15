@@ -54,7 +54,8 @@ void DisableWildEncounters(bool8 disabled);
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior);
 bool8 SweetScentWildEncounter(void);
 bool8 DoesCurrentMapHaveFishingMons(void);
-void FishingWildEncounter(u8 rod);
+void PrepareFishingWildEncounter(u8 rod); // generate mon (+ OW reveal if enabled)
+void FishingWildEncounter(u8 rod);        // start battle (uses prepared mon if any)
 u16 GetLocalWildMon(bool8 *isWaterMon);
 u16 GetLocalWaterMon(void);
 bool8 UpdateRepelCounter(void);

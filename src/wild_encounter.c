@@ -68,6 +68,7 @@ static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, 
 
 EWRAM_DATA static u8 sWildEncountersDisabled = 0;
 EWRAM_DATA static u32 sFeebasRngValue = 0;
+EWRAM_DATA static bool8 sFishingWildPrepared = FALSE;
 EWRAM_DATA bool8 gIsFishingEncounter = 0;
 EWRAM_DATA bool8 gIsSurfingEncounter = 0;
 EWRAM_DATA u8 gChainFishingDexNavStreak = 0;
@@ -1165,7 +1166,9 @@ bool8 DoesCurrentMapHaveFishingMons(void)
         return FALSE;
 }
 
-void FishingWildEncounter(u8 rod)
+// Generate the fishing wild mon (and OW reveal sprite if enabled) when the
+// "on the hook" message appears — before the player confirms into battle.
+void PrepareFishingWildEncounter(u8 rod)
 {
     enum Species species;
     u32 headerId;
@@ -1207,9 +1210,18 @@ void FishingWildEncounter(u8 rod)
 
     IncrementGameStat(GAME_STAT_FISHING_ENCOUNTERS);
     SetPokemonAnglerSpecies(species);
-    // With Overworld Wild on: show the mon in front of the player, then battle
-    // (sprite stays through the wipe; cleared in OverworldWild_OnBattleBegin).
-    if (!OverworldWild_TryRevealInFrontAndBattle(TRUE))
+    OverworldWild_TryRevealInFront(TRUE);
+    sFishingWildPrepared = TRUE;
+}
+
+void FishingWildEncounter(u8 rod)
+{
+    if (!sFishingWildPrepared)
+        PrepareFishingWildEncounter(rod);
+    sFishingWildPrepared = FALSE;
+
+    // Revealed OW sprite: keep it through the wipe (cleared in OnBattleBegin).
+    if (!OverworldWild_StartRevealedBattle())
         BattleSetup_StartWildBattle();
 }
 

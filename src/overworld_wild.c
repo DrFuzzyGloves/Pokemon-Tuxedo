@@ -392,9 +392,9 @@ bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
     return TRUE;
 }
 
-// Spawn the pending wild mon on the tile in front of the player and start battle
-// with the sprite held through the transition (same clear as land OW wilds).
-bool8 OverworldWild_TryRevealInFrontAndBattle(bool8 onWater)
+// Spawn the pending wild mon on the tile in front of the player (no battle yet).
+// Used when fishing shows "on the hook" so the sprite is visible during that message.
+bool8 OverworldWild_TryRevealInFront(bool8 onWater)
 {
     s16 playerX, playerY, x, y;
     u8 dir;
@@ -421,10 +421,21 @@ bool8 OverworldWild_TryRevealInFrontAndBattle(bool8 onWater)
         return FALSE;
     }
 
-    // Already generated into gParties[B_TRAINER_1][0] by the caller (e.g. fishing).
+    sOwWildWanderTimer = 0;
+    sOwWildPaused = TRUE; // hold still through the hook message
+    sOwWildState = OW_WILD_STATE_ACTIVE;
+    return TRUE;
+}
+
+bool8 OverworldWild_StartRevealedBattle(void)
+{
+    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+        return FALSE;
+
+    sOwWildState = OW_WILD_STATE_STARTING_BATTLE;
+    gParties[B_TRAINER_1][0] = sOwWildPending;
     sOwWildWanderTimer = 0;
     sOwWildPaused = TRUE;
-    sOwWildState = OW_WILD_STATE_STARTING_BATTLE;
     BattleSetup_StartWildBattle();
     return TRUE;
 }

@@ -1,0 +1,419 @@
+#include "global.h"
+#include "overworld_wild.h"
+#include "battle_setup.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "fieldmap.h"
+#include "metatile_behavior.h"
+#include "overworld.h"
+#include "pokemon.h"
+#include "random.h"
+#include "script.h"
+#include "wild_encounter.h"
+#include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
+#include "constants/pokemon.h"
+#include "constants/trainer_types.h"
+
+#define OW_WILD_MAX_REROLLS 16
+#define OW_WILD_CELL_COUNT  72
+
+enum
+{
+    OW_WILD_STATE_NONE,
+    OW_WILD_STATE_ACTIVE,
+    OW_WILD_STATE_STARTING_BATTLE,
+};
+
+static EWRAM_DATA u8 sOwWildState = OW_WILD_STATE_NONE;
+static EWRAM_DATA u8 sOwWildObjectId = 0;
+static EWRAM_DATA u8 sOwWildStepsUntilWander = 0;
+static EWRAM_DATA bool8 sOwWildSurfing = FALSE;
+static EWRAM_DATA bool8 sOwWildPaused = FALSE;
+static EWRAM_DATA struct Pokemon sOwWildPending;
+
+static u16 GetOwWildGraphicsId(struct Pokemon *mon, bool8 allowShinyGfx)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    bool32 shiny = allowShinyGfx && IsMonShiny(mon);
+    bool32 female = GetMonGender(mon) == MON_FEMALE;
+
+    return species + OBJ_EVENT_MON
+        + (shiny ? OBJ_EVENT_MON_SHINY : 0)
+        + (female ? OBJ_EVENT_MON_FEMALE : 0);
+}
+
+static bool8 OwWildHasGraphics(struct Pokemon *mon, bool8 shiny)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    bool32 female = GetMonGender(mon) == MON_FEMALE;
+    return SpeciesToGraphicsInfo(species, shiny, female) != NULL;
+}
+
+static u8 Chebyshev(s8 x, s8 y)
+{
+    u8 ax = (x < 0) ? -x : x;
+    u8 ay = (y < 0) ? -y : y;
+    return (ax > ay) ? ax : ay;
+}
+
+// Map roll 0-1023 onto one of 72 cells (d4:8 each, d3:12 each, d2:30 each).
+static u8 RollToCellIndex(u16 roll)
+{
+    if (roll < 256)
+        return roll / 8;
+    if (roll < 544)
+        return 32 + (roll - 256) / 12;
+    return 56 + (roll - 544) / 30;
+}
+
+static void CellIndexToOffset(u8 index, s8 *dx, s8 *dy)
+{
+    u8 wantDist;
+    u8 count = 0;
+    s8 y, x;
+
+    if (index < 32)
+    {
+        wantDist = 4;
+    }
+    else if (index < 56)
+    {
+        wantDist = 3;
+        index -= 32;
+    }
+    else
+    {
+        wantDist = 2;
+        index -= 56;
+    }
+
+    for (y = 4; y >= -4; y--)
+    {
+        for (x = -4; x <= 4; x++)
+        {
+            if (Chebyshev(x, y) != wantDist)
+                continue;
+            if (count == index)
+            {
+                *dx = x;
+                *dy = y;
+                return;
+            }
+            count++;
+        }
+    }
+
+    *dx = 0;
+    *dy = 2;
+}
+
+static void GetPlayerAbsCoords(s16 *x, s16 *y)
+{
+    *x = gSaveBlock1Ptr->pos.x + MAP_OFFSET;
+    *y = gSaveBlock1Ptr->pos.y + MAP_OFFSET;
+}
+
+static bool8 TileOccupied(s16 x, s16 y)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active
+         && gObjectEvents[i].currentCoords.x == x
+         && gObjectEvents[i].currentCoords.y == y)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool8 IsOwWildTileValid(s16 x, s16 y, bool8 surfing)
+{
+    u8 behavior;
+
+    if (MapGridGetCollisionAt(x, y))
+        return FALSE;
+    if (TileOccupied(x, y))
+        return FALSE;
+
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+    if (surfing)
+    {
+        if (!MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
+         && !MetatileBehavior_IsWaterWildEncounter(behavior))
+            return FALSE;
+    }
+    else
+    {
+        if (!MetatileBehavior_IsLandWildEncounter(behavior))
+            return FALSE;
+    }
+
+    return TRUE;
+}
+
+static bool8 PickSpawnTile(s16 *outX, s16 *outY, bool8 surfing)
+{
+    u8 attempt;
+    s16 playerX, playerY;
+
+    GetPlayerAbsCoords(&playerX, &playerY);
+
+    for (attempt = 0; attempt < OW_WILD_MAX_REROLLS; attempt++)
+    {
+        u8 index = RollToCellIndex(Random() % 1024);
+        s8 dx, dy;
+        s16 x, y;
+
+        CellIndexToOffset(index, &dx, &dy);
+        // User +y is up; map +y is down.
+        x = playerX + dx;
+        y = playerY - dy;
+        if (IsOwWildTileValid(x, y, surfing))
+        {
+            *outX = x;
+            *outY = y;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static struct ObjectEvent *GetOwWildObject(void)
+{
+    u8 i;
+
+    if (sOwWildState == OW_WILD_STATE_NONE)
+        return NULL;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].localId == OBJ_EVENT_ID_OW_WILD)
+            return &gObjectEvents[i];
+    }
+    return NULL;
+}
+
+static bool8 IsOutsideView(s16 x, s16 y)
+{
+    s16 left = gSaveBlock1Ptr->pos.x - 2;
+    s16 right = gSaveBlock1Ptr->pos.x + 17;
+    s16 top = gSaveBlock1Ptr->pos.y;
+    s16 bottom = gSaveBlock1Ptr->pos.y + 16;
+
+    return (x < left || x > right || y < top || y > bottom);
+}
+
+static bool8 IsAdjacentToPlayer(s16 x, s16 y)
+{
+    s16 playerX, playerY;
+    s16 dx, dy;
+
+    GetPlayerAbsCoords(&playerX, &playerY);
+    dx = x - playerX;
+    dy = y - playerY;
+    if (dx < 0)
+        dx = -dx;
+    if (dy < 0)
+        dy = -dy;
+    return (dx <= 1 && dy <= 1);
+}
+
+static void RemoveOwWildObject(void)
+{
+    struct ObjectEvent *objectEvent = GetOwWildObject();
+
+    if (objectEvent != NULL)
+        RemoveObjectEvent(objectEvent);
+    sOwWildObjectId = 0;
+}
+
+void OverworldWild_Clear(void)
+{
+    if (sOwWildState == OW_WILD_STATE_NONE)
+        return;
+
+    RemoveOwWildObject();
+    memset(&sOwWildPending, 0, sizeof(sOwWildPending));
+    sOwWildState = OW_WILD_STATE_NONE;
+    sOwWildStepsUntilWander = 0;
+    sOwWildSurfing = FALSE;
+    sOwWildPaused = FALSE;
+}
+
+bool8 OverworldWild_IsEnabled(void)
+{
+    return gSaveBlock2Ptr->overworldWild == OPTIONS_OW_WILD_ON;
+}
+
+bool8 OverworldWild_IsActive(void)
+{
+    return sOwWildState == OW_WILD_STATE_ACTIVE;
+}
+
+void OverworldWild_Pause(void)
+{
+    sOwWildPaused = TRUE;
+}
+
+void OverworldWild_Unpause(void)
+{
+    sOwWildPaused = FALSE;
+}
+
+static bool8 TryStartOwWildBattle(void)
+{
+    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+        return FALSE;
+
+    sOwWildState = OW_WILD_STATE_STARTING_BATTLE;
+    gParties[B_TRAINER_1][0] = sOwWildPending;
+    if (sOwWildSurfing)
+        gIsSurfingEncounter = TRUE;
+
+    RemoveOwWildObject();
+    memset(&sOwWildPending, 0, sizeof(sOwWildPending));
+    sOwWildState = OW_WILD_STATE_NONE;
+    sOwWildStepsUntilWander = 0;
+    sOwWildPaused = FALSE;
+
+    BattleSetup_StartWildBattle();
+    return TRUE;
+}
+
+bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
+{
+    s16 x, y;
+    u16 graphicsId;
+    u8 objectId;
+    struct ObjectEventTemplate template;
+    bool8 shinyWanted;
+
+    if (!OverworldWild_IsEnabled())
+        return FALSE;
+    if (OverworldWild_IsActive())
+        return FALSE;
+
+    sOwWildPending = gParties[B_TRAINER_1][0];
+    shinyWanted = IsMonShiny(&sOwWildPending);
+
+    if (!OwWildHasGraphics(&sOwWildPending, FALSE))
+    {
+        memset(&sOwWildPending, 0, sizeof(sOwWildPending));
+        return FALSE;
+    }
+
+    if (!PickSpawnTile(&x, &y, surfing))
+    {
+        memset(&sOwWildPending, 0, sizeof(sOwWildPending));
+        return FALSE;
+    }
+
+    // Prefer shiny OW sheet; fall back to base sheet if shiny gfx missing.
+    if (shinyWanted && OwWildHasGraphics(&sOwWildPending, TRUE))
+        graphicsId = GetOwWildGraphicsId(&sOwWildPending, TRUE);
+    else
+        graphicsId = GetOwWildGraphicsId(&sOwWildPending, FALSE);
+
+    template.localId = OBJ_EVENT_ID_OW_WILD;
+    template.graphicsId = graphicsId;
+    template.kind = OBJ_KIND_NORMAL;
+    template.x = x - MAP_OFFSET;
+    template.y = y - MAP_OFFSET;
+    template.elevation = gObjectEvents[gPlayerAvatar.objectEventId].currentElevation;
+    template.movementType = MOVEMENT_TYPE_FACE_DOWN;
+    template.movementRangeX = 0;
+    template.movementRangeY = 0;
+    template.trainerType = TRAINER_TYPE_NONE;
+    template.trainerRange_berryTreeId = 0;
+    template.flagId = 0;
+
+    objectId = SpawnSpecialObjectEvent(&template);
+    if (objectId >= OBJECT_EVENTS_COUNT)
+    {
+        memset(&sOwWildPending, 0, sizeof(sOwWildPending));
+        return FALSE;
+    }
+
+    sOwWildObjectId = objectId;
+    sOwWildSurfing = surfing;
+    sOwWildStepsUntilWander = 1;
+    sOwWildPaused = FALSE;
+    sOwWildState = OW_WILD_STATE_ACTIVE;
+    return TRUE;
+}
+
+static void TryWanderOneStep(struct ObjectEvent *objectEvent)
+{
+    u8 dirs[4] = { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST };
+    u8 i;
+    u8 start = Random() % 4;
+
+    if (ObjectEventIsMovementOverridden(objectEvent))
+        return;
+
+    for (i = 0; i < 4; i++)
+    {
+        u8 dir = dirs[(start + i) % 4];
+        s16 x = objectEvent->currentCoords.x + gDirectionToVectors[dir].x;
+        s16 y = objectEvent->currentCoords.y + gDirectionToVectors[dir].y;
+        u8 action;
+
+        if (!IsOwWildTileValid(x, y, sOwWildSurfing))
+            continue;
+
+        switch (dir)
+        {
+        default:
+        case DIR_SOUTH: action = MOVEMENT_ACTION_WALK_NORMAL_DOWN; break;
+        case DIR_NORTH: action = MOVEMENT_ACTION_WALK_NORMAL_UP; break;
+        case DIR_WEST:  action = MOVEMENT_ACTION_WALK_NORMAL_LEFT; break;
+        case DIR_EAST:  action = MOVEMENT_ACTION_WALK_NORMAL_RIGHT; break;
+        }
+        ObjectEventSetHeldMovement(objectEvent, action);
+        return;
+    }
+}
+
+bool8 OverworldWild_OnPlayerStep(void)
+{
+    struct ObjectEvent *objectEvent;
+
+    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+        return FALSE;
+
+    objectEvent = GetOwWildObject();
+    if (objectEvent == NULL)
+    {
+        OverworldWild_Clear();
+        return FALSE;
+    }
+
+    if (IsOutsideView(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+    {
+        OverworldWild_Clear();
+        return FALSE;
+    }
+
+    if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+        return TryStartOwWildBattle();
+
+    // Start menu / scripts: keep spawn, skip wander.
+    if (ArePlayerFieldControlsLocked() || sOwWildPaused)
+        return FALSE;
+
+    if (sOwWildStepsUntilWander > 0)
+    {
+        sOwWildStepsUntilWander--;
+        return FALSE;
+    }
+
+    TryWanderOneStep(objectEvent);
+
+    if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+        return TryStartOwWildBattle();
+
+    return FALSE;
+}

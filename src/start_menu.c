@@ -27,6 +27,7 @@
 #include "new_game.h"
 #include "option_menu.h"
 #include "overworld.h"
+#include "overworld_wild.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokedex.h"
@@ -627,6 +628,7 @@ void ShowStartMenu(void)
         PlayerFreeze();
         StopPlayerAvatar();
     }
+    OverworldWild_Pause();
     CreateStartMenuTask(Task_ShowStartMenu);
     LockPlayerFieldControls();
 }
@@ -779,6 +781,7 @@ static bool8 StartMenuOptionCallback(void)
     {
         PlayRainStoppingSoundEffect();
         RemoveExtraStartMenuWindows();
+        OverworldWild_Clear();
         CleanupOverworldWindowsAndTilemaps();
         SetMainCallback2(CB2_InitOptionMenu); // Display option menu
         gMain.savedCallback = CB2_ReturnToFieldWithOpenMenu;
@@ -1491,6 +1494,7 @@ static void HideStartMenuWindow(void)
     RemoveStartMenuWindow();
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();
+    OverworldWild_Unpause();
 }
 
 void HideStartMenu(void)

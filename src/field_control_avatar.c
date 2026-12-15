@@ -36,6 +36,7 @@
 #include "trainer_hill.h"
 #include "vs_seeker.h"
 #include "wild_encounter.h"
+#include "overworld_wild.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
@@ -185,6 +186,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         IncrementGameStat(GAME_STAT_STEPS);
         LegendHunt_OnStep();
         IncrementBirthIslandRockStepCount();
+        if (OverworldWild_OnPlayerStep() == TRUE)
+            return TRUE;
         if (TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
     }

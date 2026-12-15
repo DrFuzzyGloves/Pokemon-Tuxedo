@@ -257,6 +257,8 @@ void NewGameInitData(void)
     gSaveBlock3Ptr->physSpecSplit = PHYS_SPEC_ON;
     gSaveBlock3Ptr->gen1To = GEN1_TO_9;
     gSaveBlock3Ptr->grindMode = OPTIONS_GRIND_CLASSIC;
+    gSaveBlock3Ptr->shinyOdds = OPTIONS_SHINY_CLASSIC;
+    gSaveBlock2Ptr->overworldWild = OPTIONS_OW_WILD_OFF;
     gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
     gSaveBlock2Ptr->playerLevel = 1;
     gSaveBlock2Ptr->playerXp = 0;

@@ -65,6 +65,8 @@ enum
 {
     MENUITEM_APP_FRAME,
     MENUITEM_APP_FOLLOWER,
+    MENUITEM_APP_SHINY_ODDS,
+    MENUITEM_APP_OW_WILD,
     MENUITEM_APP_COUNT,
 };
 
@@ -298,6 +300,10 @@ static void Mute_DrawChoices(u8 selection);
 static u8 Mute_ProcessInput(u8 selection);
 static void Followers_DrawChoices(u8 selection);
 static u8 Followers_ProcessInput(u8 selection);
+static void ShinyOdds_DrawChoices(u8 selection);
+static u8 ShinyOdds_ProcessInput(u8 selection);
+static void OwWild_DrawChoices(u8 selection);
+static u8 OwWild_ProcessInput(u8 selection);
 static void GimmickToggle_DrawChoices(u8 selection, u8 yRow);
 static u8 OnOff_ProcessInput(u8 selection);
 static bool8 TryOptionExitShortcut(u8 taskId);
@@ -312,6 +318,8 @@ EWRAM_DATA static u8 sXpCap = 0;  // - GGGG7 -
 EWRAM_DATA static u8 sGrindMode = 0; // Experience > Grind (SaveBlock3)
 EWRAM_DATA static u8 sMute = 0;   // - JJJJ13 -
 EWRAM_DATA static u8 sFollowers = 0; // Appearance: overworld party lead
+EWRAM_DATA static u8 sShinyOdds = 0;
+EWRAM_DATA static u8 sOwWild = 0;
 EWRAM_DATA static u8 sGimmickZMoves = 0;
 EWRAM_DATA static u8 sGimmickMega = 0;
 EWRAM_DATA static u8 sGimmickDynamax = 0;
@@ -382,6 +390,9 @@ static const u8 sText_Flat[]        = _("FLAT");
 static const u8 sText_Candy[]       = _("CANDY");
 static const u8 sText_CandyEv[]     = _("CANDY + EV");
 static const u8 sText_FreeTrain[]   = _("FREE TRAIN");
+static const u8 sText_Shiny100[]    = _("+100%");
+static const u8 sText_Shiny300[]    = _("+300%");
+static const u8 sText_Shiny700[]    = _("+700%");
 static const u8 sText_Rebalanced[]  = _("REBALANCED");
 static const u8 sText_Expanded[]    = _("EXPANDED");
 static const u8 sText_Habitat[]     = _("HABITAT");
@@ -428,8 +439,10 @@ static const u8 *const sRootMenuNames[MENUITEM_ROOT_COUNT] =
 
 static const u8 *const sAppearanceNames[MENUITEM_APP_COUNT] =
 {
-    [MENUITEM_APP_FRAME]    = COMPOUND_STRING("FRAME"),
-    [MENUITEM_APP_FOLLOWER] = COMPOUND_STRING("{PKMN} FOLLOWER"),
+    [MENUITEM_APP_FRAME]      = COMPOUND_STRING("FRAME"),
+    [MENUITEM_APP_FOLLOWER]   = COMPOUND_STRING("{PKMN} FOLLOWER"),
+    [MENUITEM_APP_SHINY_ODDS] = COMPOUND_STRING("SHINY ODDS"),
+    [MENUITEM_APP_OW_WILD]    = COMPOUND_STRING("OVERWORLD WILD"),
 };
 
 static const u8 *const sGameSpeedNames[MENUITEM_GS_COUNT] =
@@ -635,6 +648,19 @@ static const u8 sDesc_FrameType[] = _("Choose the window border style.");
 static const u8 sDesc_FollowerOn[] = _("Your lead {PKMN} walks behind you.");
 static const u8 sDesc_FollowerOff[] = _("Hide the overworld {PKMN} follower.");
 static const u8 *const sFollowerDescs[] = { sDesc_FollowerOn, sDesc_FollowerOff };
+
+static const u8 sDesc_ShinyClassic[] = _("No change to shiny chance.");
+static const u8 sDesc_Shiny100[] = _("Shiny chance is doubled.");
+static const u8 sDesc_Shiny300[] = _("Shiny chance is quadrupled.");
+static const u8 sDesc_Shiny700[] = _("Shiny chance is 8x.");
+static const u8 *const sShinyOddsDescs[] =
+{
+    sDesc_ShinyClassic, sDesc_Shiny100, sDesc_Shiny300, sDesc_Shiny700,
+};
+
+static const u8 sDesc_OwWildOff[] = _("Wild encounters start battles as usual.");
+static const u8 sDesc_OwWildOn[] = _("Wilds appear in the overworld before battle. Experimental.");
+static const u8 *const sOwWildDescs[] = { sDesc_OwWildOff, sDesc_OwWildOn };
 
 static const u8 sDesc_ShopNormal[] = _("Standard shop prices.");
 static const u8 sDesc_ShopM75[] = _("Shop prices are cut by 75%.");
@@ -959,6 +985,14 @@ static const u8 *const sGrindStrings[] =
     sText_FreeTrain,
 };
 
+static const u8 *const sShinyOddsStrings[] =
+{
+    sText_Classic,
+    sText_Shiny100,
+    sText_Shiny300,
+    sText_Shiny700,
+};
+
 static const u8 *const sXpRateStrings[] =
 {
     sText_Smooth,
@@ -1110,6 +1144,8 @@ static const u8 *TryGetOptionDescription(u8 menu, u8 item, u8 level)
         {
         case MENUITEM_APP_FRAME: return sDesc_FrameType;
         case MENUITEM_APP_FOLLOWER: return DescFrom(sFollowerDescs, ARRAY_COUNT(sFollowerDescs), level);
+        case MENUITEM_APP_SHINY_ODDS: return DescFrom(sShinyOddsDescs, ARRAY_COUNT(sShinyOddsDescs), level);
+        case MENUITEM_APP_OW_WILD: return DescFrom(sOwWildDescs, ARRAY_COUNT(sOwWildDescs), level);
         }
         break;
     case DESC_MENU_DIFFICULTY:
@@ -1240,6 +1276,10 @@ static const u8 *GetSelectedOptionLevelName(u8 taskId)
         {
         case MENUITEM_APP_FOLLOWER:
             return sFollowers ? sText_DescOff : sText_DescOn;
+        case MENUITEM_APP_SHINY_ODDS:
+            return sShinyOddsStrings[sShinyOdds];
+        case MENUITEM_APP_OW_WILD:
+            return sOwWild ? sText_DescOn : sText_DescOff;
         default:
             return sText_DescDash;
         }
@@ -1356,7 +1396,13 @@ static u8 GetSelectedOptionLevelIndex(u8 taskId)
     case DESC_MENU_SOUND:
         return (selection == MENUITEM_SND_SOUND) ? gTasks[taskId].tSound : sMute;
     case DESC_MENU_APPEARANCE:
-        return (selection == MENUITEM_APP_FOLLOWER) ? sFollowers : 0;
+        switch (selection)
+        {
+        case MENUITEM_APP_FOLLOWER: return sFollowers;
+        case MENUITEM_APP_SHINY_ODDS: return sShinyOdds;
+        case MENUITEM_APP_OW_WILD: return sOwWild;
+        default: return 0;
+        }
     case DESC_MENU_GIMMICKS:
         switch (selection)
         {
@@ -1591,6 +1637,10 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tPlayerLevelMode = gSaveBlock2Ptr->playerLevelMode;
         sMute = gSaveBlock2Ptr->optionsMute;
         sFollowers = gSaveBlock2Ptr->optionsFollowers;
+        sShinyOdds = gSaveBlock3Ptr->shinyOdds;
+        if (sShinyOdds > OPTIONS_SHINY_700)
+            sShinyOdds = OPTIONS_SHINY_CLASSIC;
+        sOwWild = gSaveBlock2Ptr->overworldWild;
         sGimmickZMoves = gSaveBlock2Ptr->gimmickZMoves;
         sGimmickMega = gSaveBlock2Ptr->gimmickMega;
         sGimmickDynamax = gSaveBlock2Ptr->gimmickDynamax;
@@ -1709,6 +1759,8 @@ static void Task_ShowAppearanceMenu(u8 taskId)
     DrawMenuItemLabels(sAppearanceNames, MENUITEM_APP_COUNT);
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
     Followers_DrawChoices(sFollowers);
+    ShinyOdds_DrawChoices(sShinyOdds);
+    OwWild_DrawChoices(sOwWild);
     gTasks[taskId].tMenuSelection = 0;
     HighlightOptionMenuItem(0);
     DrawOptionDescription(taskId);
@@ -2128,6 +2180,24 @@ static void Task_AppearanceMenuProcessInput(u8 taskId)
         if (previous != sFollowers)
         {
             Followers_DrawChoices(sFollowers);
+            redrawn = TRUE;
+        }
+        break;
+    case MENUITEM_APP_SHINY_ODDS:
+        previous = sShinyOdds;
+        sShinyOdds = ShinyOdds_ProcessInput(sShinyOdds);
+        if (previous != sShinyOdds)
+        {
+            ShinyOdds_DrawChoices(sShinyOdds);
+            redrawn = TRUE;
+        }
+        break;
+    case MENUITEM_APP_OW_WILD:
+        previous = sOwWild;
+        sOwWild = OwWild_ProcessInput(sOwWild);
+        if (previous != sOwWild)
+        {
+            OwWild_DrawChoices(sOwWild);
             redrawn = TRUE;
         }
         break;
@@ -2732,6 +2802,8 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsMute = sMute;
     gSaveBlock2Ptr->optionsFollowers = sFollowers;
+    gSaveBlock3Ptr->shinyOdds = sShinyOdds;
+    gSaveBlock2Ptr->overworldWild = sOwWild;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     gSaveBlock2Ptr->playerLevelMode = gTasks[taskId].tPlayerLevelMode;
@@ -3118,6 +3190,37 @@ static u8 Followers_ProcessInput(u8 selection)
     return OnOff_ProcessInput(selection);
 }
 
+static u8 ShinyOdds_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        if (selection < OPTIONS_SHINY_700)
+            selection++;
+        else
+            selection = OPTIONS_SHINY_CLASSIC;
+        sArrowPressed = TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT))
+    {
+        if (selection > OPTIONS_SHINY_CLASSIC)
+            selection--;
+        else
+            selection = OPTIONS_SHINY_700;
+        sArrowPressed = TRUE;
+    }
+    return selection;
+}
+
+static u8 OwWild_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_LEFT) || JOY_NEW(DPAD_RIGHT))
+    {
+        selection ^= 1;
+        sArrowPressed = TRUE;
+    }
+    return selection;
+}
+
 static void Followers_DrawChoices(u8 selection)
 {
     u8 styles[2];
@@ -3129,6 +3232,16 @@ static void Followers_DrawChoices(u8 selection)
     // OPTIONS_FOLLOWERS_ON=0 / OFF=1 — same OFF/ON layout as Mute.
     DrawOptionMenuChoice(gText_MuteOn, 104, y, styles[0]);
     DrawOptionMenuChoice(gText_MuteOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_MuteOff, 198), y, styles[1]);
+}
+
+static void ShinyOdds_DrawChoices(u8 selection)
+{
+    DrawDifficultyChoice(sShinyOddsStrings[selection], (MENUITEM_APP_SHINY_ODDS * 16) + 1);
+}
+
+static void OwWild_DrawChoices(u8 selection)
+{
+    DrawDifficultyChoice(selection ? sText_DescOn : sText_DescOff, (MENUITEM_APP_OW_WILD * 16) + 1);
 }
 
 static void Mute_DrawChoices(u8 selection)

@@ -24,4 +24,14 @@
 #define OPTIONS_GRIND_CANDY_EV    2
 #define OPTIONS_GRIND_FREE_TRAIN  3
 
+// Appearance > Shiny Odds. Scales CreateBoxMon shiny threshold (base SHINY_ODDS=8).
+#define OPTIONS_SHINY_CLASSIC  0
+#define OPTIONS_SHINY_100      1 // 2x
+#define OPTIONS_SHINY_300      2 // 4x
+#define OPTIONS_SHINY_700      3 // 8x
+
+// Appearance > Overworld Wild
+#define OPTIONS_OW_WILD_OFF  0
+#define OPTIONS_OW_WILD_ON   1
+
 #endif // GUARD_CONSTANTS_GAMEPLAY_DATA_H

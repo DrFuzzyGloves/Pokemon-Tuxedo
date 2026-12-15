@@ -21,6 +21,7 @@
 #include "script.h"
 #include "tv.h"
 #include "wild_encounter.h"
+#include "overworld_wild.h"
 #include "battle_debug.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -935,6 +936,13 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                         gParties[B_TRAINER_1][1] = mon1;
                         BattleSetup_StartDoubleWildBattle();
                     }
+                    else if (OverworldWild_IsEnabled())
+                    {
+                        if (OverworldWild_IsActive())
+                            return TRUE;
+                        if (!OverworldWild_TrySpawnFromPending(FALSE))
+                            BattleSetup_StartWildBattle();
+                    }
                     else
                     {
                         BattleSetup_StartWildBattle();
@@ -979,6 +987,13 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                         TryGenerateFieldWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo, WILD_AREA_WATER, WILD_CHECK_KEEN_EYE);
                         gParties[B_TRAINER_1][1] = mon1;
                         BattleSetup_StartDoubleWildBattle();
+                    }
+                    else if (OverworldWild_IsEnabled())
+                    {
+                        if (OverworldWild_IsActive())
+                            return TRUE;
+                        if (!OverworldWild_TrySpawnFromPending(TRUE))
+                            BattleSetup_StartWildBattle();
                     }
                     else
                     {

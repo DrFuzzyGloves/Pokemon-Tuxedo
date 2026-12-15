@@ -889,6 +889,18 @@ void SetBoxMonPerfectIVs(struct BoxPokemon *mon, u32 numPerfect)
     }
 }
 
+u16 GetEffectiveShinyOdds(void)
+{
+    switch (gSaveBlock3Ptr->shinyOdds)
+    {
+    case OPTIONS_SHINY_100: return SHINY_ODDS * 2;
+    case OPTIONS_SHINY_300: return SHINY_ODDS * 4;
+    case OPTIONS_SHINY_700: return SHINY_ODDS * 8;
+    case OPTIONS_SHINY_CLASSIC:
+    default:                return SHINY_ODDS;
+    }
+}
+
 void CreateBoxMon(struct BoxPokemon *boxMon, enum Species species, u8 level, u32 personality, struct OriginalTrainerId trainerId)
 {
     u8 speciesName[POKEMON_NAME_LENGTH + 1];
@@ -910,6 +922,8 @@ void CreateBoxMon(struct BoxPokemon *boxMon, enum Species species, u8 level, u32
     }
     else // Player is the OT
     {
+        u16 shinyOdds = GetEffectiveShinyOdds();
+
         value = READ_OTID_FROM_SAVE;
         if (P_FLAG_FORCE_NO_SHINY != 0 && FlagGet(P_FLAG_FORCE_NO_SHINY))
         {
@@ -939,13 +953,13 @@ void CreateBoxMon(struct BoxPokemon *boxMon, enum Species species, u8 level, u32
                 totalRerolls += CalculateDexNavShinyRolls();
 
             u32 shinyPersonality = personality;
-            while (GET_SHINY_VALUE(value, shinyPersonality) >= SHINY_ODDS && totalRerolls > 0)
+            while (GET_SHINY_VALUE(value, shinyPersonality) >= shinyOdds && totalRerolls > 0)
             {
                 shinyPersonality = Random32();
                 totalRerolls--;
             }
 
-            isShiny = GET_SHINY_VALUE(value, shinyPersonality) < SHINY_ODDS;
+            isShiny = GET_SHINY_VALUE(value, shinyPersonality) < shinyOdds;
         }
     }
 

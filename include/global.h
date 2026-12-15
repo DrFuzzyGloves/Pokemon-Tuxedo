@@ -298,7 +298,7 @@ struct SaveBlock3
     u8 physSpecSplit:1; // PHYS_SPEC_OFF / PHYS_SPEC_ON
     u8 gen1To:3;        // GEN1_TO_3 .. GEN1_TO_9
     u8 grindMode:2;     // OPTIONS_GRIND_* (Experience > Grind)
-    u8 unusedData:2;
+    u8 shinyOdds:2;     // OPTIONS_SHINY_* (Appearance > Shiny Odds)
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -640,7 +640,7 @@ struct SaveBlock2
              u16 diffShop:3;
              u16 diffAI:3;
              u16 diffStatEvolve:1;
-             u16 paddingDiff1:1;
+             u16 overworldWild:1;           // OPTIONS_OW_WILD_[OFF/ON]
              u16 diffLevel:3;
              u16 isDifficultyLocked:1;
              u16 diffBossRosters:2;

@@ -18,6 +18,8 @@
 
 #define OW_WILD_MAX_REROLLS 16
 #define OW_WILD_CELL_COUNT  72
+// MOVE_SPEED_NORMAL tile walk is 16 frames (sStepTimes / sStep1Funcs count).
+#define OW_WILD_WANDER_INTERVAL 16
 
 enum
 {
@@ -29,6 +31,7 @@ enum
 static EWRAM_DATA u8 sOwWildState = OW_WILD_STATE_NONE;
 static EWRAM_DATA u8 sOwWildObjectId = 0;
 static EWRAM_DATA u8 sOwWildStepsUntilWander = 0;
+static EWRAM_DATA u8 sOwWildWanderTimer = 0;
 static EWRAM_DATA bool8 sOwWildSurfing = FALSE;
 static EWRAM_DATA bool8 sOwWildPaused = FALSE;
 static EWRAM_DATA struct Pokemon sOwWildPending;
@@ -239,6 +242,7 @@ void OverworldWild_Clear(void)
     memset(&sOwWildPending, 0, sizeof(sOwWildPending));
     sOwWildState = OW_WILD_STATE_NONE;
     sOwWildStepsUntilWander = 0;
+    sOwWildWanderTimer = 0;
     sOwWildSurfing = FALSE;
     sOwWildPaused = FALSE;
 }
@@ -277,6 +281,7 @@ static bool8 TryStartOwWildBattle(void)
     memset(&sOwWildPending, 0, sizeof(sOwWildPending));
     sOwWildState = OW_WILD_STATE_NONE;
     sOwWildStepsUntilWander = 0;
+    sOwWildWanderTimer = 0;
     sOwWildPaused = FALSE;
 
     BattleSetup_StartWildBattle();
@@ -339,7 +344,8 @@ bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
 
     sOwWildObjectId = objectId;
     sOwWildSurfing = surfing;
-    sOwWildStepsUntilWander = 1;
+    sOwWildStepsUntilWander = 1; // sit until player takes one step
+    sOwWildWanderTimer = 0;
     sOwWildPaused = FALSE;
     sOwWildState = OW_WILD_STATE_ACTIVE;
     return TRUE;
@@ -400,20 +406,62 @@ bool8 OverworldWild_OnPlayerStep(void)
     if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
         return TryStartOwWildBattle();
 
-    // Start menu / scripts: keep spawn, skip wander.
-    if (ArePlayerFieldControlsLocked() || sOwWildPaused)
-        return FALSE;
-
+    // After the player's first step, unlock timed wandering.
     if (sOwWildStepsUntilWander > 0)
     {
         sOwWildStepsUntilWander--;
-        return FALSE;
+        if (sOwWildStepsUntilWander == 0)
+            sOwWildWanderTimer = 0; // wander immediately, then every 16 frames
     }
 
-    TryWanderOneStep(objectEvent);
+    return FALSE;
+}
+
+void OverworldWild_Update(void)
+{
+    struct ObjectEvent *objectEvent;
+
+    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+        return;
+
+    objectEvent = GetOwWildObject();
+    if (objectEvent == NULL)
+    {
+        OverworldWild_Clear();
+        return;
+    }
+
+    if (IsOutsideView(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+    {
+        OverworldWild_Clear();
+        return;
+    }
 
     if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
-        return TryStartOwWildBattle();
+    {
+        TryStartOwWildBattle();
+        return;
+    }
 
-    return FALSE;
+    if (ArePlayerFieldControlsLocked() || sOwWildPaused)
+        return;
+
+    if (sOwWildStepsUntilWander > 0)
+        return;
+
+    if (sOwWildWanderTimer > 0)
+    {
+        sOwWildWanderTimer--;
+        return;
+    }
+
+    // Wait out an in-progress walk before issuing the next one.
+    if (ObjectEventIsMovementOverridden(objectEvent))
+        return;
+
+    TryWanderOneStep(objectEvent);
+    sOwWildWanderTimer = OW_WILD_WANDER_INTERVAL;
+
+    if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+        TryStartOwWildBattle();
 }

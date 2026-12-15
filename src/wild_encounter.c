@@ -1207,7 +1207,10 @@ void FishingWildEncounter(u8 rod)
 
     IncrementGameStat(GAME_STAT_FISHING_ENCOUNTERS);
     SetPokemonAnglerSpecies(species);
-    BattleSetup_StartWildBattle();
+    // With Overworld Wild on: show the mon in front of the player, then battle
+    // (sprite stays through the wipe; cleared in OverworldWild_OnBattleBegin).
+    if (!OverworldWild_TryRevealInFrontAndBattle(TRUE))
+        BattleSetup_StartWildBattle();
 }
 
 u16 GetLocalWildMon(bool8 *isWaterMon)

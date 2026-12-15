@@ -280,6 +280,75 @@ void OverworldWild_OnBattleBegin(void)
         OverworldWild_Clear();
 }
 
+static u8 MovementTypeFacingPlayer(u8 playerDir)
+{
+    switch (playerDir)
+    {
+    case DIR_NORTH: return MOVEMENT_TYPE_FACE_DOWN;
+    case DIR_SOUTH: return MOVEMENT_TYPE_FACE_UP;
+    case DIR_WEST:  return MOVEMENT_TYPE_FACE_RIGHT;
+    case DIR_EAST:  return MOVEMENT_TYPE_FACE_LEFT;
+    default:        return MOVEMENT_TYPE_FACE_DOWN;
+    }
+}
+
+// Fishing / forced reveal: allow the water tile in front even if it has land collision.
+static bool8 IsRevealTileOk(s16 x, s16 y, bool8 onWater)
+{
+    u8 behavior;
+
+    if (TileOccupied(x, y))
+        return FALSE;
+
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+    if (onWater)
+    {
+        return MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
+            || MetatileBehavior_IsWaterWildEncounter(behavior);
+    }
+
+    if (MapGridGetCollisionAt(x, y))
+        return FALSE;
+    return TRUE;
+}
+
+static bool8 SpawnOwWildObjectAt(s16 x, s16 y, bool8 surfing, u8 movementType)
+{
+    u16 graphicsId;
+    u8 objectId;
+    struct ObjectEventTemplate template;
+    bool8 shinyWanted = IsMonShiny(&sOwWildPending);
+
+    if (!OwWildHasGraphics(&sOwWildPending, FALSE))
+        return FALSE;
+
+    if (shinyWanted && OwWildHasGraphics(&sOwWildPending, TRUE))
+        graphicsId = GetOwWildGraphicsId(&sOwWildPending, TRUE);
+    else
+        graphicsId = GetOwWildGraphicsId(&sOwWildPending, FALSE);
+
+    template.localId = OBJ_EVENT_ID_OW_WILD;
+    template.graphicsId = graphicsId;
+    template.kind = OBJ_KIND_NORMAL;
+    template.x = x - MAP_OFFSET;
+    template.y = y - MAP_OFFSET;
+    template.elevation = gObjectEvents[gPlayerAvatar.objectEventId].currentElevation;
+    template.movementType = movementType;
+    template.movementRangeX = 0;
+    template.movementRangeY = 0;
+    template.trainerType = TRAINER_TYPE_NONE;
+    template.trainerRange_berryTreeId = 0;
+    template.flagId = 0;
+
+    objectId = SpawnSpecialObjectEvent(&template);
+    if (objectId >= OBJECT_EVENTS_COUNT)
+        return FALSE;
+
+    sOwWildObjectId = objectId;
+    sOwWildSurfing = surfing;
+    return TRUE;
+}
+
 static bool8 TryStartOwWildBattle(void)
 {
     if (sOwWildState != OW_WILD_STATE_ACTIVE)
@@ -302,10 +371,6 @@ static bool8 TryStartOwWildBattle(void)
 bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
 {
     s16 x, y;
-    u16 graphicsId;
-    u8 objectId;
-    struct ObjectEventTemplate template;
-    bool8 shinyWanted;
 
     if (!OverworldWild_IsEnabled())
         return FALSE;
@@ -313,51 +378,54 @@ bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
         return FALSE;
 
     sOwWildPending = gParties[B_TRAINER_1][0];
-    shinyWanted = IsMonShiny(&sOwWildPending);
 
-    if (!OwWildHasGraphics(&sOwWildPending, FALSE))
+    if (!PickSpawnTile(&x, &y, surfing)
+     || !SpawnOwWildObjectAt(x, y, surfing, MOVEMENT_TYPE_FACE_DOWN))
     {
         memset(&sOwWildPending, 0, sizeof(sOwWildPending));
         return FALSE;
     }
 
-    if (!PickSpawnTile(&x, &y, surfing))
-    {
-        memset(&sOwWildPending, 0, sizeof(sOwWildPending));
-        return FALSE;
-    }
-
-    // Prefer shiny OW sheet; fall back to base sheet if shiny gfx missing.
-    if (shinyWanted && OwWildHasGraphics(&sOwWildPending, TRUE))
-        graphicsId = GetOwWildGraphicsId(&sOwWildPending, TRUE);
-    else
-        graphicsId = GetOwWildGraphicsId(&sOwWildPending, FALSE);
-
-    template.localId = OBJ_EVENT_ID_OW_WILD;
-    template.graphicsId = graphicsId;
-    template.kind = OBJ_KIND_NORMAL;
-    template.x = x - MAP_OFFSET;
-    template.y = y - MAP_OFFSET;
-    template.elevation = gObjectEvents[gPlayerAvatar.objectEventId].currentElevation;
-    template.movementType = MOVEMENT_TYPE_FACE_DOWN;
-    template.movementRangeX = 0;
-    template.movementRangeY = 0;
-    template.trainerType = TRAINER_TYPE_NONE;
-    template.trainerRange_berryTreeId = 0;
-    template.flagId = 0;
-
-    objectId = SpawnSpecialObjectEvent(&template);
-    if (objectId >= OBJECT_EVENTS_COUNT)
-    {
-        memset(&sOwWildPending, 0, sizeof(sOwWildPending));
-        return FALSE;
-    }
-
-    sOwWildObjectId = objectId;
-    sOwWildSurfing = surfing;
     sOwWildWanderTimer = OW_WILD_SPAWN_DELAY; // sit 30 frames, then begin wander loop
     sOwWildPaused = FALSE;
     sOwWildState = OW_WILD_STATE_ACTIVE;
+    return TRUE;
+}
+
+// Spawn the pending wild mon on the tile in front of the player and start battle
+// with the sprite held through the transition (same clear as land OW wilds).
+bool8 OverworldWild_TryRevealInFrontAndBattle(bool8 onWater)
+{
+    s16 playerX, playerY, x, y;
+    u8 dir;
+
+    if (!OverworldWild_IsEnabled())
+        return FALSE;
+
+    if (OverworldWild_IsActive())
+        OverworldWild_Clear();
+
+    sOwWildPending = gParties[B_TRAINER_1][0];
+    if (GetMonData(&sOwWildPending, MON_DATA_SPECIES) == SPECIES_NONE)
+        return FALSE;
+
+    dir = GetPlayerFacingDirection();
+    GetPlayerAbsCoords(&playerX, &playerY);
+    x = playerX + gDirectionToVectors[dir].x;
+    y = playerY + gDirectionToVectors[dir].y;
+
+    if (!IsRevealTileOk(x, y, onWater)
+     || !SpawnOwWildObjectAt(x, y, onWater, MovementTypeFacingPlayer(dir)))
+    {
+        memset(&sOwWildPending, 0, sizeof(sOwWildPending));
+        return FALSE;
+    }
+
+    // Already generated into gParties[B_TRAINER_1][0] by the caller (e.g. fishing).
+    sOwWildWanderTimer = 0;
+    sOwWildPaused = TRUE;
+    sOwWildState = OW_WILD_STATE_STARTING_BATTLE;
+    BattleSetup_StartWildBattle();
     return TRUE;
 }
 

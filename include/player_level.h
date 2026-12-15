@@ -13,6 +13,7 @@
 #define PLAYER_XP_CATCH_T6          4 // legend
 #define PLAYER_XP_CATCH_T7          5 // mythical
 #define PLAYER_XP_CATCH_LEGEND      PLAYER_XP_CATCH_T5 // legacy alias
+#define PLAYER_XP_NEW_DEX           1 // new Pokédex caught entry (stacks with catch XP)
 #define PLAYER_XP_WIN_WILD          1
 #define PLAYER_XP_WIN_TRAINER       2
 #define PLAYER_XP_WIN_RIVAL         4

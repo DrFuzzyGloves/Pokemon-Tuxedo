@@ -31,6 +31,7 @@
 #include "trig.h"
 #include "trade.h"
 #include "util.h"
+#include "player_level.h"
 #include "constants/battle_string_ids.h"
 #include "constants/items.h"
 #include "constants/party_menu.h"
@@ -67,6 +68,7 @@ static void StartBgAnimation(bool8 isLink);
 static void StopBgAnimation(void);
 static void Task_AnimateBg(u8 taskId);
 static void RestoreBgAfterAnim(void);
+static void AppendPlayerXpMsgForNewDexEntry(enum Species species);
 
 static const u16 sUnusedPal1[] = INCBIN_U16("graphics/evolution_scene/unused_1.gbapal");
 static const u32 sBgAnim_Gfx[] = INCBIN_U32("graphics/evolution_scene/bg.4bpp.smol");
@@ -79,6 +81,32 @@ static const u16 sUnusedPal4[] = INCBIN_U16("graphics/evolution_scene/unused_4.g
 static const u16 sBgAnim_Pal[] = INCBIN_U16("graphics/evolution_scene/bg_anim.gbapal");
 
 static const u8 sText_ShedinjaJapaneseName[] = _("ヌケニン");
+static const u8 sText_PlayerGainedExpPoints[] = _("{PLAYER} gained {STR_VAR_1} Exp. Points!\p");
+static const u8 sText_PlayerGrewToLv[] = _("{PLAYER} grew to Lv. {STR_VAR_1}!{WAIT_SE}\p");
+
+// Append player XP lines into gStringVar4 when evolution fills a new caught dex entry.
+static void AppendPlayerXpMsgForNewDexEntry(enum Species species)
+{
+    u16 awarded;
+    enum NationalDexOrder natNum = SpeciesToNationalPokedexNum(species);
+
+    if (GetSetPokedexFlag(natNum, FLAG_GET_CAUGHT))
+        return;
+
+    awarded = AwardPlayerXp(PLAYER_XP_NEW_DEX);
+    if (awarded == 0)
+        return;
+
+    ConvertIntToDecimalStringN(gStringVar1, awarded, STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringExpandPlaceholders(gStringVar3, sText_PlayerGainedExpPoints);
+    StringAppend(gStringVar4, gStringVar3);
+    if (DidPlayerLevelUpFromLastXp())
+    {
+        ConvertIntToDecimalStringN(gStringVar1, GetPlayerLevel(), STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringExpandPlaceholders(gStringVar3, sText_PlayerGrewToLv);
+        StringAppend(gStringVar4, gStringVar3);
+    }
+}
 
 // The below table is used by Task_UpdateBgPalette to control the speed at which the bg color updates.
 // The first two values are indexes into sBgAnim_PalIndexes (indirectly, via sBgAnimPal), and are
@@ -591,8 +619,16 @@ static void CreateShedinja(enum Species preEvoSpecies, enum Species postEvoSpeci
             CalculateMonStats(&gParties[B_TRAINER_0][gPartiesCount[B_TRAINER_0]]);
             CalculatePlayerPartyCount();
 
-            GetSetPokedexFlag(SpeciesToNationalPokedexNum(evolutions[i].targetSpecies), FLAG_SET_SEEN);
-            GetSetPokedexFlag(SpeciesToNationalPokedexNum(evolutions[i].targetSpecies), FLAG_SET_CAUGHT);
+            {
+                enum Species shedinjaSpecies = evolutions[i].targetSpecies;
+                enum NationalDexOrder shedinjaDex = SpeciesToNationalPokedexNum(shedinjaSpecies);
+                bool8 newShedinjaDex = !GetSetPokedexFlag(shedinjaDex, FLAG_GET_CAUGHT);
+
+                GetSetPokedexFlag(shedinjaDex, FLAG_SET_SEEN);
+                GetSetPokedexFlag(shedinjaDex, FLAG_SET_CAUGHT);
+                if (newShedinjaDex)
+                    AwardPlayerXp(PLAYER_XP_NEW_DEX);
+            }
 
             if (GetMonData(shedinja, MON_DATA_SPECIES) == SPECIES_SHEDINJA
                 && GetMonData(shedinja, MON_DATA_LANGUAGE) == LANGUAGE_JAPANESE
@@ -781,16 +817,17 @@ static void Task_EvolutionScene(u8 taskId)
         {
             u32 zero = 0;
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
-            BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
             PlayBGM(MUS_EVOLVED);
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (void *)(&gTasks[taskId].tPostEvoSpecies));
             SetMonData(mon, MON_DATA_EVOLUTION_TRACKER, &zero);
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
+            AppendPlayerXpMsgForNewDexEntry(gTasks[taskId].tPostEvoSpecies);
             GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_SEEN);
             GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_CAUGHT);
             IncrementGameStat(GAME_STAT_EVOLVED_POKEMON);
+            BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
         }
         break;
     case EVOSTATE_TRY_LEARN_MOVE:
@@ -1208,16 +1245,17 @@ static void Task_TradeEvolutionScene(u8 taskId)
         {
             u32 zero = 0;
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
-            DrawTextOnTradeWindow(0, gStringVar4, 1);
             PlayFanfare(MUS_EVOLVED);
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (&gTasks[taskId].tPostEvoSpecies));
             SetMonData(mon, MON_DATA_EVOLUTION_TRACKER, &zero);
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
+            AppendPlayerXpMsgForNewDexEntry(gTasks[taskId].tPostEvoSpecies);
             GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_SEEN);
             GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_CAUGHT);
             IncrementGameStat(GAME_STAT_EVOLVED_POKEMON);
+            DrawTextOnTradeWindow(0, gStringVar4, 1);
         }
         break;
     case T_EVOSTATE_TRY_LEARN_MOVE:

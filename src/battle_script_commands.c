@@ -10522,7 +10522,14 @@ static void FinalizeCapture(void)
     }
 
     // - UUUU3 - Player Level XP on catch (T5/T6/T7 from wild family tier)
-    AwardPlayerXp(GetPlayerXpForCatch(GetMonData(caughtMon, MON_DATA_SPECIES)));
+    // +1 when this fill is a new Pokédex caught entry (new catch = 2 XP total)
+    {
+        enum Species catchSpecies = GetMonData(caughtMon, MON_DATA_SPECIES);
+        u16 catchXp = GetPlayerXpForCatch(catchSpecies);
+        if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(catchSpecies), FLAG_GET_CAUGHT))
+            catchXp += PLAYER_XP_NEW_DEX;
+        AwardPlayerXp(catchXp);
+    }
 }
 
 struct BallData

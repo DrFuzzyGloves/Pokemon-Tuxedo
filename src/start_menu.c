@@ -781,7 +781,8 @@ static bool8 StartMenuOptionCallback(void)
     {
         PlayRainStoppingSoundEffect();
         RemoveExtraStartMenuWindows();
-        OverworldWild_Clear();
+        // Keep OW wild through Settings — same as Bag/Party — so a rare
+        // spawn is not lost while checking options. Off-screen / map reload still clears.
         CleanupOverworldWindowsAndTilemaps();
         SetMainCallback2(CB2_InitOptionMenu); // Display option menu
         gMain.savedCallback = CB2_ReturnToFieldWithOpenMenu;

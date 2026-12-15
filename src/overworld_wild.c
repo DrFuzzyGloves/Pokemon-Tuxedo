@@ -32,6 +32,8 @@ static EWRAM_DATA u8 sOwWildObjectId = 0;
 static EWRAM_DATA u8 sOwWildWanderTimer = 0;
 static EWRAM_DATA bool8 sOwWildSurfing = FALSE;
 static EWRAM_DATA bool8 sOwWildPaused = FALSE;
+static EWRAM_DATA s16 sOwWildX = 0;
+static EWRAM_DATA s16 sOwWildY = 0;
 static EWRAM_DATA struct Pokemon sOwWildPending;
 
 static u16 GetOwWildGraphicsId(struct Pokemon *mon, bool8 allowShinyGfx)
@@ -230,6 +232,8 @@ static bool8 IsAdjacentToPlayer(s16 x, s16 y)
     return (dx <= 1 && dy <= 1);
 }
 
+static bool8 SpawnOwWildObjectAt(s16 x, s16 y, bool8 surfing, u8 movementType);
+
 static void RemoveOwWildObject(void)
 {
     struct ObjectEvent *objectEvent = GetOwWildObject();
@@ -250,6 +254,45 @@ void OverworldWild_Clear(void)
     sOwWildWanderTimer = 0;
     sOwWildSurfing = FALSE;
     sOwWildPaused = FALSE;
+    sOwWildX = 0;
+    sOwWildY = 0;
+}
+
+static void RememberOwWildCoords(s16 x, s16 y)
+{
+    sOwWildX = x;
+    sOwWildY = y;
+}
+
+static void SyncOwWildCoordsFromObject(struct ObjectEvent *objectEvent)
+{
+    if (objectEvent != NULL)
+        RememberOwWildCoords(objectEvent->currentCoords.x, objectEvent->currentCoords.y);
+}
+
+// Bag / Settings / Party leave the object-event slot but may drop the sprite.
+// Re-create the field sprite at the last known tile when coming back.
+static bool8 TryRestoreOwWildObject(void)
+{
+    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+        return FALSE;
+    if (GetOwWildObject() != NULL)
+        return TRUE;
+    if (GetMonData(&sOwWildPending, MON_DATA_SPECIES) == SPECIES_NONE)
+        return FALSE;
+    if (IsOutsideView(sOwWildX, sOwWildY))
+        return FALSE;
+    if (!SpawnOwWildObjectAt(sOwWildX, sOwWildY, sOwWildSurfing, MOVEMENT_TYPE_FACE_DOWN))
+        return FALSE;
+    return TRUE;
+}
+
+void OverworldWild_OnReturnToField(void)
+{
+    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+        return;
+    if (!TryRestoreOwWildObject())
+        OverworldWild_Clear();
 }
 
 bool8 OverworldWild_IsEnabled(void)
@@ -346,6 +389,7 @@ static bool8 SpawnOwWildObjectAt(s16 x, s16 y, bool8 surfing, u8 movementType)
 
     sOwWildObjectId = objectId;
     sOwWildSurfing = surfing;
+    RememberOwWildCoords(x, y);
     return TRUE;
 }
 
@@ -496,9 +540,12 @@ bool8 OverworldWild_OnPlayerStep(void)
     objectEvent = GetOwWildObject();
     if (objectEvent == NULL)
     {
-        OverworldWild_Clear();
+        if (!TryRestoreOwWildObject())
+            OverworldWild_Clear();
         return FALSE;
     }
+
+    SyncOwWildCoordsFromObject(objectEvent);
 
     if (IsOutsideView(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
     {
@@ -522,9 +569,16 @@ void OverworldWild_Update(void)
     objectEvent = GetOwWildObject();
     if (objectEvent == NULL)
     {
-        OverworldWild_Clear();
+        // Paused in bag/settings: wait for OnReturnToField restore.
+        // Otherwise try once, then give up.
+        if (sOwWildPaused)
+            return;
+        if (!TryRestoreOwWildObject())
+            OverworldWild_Clear();
         return;
     }
+
+    SyncOwWildCoordsFromObject(objectEvent);
 
     if (IsOutsideView(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
     {
@@ -556,6 +610,7 @@ void OverworldWild_Update(void)
         return;
 
     TryWanderOneStep(objectEvent);
+    SyncOwWildCoordsFromObject(objectEvent);
     sOwWildWanderTimer = RollWanderDelay();
 
     if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))

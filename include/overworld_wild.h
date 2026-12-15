@@ -12,5 +12,6 @@ void OverworldWild_Clear(void);
 void OverworldWild_Pause(void);
 void OverworldWild_Unpause(void);
 void OverworldWild_OnBattleBegin(void); // drop field sprite when transition ends
+void OverworldWild_OnReturnToField(void); // re-spawn field sprite after bag/settings/etc.
 
 #endif // GUARD_OVERWORLD_WILD_H

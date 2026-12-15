@@ -893,11 +893,11 @@ u16 GetEffectiveShinyOdds(void)
 {
     switch (gSaveBlock3Ptr->shinyOdds)
     {
-    case OPTIONS_SHINY_100: return SHINY_ODDS * 2;
-    case OPTIONS_SHINY_300: return SHINY_ODDS * 4;
-    case OPTIONS_SHINY_700: return SHINY_ODDS * 8;
+    case OPTIONS_SHINY_8X:   return SHINY_ODDS * 8;
+    case OPTIONS_SHINY_32X:  return SHINY_ODDS * 32;
+    case OPTIONS_SHINY_128X: return SHINY_ODDS * 128;
     case OPTIONS_SHINY_CLASSIC:
-    default:                return SHINY_ODDS;
+    default:                 return SHINY_ODDS;
     }
 }
 

@@ -26,9 +26,9 @@
 
 // Appearance > Shiny Odds. Scales CreateBoxMon shiny threshold (base SHINY_ODDS=8).
 #define OPTIONS_SHINY_CLASSIC  0
-#define OPTIONS_SHINY_100      1 // 2x
-#define OPTIONS_SHINY_300      2 // 4x
-#define OPTIONS_SHINY_700      3 // 8x
+#define OPTIONS_SHINY_8X       1 // 8x
+#define OPTIONS_SHINY_32X      2 // 32x
+#define OPTIONS_SHINY_128X     3 // 128x
 
 // Appearance > Overworld Wild
 #define OPTIONS_OW_WILD_OFF  0

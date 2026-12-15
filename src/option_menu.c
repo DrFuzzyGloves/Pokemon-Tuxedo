@@ -390,9 +390,9 @@ static const u8 sText_Flat[]        = _("FLAT");
 static const u8 sText_Candy[]       = _("CANDY");
 static const u8 sText_CandyEv[]     = _("CANDY + EV");
 static const u8 sText_FreeTrain[]   = _("FREE TRAIN");
-static const u8 sText_Shiny100[]    = _("+100%");
-static const u8 sText_Shiny300[]    = _("+300%");
-static const u8 sText_Shiny700[]    = _("+700%");
+static const u8 sText_Shiny8x[]     = _("8x");
+static const u8 sText_Shiny32x[]    = _("32x");
+static const u8 sText_Shiny128x[]   = _("128x");
 static const u8 sText_Rebalanced[]  = _("REBALANCED");
 static const u8 sText_Expanded[]    = _("EXPANDED");
 static const u8 sText_Habitat[]     = _("HABITAT");
@@ -650,12 +650,12 @@ static const u8 sDesc_FollowerOff[] = _("Hide the overworld {PKMN} follower.");
 static const u8 *const sFollowerDescs[] = { sDesc_FollowerOn, sDesc_FollowerOff };
 
 static const u8 sDesc_ShinyClassic[] = _("No change to shiny chance.");
-static const u8 sDesc_Shiny100[] = _("Shiny chance is doubled.");
-static const u8 sDesc_Shiny300[] = _("Shiny chance is quadrupled.");
-static const u8 sDesc_Shiny700[] = _("Shiny chance is 8x.");
+static const u8 sDesc_Shiny8x[] = _("Shiny chance is 8 times higher.");
+static const u8 sDesc_Shiny32x[] = _("Shiny chance is 32 times higher.");
+static const u8 sDesc_Shiny128x[] = _("Shiny chance is 128 times higher.");
 static const u8 *const sShinyOddsDescs[] =
 {
-    sDesc_ShinyClassic, sDesc_Shiny100, sDesc_Shiny300, sDesc_Shiny700,
+    sDesc_ShinyClassic, sDesc_Shiny8x, sDesc_Shiny32x, sDesc_Shiny128x,
 };
 
 static const u8 sDesc_OwWildOff[] = _("Wild encounters start battles as usual.");
@@ -988,9 +988,9 @@ static const u8 *const sGrindStrings[] =
 static const u8 *const sShinyOddsStrings[] =
 {
     sText_Classic,
-    sText_Shiny100,
-    sText_Shiny300,
-    sText_Shiny700,
+    sText_Shiny8x,
+    sText_Shiny32x,
+    sText_Shiny128x,
 };
 
 static const u8 *const sXpRateStrings[] =
@@ -1638,7 +1638,7 @@ void CB2_InitOptionMenu(void)
         sMute = gSaveBlock2Ptr->optionsMute;
         sFollowers = gSaveBlock2Ptr->optionsFollowers;
         sShinyOdds = gSaveBlock3Ptr->shinyOdds;
-        if (sShinyOdds > OPTIONS_SHINY_700)
+        if (sShinyOdds > OPTIONS_SHINY_128X)
             sShinyOdds = OPTIONS_SHINY_CLASSIC;
         sOwWild = gSaveBlock2Ptr->overworldWild;
         sGimmickZMoves = gSaveBlock2Ptr->gimmickZMoves;
@@ -3194,7 +3194,7 @@ static u8 ShinyOdds_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (selection < OPTIONS_SHINY_700)
+        if (selection < OPTIONS_SHINY_128X)
             selection++;
         else
             selection = OPTIONS_SHINY_CLASSIC;
@@ -3205,7 +3205,7 @@ static u8 ShinyOdds_ProcessInput(u8 selection)
         if (selection > OPTIONS_SHINY_CLASSIC)
             selection--;
         else
-            selection = OPTIONS_SHINY_700;
+            selection = OPTIONS_SHINY_128X;
         sArrowPressed = TRUE;
     }
     return selection;

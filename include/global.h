@@ -1187,9 +1187,8 @@ struct SaveBlock1
     /*0x494*/ u16 coins;
     /*0x496*/ u16 registeredItem; // registered for use with SELECT button
     /*0x498*/ struct ItemSlot pcItems[PC_ITEMS_COUNT];
-    /*0x560 -> 0x848 is bag storage*/
-    /*0x560*/ struct Bag bag;
-    /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
+    /*0x560*/ struct Bag bag; // size = 4 * (BAG_ITEMS+KEY+BALLS+TMHM+BERRIES)
+              struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
 #if FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1 == FALSE
     /*0x988*/ struct LegendHuntSave legendHunt; // TTTT1
     /*0x9B0*/ u8 seenFlagsFiller[0x0C];

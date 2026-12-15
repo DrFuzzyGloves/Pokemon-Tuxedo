@@ -38,6 +38,7 @@
 #include "scanline_effect.h"
 #include "script.h"
 #include "shop.h"
+#include "shop_criteria.h"
 #include "sound.h"
 #include "sprite.h"
 #include "strings.h"
@@ -2195,7 +2196,10 @@ static void Task_ItemContext_Sell(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    if (GetItemPrice(gSpecialVar_ItemId) == 0 || GetItemImportance(gSpecialVar_ItemId))
+    if (GetItemPrice(gSpecialVar_ItemId) == 0
+     || GetItemSellPrice(gSpecialVar_ItemId) == 0
+     || GetItemImportance(gSpecialVar_ItemId)
+     || IsGrindItemFree(gSpecialVar_ItemId))
     {
         CopyItemName(gSpecialVar_ItemId, gStringVar2);
         StringExpandPlaceholders(gStringVar4, gText_CantBuyKeyItem);

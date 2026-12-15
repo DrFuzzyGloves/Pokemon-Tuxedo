@@ -274,6 +274,9 @@ void NewGameInitData(void)
 
     // Survey answers staged during intro; apply after defaults so they stick.
     ApplyStagedNewGameSurvey();
+
+    // National Dex from the start (receipt scripts also enable; keeps SpeciesToPokedexNum national).
+    EnableNationalPokedex();
 }
 
 static void ResetMiniGamesRecords(void)

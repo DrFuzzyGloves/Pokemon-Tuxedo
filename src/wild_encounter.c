@@ -940,12 +940,20 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                     {
                         // Spawn/skip must return FALSE so overworld does not
                         // LockPlayerFieldControls() with no script to unlock.
+                        // Never fall through to a normal battle while OW Wild is on
+                        // (e.g. after flee / off-screen despawn); reroll until spawn.
+                        u8 owAttempt;
                         if (OverworldWild_IsActive())
                             return FALSE;
-                        if (OverworldWild_TrySpawnFromPending(FALSE))
-                            return FALSE;
-                        BattleSetup_StartWildBattle();
-                        return TRUE;
+                        for (owAttempt = 0; owAttempt < 8; owAttempt++)
+                        {
+                            if (owAttempt > 0
+                             && TryGenerateFieldWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) != TRUE)
+                                continue;
+                            if (OverworldWild_TrySpawnFromPending(FALSE))
+                                return FALSE;
+                        }
+                        return FALSE;
                     }
                     else
                     {
@@ -994,12 +1002,18 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                     }
                     else if (OverworldWild_IsEnabled())
                     {
+                        u8 owAttempt;
                         if (OverworldWild_IsActive())
                             return FALSE;
-                        if (OverworldWild_TrySpawnFromPending(TRUE))
-                            return FALSE;
-                        BattleSetup_StartWildBattle();
-                        return TRUE;
+                        for (owAttempt = 0; owAttempt < 8; owAttempt++)
+                        {
+                            if (owAttempt > 0
+                             && TryGenerateFieldWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo, WILD_AREA_WATER, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) != TRUE)
+                                continue;
+                            if (OverworldWild_TrySpawnFromPending(TRUE))
+                                return FALSE;
+                        }
+                        return FALSE;
                     }
                     else
                     {

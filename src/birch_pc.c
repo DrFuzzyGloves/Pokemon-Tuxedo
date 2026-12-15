@@ -1,8 +1,10 @@
 #include "global.h"
 #include "event_data.h"
 #include "field_message_box.h"
+#include "pokemon.h"
 #include "pokedex.h"
 #include "strings.h"
+#include "constants/species.h"
 
 bool16 ScriptGetPokedexInfo(void)
 {
@@ -47,28 +49,50 @@ static const u8 *const sBirchDexRatingTexts[BIRCH_DEX_STRINGS] =
     gBirchDexRatingText_DexCompleted,
 };
 
-// This shows your Hoenn Pokédex rating and not your National Dex.
+// Rates against National Dex when enabled (default from receipt); else regional.
 const u8 *GetPokedexRatingText(u32 count)
 {
     u32 i, j;
-    u16 regDexCount;
-    if (gSaveBlock2Ptr->playerRegion == REGION_KANTO)
-        regDexCount = KANTO_DEX_COUNT;
-    else
-        regDexCount = HOENN_DEX_COUNT;
+    u16 maxDex;
 
-    u16 maxDex = regDexCount - 1;
-    // doesNotCountForRegionalPokedex
-    for (i = 0; i < regDexCount; i++)
+    if (IsNationalPokedexEnabled())
     {
-        j = NationalPokedexNumToSpecies(RegionalToNationalOrder(i + 1));
-        if (gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired)
+        maxDex = NATIONAL_DEX_COUNT;
+        for (i = 1; i <= NATIONAL_DEX_COUNT; i++)
         {
-            if (GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
-                count--;
-            maxDex--;
+            j = NationalPokedexNumToSpecies(i);
+            if (j != SPECIES_NONE && gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired)
+            {
+                if (GetSetPokedexFlag(i, FLAG_GET_CAUGHT))
+                    count--;
+                maxDex--;
+            }
         }
     }
+    else
+    {
+        u16 regDexCount;
+        if (gSaveBlock2Ptr->playerRegion == REGION_KANTO)
+            regDexCount = KANTO_DEX_COUNT;
+        else
+            regDexCount = HOENN_DEX_COUNT;
+
+        maxDex = regDexCount - 1;
+        for (i = 0; i < regDexCount; i++)
+        {
+            enum NationalDexOrder natNum = RegionalToNationalOrder(i + 1);
+            j = NationalPokedexNumToSpecies(natNum);
+            if (j != SPECIES_NONE && gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired)
+            {
+                if (GetSetPokedexFlag(natNum, FLAG_GET_CAUGHT))
+                    count--;
+                maxDex--;
+            }
+        }
+    }
+
+    if (maxDex == 0)
+        maxDex = 1;
     return sBirchDexRatingTexts[(count * (BIRCH_DEX_STRINGS - 1)) / maxDex];
 }
 
@@ -113,6 +137,53 @@ u16 GetFrlgPokedexCount(void)
 static const u8 *GetProfOaksRatingMessageByCount(u16 count)
 {
     gSpecialVar_Result = FALSE;
+
+    // National Dex from receipt: scale rating tiers to national completion.
+    if (IsNationalPokedexEnabled())
+    {
+        u32 i, j;
+        u16 maxDex = NATIONAL_DEX_COUNT;
+        u16 adjusted = count;
+        u16 tier;
+
+        for (i = 1; i <= NATIONAL_DEX_COUNT; i++)
+        {
+            j = NationalPokedexNumToSpecies(i);
+            if (j != SPECIES_NONE && gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired)
+            {
+                if (GetSetPokedexFlag(i, FLAG_GET_CAUGHT))
+                    adjusted--;
+                maxDex--;
+            }
+        }
+        if (maxDex == 0)
+            maxDex = 1;
+        if (adjusted >= maxDex)
+        {
+            gSpecialVar_Result = TRUE;
+            return PokedexRating_Text_Complete;
+        }
+        // Map progress onto the existing 15 Oak rating lines (excl. Complete).
+        tier = (adjusted * 15) / maxDex;
+        switch (tier)
+        {
+        case 0:  return PokedexRating_Text_LessThan10;
+        case 1:  return PokedexRating_Text_LessThan20;
+        case 2:  return PokedexRating_Text_LessThan30;
+        case 3:  return PokedexRating_Text_LessThan40;
+        case 4:  return PokedexRating_Text_LessThan50;
+        case 5:  return PokedexRating_Text_LessThan60;
+        case 6:  return PokedexRating_Text_LessThan70;
+        case 7:  return PokedexRating_Text_LessThan80;
+        case 8:  return PokedexRating_Text_LessThan90;
+        case 9:  return PokedexRating_Text_LessThan100;
+        case 10: return PokedexRating_Text_LessThan110;
+        case 11: return PokedexRating_Text_LessThan120;
+        case 12: return PokedexRating_Text_LessThan130;
+        case 13: return PokedexRating_Text_LessThan140;
+        default: return PokedexRating_Text_LessThan150;
+        }
+    }
 
     if (count > 0 && GetSetPokedexFlag(NATIONAL_DEX_MEW, FLAG_GET_CAUGHT))
         count--;

@@ -16,8 +16,9 @@
 #include "constants/pokemon.h"
 #include "constants/trainer_types.h"
 
-#define OW_WILD_MAX_REROLLS 16
-#define OW_WILD_CELL_COUNT  72
+#define OW_WILD_MAX_REROLLS   16
+#define OW_WILD_CELL_COUNT    72
+#define OW_WILD_SPAWN_DELAY   30 // frames after spawn before first wander roll
 
 enum
 {
@@ -28,7 +29,6 @@ enum
 
 static EWRAM_DATA u8 sOwWildState = OW_WILD_STATE_NONE;
 static EWRAM_DATA u8 sOwWildObjectId = 0;
-static EWRAM_DATA u8 sOwWildStepsUntilWander = 0;
 static EWRAM_DATA u8 sOwWildWanderTimer = 0;
 static EWRAM_DATA bool8 sOwWildSurfing = FALSE;
 static EWRAM_DATA bool8 sOwWildPaused = FALSE;
@@ -239,7 +239,6 @@ void OverworldWild_Clear(void)
     RemoveOwWildObject();
     memset(&sOwWildPending, 0, sizeof(sOwWildPending));
     sOwWildState = OW_WILD_STATE_NONE;
-    sOwWildStepsUntilWander = 0;
     sOwWildWanderTimer = 0;
     sOwWildSurfing = FALSE;
     sOwWildPaused = FALSE;
@@ -278,7 +277,6 @@ static bool8 TryStartOwWildBattle(void)
     RemoveOwWildObject();
     memset(&sOwWildPending, 0, sizeof(sOwWildPending));
     sOwWildState = OW_WILD_STATE_NONE;
-    sOwWildStepsUntilWander = 0;
     sOwWildWanderTimer = 0;
     sOwWildPaused = FALSE;
 
@@ -342,8 +340,7 @@ bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
 
     sOwWildObjectId = objectId;
     sOwWildSurfing = surfing;
-    sOwWildStepsUntilWander = 1; // sit until player takes one step
-    sOwWildWanderTimer = 0;
+    sOwWildWanderTimer = OW_WILD_SPAWN_DELAY; // sit 30 frames, then begin wander loop
     sOwWildPaused = FALSE;
     sOwWildState = OW_WILD_STATE_ACTIVE;
     return TRUE;
@@ -363,14 +360,11 @@ static u8 RollWanderDelay(void)
     return 96;
 }
 
-static void TryWanderOneStep(struct ObjectEvent *objectEvent)
+static bool8 TryWanderOneStep(struct ObjectEvent *objectEvent)
 {
     u8 dirs[4] = { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST };
     u8 i;
     u8 start = Random() % 4;
-
-    if (ObjectEventIsMovementOverridden(objectEvent))
-        return;
 
     for (i = 0; i < 4; i++)
     {
@@ -390,9 +384,12 @@ static void TryWanderOneStep(struct ObjectEvent *objectEvent)
         case DIR_WEST:  action = MOVEMENT_ACTION_WALK_NORMAL_LEFT; break;
         case DIR_EAST:  action = MOVEMENT_ACTION_WALK_NORMAL_RIGHT; break;
         }
-        ObjectEventSetHeldMovement(objectEvent, action);
-        return;
+
+        // ObjectEventSetHeldMovement returns TRUE if movement was already overridden.
+        if (!ObjectEventSetHeldMovement(objectEvent, action))
+            return TRUE;
     }
+    return FALSE;
 }
 
 bool8 OverworldWild_OnPlayerStep(void)
@@ -418,14 +415,6 @@ bool8 OverworldWild_OnPlayerStep(void)
     if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
         return TryStartOwWildBattle();
 
-    // After the player's first step, unlock timed wandering.
-    if (sOwWildStepsUntilWander > 0)
-    {
-        sOwWildStepsUntilWander--;
-        if (sOwWildStepsUntilWander == 0)
-            sOwWildWanderTimer = 0; // first move ASAP, then roll delays
-    }
-
     return FALSE;
 }
 
@@ -449,6 +438,10 @@ void OverworldWild_Update(void)
         return;
     }
 
+    // Held walks finish with heldMovementFinished but stay "overridden" until cleared.
+    // Without this, the sprite moves once and never accepts another step.
+    ObjectEventClearHeldMovementIfFinished(objectEvent);
+
     if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
     {
         TryStartOwWildBattle();
@@ -458,16 +451,13 @@ void OverworldWild_Update(void)
     if (ArePlayerFieldControlsLocked() || sOwWildPaused)
         return;
 
-    if (sOwWildStepsUntilWander > 0)
-        return;
-
     if (sOwWildWanderTimer > 0)
     {
         sOwWildWanderTimer--;
         return;
     }
 
-    // Wait out an in-progress walk before issuing the next one.
+    // Still mid-step — wait until ClearHeldMovementIfFinished frees it.
     if (ObjectEventIsMovementOverridden(objectEvent))
         return;
 

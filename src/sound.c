@@ -32,7 +32,50 @@ COMMON_DATA bool8 gDisableMusic = 0;
 
 void ApplyOptionsMute(void)
 {
-    gDisableMusic = (gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->optionsMute);
+    bool8 muted = (gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->optionsMute);
+    bool8 wasMuted = gDisableMusic;
+
+    gDisableMusic = muted;
+    if (muted)
+    {
+        m4aMPlayStop(&gMPlayInfo_BGM);
+    }
+    else if (wasMuted && GetCurrentMapMusic() != 0)
+    {
+        PlayBGM(GetCurrentMapMusic());
+    }
+}
+
+void ApplyOptionsVolume(void)
+{
+    u32 level = 12; // 100% of default master volume
+
+    if (gSaveBlock3Ptr != NULL)
+    {
+        switch (gSaveBlock3Ptr->optionsVolume)
+        {
+        case OPTIONS_VOLUME_75:
+            level = 9;
+            break;
+        case OPTIONS_VOLUME_50:
+            level = 6;
+            break;
+        case OPTIONS_VOLUME_25:
+            level = 3;
+            break;
+        case OPTIONS_VOLUME_100:
+        default:
+            level = 12;
+            break;
+        }
+    }
+    m4aSoundMode(level << SOUND_MODE_MASVOL_SHIFT);
+}
+
+void ApplyOptionsSoundLive(void)
+{
+    ApplyOptionsMute();
+    ApplyOptionsVolume();
 }
 
 extern struct ToneData gCryTable[];
@@ -66,7 +109,11 @@ static const struct Fanfare sFanfares[] = {
 
 void InitMapMusic(void)
 {
-    gDisableMusic = FALSE;
+    // Preserve mute from save when pointers are live; otherwise leave unmuted.
+    if (gSaveBlock2Ptr != NULL)
+        ApplyOptionsMute();
+    else
+        gDisableMusic = FALSE;
     ResetMapMusic();
 }
 

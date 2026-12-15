@@ -20,6 +20,8 @@
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "follower_helper.h"
+#include "follower_smart_exceptions.h"
+#include "tilesets.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "item.h"
@@ -2345,6 +2347,49 @@ bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
     return GetMonInfo(GetFirstLiveMon(), species, shiny, female);
 }
 
+static void EnsureFollowersOptionMigrated(void)
+{
+    if (gSaveBlock3Ptr->followersMigrated)
+        return;
+    // Legacy SaveBlock2 bit: 0 = ON, 1 = OFF
+    gSaveBlock3Ptr->optionsFollowers = gSaveBlock2Ptr->optionsFollowersLegacy
+        ? OPTIONS_FOLLOWERS_OFF
+        : OPTIONS_FOLLOWERS_ON;
+    gSaveBlock3Ptr->followersMigrated = TRUE;
+}
+
+// SMART mode: hide on Building / BuildingFrlg unless map or zone is excepted.
+static bool8 ShouldHideFollowerForSmartInterior(void)
+{
+    const struct Tileset *primary;
+    u32 i;
+    u8 mapsec;
+
+    if (gSaveBlock3Ptr->optionsFollowers != OPTIONS_FOLLOWERS_SMART)
+        return FALSE;
+    if (gMapHeader.mapLayout == NULL)
+        return FALSE;
+
+    primary = gMapHeader.mapLayout->primaryTileset;
+    if (primary != &gTileset_Building && primary != &gTileset_BuildingFrlg)
+        return FALSE;
+
+    for (i = 0; sFollowerSmartMapExceptions[i].mapGroup != 0xFF; i++)
+    {
+        if (sFollowerSmartMapExceptions[i].mapGroup == gSaveBlock1Ptr->location.mapGroup
+         && sFollowerSmartMapExceptions[i].mapNum == gSaveBlock1Ptr->location.mapNum)
+            return FALSE;
+    }
+
+    mapsec = gMapHeader.regionMapSectionId;
+    for (i = 0; sFollowerSmartZoneExceptions[i] != MAPSEC_NONE; i++)
+    {
+        if (sFollowerSmartZoneExceptions[i] == mapsec)
+            return FALSE;
+    }
+    return TRUE;
+}
+
 // Update following Pokémon if any
 void UpdateFollowingPokemon(void)
 {
@@ -2353,14 +2398,19 @@ void UpdateFollowingPokemon(void)
     u32 species;
     bool32 shiny;
     bool32 female;
+
+    EnsureFollowersOptionMigrated();
+
     // Don't spawn follower if:
     // 1. GetFollowerInfo returns FALSE
     // 2. Map is indoors and gfx is larger than 32x32
     // 3. flag is set
     // 4. a follower NPC is present
+    // 5. SMART mode + interior tileset (unless excepted)
     if (OW_POKEMON_OBJECT_EVENTS == FALSE
      || OW_FOLLOWERS_ENABLED == FALSE
-     || gSaveBlock2Ptr->optionsFollowers == OPTIONS_FOLLOWERS_OFF
+     || gSaveBlock3Ptr->optionsFollowers == OPTIONS_FOLLOWERS_OFF
+     || ShouldHideFollowerForSmartInterior()
      || FlagGet(B_FLAG_FOLLOWERS_DISABLED)
      || !GetFollowerInfo(&species, &shiny, &female)
      || SpeciesToGraphicsInfo(species, shiny, female) == NULL

@@ -37,6 +37,8 @@ void StopCry(void);
 bool8 IsCryPlayingOrClearCrySongs(void);
 bool8 IsCryPlaying(void);
 void ApplyOptionsMute(void);
+void ApplyOptionsVolume(void);
+void ApplyOptionsSoundLive(void); // mute + volume (+ keep stereo via caller)
 void PlayBGM(u16 songNum);
 void PlaySE(u16 songNum);
 void PlaySE12WithPanning(u16 songNum, s8 pan);

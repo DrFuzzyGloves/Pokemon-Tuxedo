@@ -92,6 +92,7 @@ enum
 {
     MENUITEM_SND_SOUND,
     MENUITEM_SND_MUTE,
+    MENUITEM_SND_VOLUME,
     MENUITEM_SND_COUNT,
 };
 
@@ -298,6 +299,8 @@ static void DiffWild_DrawChoices(u8 selection);
 static void EnemyRosters_DrawChoices(u8 selection);
 static void Mute_DrawChoices(u8 selection);
 static u8 Mute_ProcessInput(u8 selection);
+static void Volume_DrawChoices(u8 selection);
+static u8 Volume_ProcessInput(u8 selection);
 static void Followers_DrawChoices(u8 selection);
 static u8 Followers_ProcessInput(u8 selection);
 static void ShinyOdds_DrawChoices(u8 selection);
@@ -317,7 +320,8 @@ EWRAM_DATA static u8 sXpRate = 0; // task data is full; menu working copy for GG
 EWRAM_DATA static u8 sXpCap = 0;  // - GGGG7 -
 EWRAM_DATA static u8 sGrindMode = 0; // Experience > Grind (SaveBlock3)
 EWRAM_DATA static u8 sMute = 0;   // - JJJJ13 -
-EWRAM_DATA static u8 sFollowers = 0; // Appearance: overworld party lead
+EWRAM_DATA static u8 sVolume = 0; // OPTIONS_VOLUME_*
+EWRAM_DATA static u8 sFollowers = 0; // Appearance: overworld party lead (ON/OFF/SMART)
 EWRAM_DATA static u8 sShinyOdds = 0;
 EWRAM_DATA static u8 sOwWild = 0;
 EWRAM_DATA static u8 sGimmickZMoves = 0;
@@ -460,8 +464,9 @@ static const u8 *const sControlsNames[MENUITEM_CTRL_COUNT] =
 
 static const u8 *const sSoundMenuNames[MENUITEM_SND_COUNT] =
 {
-    [MENUITEM_SND_SOUND] = COMPOUND_STRING("SOUND"),
-    [MENUITEM_SND_MUTE]  = COMPOUND_STRING("MUTE"),
+    [MENUITEM_SND_SOUND]  = COMPOUND_STRING("SOUND"),
+    [MENUITEM_SND_MUTE]   = COMPOUND_STRING("MUTE"),
+    [MENUITEM_SND_VOLUME] = COMPOUND_STRING("VOLUME"),
 };
 
 static const u8 *const sGameplayNames[MENUITEM_GP_COUNT] =
@@ -643,11 +648,18 @@ static const u8 sDesc_MuteOff[] = _("Music and sound effects play.");
 static const u8 sDesc_MuteOn[] = _("Music and sound effects are silenced.");
 static const u8 *const sMuteDescs[] = { sDesc_MuteOff, sDesc_MuteOn };
 
+static const u8 sDesc_Vol100[] = _("Full volume.");
+static const u8 sDesc_Vol75[] = _("Volume at 75 percent.");
+static const u8 sDesc_Vol50[] = _("Volume at 50 percent.");
+static const u8 sDesc_Vol25[] = _("Volume at 25 percent.");
+static const u8 *const sVolumeDescs[] = { sDesc_Vol100, sDesc_Vol75, sDesc_Vol50, sDesc_Vol25 };
+
 static const u8 sDesc_FrameType[] = _("Choose the window border style.");
 // Edit this line anytime — shown under {PKMN} FOLLOWER in Appearance.
 static const u8 sDesc_FollowerOn[] = _("Your lead {PKMN} walks behind you.");
 static const u8 sDesc_FollowerOff[] = _("Hide the overworld {PKMN} follower.");
-static const u8 *const sFollowerDescs[] = { sDesc_FollowerOn, sDesc_FollowerOff };
+static const u8 sDesc_FollowerSmart[] = _("Hide indoors on building tilesets. Exceptions editable in code.");
+static const u8 *const sFollowerDescs[] = { sDesc_FollowerOn, sDesc_FollowerOff, sDesc_FollowerSmart };
 
 static const u8 sDesc_ShinyClassic[] = _("No change to shiny chance.");
 static const u8 sDesc_Shiny8x[] = _("Shiny chance is 8 times higher.");
@@ -993,6 +1005,27 @@ static const u8 *const sShinyOddsStrings[] =
     sText_Shiny128x,
 };
 
+static const u8 sText_FollowerOn[] = _("ON");
+static const u8 sText_FollowerSmart[] = _("SMART");
+static const u8 *const sFollowerStrings[] =
+{
+    sText_FollowerOn,
+    sText_DescOff,
+    sText_FollowerSmart,
+};
+
+static const u8 sText_Vol100[] = _("100%");
+static const u8 sText_Vol75[] = _("75%");
+static const u8 sText_Vol50[] = _("50%");
+static const u8 sText_Vol25[] = _("25%");
+static const u8 *const sVolumeStrings[] =
+{
+    sText_Vol100,
+    sText_Vol75,
+    sText_Vol50,
+    sText_Vol25,
+};
+
 static const u8 *const sXpRateStrings[] =
 {
     sText_Smooth,
@@ -1137,6 +1170,7 @@ static const u8 *TryGetOptionDescription(u8 menu, u8 item, u8 level)
         {
         case MENUITEM_SND_SOUND: return DescFrom(sSoundDescs, ARRAY_COUNT(sSoundDescs), level);
         case MENUITEM_SND_MUTE: return DescFrom(sMuteDescs, ARRAY_COUNT(sMuteDescs), level);
+        case MENUITEM_SND_VOLUME: return DescFrom(sVolumeDescs, ARRAY_COUNT(sVolumeDescs), level);
         }
         break;
     case DESC_MENU_APPEARANCE:
@@ -1269,13 +1303,15 @@ static const u8 *GetSelectedOptionLevelName(u8 taskId)
             return gTasks[taskId].tSound ? sText_DescStereo : sText_DescMono;
         case MENUITEM_SND_MUTE:
             return sMute ? sText_DescOn : sText_DescOff;
+        case MENUITEM_SND_VOLUME:
+            return sVolumeStrings[sVolume];
         }
         break;
     case DESC_MENU_APPEARANCE:
         switch (selection)
         {
         case MENUITEM_APP_FOLLOWER:
-            return sFollowers ? sText_DescOff : sText_DescOn;
+            return sFollowerStrings[sFollowers];
         case MENUITEM_APP_SHINY_ODDS:
             return sShinyOddsStrings[sShinyOdds];
         case MENUITEM_APP_OW_WILD:
@@ -1394,7 +1430,13 @@ static u8 GetSelectedOptionLevelIndex(u8 taskId)
         }
         break;
     case DESC_MENU_SOUND:
-        return (selection == MENUITEM_SND_SOUND) ? gTasks[taskId].tSound : sMute;
+        switch (selection)
+        {
+        case MENUITEM_SND_SOUND: return gTasks[taskId].tSound;
+        case MENUITEM_SND_MUTE: return sMute;
+        case MENUITEM_SND_VOLUME: return sVolume;
+        default: return 0;
+        }
     case DESC_MENU_APPEARANCE:
         switch (selection)
         {
@@ -1636,7 +1678,20 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tRunShoes = gSaveBlock2Ptr->optionsRunShoes;
         gTasks[taskId].tPlayerLevelMode = gSaveBlock2Ptr->playerLevelMode;
         sMute = gSaveBlock2Ptr->optionsMute;
-        sFollowers = gSaveBlock2Ptr->optionsFollowers;
+        sVolume = gSaveBlock3Ptr->optionsVolume;
+        if (sVolume > OPTIONS_VOLUME_25)
+            sVolume = OPTIONS_VOLUME_100;
+        // One-time migrate followers from legacy SaveBlock2 bit into SaveBlock3.
+        if (!gSaveBlock3Ptr->followersMigrated)
+        {
+            gSaveBlock3Ptr->optionsFollowers = gSaveBlock2Ptr->optionsFollowersLegacy
+                ? OPTIONS_FOLLOWERS_OFF
+                : OPTIONS_FOLLOWERS_ON;
+            gSaveBlock3Ptr->followersMigrated = TRUE;
+        }
+        sFollowers = gSaveBlock3Ptr->optionsFollowers;
+        if (sFollowers > OPTIONS_FOLLOWERS_SMART)
+            sFollowers = OPTIONS_FOLLOWERS_ON;
         sShinyOdds = gSaveBlock3Ptr->shinyOdds;
         if (sShinyOdds > OPTIONS_SHINY_128X)
             sShinyOdds = OPTIONS_SHINY_CLASSIC;
@@ -1744,6 +1799,7 @@ static void Task_ShowSoundMenu(u8 taskId)
     DrawMenuItemLabels(sSoundMenuNames, MENUITEM_SND_COUNT);
     Sound_DrawChoices(gTasks[taskId].tSound);
     Mute_DrawChoices(sMute);
+    Volume_DrawChoices(sVolume);
     gTasks[taskId].tMenuSelection = 0;
     HighlightOptionMenuItem(0);
     DrawOptionDescription(taskId);
@@ -2136,6 +2192,23 @@ static void Task_SoundMenuProcessInput(u8 taskId)
         {
             Mute_DrawChoices(sMute);
             sArrowPressed = FALSE;
+            // Apply immediately so mute doesn't wait for menu exit.
+            gSaveBlock2Ptr->optionsMute = sMute;
+            ApplyOptionsMute();
+            PlaySE(SE_SELECT);
+            RefreshOptionDescription(taskId);
+        }
+    }
+    else if (selection == MENUITEM_SND_VOLUME)
+    {
+        previousOption = sVolume;
+        sVolume = Volume_ProcessInput(sVolume);
+        if (previousOption != sVolume)
+        {
+            Volume_DrawChoices(sVolume);
+            sArrowPressed = FALSE;
+            gSaveBlock3Ptr->optionsVolume = sVolume;
+            ApplyOptionsVolume();
             PlaySE(SE_SELECT);
             RefreshOptionDescription(taskId);
         }
@@ -2801,7 +2874,10 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsMute = sMute;
-    gSaveBlock2Ptr->optionsFollowers = sFollowers;
+    gSaveBlock3Ptr->optionsVolume = sVolume;
+    gSaveBlock3Ptr->optionsFollowers = sFollowers;
+    gSaveBlock3Ptr->followersMigrated = TRUE;
+    gSaveBlock2Ptr->optionsFollowersLegacy = (sFollowers == OPTIONS_FOLLOWERS_OFF);
     gSaveBlock3Ptr->shinyOdds = sShinyOdds;
     gSaveBlock2Ptr->overworldWild = sOwWild;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
@@ -2818,7 +2894,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->wildWeightsOff = sWildWeightsOff;
     gSaveBlock3Ptr->gen1To = sGen1To;
     gSaveBlock3Ptr->physSpecSplit = sPhysSpecSplit;
-    ApplyOptionsMute();
+    ApplyOptionsSoundLive();
     gSaveBlock2Ptr->diffShop = gTasks[taskId].tDiffShop;
     gSaveBlock2Ptr->diffAI = gTasks[taskId].tDiffAI;
     gSaveBlock2Ptr->diffLevel = gTasks[taskId].tDiffLevel;
@@ -3187,7 +3263,44 @@ static u8 Mute_ProcessInput(u8 selection)
 
 static u8 Followers_ProcessInput(u8 selection)
 {
-    return OnOff_ProcessInput(selection);
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        if (selection < OPTIONS_FOLLOWERS_SMART)
+            selection++;
+        else
+            selection = OPTIONS_FOLLOWERS_ON;
+        sArrowPressed = TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT))
+    {
+        if (selection > OPTIONS_FOLLOWERS_ON)
+            selection--;
+        else
+            selection = OPTIONS_FOLLOWERS_SMART;
+        sArrowPressed = TRUE;
+    }
+    return selection;
+}
+
+static u8 Volume_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        if (selection < OPTIONS_VOLUME_25)
+            selection++;
+        else
+            selection = OPTIONS_VOLUME_100;
+        sArrowPressed = TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT))
+    {
+        if (selection > OPTIONS_VOLUME_100)
+            selection--;
+        else
+            selection = OPTIONS_VOLUME_25;
+        sArrowPressed = TRUE;
+    }
+    return selection;
 }
 
 static u8 ShinyOdds_ProcessInput(u8 selection)
@@ -3223,15 +3336,12 @@ static u8 OwWild_ProcessInput(u8 selection)
 
 static void Followers_DrawChoices(u8 selection)
 {
-    u8 styles[2];
-    u8 y = MENUITEM_APP_FOLLOWER * 16;
+    DrawDifficultyChoice(sFollowerStrings[selection], (MENUITEM_APP_FOLLOWER * 16) + 1);
+}
 
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-    // OPTIONS_FOLLOWERS_ON=0 / OFF=1 — same OFF/ON layout as Mute.
-    DrawOptionMenuChoice(gText_MuteOn, 104, y, styles[0]);
-    DrawOptionMenuChoice(gText_MuteOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_MuteOff, 198), y, styles[1]);
+static void Volume_DrawChoices(u8 selection)
+{
+    DrawDifficultyChoice(sVolumeStrings[selection], (MENUITEM_SND_VOLUME * 16) + 1);
 }
 
 static void ShinyOdds_DrawChoices(u8 selection)

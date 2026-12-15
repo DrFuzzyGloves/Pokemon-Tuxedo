@@ -216,8 +216,14 @@ enum Gender
 #define OPTIONS_RUN_B_TO_RUN 0
 #define OPTIONS_RUN_B_TO_WALK 1
 
-#define OPTIONS_FOLLOWERS_ON  0
-#define OPTIONS_FOLLOWERS_OFF 1
+#define OPTIONS_FOLLOWERS_ON    0
+#define OPTIONS_FOLLOWERS_OFF   1
+#define OPTIONS_FOLLOWERS_SMART 2 // hide on building tilesets unless map/zone exception
+
+#define OPTIONS_VOLUME_100  0
+#define OPTIONS_VOLUME_75   1
+#define OPTIONS_VOLUME_50   2
+#define OPTIONS_VOLUME_25   3
 
 #define OPTIONS_PLAYER_LEVEL_CLASSIC  0
 #define OPTIONS_PLAYER_LEVEL_FAST     1

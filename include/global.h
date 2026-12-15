@@ -299,6 +299,10 @@ struct SaveBlock3
     u8 gen1To:3;        // GEN1_TO_3 .. GEN1_TO_9
     u8 grindMode:2;     // OPTIONS_GRIND_* (Experience > Grind)
     u8 shinyOdds:2;     // OPTIONS_SHINY_* (Appearance > Shiny Odds)
+    u8 optionsFollowers:2; // OPTIONS_FOLLOWERS_[ON/OFF/SMART]
+    u8 optionsVolume:2;    // OPTIONS_VOLUME_[100/75/50/25]
+    u8 followersMigrated:1; // one-time copy from SaveBlock2 legacy bit
+    u8 optionsVolumePad:3;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -634,7 +638,7 @@ struct SaveBlock2
              u16 optionsBattleSpeed:1;      // WWWW OPTIONS_BATTLE_SPEED_[CLASSIC/FAST]
              u16 optionsRunShoes:1;         // OPTIONS_RUN_[B_TO_RUN/B_TO_WALK]
              u16 optionsMute:1;             // JJJJ13 OPTIONS_MUTE_[OFF/ON]
-             u16 optionsFollowers:1;        // OPTIONS_FOLLOWERS_[OFF/ON] overworld party lead
+             u16 optionsFollowersLegacy:1;  // was OPTIONS_FOLLOWERS_*; moved to SaveBlock3 (keep bit for save layout)
     /*0x18*/ struct Pokedex pokedex;
             // JJJJ / OOOO / UUUU / VVVV / GGGG packed options (offsets differ from expansion due to rivalName/playerRegion)
              u16 diffShop:3;

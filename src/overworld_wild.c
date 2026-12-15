@@ -259,7 +259,8 @@ bool8 OverworldWild_IsEnabled(void)
 
 bool8 OverworldWild_IsActive(void)
 {
-    return sOwWildState == OW_WILD_STATE_ACTIVE;
+    return sOwWildState == OW_WILD_STATE_ACTIVE
+        || sOwWildState == OW_WILD_STATE_STARTING_BATTLE;
 }
 
 void OverworldWild_Pause(void)
@@ -272,21 +273,27 @@ void OverworldWild_Unpause(void)
     sOwWildPaused = FALSE;
 }
 
+// Drop the field sprite once the battle transition finishes and CB2_InitBattle is about to run.
+void OverworldWild_OnBattleBegin(void)
+{
+    if (sOwWildState == OW_WILD_STATE_STARTING_BATTLE)
+        OverworldWild_Clear();
+}
+
 static bool8 TryStartOwWildBattle(void)
 {
     if (sOwWildState != OW_WILD_STATE_ACTIVE)
         return FALSE;
 
+    // Keep the OW sprite frozen on-field through the wipe transition.
+    // OverworldWild_OnBattleBegin removes it when the battle actually starts.
     sOwWildState = OW_WILD_STATE_STARTING_BATTLE;
     gParties[B_TRAINER_1][0] = sOwWildPending;
     if (sOwWildSurfing)
         gIsSurfingEncounter = TRUE;
 
-    RemoveOwWildObject();
-    memset(&sOwWildPending, 0, sizeof(sOwWildPending));
-    sOwWildState = OW_WILD_STATE_NONE;
     sOwWildWanderTimer = 0;
-    sOwWildPaused = FALSE;
+    sOwWildPaused = TRUE;
 
     BattleSetup_StartWildBattle();
     return TRUE;

@@ -9,5 +9,6 @@ void OverworldWild_Update(void); // per-frame wander timer
 void OverworldWild_Clear(void);
 void OverworldWild_Pause(void);
 void OverworldWild_Unpause(void);
+void OverworldWild_OnBattleBegin(void); // drop field sprite when transition ends
 
 #endif // GUARD_OVERWORLD_WILD_H

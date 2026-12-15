@@ -30,6 +30,7 @@
 #include "secret_base.h"
 #include "string_util.h"
 #include "overworld.h"
+#include "overworld_wild.h"
 #include "field_weather.h"
 #include "battle_tower.h"
 #include "gym_leader_rematch.h"
@@ -257,6 +258,7 @@ static void Task_BattleStart(u8 taskId)
     case 1:
         if (IsBattleTransitionDone() == TRUE)
         {
+            OverworldWild_OnBattleBegin(); // keep OW sprite through wipe; drop as battle starts
             PrepareForFollowerNPCBattle();
             CleanupOverworldWindowsAndTilemaps();
             SetMainCallback2(CB2_InitBattle);
@@ -296,6 +298,7 @@ static void Task_BattleStart_Debug(u8 taskId)
     case 1:
         if (IsBattleTransitionDone() == TRUE)
         {
+            OverworldWild_OnBattleBegin();
             CleanupOverworldWindowsAndTilemaps();
             SetMainCallback2(CB2_InitBattle);
             RestartWildEncounterImmunitySteps();

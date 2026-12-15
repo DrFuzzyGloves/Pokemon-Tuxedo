@@ -396,7 +396,14 @@ struct SpeciesInfo /*0xC4*/
     u8 baseSpeed;
     u8 baseSpAttack;
     u8 baseSpDefense;
+    u8 rebalancedHP;
+    u8 rebalancedAttack;
+    u8 rebalancedDefense;
+    u8 rebalancedSpeed;
+    u8 rebalancedSpAttack;
+    u8 rebalancedSpDefense;
     enum Type types[2];
+    enum Type rebalancedTypes[2];
     u8 catchRate;
     u8 forceTeraType;
     u16 expYield; // expYield was changed from u8 to u16 for the new Exp System.
@@ -415,6 +422,7 @@ struct SpeciesInfo /*0xC4*/
     u8 growthRate;
     u8 eggGroups[2];
     enum Ability abilities[NUM_ABILITY_SLOTS]; // 3 abilities, no longer u8 because we have over 255 abilities now.
+    enum Ability rebalancedAbilities[NUM_ABILITY_SLOTS];
     u8 safariZoneFleeRate;
 
     // Pokédex data
@@ -503,6 +511,7 @@ struct SpeciesInfo /*0xC4*/
     const u16 *teachableLearnset;
     const u16 *eggMoveLearnset;
     const struct Evolution *evolutions;
+    const struct Evolution *rebalancedEvolutions;
     const u16 *formSpeciesIdTable;
     const struct FormChange *formChangeTable;
 #if OW_POKEMON_OBJECT_EVENTS

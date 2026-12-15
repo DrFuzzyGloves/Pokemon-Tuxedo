@@ -18,8 +18,6 @@
 
 #define OW_WILD_MAX_REROLLS 16
 #define OW_WILD_CELL_COUNT  72
-// MOVE_SPEED_NORMAL tile walk is 16 frames (sStepTimes / sStep1Funcs count).
-#define OW_WILD_WANDER_INTERVAL 16
 
 enum
 {
@@ -351,6 +349,20 @@ bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
     return TRUE;
 }
 
+// Roll 0-1023 for the wait before the next wander step.
+static u8 RollWanderDelay(void)
+{
+    u16 roll = Random() % 1024;
+
+    if (roll < 256)
+        return 16;
+    if (roll < 512)
+        return 32;
+    if (roll < 768)
+        return 64;
+    return 96;
+}
+
 static void TryWanderOneStep(struct ObjectEvent *objectEvent)
 {
     u8 dirs[4] = { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST };
@@ -411,7 +423,7 @@ bool8 OverworldWild_OnPlayerStep(void)
     {
         sOwWildStepsUntilWander--;
         if (sOwWildStepsUntilWander == 0)
-            sOwWildWanderTimer = 0; // wander immediately, then every 16 frames
+            sOwWildWanderTimer = 0; // first move ASAP, then roll delays
     }
 
     return FALSE;
@@ -460,7 +472,7 @@ void OverworldWild_Update(void)
         return;
 
     TryWanderOneStep(objectEvent);
-    sOwWildWanderTimer = OW_WILD_WANDER_INTERVAL;
+    sOwWildWanderTimer = RollWanderDelay();
 
     if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
         TryStartOwWildBattle();

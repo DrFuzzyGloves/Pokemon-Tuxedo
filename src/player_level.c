@@ -1,7 +1,10 @@
 #include "global.h"
 #include "player_level.h"
 #include "constants/global.h"
+#include "constants/wild_families.h"
+#include "pokemon.h"
 #include "random.h"
+#include "wild_families.h"
 
 // - UUUU1 / UUUU3 / UUUU5 / UUUU6 / UUUU9 - Player level core + unlock labels
 
@@ -318,6 +321,49 @@ u16 GetPlayerXpRemainingToNextLevel(void)
     if (span == 0 || into >= span)
         return 0;
     return span - into;
+}
+
+static const struct WildFamilyInfo *FindFamilyForCatchXp(enum Species species)
+{
+    enum Species base = GET_BASE_SPECIES_ID(species);
+    u32 i;
+
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        const struct WildFamilyInfo *family = &gWildFamilies[i];
+        const struct WildFamilyForm *forms;
+
+        if (family->spawn == species || family->spawn == base)
+            return family;
+
+        forms = family->forms;
+        if (forms == NULL)
+            continue;
+        for (; forms->species != SPECIES_NONE; forms++)
+        {
+            if (forms->species == species || forms->species == base)
+                return family;
+        }
+    }
+    return NULL;
+}
+
+u16 GetPlayerXpForCatch(enum Species species)
+{
+    const struct WildFamilyInfo *family = FindFamilyForCatchXp(species);
+
+    if (family != NULL)
+    {
+        switch (family->tier)
+        {
+        case T_5: return PLAYER_XP_CATCH_T5;
+        case T_6: return PLAYER_XP_CATCH_T6;
+        case T_7: return PLAYER_XP_CATCH_T7;
+        default:  return PLAYER_XP_CATCH;
+        }
+    }
+
+    return PLAYER_XP_CATCH;
 }
 
 u16 AwardPlayerXp(u16 amount)

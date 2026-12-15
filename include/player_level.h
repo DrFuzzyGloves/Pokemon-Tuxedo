@@ -9,7 +9,10 @@
 #define PLAYER_LEVEL_MAX            15
 
 #define PLAYER_XP_CATCH             1
-#define PLAYER_XP_CATCH_LEGEND      3
+#define PLAYER_XP_CATCH_T5          3 // sub-legend
+#define PLAYER_XP_CATCH_T6          4 // legend
+#define PLAYER_XP_CATCH_T7          5 // mythical
+#define PLAYER_XP_CATCH_LEGEND      PLAYER_XP_CATCH_T5 // legacy alias
 #define PLAYER_XP_WIN_WILD          1
 #define PLAYER_XP_WIN_TRAINER       2
 #define PLAYER_XP_WIN_RIVAL         4
@@ -18,6 +21,7 @@
 #define PLAYER_XP_WIN_ELITE         5
 #define PLAYER_XP_WIN_CHAMP         10
 
+u16 GetPlayerXpForCatch(enum Species species);
 u16 AwardPlayerXp(u16 amount); // returns amount actually awarded (0 if Classic/none)
 u16 GetLastAwardedPlayerXp(void);
 bool8 DidPlayerLevelUpFromLastXp(void);

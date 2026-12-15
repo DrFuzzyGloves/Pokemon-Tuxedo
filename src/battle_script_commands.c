@@ -10521,11 +10521,8 @@ static void FinalizeCapture(void)
         SetMonData(caughtMon, MON_DATA_FRIENDSHIP, &friendship);
     }
 
-    // - UUUU3 - Player Level XP on catch
-    if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
-        AwardPlayerXp(PLAYER_XP_CATCH_LEGEND);
-    else
-        AwardPlayerXp(PLAYER_XP_CATCH);
+    // - UUUU3 - Player Level XP on catch (T5/T6/T7 from wild family tier)
+    AwardPlayerXp(GetPlayerXpForCatch(GetMonData(caughtMon, MON_DATA_SPECIES)));
 }
 
 struct BallData

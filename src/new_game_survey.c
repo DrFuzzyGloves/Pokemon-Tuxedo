@@ -33,8 +33,10 @@
 // Embedding inside those intros fights their BG/VRAM layout and produces garbage tiles.
 
 enum {
+    SURVEY_STEP_DIVE_IN,   // Set up vs Dive in (first after region)
     SURVEY_STEP_NUZLOCKE,
     SURVEY_STEP_NUZ_MODE,
+    SURVEY_STEP_GRIND,     // How would you like to train?
     SURVEY_STEP_EXPERIENCE,
     SURVEY_STEP_LOCK_ASK,
     SURVEY_STEP_LOCK_CONFIRM,
@@ -63,6 +65,7 @@ struct NewGameSurveyStaging
     bool8 valid;
     bool8 nuzlockeOn;
     u8 nuzlockePreset;
+    u8 grindMode;
     u8 diffAI;
     u8 diffLevel;
     bool8 locked;
@@ -96,10 +99,17 @@ static const u8 sText_MenuPad[] = _(" ");
 static const u8 sSurveyColorNormal[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
 static const u8 sSurveyColorSelected[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 
+static const u8 sText_DiveInAsk[] = _("Would you like to pick settings\nor dive in?");
+static const u8 sText_SetUp[] = _("SET UP");
+static const u8 sText_DiveIn[] = _("DIVE IN");
 static const u8 sText_NuzlockeAsk[] = _("Interested in a nuzlocke?");
 static const u8 sText_NuzModeAsk[] = _("How would you like to play?");
 static const u8 sText_Casual[] = _("CASUAL");
 static const u8 sText_HardCore[] = _("HARD-CORE");
+static const u8 sText_GrindAsk[] = _("How would you like to train?");
+static const u8 sText_Candy[] = _("CANDY");
+static const u8 sText_CandyEv[] = _("CANDY + EV");
+static const u8 sText_FreeTrain[] = _("FREE TRAIN");
 static const u8 sText_ExperienceAsk[] = _("How experienced are you\nin battle?");
 static const u8 sText_Rookie[] = _("ROOKIE");
 static const u8 sText_Novice[] = _("NOVICE");
@@ -119,6 +129,13 @@ static const u8 sText_Gen18[] = _("1-8");
 static const u8 sText_Gen19[] = _("1-9");
 static const u8 sText_WildAsk[] = _("How would you like enemy\nencounters to be?");
 static const u8 sText_Classic[] = _("CLASSIC");
+static const u8 *const sGrindLabels[] =
+{
+    sText_Classic,
+    sText_Candy,
+    sText_CandyEv,
+    sText_FreeTrain,
+};
 static const u8 sText_Expanded[] = _("EXPANDED");
 static const u8 sText_Habitat[] = _("HABITAT");
 static const u8 sText_HabLegend[] = _("HAB + LEGEND");
@@ -369,6 +386,7 @@ void ApplyStagedNewGameSurvey(void)
 
     gSaveBlock2Ptr->diffAI = sSurveyStaging.diffAI;
     gSaveBlock2Ptr->diffLevel = sSurveyStaging.diffLevel;
+    gSaveBlock3Ptr->grindMode = sSurveyStaging.grindMode;
     gSaveBlock3Ptr->gen1To = sSurveyStaging.gen1To;
     SetWildEncounterMode(sSurveyStaging.wildMode);
     gSaveBlock2Ptr->enemyRosters = sSurveyStaging.enemyRosters;
@@ -403,6 +421,7 @@ void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
     sSurveyStaging.valid = TRUE;
     sSurveyStaging.nuzlockeOn = FALSE;
     sSurveyStaging.nuzlockePreset = 0;
+    sSurveyStaging.grindMode = OPTIONS_GRIND_CLASSIC;
     sSurveyStaging.diffAI = 3;
     sSurveyStaging.diffLevel = 3;
     sSurveyStaging.locked = FALSE;
@@ -414,7 +433,7 @@ void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
     sSurveyStaging.diffStatEvolve = 1;
 
     sSurveyResumeFunc = resumeFunc;
-    sSurveyStep = SURVEY_STEP_NUZLOCKE;
+    sSurveyStep = SURVEY_STEP_DIVE_IN;
     sSurveyPhase = SURVEY_PHASE_PRINT;
     sSurveyCursor = 0;
 
@@ -560,11 +579,17 @@ static void Survey_BeginStep(u8 taskId)
 
     switch (sSurveyStep)
     {
+    case SURVEY_STEP_DIVE_IN:
+        Survey_PrintQuestion(sText_DiveInAsk);
+        break;
     case SURVEY_STEP_NUZLOCKE:
         Survey_PrintQuestion(sText_NuzlockeAsk);
         break;
     case SURVEY_STEP_NUZ_MODE:
         Survey_PrintQuestion(sText_NuzModeAsk);
+        break;
+    case SURVEY_STEP_GRIND:
+        Survey_PrintQuestion(sText_GrindAsk);
         break;
     case SURVEY_STEP_EXPERIENCE:
         Survey_PrintQuestion(sText_ExperienceAsk);
@@ -607,6 +632,13 @@ static void Survey_AdvanceAfterPrint(u8 taskId)
         sSurveyPhase = SURVEY_PHASE_YESNO;
         Survey_ShowYesNo();
         break;
+    case SURVEY_STEP_DIVE_IN:
+    {
+        static const u8 *const labels[] = { sText_SetUp, sText_DiveIn };
+        sSurveyPhase = SURVEY_PHASE_MENU;
+        Survey_ShowMenu(labels, 2);
+        break;
+    }
     case SURVEY_STEP_NUZ_MODE:
     {
         static const u8 *const labels[] = { sText_Casual, sText_HardCore };
@@ -614,6 +646,10 @@ static void Survey_AdvanceAfterPrint(u8 taskId)
         Survey_ShowMenu(labels, 2);
         break;
     }
+    case SURVEY_STEP_GRIND:
+        sSurveyPhase = SURVEY_PHASE_MENU;
+        Survey_ShowMenu(sGrindLabels, ARRAY_COUNT(sGrindLabels));
+        break;
     case SURVEY_STEP_EXPERIENCE:
         sSurveyPhase = SURVEY_PHASE_MENU;
         Survey_ShowMenu(sExperienceLabels, ARRAY_COUNT(sExperienceLabels));
@@ -668,7 +704,7 @@ static void Survey_HandleYesNo(u8 taskId, s8 input)
         else
         {
             sSurveyStaging.nuzlockeOn = FALSE;
-            sSurveyStep = SURVEY_STEP_EXPERIENCE;
+            sSurveyStep = SURVEY_STEP_GRIND;
         }
         break;
     case SURVEY_STEP_LOCK_ASK:
@@ -695,8 +731,22 @@ static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
     PlaySE(SE_SELECT);
     switch (sSurveyStep)
     {
+    case SURVEY_STEP_DIVE_IN:
+        if (choice == 0) // SET UP
+        {
+            sSurveyStep = SURVEY_STEP_NUZLOCKE;
+        }
+        else // DIVE IN — keep staged defaults, skip remaining questions
+        {
+            sSurveyStep = SURVEY_STEP_DONE;
+        }
+        break;
     case SURVEY_STEP_NUZ_MODE:
         sSurveyStaging.nuzlockePreset = choice; // 0 Casual, 1 Hard-Core
+        sSurveyStep = SURVEY_STEP_GRIND;
+        break;
+    case SURVEY_STEP_GRIND:
+        sSurveyStaging.grindMode = choice; // OPTIONS_GRIND_*
         sSurveyStep = SURVEY_STEP_EXPERIENCE;
         break;
     case SURVEY_STEP_EXPERIENCE:

@@ -297,7 +297,8 @@ struct SaveBlock3
     // XXXX Gameplay Data (Options > Gameplay > Data)
     u8 physSpecSplit:1; // PHYS_SPEC_OFF / PHYS_SPEC_ON
     u8 gen1To:3;        // GEN1_TO_3 .. GEN1_TO_9
-    u8 unusedData:4;
+    u8 grindMode:2;     // OPTIONS_GRIND_* (Experience > Grind)
+    u8 unusedData:2;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

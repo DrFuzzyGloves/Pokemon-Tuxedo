@@ -10,6 +10,7 @@
 #include "menu.h"
 #include "palette.h"
 #include "shop.h"
+#include "shop_criteria.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
@@ -262,6 +263,8 @@ static const u8 sCategorySubs[PSHOP_CAT_COUNT][6] =
 
 static bool8 PShop_Unlocked(const struct PlayerShopCatalogEntry *entry)
 {
+    if (IsGrindShopItem(entry->itemId))
+        return TRUE;
     return GetEffectivePlayerLevel() >= entry->minLevel;
 }
 

@@ -65,6 +65,10 @@ static u32 GetDynamicItemPrice(u16 itemId)
     u32 levelPrice;
     u8 diffShop = gSaveBlock2Ptr->diffShop;
 
+    // Experience > Grind: free Rare Candy / train items when enabled.
+    if (IsGrindItemFree(itemId))
+        return 0;
+
     // - UUUU8 - Prefer the player-level catalog price when set.
     levelPrice = PlayerShop_GetPriceOverride(itemId);
     if (levelPrice != 0)

@@ -18,4 +18,10 @@
 #define PHYS_SPEC_OFF  0
 #define PHYS_SPEC_ON   1
 
+// Experience > Grind. Free always-stocked train items in player-level and classic shops.
+#define OPTIONS_GRIND_CLASSIC     0
+#define OPTIONS_GRIND_CANDY       1
+#define OPTIONS_GRIND_CANDY_EV    2
+#define OPTIONS_GRIND_FREE_TRAIN  3
+
 #endif // GUARD_CONSTANTS_GAMEPLAY_DATA_H

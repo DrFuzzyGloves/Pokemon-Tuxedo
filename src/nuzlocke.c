@@ -731,6 +731,7 @@ void Nuzlocke_ResetToSchoolDesk(void)
     u8 wildWeightsOff = gSaveBlock2Ptr->wildWeightsOff;
     u8 physSpecSplit = gSaveBlock3Ptr->physSpecSplit;
     u8 gen1To = gSaveBlock3Ptr->gen1To;
+    u8 grindMode = gSaveBlock3Ptr->grindMode;
 
     nuz = gSaveBlock3Ptr->nuzlocke;
     nuz.caughtCount = 0;
@@ -762,6 +763,7 @@ void Nuzlocke_ResetToSchoolDesk(void)
     gSaveBlock3Ptr->nuzlocke = nuz;
     gSaveBlock3Ptr->physSpecSplit = physSpecSplit;
     gSaveBlock3Ptr->gen1To = gen1To;
+    gSaveBlock3Ptr->grindMode = grindMode;
 
     SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_2F), WARP_ID_NONE, 6, 4);
     WarpIntoMap();

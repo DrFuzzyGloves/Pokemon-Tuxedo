@@ -130,7 +130,9 @@ static bool8 TileOccupied(s16 x, s16 y)
     return FALSE;
 }
 
-static bool8 IsOwWildTileValid(s16 x, s16 y, bool8 surfing)
+// Spawn stays on encounter terrain (grass / surf water). Wander may leave grass onto
+// any walkable non-water land tile — leaving grass must not despawn the sprite.
+static bool8 IsOwWildTileValid(s16 x, s16 y, bool8 surfing, bool8 forSpawn)
 {
     u8 behavior;
 
@@ -146,9 +148,15 @@ static bool8 IsOwWildTileValid(s16 x, s16 y, bool8 surfing)
          && !MetatileBehavior_IsWaterWildEncounter(behavior))
             return FALSE;
     }
-    else
+    else if (forSpawn)
     {
         if (!MetatileBehavior_IsLandWildEncounter(behavior))
+            return FALSE;
+    }
+    else
+    {
+        // Wander: walkable land only (may leave grass).
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(behavior))
             return FALSE;
     }
 
@@ -172,7 +180,7 @@ static bool8 PickSpawnTile(s16 *outX, s16 *outY, bool8 surfing)
         // User +y is up; map +y is down.
         x = playerX + dx;
         y = playerY - dy;
-        if (IsOwWildTileValid(x, y, surfing))
+        if (IsOwWildTileValid(x, y, surfing, TRUE))
         {
             *outX = x;
             *outY = y;
@@ -373,7 +381,7 @@ static bool8 TryWanderOneStep(struct ObjectEvent *objectEvent)
         s16 y = objectEvent->currentCoords.y + gDirectionToVectors[dir].y;
         u8 action;
 
-        if (!IsOwWildTileValid(x, y, sOwWildSurfing))
+        if (!IsOwWildTileValid(x, y, sOwWildSurfing, FALSE))
             continue;
 
         switch (dir)

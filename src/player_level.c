@@ -129,7 +129,7 @@ static const u8 sText_Friend10[] = _("+10");
 // Ball / repel shop track (CATCH column on skills UI).
 static const struct UnlockLabel sBallUnlocks[] =
 {
-    {2, sText_Poke},
+    {1, sText_Poke},
     {3, sText_Repell},
     {5, sText_Great},
     {6, sText_SRepell},

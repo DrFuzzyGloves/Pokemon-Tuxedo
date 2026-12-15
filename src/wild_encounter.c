@@ -938,10 +938,14 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                     }
                     else if (OverworldWild_IsEnabled())
                     {
+                        // Spawn/skip must return FALSE so overworld does not
+                        // LockPlayerFieldControls() with no script to unlock.
                         if (OverworldWild_IsActive())
-                            return TRUE;
-                        if (!OverworldWild_TrySpawnFromPending(FALSE))
-                            BattleSetup_StartWildBattle();
+                            return FALSE;
+                        if (OverworldWild_TrySpawnFromPending(FALSE))
+                            return FALSE;
+                        BattleSetup_StartWildBattle();
+                        return TRUE;
                     }
                     else
                     {
@@ -991,9 +995,11 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                     else if (OverworldWild_IsEnabled())
                     {
                         if (OverworldWild_IsActive())
-                            return TRUE;
-                        if (!OverworldWild_TrySpawnFromPending(TRUE))
-                            BattleSetup_StartWildBattle();
+                            return FALSE;
+                        if (OverworldWild_TrySpawnFromPending(TRUE))
+                            return FALSE;
+                        BattleSetup_StartWildBattle();
+                        return TRUE;
                     }
                     else
                     {

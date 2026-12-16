@@ -71,6 +71,38 @@ static u8 RollToCellIndex(u16 roll)
     return 56 + (roll - 544) / 30;
 }
 
+// Corner-ring d4 cells remapped to cardinal stubs at |coord|=5.
+// Same cell count / odds; only the landing tile changes.
+static void RemapOwWildSpawnOffset(s8 *dx, s8 *dy)
+{
+    static const s8 sRemap[][4] =
+    {
+        {-4, -4, -5,  1},
+        {-4, -3, -5,  0},
+        {-3, -4, -5, -1},
+        {-4,  4,  1,  5},
+        {-4,  3,  0,  5},
+        {-3,  4, -1,  5},
+        { 4,  4,  5, -1},
+        { 4,  3,  5,  0},
+        { 3,  4,  5,  1},
+        { 4, -4,  1, -5},
+        { 4, -3,  0, -5},
+        { 3, -4, -1, -5},
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRemap); i++)
+    {
+        if (*dx == sRemap[i][0] && *dy == sRemap[i][1])
+        {
+            *dx = sRemap[i][2];
+            *dy = sRemap[i][3];
+            return;
+        }
+    }
+}
+
 static void CellIndexToOffset(u8 index, s8 *dx, s8 *dy)
 {
     u8 wantDist;
@@ -102,6 +134,7 @@ static void CellIndexToOffset(u8 index, s8 *dx, s8 *dy)
             {
                 *dx = x;
                 *dy = y;
+                RemapOwWildSpawnOffset(dx, dy);
                 return;
             }
             count++;

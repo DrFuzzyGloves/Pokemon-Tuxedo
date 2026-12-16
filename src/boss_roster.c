@@ -40,13 +40,15 @@ void ApplyDynamicBossScaling(struct Pokemon *pool, u8 poolSize)
     u8 playerAvg = GetPlayerEffectiveAverage();
     u8 diffLevel = gSaveBlock2Ptr->diffLevel;
 
-    u8 boundPercents[7] = {0, 15, 15, 15, 15, 15, 15};  
-    s8 levelShifts[7]   = {0, -2, -1, 0, 1, 2, 3};    
-    s8 percentShifts[7] = {0, -5, -3, 0, 3, 5, 8};      
+    // Separate floor/ceiling % around the player average (was a single ± bound).
+    // Same value for now; matches prior ±15.
+    u8 lowerPercents[7] = {0, 15, 15, 15, 15, 15, 15};
+    u8 upperPercents[7] = {0, 15, 15, 15, 15, 15, 15};
+    s8 levelShifts[7]   = {0, -2, -1, 0, 1, 2, 3};
+    s8 percentShifts[7] = {0, -5, -3, 0, 3, 5, 8};
 
-    u8 currentPercent = boundPercents[diffLevel];
-    u8 minBound = ((u32)playerAvg * (100 - currentPercent)) / 100;
-    u8 maxBound = ((u32)playerAvg * (100 + currentPercent)) / 100;
+    u8 minBound = ((u32)playerAvg * (100 - lowerPercents[diffLevel])) / 100;
+    u8 maxBound = ((u32)playerAvg * (100 + upperPercents[diffLevel])) / 100;
 
     // 3. Process Each Pokemon Individually in the passed pool
     for (u8 i = 0; i < poolSize; i++)

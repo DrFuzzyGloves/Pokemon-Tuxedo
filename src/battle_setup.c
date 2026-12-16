@@ -2234,13 +2234,14 @@ void ApplyDynamicTrainerScaling(struct Pokemon *party)
 
         // Map the difficulty tiers.
         // Var:{0, 1, 2, 3, 4, 5, 6} Diff Name:{Classic, Rookie, Novice, Average, Experienced, Veteran, Expert}
-        u8 boundPercents[7] = {0, 15, 15, 15, 15, 15, 15};
+        // Separate floor/ceiling % around the player average (was a single ± bound).
+        u8 lowerPercents[7] = {0, 12, 11, 10, 9, 8, 8};
+        u8 upperPercents[7] = {0,  8,  8,  9, 10, 11, 12};
         s8 levelShifts[7]   = {0, -2, -1, 0, 1, 2, 3};
         s8 percentShifts[7] = {0, -4, -2, 0, 3, 7, 10};
 
-        u8 currentPercent = boundPercents[diffLevel];
-        u8 minBound = ((u32)playerAvg * (100 - currentPercent)) / 100;
-        u8 maxBound = ((u32)playerAvg * (100 + currentPercent)) / 100;
+        u8 minBound = ((u32)playerAvg * (100 - lowerPercents[diffLevel])) / 100;
+        u8 maxBound = ((u32)playerAvg * (100 + upperPercents[diffLevel])) / 100;
 
         // 3. Process Each Enemy Pokemon Individually in the passed party
         for (i = 0; i < PARTY_SIZE; i++)

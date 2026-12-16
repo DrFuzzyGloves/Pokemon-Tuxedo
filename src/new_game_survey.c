@@ -88,6 +88,7 @@ static EWRAM_DATA u8 sSurveyWildChoices[WILD_ENCOUNTER_COUNT];
 static EWRAM_DATA const u8 *const *sSurveyMenuLabels;
 static EWRAM_DATA const u8 *const *sSurveyMenuDescs;
 static EWRAM_DATA bool8 sSurveyMenuIsWild;
+static EWRAM_DATA bool8 sSurveyHintFromDiveIn;
 static EWRAM_DATA u8 sSurveyTextBuf[256];
 
 // Same horizontal panel width / positions as region select.
@@ -119,11 +120,11 @@ static EWRAM_DATA u8 sSurveyTextBuf[256];
 
 // Hint: SetWindowAttribute ignores WIDTH/HEIGHT, so MENU stayed 13×18 and
 // spilled off-screen. Size from that real window: +80px right, bottom up 32px.
-// Top is 5 so a 1-tile frame fits under row 19 (H=14 → bottom row 18).
+// Then nudged +16px right / -16px up to center the floating frame.
 #define SURVEY_HINT_WIN_W          (SURVEY_MENU_WIN_W + 10) // +80px
 #define SURVEY_HINT_WIN_H          (SURVEY_MENU_WIN_H - 4)  // bottom up 32px
-#define SURVEY_HINT_WIN_LEFT       1
-#define SURVEY_HINT_WIN_TOP        5
+#define SURVEY_HINT_WIN_LEFT       3  // was 1; +16px right
+#define SURVEY_HINT_WIN_TOP        3  // was 5; +16px up
 #define SURVEY_HINT_TEXT_WIDTH_PX  ((SURVEY_HINT_WIN_W * 8) - 16)
 
 // tileData must cover the larger of menu (13×18) and hint (23×14).
@@ -605,6 +606,7 @@ static void Survey_ShowHint(void)
         *eol = saved;
         ptr = eol + 1;
     }
+    Survey_DrawBBackHint(WIN_SURVEY_MENU, 4, winHpx - 14);
     PutWindowTilemap(WIN_SURVEY_MENU);
     CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_FULL);
     CopyBgTilemapBufferToVram(0);
@@ -649,7 +651,7 @@ static void Survey_GoBack(u8 taskId)
         next = SURVEY_STEP_WEIGHT;
         break;
     case SURVEY_STEP_HINT:
-        next = SURVEY_STEP_STATS;
+        next = sSurveyHintFromDiveIn ? SURVEY_STEP_DIVE_IN : SURVEY_STEP_STATS;
         break;
     default:
         return;
@@ -791,6 +793,7 @@ void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
     sSurveyMenuLabels = NULL;
     sSurveyMenuDescs = NULL;
     sSurveyMenuIsWild = FALSE;
+    sSurveyHintFromDiveIn = FALSE;
 
     // Kill any leftover main-menu / region WIN0 dimmer.
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
@@ -961,9 +964,16 @@ static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
     {
     case SURVEY_STEP_DIVE_IN:
         if (choice == 0)
+        {
+            sSurveyHintFromDiveIn = FALSE;
             sSurveyStep = SURVEY_STEP_NUZLOCKE;
+        }
         else
-            sSurveyStep = SURVEY_STEP_DONE;
+        {
+            // Same settings-later note as the end of Set Up.
+            sSurveyHintFromDiveIn = TRUE;
+            sSurveyStep = SURVEY_STEP_HINT;
+        }
         break;
     case SURVEY_STEP_NUZLOCKE:
         if (choice == 0)
@@ -1024,7 +1034,10 @@ static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
     case SURVEY_STEP_STATS:
         sSurveyStaging.diffStatEvolve = choice;
         if (!sSurveyStaging.locked)
+        {
+            sSurveyHintFromDiveIn = FALSE;
             sSurveyStep = SURVEY_STEP_HINT;
+        }
         else
             sSurveyStep = SURVEY_STEP_DONE;
         break;

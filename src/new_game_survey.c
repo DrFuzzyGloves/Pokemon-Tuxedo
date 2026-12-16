@@ -22,6 +22,7 @@
 #include "text_window.h"
 #include "window.h"
 #include "wild_encounter.h"
+#include "constants/characters.h"
 #include "constants/enemy_rosters.h"
 #include "constants/flags.h"
 #include "constants/gameplay_data.h"
@@ -116,12 +117,18 @@ static EWRAM_DATA u8 sSurveyTextBuf[256];
 #define SURVEY_DESC_MAX_LINES          5
 #define SURVEY_QUESTION_MAX_LINES      4
 
-// Hint: full-width text window within MENU's 13×18 tile budget (28×8=224 < 234).
-#define SURVEY_HINT_WIN_W          28
-#define SURVEY_HINT_WIN_H          8
+// Hint: SetWindowAttribute ignores WIDTH/HEIGHT, so MENU stayed 13×18 and
+// spilled off-screen. Size from that real window: +80px right, bottom up 32px.
+// Top is 5 so a 1-tile frame fits under row 19 (H=14 → bottom row 18).
+#define SURVEY_HINT_WIN_W          (SURVEY_MENU_WIN_W + 10) // +80px
+#define SURVEY_HINT_WIN_H          (SURVEY_MENU_WIN_H - 4)  // bottom up 32px
 #define SURVEY_HINT_WIN_LEFT       1
-#define SURVEY_HINT_WIN_TOP        6
+#define SURVEY_HINT_WIN_TOP        5
 #define SURVEY_HINT_TEXT_WIDTH_PX  ((SURVEY_HINT_WIN_W * 8) - 16)
+
+// tileData must cover the larger of menu (13×18) and hint (23×14).
+#define SURVEY_MENU_ALLOC_W        SURVEY_HINT_WIN_W
+#define SURVEY_MENU_ALLOC_H        SURVEY_MENU_WIN_H
 
 #define SURVEY_BASE_MENU           1
 #define SURVEY_BASE_DESC           (SURVEY_BASE_MENU + SURVEY_MENU_WIN_W * SURVEY_MENU_WIN_H)
@@ -132,12 +139,9 @@ static EWRAM_DATA u8 sSurveyTextBuf[256];
 static const u8 sText_MenuCursor[] = _("▶");
 static const u8 sText_MenuPad[] = _(" ");
 static const u8 sText_BackWord[] = _("BACK");
-static const u8 sText_BGlyph[] = _("B");
 // Bright chrome: white fill always. Selection = dark text + cursor only.
 static const u8 sSurveyColorNormal[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 static const u8 sSurveyColorSelected[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
-// Shop-style B chip: dark face (bg 2), white letter (fg 1).
-static const u8 sSurveyColorBChip[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
 
 // No manual newlines — BreakStringAutomatic wraps (manual breaks skip reflow).
 static const u8 sText_DiveInAsk[] = _("Would you like to pick settings or dive in?");
@@ -335,8 +339,9 @@ static const struct WindowTemplate sSurveyWindowTemplates[] =
         .bg = 0,
         .tilemapLeft = SURVEY_LEFT + SURVEY_WIN_INSET_L,
         .tilemapTop = SURVEY_TOP + SURVEY_WIN_INSET_T,
-        .width = SURVEY_MENU_WIN_W,
-        .height = SURVEY_MENU_WIN_H,
+        // Alloc for hint (23×18); display size set to 13×18 after InitWindows.
+        .width = SURVEY_MENU_ALLOC_W,
+        .height = SURVEY_MENU_ALLOC_H,
         .paletteNum = 15,
         .baseBlock = SURVEY_BASE_MENU,
     },
@@ -411,12 +416,21 @@ static u8 Survey_RowHeight(void)
     return (sSurveyChoiceCount > 6) ? 12 : 16;
 }
 
+static void Survey_SetMenuWindowRect(u8 left, u8 top, u8 width, u8 height)
+{
+    // SetWindowAttribute ignores WIDTH/HEIGHT — write the template fields directly.
+    gWindows[WIN_SURVEY_MENU].window.tilemapLeft = left;
+    gWindows[WIN_SURVEY_MENU].window.tilemapTop = top;
+    gWindows[WIN_SURVEY_MENU].window.width = width;
+    gWindows[WIN_SURVEY_MENU].window.height = height;
+}
+
 static void Survey_RestoreMenuWindow(void)
 {
-    SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_TILEMAP_LEFT, SURVEY_LEFT + SURVEY_WIN_INSET_L);
-    SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_TILEMAP_TOP, SURVEY_TOP + SURVEY_WIN_INSET_T);
-    SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_WIDTH, SURVEY_MENU_WIN_W);
-    SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_HEIGHT, SURVEY_MENU_WIN_H);
+    Survey_SetMenuWindowRect(SURVEY_LEFT + SURVEY_WIN_INSET_L,
+                             SURVEY_TOP + SURVEY_WIN_INSET_T,
+                             SURVEY_MENU_WIN_W,
+                             SURVEY_MENU_WIN_H);
 }
 
 static void Survey_PrintWrapped(u8 windowId, const u8 *str, u32 maxWidth, u32 maxLines)
@@ -452,14 +466,52 @@ static void Survey_UpdateDesc(void)
     Survey_PrintWrapped(WIN_SURVEY_DESC, desc, SURVEY_DESC_TEXT_WIDTH_PX, SURVEY_DESC_MAX_LINES);
 }
 
-// Match player-shop {B} BACK: solid dark chip + white B (no keypad-icon
-// corner brackets). Same look as BuyMenuCreateHintSprite with swapped pal.
+// Port of shop.c BuyMenuLoadHintPalettes: keypad icon uses indices 1 (face) /
+// 2+3 (letter). Swap them so the face is dark and the letter is cream.
+static u8 Survey_RemapKeypadColor(u8 c)
+{
+    if (c == 1)
+        return 2;
+    if (c == 2 || c == 3)
+        return 1;
+    return c;
+}
+
+static void Survey_SwapKeypadIconColors(u8 windowId, u16 x, u16 y, u16 width, u16 height)
+{
+    u8 *tileData = gWindows[windowId].tileData;
+    u16 winW = gWindows[windowId].window.width;
+    u16 i, j;
+
+    for (j = 0; j < height; j++)
+    {
+        for (i = 0; i < width; i++)
+        {
+            u16 px = x + i;
+            u16 py = y + j;
+            u16 tileIndex = (py / 8) * winW + (px / 8);
+            u8 *tile = tileData + tileIndex * TILE_SIZE_4BPP;
+            u16 offset = (py % 8) * 4 + (px % 8) / 2;
+            u8 byte = tile[offset];
+            u8 lo = byte & 0xF;
+            u8 hi = byte >> 4;
+
+            if ((px & 1) == 0)
+                lo = Survey_RemapKeypadColor(lo);
+            else
+                hi = Survey_RemapKeypadColor(hi);
+            tile[offset] = (hi << 4) | lo;
+        }
+    }
+}
+
+// Same glyph + color swap as shop.c BuyMenuDrawPlayerShopHints ({B_BUTTON}).
 static void Survey_DrawBBackHint(u8 windowId, u8 x, u8 y)
 {
-    FillWindowPixelRect(windowId, PIXEL_FILL(TEXT_COLOR_DARK_GRAY), x, y, 8, 12);
-    AddTextPrinterParameterized4(windowId, FONT_SMALL, x + 1, y, 0, 0,
-                                  sSurveyColorBChip, TEXT_SKIP_DRAW, sText_BGlyph);
-    AddTextPrinterParameterized4(windowId, FONT_SMALL, x + 10, y, 0, 0,
+    u8 iconW = DrawKeypadIcon(windowId, CHAR_B_BUTTON, x, y);
+    Survey_SwapKeypadIconColors(windowId, x, y, iconW, GetKeypadIconHeight(CHAR_B_BUTTON));
+    // Shop keeps a 2px gap between the icon and BACK.
+    AddTextPrinterParameterized4(windowId, FONT_SMALL, x + iconW + 2, y, 0, 0,
                                   sSurveyColorNormal, TEXT_SKIP_DRAW, sText_BackWord);
 }
 
@@ -514,16 +566,16 @@ static void Survey_ShowHint(void)
     FillWindowPixelBuffer(WIN_SURVEY_QUESTION, PIXEL_FILL(0));
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
 
-    // Full-width panel with 1-tile inset (matches left options margins).
-    FillBgTilemapBufferRect(0, SURVEY_SOLID_TILE, 1, 1, DISPLAY_TILE_WIDTH - 2, DISPLAY_TILE_HEIGHT - 2, 15);
-    Survey_DrawRectBorder(0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+    // Cream BG; frame only around the hint text window (not full-screen).
+    FillBgTilemapBufferRect(0, SURVEY_SOLID_TILE, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT, 15);
+    Survey_DrawRectBorder(SURVEY_HINT_WIN_LEFT - 1,
+                          SURVEY_HINT_WIN_TOP - 1,
+                          SURVEY_HINT_WIN_W + 2,
+                          SURVEY_HINT_WIN_H + 2);
     CopyBgTilemapBufferToVram(0);
 
-    // 28×8 fits in MENU's 13×18 tileData allocation; stays clear of the border.
-    SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_TILEMAP_LEFT, SURVEY_HINT_WIN_LEFT);
-    SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_TILEMAP_TOP, SURVEY_HINT_WIN_TOP);
-    SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_WIDTH, SURVEY_HINT_WIN_W);
-    SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_HEIGHT, SURVEY_HINT_WIN_H);
+    Survey_SetMenuWindowRect(SURVEY_HINT_WIN_LEFT, SURVEY_HINT_WIN_TOP,
+                             SURVEY_HINT_WIN_W, SURVEY_HINT_WIN_H);
 
     StringCopy(sSurveyTextBuf, sText_SettingsHint);
     BreakStringAutomatic(sSurveyTextBuf, SURVEY_HINT_TEXT_WIDTH_PX, 4, FONT_NORMAL, HIDE_SCROLL_PROMPT);
@@ -554,7 +606,7 @@ static void Survey_ShowHint(void)
         ptr = eol + 1;
     }
     PutWindowTilemap(WIN_SURVEY_MENU);
-    CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_GFX);
+    CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_FULL);
     CopyBgTilemapBufferToVram(0);
 }
 
@@ -755,6 +807,8 @@ void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
     ChangeBgX(0, 0, BG_COORD_SET);
     ChangeBgY(0, 0, BG_COORD_SET);
     InitWindows(sSurveyWindowTemplates);
+    // Template allocates hint-sized tileData; clamp to menu display size.
+    Survey_RestoreMenuWindow();
     DeactivateAllTextPrinters();
     ResetSpriteData();
     FreeAllSpritePalettes();

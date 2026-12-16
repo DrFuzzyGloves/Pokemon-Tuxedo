@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Force pure white backgrounds on region-select color composites."""
+"""Build color composites with white backdrop on index 15 (opaque), matching gray stills.
+
+GBA BG pixel value 0 is transparent — never store the bright backdrop there.
+"""
 from PIL import Image
 import os
 
@@ -21,21 +24,18 @@ pairs = [
 def make_color(src_path: str) -> Image.Image:
     im = Image.open(src_path).convert("RGBA")
     assert im.size == (96, 96), im.size
-    # Pure white canvas; paste sprites with alpha.
     canvas = Image.new("RGBA", im.size, (255, 255, 255, 255))
     canvas.alpha_composite(im)
-    # Quantize to 15 colors + reserve index 0 unused / index 1 white.
     rgb = canvas.convert("RGB")
-    q = rgb.quantize(colors=15, method=Image.Quantize.MEDIANCUT)
-    # Rebuild palette: slot 0 = white (also used as fill), shift others up... 
-    # Simpler: convert to P with forced white at 0, then duplicate to keep gbagfx happy.
-    pal = q.getpalette()[: 15 * 3]
-    # Put pure white first
-    out_pal = [255, 255, 255] + list(pal)
-    while len(out_pal) < 48:
+    # 14 art colors + reserved slots 0 and 15 (transparent / white backdrop)
+    q = rgb.quantize(colors=14, method=Image.Quantize.MEDIANCUT)
+    qpal = list(q.getpalette()[: 14 * 3])
+    # Palette: 0 = black (unused/transparent), 1-14 = art, 15 = pure white backdrop
+    out_pal = [0, 0, 0] + qpal
+    while len(out_pal) < 45:
         out_pal.extend([0, 0, 0])
+    out_pal = out_pal[:45] + [255, 255, 255]  # index 15 must be white (not 16!)
 
-    # Map each pixel: if nearly white, use 0; else match to quantized color + 1
     src_px = rgb.load()
     q_px = q.load()
     out = Image.new("P", im.size)
@@ -44,10 +44,14 @@ def make_color(src_path: str) -> Image.Image:
     for y in range(96):
         for x in range(96):
             r, g, b = src_px[x, y]
-            if r >= 250 and g >= 250 and b >= 250:
-                dst[x, y] = 0  # pure white bg
+            if r >= 248 and g >= 248 and b >= 248:
+                dst[x, y] = 15
             else:
-                dst[x, y] = q_px[x, y] + 1
+                # q indices 0..13 → store as 1..14
+                idx = q_px[x, y] + 1
+                if idx >= 15:
+                    idx = 14
+                dst[x, y] = idx
     return out
 
 

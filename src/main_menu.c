@@ -1091,6 +1091,15 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                 sCurrItemAndOptionMenuCheck = 0;
             else
                 sCurrItemAndOptionMenuCheck |= OPTION_MENU_FLAG;
+            // Drop main-menu WIN0 highlight dimmer before the region screen inits.
+            SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+            SetGpuReg(REG_OFFSET_WIN0H, 0);
+            SetGpuReg(REG_OFFSET_WIN0V, 0);
+            SetGpuReg(REG_OFFSET_WININ, 0);
+            SetGpuReg(REG_OFFSET_WINOUT, 0);
+            SetGpuReg(REG_OFFSET_BLDCNT, 0);
+            SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+            SetGpuReg(REG_OFFSET_BLDY, 0);
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
             gTasks[taskId].func = Task_NewGameRegionSelect;
@@ -1841,6 +1850,7 @@ static void Task_NewGameRegionSelect_CommitWindow(u8 windowId)
 
 static void Task_NewGameRegionSelect_PrintHeader(void)
 {
+    static const u8 sColors[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
     u8 fontId;
     u8 x;
     u8 y;
@@ -1851,7 +1861,7 @@ static void Task_NewGameRegionSelect_PrintHeader(void)
     fontId = GetFontIdToFit(sText_WhichRegion, FONT_NORMAL, 0, contentW);
     x = 8 + GetStringCenterAlignXOffset(fontId, sText_WhichRegion, contentW);
     y = (contentH - GetFontAttribute(fontId, FONTATTR_MAX_LETTER_HEIGHT)) / 2;
-    AddTextPrinterParameterized(WIN_REGION_HEADER, fontId, sText_WhichRegion, x, y, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized4(WIN_REGION_HEADER, fontId, x, y, 0, 0, sColors, TEXT_SKIP_DRAW, sText_WhichRegion);
     Task_NewGameRegionSelect_CommitWindow(WIN_REGION_HEADER);
     Task_NewGameRegionSelect_DrawRectBorder(0, 0, 30, REGION_HEADER_H);
 }
@@ -1894,41 +1904,19 @@ static void Task_NewGameRegionSelect_FillArtGutters(u8 panelLeft)
     FillBgTilemapBufferRect(0, REGION_SOLID_TILE, panelLeft + 1, artTop + REGION_ART_WIN_H, REGION_PANEL_TILE_W - 2, 1, 15);
 }
 
-static void Task_NewGameRegionSelect_RemapColor0To1(u8 windowId)
-{
-    // Index 0 is BG-transparent; force opaque white (index 1) so both sides stay bright.
-    u8 *data = (u8 *)GetWindowAttribute(windowId, WINDOW_TILE_DATA);
-    u32 n = (u32)GetWindowAttribute(windowId, WINDOW_WIDTH)
-          * (u32)GetWindowAttribute(windowId, WINDOW_HEIGHT)
-          * TILE_SIZE_4BPP;
-    u32 i;
-
-    for (i = 0; i < n; i++)
-    {
-        u8 lo = data[i] & 0xF;
-        u8 hi = data[i] >> 4;
-        if (lo == 0)
-            lo = 1;
-        if (hi == 0)
-            hi = 1;
-        data[i] = lo | (hi << 4);
-    }
-}
-
 static void Task_NewGameRegionSelect_LoadStill(u8 windowId, const u8 *gfx, const u16 *pal, u8 palNum)
 {
     LoadPalette(pal, BG_PLTT_ID(palNum), PLTT_SIZE_4BPP);
-    // Force indexes 0 and 1 to pure white so art backdrops match the bright gray side.
-    FillPalette(RGB_WHITE, BG_PLTT_ID(palNum), PLTT_SIZEOF(2));
-    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    // Gray + color stills store the bright backdrop on index 15 (never 0 — BG transparent).
+    FillPalette(RGB_WHITE, BG_PLTT_ID(palNum) + 15, PLTT_SIZEOF(1));
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(15));
     BlitBitmapToWindow(windowId, gfx, REGION_ART_BLIT_X, 0, REGION_ART_SIZE, REGION_ART_SIZE);
-    Task_NewGameRegionSelect_RemapColor0To1(windowId);
     CopyWindowToVram(windowId, COPYWIN_GFX);
 }
 
 static void Task_NewGameRegionSelect_InitArt(void)
 {
-    // Both sides stay bright; color vs gray is enough to show selection.
+    // Both sides stay equally bright; color vs gray is the only selection cue.
     Task_NewGameRegionSelect_LoadStill(WIN_REGION_HOENN_GRAY, sRegionGrayHoenn, sRegionGrayPal, REGION_ART_PAL_GRAY);
     Task_NewGameRegionSelect_LoadStill(WIN_REGION_KANTO_GRAY, sRegionGrayKanto, sRegionGrayPal, REGION_ART_PAL_GRAY);
     PutWindowTilemap(WIN_REGION_HOENN_GRAY);
@@ -1941,7 +1929,16 @@ static void Task_NewGameRegionSelect_InitArt(void)
 
 static void Task_NewGameRegionSelect(u8 taskId)
 {
+    // Kill main-menu selection dimmer (WIN0 + BG0 darken). That effect was
+    // leaving BG0 chrome/color art gray while BG1 gray-stills stayed bright.
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    SetGpuReg(REG_OFFSET_WIN0H, 0);
+    SetGpuReg(REG_OFFSET_WIN0V, 0);
+    SetGpuReg(REG_OFFSET_WININ, 0);
+    SetGpuReg(REG_OFFSET_WINOUT, 0);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+    SetGpuReg(REG_OFFSET_BLDY, 0);
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sRegionSelectBgTemplates, ARRAY_COUNT(sRegionSelectBgTemplates));
     ChangeBgX(0, 0, BG_COORD_SET);
@@ -1953,6 +1950,8 @@ static void Task_NewGameRegionSelect(u8 taskId)
     LoadPalette(sMainMenuBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     FillPalette(REGION_BG_CREAM, BG_PLTT_ID(0), PLTT_SIZEOF(1));
     LoadPalette(sMainMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    // Same pure white as the art backdrops — no dimmer UI fill.
+    FillPalette(RGB_WHITE, BG_PLTT_ID(15), PLTT_SIZEOF(2));
     LoadMainMenuWindowFrameTiles(0, REGION_BORDER_TILE);
     {
         // Opaque white tile (all pixels index 1) for art side-gutters; uses text palette.

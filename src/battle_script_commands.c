@@ -12090,10 +12090,15 @@ void BS_TryContinueAfterCatch(void)
         gBattleMons[caught].hp = 0;
         SetMonData(GetBattlerMon(caught), MON_DATA_HP, &zero);
         gAbsentBattlerFlags |= 1u << caught;
-        gHitMarker |= HITMARKER_FAINTED(caught);
+        // Do not set HITMARKER_FAINTED — that re-enters faint/exp handling for a
+        // mon that was already given via givecaughtmon.
+        gBattleStruct->givenExpMons |= 1u << gBattlerPartyIndexes[caught];
+        gBattleStruct->battlerState[caught].notOnField = TRUE;
         BtlController_EmitSpriteInvisibility(caught, B_COMM_TO_CONTROLLER, TRUE);
         MarkBattlerForControllerExec(caught);
         SetHealthboxSpriteInvisible(gHealthboxSpriteIds[caught]);
+        // Clear so later reshows still draw the remaining wild.
+        gBattleScripting.monCaught = FALSE;
         gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
         gBattleStruct->catchTargetLastBall = FALSE;
         gBattlescriptCurrInstr = cmd->continueInstr;

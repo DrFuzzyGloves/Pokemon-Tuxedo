@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_script_commands.h"
 #include "battle_controllers.h"
 #include "battle_ai_main.h"
 #include "battle_anim.h"
@@ -1316,7 +1317,8 @@ void SetBattlerShadowSpriteCallback(enum BattlerId battler, enum Species species
 {
     if (B_ENEMY_MON_SHADOW_STYLE >= GEN_4 && P_GBA_STYLE_SPECIES_GFX == FALSE)
     {
-        if (IsOnPlayerSide(battler) || gBattleScripting.monCaught)
+        if (IsOnPlayerSide(battler)
+         || (gBattleScripting.monCaught && battler == GetCatchingBattler()))
         {
             gSprites[gBattleSpritesDataPtr->healthBoxesData[battler].shadowSpriteIdPrimary].callback = SpriteCB_SetInvisible;
             gSprites[gBattleSpritesDataPtr->healthBoxesData[battler].shadowSpriteIdSecondary].callback = SpriteCB_SetInvisible;
@@ -1343,7 +1345,8 @@ void SetBattlerShadowSpriteCallback(enum BattlerId battler, enum Species species
     }
     else
     {
-        if (IsOnPlayerSide(battler) || gBattleScripting.monCaught)
+        if (IsOnPlayerSide(battler)
+         || (gBattleScripting.monCaught && battler == GetCatchingBattler()))
         {
             gSprites[gBattleSpritesDataPtr->healthBoxesData[battler].shadowSpriteIdPrimary].callback = SpriteCB_SetInvisible;
             return;

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "reshow_battle_screen.h"
 #include "battle.h"
+#include "battle_script_commands.h"
 #include "palette.h"
 #include "pokemon.h"
 #include "main.h"
@@ -323,7 +324,8 @@ void CreateBattlerSprite(enum BattlerId battler)
                 return;
             if (gBattleStruct->battlerState[battler].notOnField) // Don't create sprite for a mon that has switched out
                 return;
-            if (gBattleScripting.monCaught) // Don't create opponent sprite if it has been caught.
+            // Only skip the mon that was actually caught — partner must stay visible in doubles.
+            if (gBattleScripting.monCaught && battler == GetCatchingBattler())
                 return;
             enum Species species = GetMonData(mon, MON_DATA_SPECIES);
 

@@ -12114,14 +12114,18 @@ void BS_TryContinueAfterCatch(void)
         }
 
         gBattleMons[caught].hp = 0;
+        gBattleMons[caught].status1 = 0;
+        memset(&gBattleMons[caught].volatiles, 0, sizeof(gBattleMons[caught].volatiles));
         SetMonData(GetBattlerMon(caught), MON_DATA_HP, &zero);
         gAbsentBattlerFlags |= 1u << caught;
         // Do not set HITMARKER_FAINTED — avoid faint/exp for an already-given catch.
+        gHitMarker &= ~(HITMARKER_FAINTED(caught));
         gBattleStruct->givenExpMons |= 1u << gBattlerPartyIndexes[caught];
         gBattleStruct->battlerState[caught].notOnField = TRUE;
         gBattleScripting.monCaught = FALSE;
         gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
         gBattleStruct->catchTargetLastBall = FALSE;
+        gBattleStruct->throwingPokeBall = FALSE;
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gBattleCommunication[MULTIUSE_STATE] = 1;
         break;
@@ -12136,6 +12140,12 @@ void BS_TryContinueAfterCatch(void)
     case 2:
         if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
         {
+            // Catch UI + double reshow can leave orphan call/callback frames.
+            // The script stack is only 8 deep; leftovers + a later status move
+            // hit BattleScriptPush's full-stack assert (seen on 2nd catch).
+            gBattleResources->battleScriptsStack->size = 0;
+            gBattleResources->battleCallbackStack->size = 0;
+            gBattleScripting.getexpState = 0;
             gBattleCommunication[MULTIUSE_STATE] = 0;
             gBattlescriptCurrInstr = cmd->continueInstr;
         }

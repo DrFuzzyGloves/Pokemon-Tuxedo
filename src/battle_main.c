@@ -69,6 +69,7 @@
 #include "tv.h"
 #include "util.h"
 #include "wild_encounter.h"
+#include "overworld_wild.h"
 #include "window.h"
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
@@ -4234,6 +4235,7 @@ static void HandleTurnActionSelectionState(void)
                              && (gBattleStruct->throwingPokeBall || gChosenActionByBattler[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)] == B_ACTION_RUN)
                              && gChosenActionByBattler[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)] != B_ACTION_NOTHING_FAINTED)
                     {
+                        // throwingPokeBall is not set for OW wild doubles (ball = one action only).
                         gBattleStruct->throwingPokeBall = FALSE;
                         gChosenActionByBattler[battler] = B_ACTION_NOTHING_FAINTED; // Not fainted, but it cannot move, because of the throwing ball.
                         gBattleCommunication[battler] = STATE_WAIT_ACTION_CONFIRMED_STANDBY;
@@ -4555,7 +4557,10 @@ static void HandleTurnActionSelectionState(void)
                     else
                     {
                         gLastUsedItem = (gBattleResources->bufferB[battler][1] | (gBattleResources->bufferB[battler][2] << 8));
-                        if (GetItemPocket(gLastUsedItem) == POCKET_POKE_BALLS)
+                        // Classic wild doubles: a ball ends both player actions. OW wild doubles
+                        // treat balls like other items — only the selected mon spends its turn.
+                        if (GetItemPocket(gLastUsedItem) == POCKET_POKE_BALLS
+                         && !(OverworldWild_IsEnabled() && WILD_DOUBLE_BATTLE))
                             gBattleStruct->throwingPokeBall = TRUE;
                         gBattleCommunication[battler]++;
                     }
@@ -4583,7 +4588,8 @@ static void HandleTurnActionSelectionState(void)
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_THROW_BALL:
-                    gBattleStruct->throwingPokeBall = TRUE;
+                    if (!(OverworldWild_IsEnabled() && WILD_DOUBLE_BATTLE))
+                        gBattleStruct->throwingPokeBall = TRUE;
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_SAFARI_POKEBLOCK:
@@ -4705,6 +4711,7 @@ static void HandleTurnActionSelectionState(void)
 
         if (WILD_DOUBLE_BATTLE
             && gBattleStruct->throwingPokeBall
+            && !(OverworldWild_IsEnabled()) // OW doubles: allow a ball from each side same turn
             && gChosenActionByBattler[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)] != B_ACTION_NOTHING_FAINTED)
         {
             // if we choose to throw a ball with our second mon, skip the action of the first

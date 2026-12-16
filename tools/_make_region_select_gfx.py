@@ -1,30 +1,42 @@
 #!/usr/bin/env python3
+"""Build 96x96 indexed grayscale composites for region select stills.
+
+Palette layout (shared with window text on BG palette 3):
+  0 transparent/black, 1 white fill, 2 light gray, 3 dark text,
+  4-15 gray ramp for the composite art.
+"""
 from PIL import Image
 import os
+import sys
 
-assets = (
-    "/mnt/c/Users/joshl/AppData/Roaming/Cursor/User/globalStorage/"
-    "anysphere.cursor-agent-worker/worker-data/"
-    "cursor-agent-worker-d9972fd86b/projects/"
-    "wsl-localhost-Ubuntu-home-joshl08-pokeemerald-expansion-pokeemerald-expansion/assets"
-)
-out = "/home/joshl08/Pokemon-Tuxedo/graphics/region_select"
+out = os.path.join(os.path.dirname(__file__), "..", "graphics", "region_select")
 os.makedirs(out, exist_ok=True)
 
-pairs = [
-    ("4136b565-7d81-478f-936f-bbfa3f7f3e05.png", "hoenn_composite.png"),
-    ("105f5faa-383c-42f7-ac8a-bc07fa6940c2.png", "kanto_composite.png"),
+# Prefer CLI args: src_hoenn src_kanto. Else look for sibling mock filenames.
+if len(sys.argv) >= 3:
+    pairs = [(sys.argv[1], "hoenn_composite.png"), (sys.argv[2], "kanto_composite.png")]
+else:
+    print("usage: _make_region_select_gfx.py <hoenn_src.png> <kanto_src.png>")
+    sys.exit(1)
+
+# RGB entries for indices 0..15
+rgb = [
+    (0, 0, 0),
+    (255, 255, 255),
+    (200, 200, 200),
+    (80, 80, 80),
 ]
+for i in range(12):
+    v = int(i * 255 / 11)
+    rgb.append((v, v, v))
 
-# 16-entry grayscale palette for gbagfx 4bpp (index 0 = light fill / transparent-ish)
 palette = []
-for i in range(16):
-    v = int(i * 255 / 15)
-    palette.extend([v, v, v])
+for r, g, b in rgb:
+    palette.extend([r, g, b])
 
-for src_name, dst_name in pairs:
-    im = Image.open(os.path.join(assets, src_name)).convert("RGBA")
-    assert im.size == (96, 96), im.size
+for src_path, dst_name in pairs:
+    im = Image.open(src_path).convert("RGBA")
+    assert im.size == (96, 96), (src_path, im.size)
     gray = Image.new("P", im.size)
     gray.putpalette(palette)
     px_src = im.load()
@@ -33,11 +45,11 @@ for src_name, dst_name in pairs:
         for x in range(96):
             r, g, b, a = px_src[x, y]
             if a < 16:
-                # map near-transparent to lightest gray (window fill-adjacent)
-                px_dst[x, y] = 1
+                px_dst[x, y] = 1  # window fill white
             else:
                 lum = (r * 30 + g * 59 + b * 11) // 100
-                idx = 1 + (lum * 14) // 255  # keep 0 unused-ish; 1..15
+                # Map into gray ramp 4..15
+                idx = 4 + (lum * 11) // 255
                 if idx > 15:
                     idx = 15
                 px_dst[x, y] = idx

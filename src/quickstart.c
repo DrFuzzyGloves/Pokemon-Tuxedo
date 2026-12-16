@@ -1,20 +1,13 @@
 #include "global.h"
-#include "config/general.h"
-#include "constants/global.h"
 #include "constants/rgb.h"
 #include "decompress.h"
-#include "graphics.h"
 #include "main.h"
-#include "overworld.h"
+#include "main_menu.h"
 #include "palette.h"
 #include "config/quickstart.h"
 #include "quickstart.h"
-#include "random.h"
 #include "sound.h"
 #include "sprite.h"
-#include "string_util.h"
-#include "task.h"
-
 
 #define TAG_SKIP_INTRO 2000
 
@@ -58,36 +51,10 @@ static const struct SpritePalette sSpritePalette_QuickstartHud = {
     .tag = TAG_SKIP_INTRO
 };
 
-static inline enum Gender SetQuickstartPlayerGender()
+static void CB2_FadeToNewGameRegionSelect(void)
 {
-    switch (QUICKSTART_GENDER)
-    {
-        case GENDER_MALE:
-            return MALE;
-        case GENDER_FEMALE:
-            return FEMALE;
-        case GENDER_RANDOM:
-        default:
-            return RandomPercentage(RNG_NONE, 50) ? FEMALE : MALE;
-    }
-}
-
-static void CB2_SkipToNewGame(void)
-{
-    static const u8 sText_PlayerMale[] = _("BRENDAN");
-    static const u8 sText_PlayerFemale[] = _("MAY");
-
     if (!UpdatePaletteFade())
-    {
-        gSaveBlock2Ptr->playerGender = SetQuickstartPlayerGender();
-        const u8 *textPtr = gSaveBlock2Ptr->playerGender == FEMALE ? sText_PlayerFemale : sText_PlayerMale;
-        StringCopy_PlayerName(gSaveBlock2Ptr->playerName, textPtr);
-
-        ResetSpriteData();
-        FreeAllSpritePalettes();
-        ResetTasks();
-        SetMainCallback2(CB2_NewGame);
-    }
+        SetMainCallback2(CB2_InitNewGameRegionSelect);
 }
 
 static void LoadQuickstartSpritsheetAndPal(void)
@@ -111,7 +78,6 @@ void Quickstart(void)
     {
         FadeOutBGM(4);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        SetMainCallback2(CB2_SkipToNewGame);
+        SetMainCallback2(CB2_FadeToNewGameRegionSelect);
     }
 }
-

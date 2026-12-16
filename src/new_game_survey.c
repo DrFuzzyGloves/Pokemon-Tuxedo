@@ -110,15 +110,16 @@ static EWRAM_DATA u8 sSurveyTextBuf[256];
 #define SURVEY_QUESTION_WIN_W      (SURVEY_PANEL_W - 2)
 #define SURVEY_QUESTION_WIN_H      (SURVEY_QUESTION_H - 2)
 
-// Desc keep current wrap; question is 32px tighter (was overflowing).
+// Desc keep current wrap; question was -32 then nudged +20.
 #define SURVEY_DESC_TEXT_WIDTH_PX      ((SURVEY_DESC_WIN_W * 8) - 8)
-#define SURVEY_QUESTION_TEXT_WIDTH_PX  (SURVEY_DESC_TEXT_WIDTH_PX - 32)
+#define SURVEY_QUESTION_TEXT_WIDTH_PX  (SURVEY_DESC_TEXT_WIDTH_PX - 12)
 #define SURVEY_DESC_MAX_LINES          5
 #define SURVEY_QUESTION_MAX_LINES      4
 
-#define SURVEY_HINT_WIN_W          28
+// Hint reuses MENU tile budget (13×18) — never widen past original width.
+#define SURVEY_HINT_WIN_W          SURVEY_MENU_WIN_W
 #define SURVEY_HINT_WIN_H          6
-#define SURVEY_HINT_WIN_LEFT       1
+#define SURVEY_HINT_WIN_LEFT       ((DISPLAY_TILE_WIDTH - SURVEY_HINT_WIN_W) / 2)
 #define SURVEY_HINT_WIN_TOP        7
 #define SURVEY_HINT_TEXT_WIDTH_PX  ((SURVEY_HINT_WIN_W * 8) - 16)
 
@@ -130,7 +131,7 @@ static EWRAM_DATA u8 sSurveyTextBuf[256];
 
 static const u8 sText_MenuCursor[] = _("▶");
 static const u8 sText_MenuPad[] = _(" ");
-static const u8 sText_BBack[] = _("{B_BUTTON} BACK");
+static const u8 sText_BackWord[] = _(" BACK");
 // Bright chrome: white fill always. Selection = dark text + cursor only.
 static const u8 sSurveyColorNormal[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 static const u8 sSurveyColorSelected[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
@@ -448,6 +449,55 @@ static void Survey_UpdateDesc(void)
     Survey_PrintWrapped(WIN_SURVEY_DESC, desc, SURVEY_DESC_TEXT_WIDTH_PX, SURVEY_DESC_MAX_LINES);
 }
 
+// Keypad icon uses palette index 1 for the face and 2 for the letter.
+// Window fill also uses 1 (white), so swap 1↔2 in the icon rect for a
+// dark face with a white letter without breaking the rest of the window.
+static void Survey_SwapWindowPixels1And2(u8 windowId, u16 x, u16 y, u16 w, u16 h)
+{
+    u8 *tileData = gWindows[windowId].tileData;
+    u8 winW = GetWindowAttribute(windowId, WINDOW_WIDTH);
+    u16 px, py;
+
+    for (py = y; py < y + h; py++)
+    {
+        for (px = x; px < x + w; px++)
+        {
+            u16 tileIndex = (py / 8) * winW + (px / 8);
+            u8 *tile = tileData + tileIndex * TILE_SIZE_4BPP;
+            u8 *row = tile + (py % 8) * 4;
+            u8 nibble = px % 8;
+            u8 *byte = row + (nibble / 2);
+            u8 val = *byte;
+            u8 color;
+
+            if (nibble & 1)
+                color = val >> 4;
+            else
+                color = val & 0xF;
+
+            if (color == 1)
+                color = 2;
+            else if (color == 2)
+                color = 1;
+            else
+                continue;
+
+            if (nibble & 1)
+                *byte = (val & 0x0F) | (color << 4);
+            else
+                *byte = (val & 0xF0) | color;
+        }
+    }
+}
+
+static void Survey_DrawBBackHint(u8 windowId, u8 x, u8 y)
+{
+    DrawKeypadIcon(windowId, CHAR_B_BUTTON, x, y);
+    Survey_SwapWindowPixels1And2(windowId, x, y, GetKeypadIconWidth(CHAR_B_BUTTON), GetKeypadIconHeight(CHAR_B_BUTTON));
+    AddTextPrinterParameterized4(windowId, FONT_SMALL, x + GetKeypadIconWidth(CHAR_B_BUTTON), y, 0, 0,
+                                  sSurveyColorNormal, TEXT_SKIP_DRAW, sText_BackWord);
+}
+
 static void Survey_RedrawMenuChoices(void)
 {
     u8 i;
@@ -477,8 +527,7 @@ static void Survey_RedrawMenuChoices(void)
         AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, cursorGlyph);
         AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 14, y, 0, 0, colors, TEXT_SKIP_DRAW, label);
     }
-    AddTextPrinterParameterized4(WIN_SURVEY_MENU, FONT_SMALL, 4, backY, 0, 0,
-                                  sSurveyColorNormal, TEXT_SKIP_DRAW, sText_BBack);
+    Survey_DrawBBackHint(WIN_SURVEY_MENU, 4, backY);
     PutWindowTilemap(WIN_SURVEY_MENU);
     CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_FULL);
 }
@@ -493,13 +542,20 @@ static void Survey_ShowHint(void)
     u8 winWpx = SURVEY_HINT_WIN_W * 8;
     u8 winHpx = SURVEY_HINT_WIN_H * 8;
 
+    // Drop desc/question tilemaps so their white interiors can't cover the
+    // full-width hint frame (they were left mapped on the right half).
     ClearWindowTilemap(WIN_SURVEY_DESC);
     ClearWindowTilemap(WIN_SURVEY_QUESTION);
+    FillWindowPixelBuffer(WIN_SURVEY_DESC, PIXEL_FILL(0));
+    FillWindowPixelBuffer(WIN_SURVEY_QUESTION, PIXEL_FILL(0));
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+
     // Full-width panel: same 1-tile inset margins as the left options box.
     FillBgTilemapBufferRect(0, SURVEY_SOLID_TILE, 1, 1, DISPLAY_TILE_WIDTH - 2, DISPLAY_TILE_HEIGHT - 2, 15);
     Survey_DrawRectBorder(0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+    CopyBgTilemapBufferToVram(0);
 
+    // Keep width ≤ original MENU allocation so tileData is not overrun.
     SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_TILEMAP_LEFT, SURVEY_HINT_WIN_LEFT);
     SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_TILEMAP_TOP, SURVEY_HINT_WIN_TOP);
     SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_WIDTH, SURVEY_HINT_WIN_W);
@@ -531,7 +587,7 @@ static void Survey_ShowHint(void)
         ptr = eol + 1;
     }
     PutWindowTilemap(WIN_SURVEY_MENU);
-    CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_FULL);
+    CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_GFX);
     CopyBgTilemapBufferToVram(0);
 }
 

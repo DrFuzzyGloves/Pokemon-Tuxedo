@@ -2242,7 +2242,7 @@ void PlayerHandleChooseMove(enum BattlerId battler)
 
 void InitMoveSelectionsVarsAndStrings(enum BattlerId battler)
 {
-    LoadTypeIcons(battler);
+    LoadAllTypeIcons(); // ensure icons remain after menus; do not re-slide existing ones
     MoveSelectionDisplayMoveNames(battler);
     gMultiUsePlayerCursor = 0xFF;
     MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);

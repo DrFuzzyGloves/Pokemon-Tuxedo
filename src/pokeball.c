@@ -16,6 +16,7 @@
 #include "data.h"
 #include "item.h"
 #include "constants/songs.h"
+#include "type_icons.h"
 
 static void Task_DoPokeballSendOutAnim(u8 taskId);
 static inline void DoPokeballSendOutSoundEffect(enum BattlerId battler);
@@ -1350,6 +1351,9 @@ void StartHealthboxSlideIn(enum BattlerId battler)
     gSprites[healthboxSprite->data[5]].callback(&gSprites[healthboxSprite->data[5]]);
     if (GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT && !gTestRunnerHeadless)
         healthboxSprite->callback = SpriteCB_HealthboxSlideInDelayed;
+
+    // Type icons slide out with the healthbox and stay visible for the rest of the battle.
+    LoadTypeIcons(battler);
 }
 
 static void SpriteCB_HealthboxSlideInDelayed(struct Sprite *sprite)

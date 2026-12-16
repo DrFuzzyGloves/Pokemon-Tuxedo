@@ -33,7 +33,10 @@ static bool32 ShouldFlipTypeIcon(bool32, u32, enum Type);
 static void SpriteCB_TypeIcon(struct Sprite*);
 static void DestroyTypeIcon(struct Sprite*);
 static void FreeAllTypeIconResources(void);
-static bool32 ShouldHideTypeIcon(enum BattlerId);
+static bool32 IsTypeIconSprite(struct Sprite *);
+static bool32 TypeIconExistsForPosition(u32);
+static void DestroyTypeIconsAtPosition(u32);
+static bool32 ShouldHideTypeIcon(u32);
 static s32 GetTypeIconHideMovement(bool32, u32);
 static s32 GetTypeIconSlideMovement(bool32, u32, s32);
 static s32 GetTypeIconBounceMovement(s32, u32);
@@ -235,21 +238,43 @@ const struct SpriteTemplate sSpriteTemplate_TypeIcons2 =
     .callback = SpriteCB_TypeIcon
 };
 
+// - GGGGG3 - Send-out / switch-in: replace any leftover icons at this position
 void LoadTypeIcons(enum BattlerId battler)
 {
-    u32 position;
+    u32 position = GetBattlerPosition(battler);
 
-    struct Pokemon* mon = GetBattlerMon(battler);
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
-
-    if (B_SHOW_TYPES == SHOW_TYPES_NEVER
-        || (B_SHOW_TYPES == SHOW_TYPES_SEEN && !GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN)))
+    if (B_SHOW_TYPES == SHOW_TYPES_NEVER)
         return;
 
-    LoadTypeSpritesAndPalettes();
+    if (!IsBattlerAlive(battler))
+        return;
 
-    for (position = 0; position < gBattlersCount; ++position)
+    DestroyTypeIconsAtPosition(position);
+    LoadTypeSpritesAndPalettes();
+    LoadTypeIconsPerBattler(battler, position);
+}
+
+// Reshow / move-select: create only if missing so settled icons do not re-slide
+void LoadAllTypeIcons(void)
+{
+    enum BattlerId battler;
+    u32 position;
+
+    if (B_SHOW_TYPES == SHOW_TYPES_NEVER)
+        return;
+
+    for (battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (!IsBattlerAlive(battler))
+            continue;
+
+        position = GetBattlerPosition(battler);
+        if (TypeIconExistsForPosition(position))
+            continue;
+
+        LoadTypeSpritesAndPalettes();
         LoadTypeIconsPerBattler(battler, position);
+    }
 }
 
 static void LoadTypeSpritesAndPalettes(void)
@@ -270,6 +295,8 @@ static void LoadTypeIconsPerBattler(enum BattlerId battler, u32 position)
     enum BattlerId battlerId = GetBattlerAtPosition(position);
     bool32 useDoubleBattleCoords = UseDoubleBattleCoords(battlerId);
 
+    (void)battler;
+
     if (!IsBattlerAlive(battlerId))
         return;
 
@@ -277,7 +304,7 @@ static void LoadTypeIconsPerBattler(enum BattlerId battler, u32 position)
         types[typeNum] = GetMonPublicType(battlerId, typeNum);
 
     for (typeNum = 0; typeNum < 2; ++typeNum)
-        CreateSpriteFromType(position, useDoubleBattleCoords, types, typeNum, battler);
+        CreateSpriteFromType(position, useDoubleBattleCoords, types, typeNum, battlerId);
 }
 
 static bool32 UseDoubleBattleCoords(u32 position)
@@ -426,7 +453,6 @@ static bool32 ShouldFlipTypeIcon(bool32 useDoubleBattleCoords, u32 position, enu
 static void SpriteCB_TypeIcon(struct Sprite *sprite)
 {
     u32 position = sprite->tMonPosition;
-    enum BattlerId battlerId = sprite->tBattlerId;
     bool32 useDoubleBattleCoords = UseDoubleBattleCoords(GetBattlerAtPosition(position));
 
     // - WWWW1 - ExtraFrame would double-slide/hide icons.
@@ -439,15 +465,16 @@ static void SpriteCB_TypeIcon(struct Sprite *sprite)
         return;
     }
 
-    if (ShouldHideTypeIcon(battlerId))
+    if (ShouldHideTypeIcon(position))
     {
         sprite->x += GetTypeIconHideMovement(useDoubleBattleCoords, position);
         ++sprite->tHideIconTimer;
         return;
     }
 
-    sprite->x += GetTypeIconSlideMovement(useDoubleBattleCoords,position, sprite->x);
-    sprite->y = GetTypeIconBounceMovement(sprite->tVerticalPosition,position);
+    sprite->tHideIconTimer = 0;
+    sprite->x += GetTypeIconSlideMovement(useDoubleBattleCoords, position, sprite->x);
+    sprite->y = GetTypeIconBounceMovement(sprite->tVerticalPosition, position);
 }
 
 static const u32 typeIconTags[] =
@@ -491,27 +518,61 @@ static void FreeAllTypeIconResources(void)
     }
 }
 
-static void (*const sShowTypesControllerFuncs[])(enum BattlerId battler) =
+static bool32 IsTypeIconSprite(struct Sprite *sprite)
 {
-    PlayerHandleChooseMove,
-    HandleChooseMoveAfterDma3,
-    HandleInputChooseTarget,
-    HandleInputShowTargets,
-    HandleInputShowEntireFieldTargets,
-    HandleMoveSwitching,
-    HandleInputChooseMove,
-};
+    u32 tag;
 
+    if (!sprite->inUse || sprite->template == NULL)
+        return FALSE;
 
-static bool32 ShouldHideTypeIcon(enum BattlerId battlerId)
+    for (tag = 0; tag < ARRAY_COUNT(typeIconTags); tag++)
+    {
+        if (sprite->template->tileTag == typeIconTags[tag]
+         || sprite->template->paletteTag == typeIconTags[tag])
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+static bool32 TypeIconExistsForPosition(u32 position)
 {
-    u32 funcIndex;
+    u32 spriteId;
 
-    for (funcIndex = 0; funcIndex < ARRAY_COUNT(sShowTypesControllerFuncs); funcIndex++)
-        if (gBattlerControllerFuncs[battlerId] == sShowTypesControllerFuncs[funcIndex])
-            return FALSE;
+    for (spriteId = 0; spriteId < MAX_SPRITES; spriteId++)
+    {
+        if (!IsTypeIconSprite(&gSprites[spriteId]))
+            continue;
+        if (gSprites[spriteId].tMonPosition == position)
+            return TRUE;
+    }
 
-    return TRUE;
+    return FALSE;
+}
+
+static void DestroyTypeIconsAtPosition(u32 position)
+{
+    s32 spriteId;
+
+    for (spriteId = 0; spriteId < MAX_SPRITES; spriteId++)
+    {
+        if (!IsTypeIconSprite(&gSprites[spriteId]))
+            continue;
+        if (gSprites[spriteId].tMonPosition != position)
+            continue;
+        DestroyTypeIcon(&gSprites[spriteId]);
+    }
+}
+
+// Stay visible after send-out; only hide/slide away when the battler is gone.
+static bool32 ShouldHideTypeIcon(u32 position)
+{
+    enum BattlerId battlerId = GetBattlerAtPosition(position);
+
+    if (!IsBattlerAlive(battlerId))
+        return TRUE;
+
+    return FALSE;
 }
 
 static s32 GetTypeIconHideMovement(bool32 useDoubleBattleCoords, u32 position)

@@ -1018,18 +1018,29 @@ static void VBlankCB_Intro(void)
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
+// After the expansion "Powered By" screen, cap the Game Freak cinematic
+// at 6 seconds, then auto-advance to the title screen.
+#define INTRO_GAMEFREAK_MAX_FRAMES (6 * 60)
+
 void MainCB2_Intro(void)
 {
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
-    if (JOY_NEW(SELECT_BUTTON))
-        SetMainCallback2(CB2_GoToCopyrightScreenForce_Frlg);
-    else if (gMain.newKeys != 0 && !gPaletteFade.active)
+    if (gMain.newKeys != 0 && !gPaletteFade.active)
         SetMainCallback2(MainCB2_EndIntro);
     else if (gIntroFrameCounter != -1)
+    {
         gIntroFrameCounter++;
+        if (gIntroFrameCounter >= INTRO_GAMEFREAK_MAX_FRAMES && !gPaletteFade.active)
+        {
+            FadeOutBGM(4);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gIntroFrameCounter = -1;
+            SetMainCallback2(MainCB2_EndIntro);
+        }
+    }
 }
 
 static void MainCB2_EndIntro(void)
@@ -1161,9 +1172,9 @@ void CB2_InitCopyrightScreenAfterTitleScreen(void)
 
 void SetInitialGame(void)
 {
-    u8 startFrlg = gSaveBlock2Ptr->playerRegion == REGION_KANTO;
-    isFrlg = startFrlg;
-    isFrlgInt = startFrlg;
+    // Gameplay FRLG flag follows save region; title/intro sequence always Emerald.
+    isFrlg = gSaveBlock2Ptr->playerRegion == REGION_KANTO;
+    isFrlgInt = 0;
 }
 
 #define sBigDropSpriteId data[0]

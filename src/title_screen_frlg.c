@@ -497,10 +497,6 @@ static void Task_TitleScreenMain(u8 taskId)
         SetPalOnOrCreateBlankSprite(tHasCreatedBlankSprite);
         SetTitleScreenScene(data, TITLESCREENSCENE_RUN);
     }
-    else if (JOY_NEW(SELECT_BUTTON))
-    {
-        SetMainCallback2(CB2_GoToCopyrightScreenForce);
-    }
     else
         sSceneFuncs[tSceneNum](data);
 }
@@ -693,9 +689,9 @@ static void SetTitleScreenScene_Run(s16 *data)
         {
             SetTitleScreenScene(data, TITLESCREENSCENE_CRY);
         }
-        else if (JOY_NEW(SELECT_BUTTON))
+        else if (QUICKSTART && JOY_NEW(SELECT_BUTTON))
         {
-            SetMainCallback2(CB2_GoToCopyrightScreenForce);
+            Quickstart();
         }
         else if (!FuncIsActiveTask(Task_TitleScreenTimer))
         {

@@ -110,17 +110,17 @@ static EWRAM_DATA u8 sSurveyTextBuf[256];
 #define SURVEY_QUESTION_WIN_W      (SURVEY_PANEL_W - 2)
 #define SURVEY_QUESTION_WIN_H      (SURVEY_QUESTION_H - 2)
 
-// Desc keep current wrap; question was -32 then nudged +20.
+// Desc keep current wrap; question nudged from -32 toward desc width.
 #define SURVEY_DESC_TEXT_WIDTH_PX      ((SURVEY_DESC_WIN_W * 8) - 8)
-#define SURVEY_QUESTION_TEXT_WIDTH_PX  (SURVEY_DESC_TEXT_WIDTH_PX - 12)
+#define SURVEY_QUESTION_TEXT_WIDTH_PX  (SURVEY_DESC_TEXT_WIDTH_PX) // was -32, then +20, then +12
 #define SURVEY_DESC_MAX_LINES          5
 #define SURVEY_QUESTION_MAX_LINES      4
 
-// Hint reuses MENU tile budget (13×18) — never widen past original width.
-#define SURVEY_HINT_WIN_W          SURVEY_MENU_WIN_W
-#define SURVEY_HINT_WIN_H          6
-#define SURVEY_HINT_WIN_LEFT       ((DISPLAY_TILE_WIDTH - SURVEY_HINT_WIN_W) / 2)
-#define SURVEY_HINT_WIN_TOP        7
+// Hint: full-width text window within MENU's 13×18 tile budget (28×8=224 < 234).
+#define SURVEY_HINT_WIN_W          28
+#define SURVEY_HINT_WIN_H          8
+#define SURVEY_HINT_WIN_LEFT       1
+#define SURVEY_HINT_WIN_TOP        6
 #define SURVEY_HINT_TEXT_WIDTH_PX  ((SURVEY_HINT_WIN_W * 8) - 16)
 
 #define SURVEY_BASE_MENU           1
@@ -131,10 +131,13 @@ static EWRAM_DATA u8 sSurveyTextBuf[256];
 
 static const u8 sText_MenuCursor[] = _("▶");
 static const u8 sText_MenuPad[] = _(" ");
-static const u8 sText_BackWord[] = _(" BACK");
+static const u8 sText_BackWord[] = _("BACK");
+static const u8 sText_BGlyph[] = _("B");
 // Bright chrome: white fill always. Selection = dark text + cursor only.
 static const u8 sSurveyColorNormal[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 static const u8 sSurveyColorSelected[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
+// Shop-style B chip: dark face (bg 2), white letter (fg 1).
+static const u8 sSurveyColorBChip[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
 
 // No manual newlines — BreakStringAutomatic wraps (manual breaks skip reflow).
 static const u8 sText_DiveInAsk[] = _("Would you like to pick settings or dive in?");
@@ -449,52 +452,14 @@ static void Survey_UpdateDesc(void)
     Survey_PrintWrapped(WIN_SURVEY_DESC, desc, SURVEY_DESC_TEXT_WIDTH_PX, SURVEY_DESC_MAX_LINES);
 }
 
-// Keypad icon uses palette index 1 for the face and 2 for the letter.
-// Window fill also uses 1 (white), so swap 1↔2 in the icon rect for a
-// dark face with a white letter without breaking the rest of the window.
-static void Survey_SwapWindowPixels1And2(u8 windowId, u16 x, u16 y, u16 w, u16 h)
-{
-    u8 *tileData = gWindows[windowId].tileData;
-    u8 winW = GetWindowAttribute(windowId, WINDOW_WIDTH);
-    u16 px, py;
-
-    for (py = y; py < y + h; py++)
-    {
-        for (px = x; px < x + w; px++)
-        {
-            u16 tileIndex = (py / 8) * winW + (px / 8);
-            u8 *tile = tileData + tileIndex * TILE_SIZE_4BPP;
-            u8 *row = tile + (py % 8) * 4;
-            u8 nibble = px % 8;
-            u8 *byte = row + (nibble / 2);
-            u8 val = *byte;
-            u8 color;
-
-            if (nibble & 1)
-                color = val >> 4;
-            else
-                color = val & 0xF;
-
-            if (color == 1)
-                color = 2;
-            else if (color == 2)
-                color = 1;
-            else
-                continue;
-
-            if (nibble & 1)
-                *byte = (val & 0x0F) | (color << 4);
-            else
-                *byte = (val & 0xF0) | color;
-        }
-    }
-}
-
+// Match player-shop {B} BACK: solid dark chip + white B (no keypad-icon
+// corner brackets). Same look as BuyMenuCreateHintSprite with swapped pal.
 static void Survey_DrawBBackHint(u8 windowId, u8 x, u8 y)
 {
-    DrawKeypadIcon(windowId, CHAR_B_BUTTON, x, y);
-    Survey_SwapWindowPixels1And2(windowId, x, y, GetKeypadIconWidth(CHAR_B_BUTTON), GetKeypadIconHeight(CHAR_B_BUTTON));
-    AddTextPrinterParameterized4(windowId, FONT_SMALL, x + GetKeypadIconWidth(CHAR_B_BUTTON), y, 0, 0,
+    FillWindowPixelRect(windowId, PIXEL_FILL(TEXT_COLOR_DARK_GRAY), x, y, 8, 12);
+    AddTextPrinterParameterized4(windowId, FONT_SMALL, x + 1, y, 0, 0,
+                                  sSurveyColorBChip, TEXT_SKIP_DRAW, sText_BGlyph);
+    AddTextPrinterParameterized4(windowId, FONT_SMALL, x + 10, y, 0, 0,
                                   sSurveyColorNormal, TEXT_SKIP_DRAW, sText_BackWord);
 }
 
@@ -542,20 +507,19 @@ static void Survey_ShowHint(void)
     u8 winWpx = SURVEY_HINT_WIN_W * 8;
     u8 winHpx = SURVEY_HINT_WIN_H * 8;
 
-    // Drop desc/question tilemaps so their white interiors can't cover the
-    // full-width hint frame (they were left mapped on the right half).
+    // Drop desc/question so their white interiors can't cover the frame.
     ClearWindowTilemap(WIN_SURVEY_DESC);
     ClearWindowTilemap(WIN_SURVEY_QUESTION);
     FillWindowPixelBuffer(WIN_SURVEY_DESC, PIXEL_FILL(0));
     FillWindowPixelBuffer(WIN_SURVEY_QUESTION, PIXEL_FILL(0));
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
 
-    // Full-width panel: same 1-tile inset margins as the left options box.
+    // Full-width panel with 1-tile inset (matches left options margins).
     FillBgTilemapBufferRect(0, SURVEY_SOLID_TILE, 1, 1, DISPLAY_TILE_WIDTH - 2, DISPLAY_TILE_HEIGHT - 2, 15);
     Survey_DrawRectBorder(0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
     CopyBgTilemapBufferToVram(0);
 
-    // Keep width ≤ original MENU allocation so tileData is not overrun.
+    // 28×8 fits in MENU's 13×18 tileData allocation; stays clear of the border.
     SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_TILEMAP_LEFT, SURVEY_HINT_WIN_LEFT);
     SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_TILEMAP_TOP, SURVEY_HINT_WIN_TOP);
     SetWindowAttribute(WIN_SURVEY_MENU, WINDOW_WIDTH, SURVEY_HINT_WIN_W);
@@ -564,7 +528,10 @@ static void Survey_ShowHint(void)
     StringCopy(sSurveyTextBuf, sText_SettingsHint);
     BreakStringAutomatic(sSurveyTextBuf, SURVEY_HINT_TEXT_WIDTH_PX, 4, FONT_NORMAL, HIDE_SCROLL_PROMPT);
     numLines = CountLineBreaks(sSurveyTextBuf) + 1;
-    y = (winHpx - numLines * fontH) / 2;
+    if (numLines * fontH > winHpx)
+        y = 0;
+    else
+        y = (winHpx - numLines * fontH) / 2;
 
     FillWindowPixelBuffer(WIN_SURVEY_MENU, PIXEL_FILL(1));
     ptr = sSurveyTextBuf;

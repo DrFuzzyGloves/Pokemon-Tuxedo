@@ -29,19 +29,30 @@ enum {
     TAG_VERSION = 1000,
     TAG_PRESS_START_COPYRIGHT,
     TAG_LOGO_SHINE,
+    TAG_GENGAR,
+    TAG_GENGAR_SHADOW,
 };
 
 #define VERSION_BANNER_RIGHT_TILEOFFSET 64
-#define VERSION_BANNER_LEFT_X 98
-#define VERSION_BANNER_RIGHT_X 162
+// Shifted left for tuxedo mascot room on the right.
+#define VERSION_BANNER_LEFT_X 83
+#define VERSION_BANNER_RIGHT_X 147
 #define VERSION_BANNER_Y 2
 #define VERSION_BANNER_Y_GOAL 66
-#define START_BANNER_X 128
+#define START_BANNER_X 113
+#define COPYRIGHT_BANNER_X 128
+#define POKEMON_LOGO_BG2X (-14)
+// CreateSprite x/y behave as bottom-left for this 64x64 OBJ on the title screen.
+#define GENGAR_X 192
+#define GENGAR_Y 110
+#define GENGAR_BOUNCE_STEPS 18 // 9 up + 9 down; 1px per step, variable holds
+#define GENGAR_SHADOW_FRAMES 10
+#define GENGAR_SHADOW_FRAME_TILES 64 // 64x64 @ 8x8 tiles
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
 #define RESET_RTC_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_LEFT)
 #define BERRY_UPDATE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON)
-#define A_B_START (A_BUTTON | B_BUTTON | START_BUTTON)
+#define A_B_START_SELECT (A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON)
 
 static void MainCB2(void);
 static void Task_TitleScreenPhase1(u8);
@@ -52,20 +63,25 @@ static void CB2_GoToClearSaveDataScreen(void);
 static void CB2_GoToResetRtcScreen(void);
 static void CB2_GoToBerryFixScreen(void);
 static void CB2_GoToCopyrightScreen(void);
-static void UpdateLegendaryMarkingColor(u8);
 
 static void SpriteCB_VersionBannerLeft(struct Sprite *sprite);
 static void SpriteCB_VersionBannerRight(struct Sprite *sprite);
 static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite);
 static void SpriteCB_PokemonLogoShine(struct Sprite *sprite);
+static void SpriteCB_TitleGengarBounce(struct Sprite *sprite);
+static void CreateTitleGengar(void);
 
 // const rom data
 static const u16 sUnusedUnknownPal[] = INCBIN_U16("graphics/title_screen/unused.gbapal");
 
+// Rayquaza BG0 held for title-layout work; assets kept for easy restore.
 static const u32 sTitleScreenRayquazaGfx[] = INCBIN_U32("graphics/title_screen/rayquaza.4bpp.smol");
 static const u32 sTitleScreenRayquazaTilemap[] = INCBIN_U32("graphics/title_screen/rayquaza.bin.smolTM");
 static const u32 sTitleScreenLogoShineGfx[] = INCBIN_U32("graphics/title_screen/logo_shine.4bpp.smol");
 static const u32 sTitleScreenCloudsGfx[] = INCBIN_U32("graphics/title_screen/clouds.4bpp.smol");
+static const u32 sTitleScreenGengarGfx[] = INCBIN_U32("graphics/title_screen/gengar/gengar.4bpp.smol");
+static const u16 sTitleScreenGengarPal[] = INCBIN_U16("graphics/title_screen/gengar/gengar.gbapal");
+static const u32 sTitleScreenGengarShadowGfx[] = INCBIN_U32("graphics/title_screen/gengar/gengar_shadow.4bpp.smol");
 
 
 
@@ -354,6 +370,144 @@ static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
     {},
 };
 
+static const struct OamData sGengarOamData =
+{
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct OamData sGengarShadowOamData =
+{
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    // Same BG priority as body (1). Priority 2 sat under BG1 clouds and vanished.
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const union AnimCmd sGengarAnimSequence[] =
+{
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sGengarAnimTable[] =
+{
+    sGengarAnimSequence,
+};
+
+// Shadow strip frames: gengar_Shadow_0 .. gengar_Shadow_9
+static const union AnimCmd sGengarShadowAnim_0[] = { ANIMCMD_FRAME(0 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_1[] = { ANIMCMD_FRAME(1 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_2[] = { ANIMCMD_FRAME(2 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_3[] = { ANIMCMD_FRAME(3 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_4[] = { ANIMCMD_FRAME(4 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_5[] = { ANIMCMD_FRAME(5 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_6[] = { ANIMCMD_FRAME(6 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_7[] = { ANIMCMD_FRAME(7 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_8[] = { ANIMCMD_FRAME(8 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+static const union AnimCmd sGengarShadowAnim_9[] = { ANIMCMD_FRAME(9 * GENGAR_SHADOW_FRAME_TILES, 4), ANIMCMD_END };
+
+static const union AnimCmd *const sGengarShadowAnimTable[] =
+{
+    sGengarShadowAnim_0,
+    sGengarShadowAnim_1,
+    sGengarShadowAnim_2,
+    sGengarShadowAnim_3,
+    sGengarShadowAnim_4,
+    sGengarShadowAnim_5,
+    sGengarShadowAnim_6,
+    sGengarShadowAnim_7,
+    sGengarShadowAnim_8,
+    sGengarShadowAnim_9,
+};
+
+// Hold at current pose, then apply 1px delta and swap to shadow frame.
+// Start: y=GENGAR_Y, shadow 0. After last down step returns to shadow 0 and loops.
+static const u8 sGengarBounceHolds[GENGAR_BOUNCE_STEPS] =
+{
+    15, 8, 8, 5, 5, 5, 8, 8, 15, // up toward shadow 9
+    15, 8, 8, 5, 5, 5, 8, 8, 15, // down toward shadow 0
+};
+// Sprite y delta after each hold (+1 = down on screen, -1 = up).
+static const s8 sGengarBounceDeltaY[GENGAR_BOUNCE_STEPS] =
+{
+    -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    +1, +1, +1, +1, +1, +1, +1, +1, +1,
+};
+static const u8 sGengarBounceShadowAnims[GENGAR_BOUNCE_STEPS] =
+{
+    1, 2, 3, 4, 5, 6, 7, 8, 9,
+    8, 7, 6, 5, 4, 3, 2, 1, 0,
+};
+
+static const struct SpriteTemplate sGengarSpriteTemplate =
+{
+    .tileTag = TAG_GENGAR,
+    .paletteTag = TAG_GENGAR,
+    .oam = &sGengarOamData,
+    .anims = sGengarAnimTable,
+    .callback = SpriteCB_TitleGengarBounce,
+};
+
+static const struct SpriteTemplate sGengarShadowSpriteTemplate =
+{
+    .tileTag = TAG_GENGAR_SHADOW,
+    .paletteTag = TAG_GENGAR, // Shared palette so one fade-in covers both
+    .oam = &sGengarShadowOamData,
+    .anims = sGengarShadowAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct CompressedSpriteSheet sSpriteSheet_Gengar[] =
+{
+    {
+        .data = sTitleScreenGengarGfx,
+        .size = 0x800, // 64x64 @ 4bpp
+        .tag = TAG_GENGAR
+    },
+    {},
+};
+
+static const struct CompressedSpriteSheet sSpriteSheet_GengarShadow[] =
+{
+    {
+        .data = sTitleScreenGengarShadowGfx,
+        .size = 0x5000, // 10 x 64x64 @ 4bpp
+        .tag = TAG_GENGAR_SHADOW
+    },
+    {},
+};
+
+static const struct SpritePalette sSpritePalette_Gengar[] =
+{
+    {
+        .data = sTitleScreenGengarPal,
+        .tag = TAG_GENGAR
+    },
+    {},
+};
+
 // Task data for the main title screen tasks (Task_TitleScreenPhase#)
 #define tCounter    data[0]
 #define tSkipToNext data[1]
@@ -430,6 +584,70 @@ static void CreatePressStartBanner(s16 x, s16 y)
     }
 }
 
+// Sprite data for SpriteCB_TitleGengarBounce
+#define sBounceTimer     data[0]
+#define sBounceStep      data[1]
+#define sShadowSpriteId  data[2]
+
+static void SpriteCB_TitleGengarBounce(struct Sprite *sprite)
+{
+    u8 shadowId = sprite->sShadowSpriteId;
+    u8 step;
+    struct Sprite *shadow;
+
+    // Shadow stays pinned at the rest pose; only the body Y bounces 1px/step.
+    if (shadowId < MAX_SPRITES)
+    {
+        shadow = &gSprites[shadowId];
+        shadow->x = GENGAR_X;
+        shadow->y = GENGAR_Y;
+    }
+
+    step = sprite->sBounceStep;
+    if (++sprite->sBounceTimer < sGengarBounceHolds[step])
+        return;
+
+    sprite->sBounceTimer = 0;
+    sprite->y += sGengarBounceDeltaY[step];
+    if (shadowId < MAX_SPRITES)
+        StartSpriteAnim(&gSprites[shadowId], sGengarBounceShadowAnims[step]);
+
+    sprite->sBounceStep++;
+    if (sprite->sBounceStep >= GENGAR_BOUNCE_STEPS)
+        sprite->sBounceStep = 0;
+}
+
+static void CreateTitleGengar(void)
+{
+    u8 palNum;
+    u8 shadowId;
+    u8 bodyId;
+
+    // Shadow first (behind via subpriority), body in front; same baseline XY.
+    // Shadow never leaves this rest pose — only its anim frame changes.
+    shadowId = CreateSprite(&sGengarShadowSpriteTemplate, GENGAR_X, GENGAR_Y, 1);
+    bodyId = CreateSprite(&sGengarSpriteTemplate, GENGAR_X, GENGAR_Y, 0);
+    if (shadowId < MAX_SPRITES)
+    {
+        gSprites[shadowId].x = GENGAR_X;
+        gSprites[shadowId].y = GENGAR_Y;
+        StartSpriteAnim(&gSprites[shadowId], 0); // Low
+    }
+    if (bodyId < MAX_SPRITES)
+    {
+        gSprites[bodyId].sBounceTimer = 0;
+        gSprites[bodyId].sBounceStep = 0;
+        gSprites[bodyId].sShadowSpriteId = shadowId;
+    }
+
+    palNum = IndexOfSpritePaletteTag(TAG_GENGAR);
+    if (palNum != 0xFF)
+    {
+        // Fade Gengar (+ shared shadow) in from black (~0.5s) without touching cloud BLDALPHA.
+        BlendPalettesGradually(1u << (16 + palNum), 1, 16, 0, RGB_BLACK, 0, 0);
+    }
+}
+
 static void CreateCopyrightBanner(s16 x, s16 y)
 {
     u8 i;
@@ -445,6 +663,9 @@ static void CreateCopyrightBanner(s16 x, s16 y)
 
 #undef sAnimate
 #undef sTimer
+#undef sBounceTimer
+#undef sBounceStep
+#undef sShadowSpriteId
 
 // Defines for SpriteCB_PokemonLogoShine
 enum {
@@ -598,10 +819,10 @@ void CB2_InitTitleScreen(void)
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoGfx, (void *)(BG_CHAR_ADDR(0)));
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoTilemap, (void *)(BG_SCREEN_ADDR(9)));
         LoadPalette(gTitleScreenBgPalettes, BG_PLTT_ID(0), 15 * PLTT_SIZE_4BPP);
-        // bg3
-        DecompressDataWithHeaderVram(sTitleScreenRayquazaGfx, (void *)(BG_CHAR_ADDR(2)));
-        DecompressDataWithHeaderVram(sTitleScreenRayquazaTilemap, (void *)(BG_SCREEN_ADDR(26)));
-        // bg1
+        // bg0 Rayquaza held for title-layout work; restore to re-enable.
+        (void)sTitleScreenRayquazaGfx;
+        (void)sTitleScreenRayquazaTilemap;
+        // bg1 clouds
         DecompressDataWithHeaderVram(sTitleScreenCloudsGfx, (void *)(BG_CHAR_ADDR(3)));
         DecompressDataWithHeaderVram(gTitleScreenCloudsTilemap, (void *)(BG_SCREEN_ADDR(27)));
         ScanlineEffect_Stop();
@@ -612,8 +833,11 @@ void CB2_InitTitleScreen(void)
         LoadCompressedSpriteSheet(&sSpriteSheet_EmeraldVersion[0]);
         LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
         LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
+        LoadCompressedSpriteSheet(&sSpriteSheet_Gengar[0]);
+        LoadCompressedSpriteSheet(&sSpriteSheet_GengarShadow[0]);
         LoadPalette(gTitleScreenEmeraldVersionPal, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
         LoadSpritePalette(&sSpritePalette_PressStart[0]);
+        LoadSpritePalette(&sSpritePalette_Gengar[0]);
         gMain.state = 2;
         break;
     case 2:
@@ -634,7 +858,7 @@ void CB2_InitTitleScreen(void)
         break;
     case 4:
         PanFadeAndZoomScreen(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0x100, 0);
-        SetGpuReg(REG_OFFSET_BG2X_L, -29 * 256);
+        SetGpuReg(REG_OFFSET_BG2X_L, POKEMON_LOGO_BG2X * 256);
         SetGpuReg(REG_OFFSET_BG2X_H, -1);
         SetGpuReg(REG_OFFSET_BG2Y_L, -32 * 256);
         SetGpuReg(REG_OFFSET_BG2Y_H, -1);
@@ -647,7 +871,7 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_LIGHTEN);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 12);
-        SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        // Rayquaza BG0 held. Restore with DISPCNT_BG0_ON below.
         SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9) | BGCNT_256COLOR | BGCNT_AFF256x256);
         EnableInterrupts(INTR_FLAG_VBLANK);
@@ -683,14 +907,10 @@ static void MainCB2(void)
 static void Task_TitleScreenPhase1(u8 taskId)
 {
     // Skip to next phase when A, B, Start, or Select is pressed
-    if (JOY_NEW(A_B_START) || gTasks[taskId].tSkipToNext)
+    if (JOY_NEW(A_B_START_SELECT) || gTasks[taskId].tSkipToNext)
     {
         gTasks[taskId].tSkipToNext = TRUE;
         gTasks[taskId].tCounter = 0;
-    }
-    else if (JOY_NEW(SELECT_BUTTON))
-    {
-        SetMainCallback2(CB2_GoToCopyrightScreenForce_Frlg);
     }
 
     if (gTasks[taskId].tCounter != 0)
@@ -737,14 +957,10 @@ static void Task_TitleScreenPhase2(u8 taskId)
     u32 yPos;
 
     // Skip to next phase when A, B, Start, or Select is pressed
-    if (JOY_NEW(A_B_START) || gTasks[taskId].tSkipToNext)
+    if (JOY_NEW(A_B_START_SELECT) || gTasks[taskId].tSkipToNext)
     {
         gTasks[taskId].tSkipToNext = TRUE;
         gTasks[taskId].tCounter = 0;
-    }
-    else if (JOY_NEW(SELECT_BUTTON))
-    {
-        SetMainCallback2(CB2_GoToCopyrightScreenForce_Frlg);
     }
 
     if (gTasks[taskId].tCounter != 0)
@@ -754,17 +970,19 @@ static void Task_TitleScreenPhase2(u8 taskId)
     else
     {
         gTasks[taskId].tSkipToNext = TRUE;
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BD);
+        // Clouds blend vs backdrop only while Rayquaza BG0 is held. Restore TGT2_BG0 with BG0.
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BD);
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(6, 15));
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
                                     | DISPCNT_OBJ_1D_MAP
-                                    | DISPCNT_BG0_ON
+                                    // | DISPCNT_BG0_ON // Rayquaza layer held
                                     | DISPCNT_BG1_ON
                                     | DISPCNT_BG2_ON
                                     | DISPCNT_OBJ_ON);
         CreatePressStartBanner(START_BANNER_X, 108);
-        CreateCopyrightBanner(START_BANNER_X, 148);
+        CreateCopyrightBanner(COPYRIGHT_BANNER_X, 148);
+        CreateTitleGengar();
         if (QUICKSTART && QUICKSTART_HUD)
             CreateQuickstartHud();
         gTasks[taskId].tBg1Y = 0;
@@ -785,7 +1003,7 @@ static void Task_TitleScreenPhase2(u8 taskId)
     gTasks[taskId].data[6] = 6;  // Unused
 }
 
-// Show Rayquaza silhouette and process main title screen input
+// Main title input loop (Rayquaza silhouette normally on BG0; currently held)
 static void Task_TitleScreenPhase3(u8 taskId)
 {
     if (QUICKSTART && JOY_NEW(SELECT_BUTTON))
@@ -796,10 +1014,6 @@ static void Task_TitleScreenPhase3(u8 taskId)
         FadeOutBGM(4);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
         SetMainCallback2(CB2_GoToMainMenu);
-    }
-    else if (JOY_NEW(SELECT_BUTTON))
-    {
-        SetMainCallback2(CB2_GoToCopyrightScreenForce_Frlg);
     }
     else if (JOY_HELD(CLEAR_SAVE_BUTTON_COMBO) == CLEAR_SAVE_BUTTON_COMBO)
     {
@@ -824,11 +1038,11 @@ static void Task_TitleScreenPhase3(u8 taskId)
         SetGpuReg(REG_OFFSET_BG2Y_H, 0);
         if (++gTasks[taskId].tCounter & 1)
         {
-            gTasks[taskId].tBg1Y++;
-            gBattle_BG1_Y = gTasks[taskId].tBg1Y / 2;
-            gBattle_BG1_X = 0;
+            // Cloud vertical drift held for title-layout work; restore to re-enable.
+            // gTasks[taskId].tBg1Y++;
+            // gBattle_BG1_Y = gTasks[taskId].tBg1Y / 2;
+            // gBattle_BG1_X = 0;
         }
-        UpdateLegendaryMarkingColor(gTasks[taskId].tCounter);
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
@@ -888,7 +1102,8 @@ static void CB2_GoToBerryFixScreen(void)
     }
 }
 
-static void UpdateLegendaryMarkingColor(u8 frameNum)
+// Yellow Rayquaza marking pulse. Held with BG0; restore when Rayquaza returns.
+static void UNUSED UpdateLegendaryMarkingColor(u8 frameNum)
 {
     if ((frameNum % 4) == 0) // Change color every 4th frame
     {

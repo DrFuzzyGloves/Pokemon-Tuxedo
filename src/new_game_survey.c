@@ -5,6 +5,7 @@
 #include "event_data.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
+#include "line_break.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
@@ -86,6 +87,7 @@ static EWRAM_DATA u8 sSurveyWildChoices[WILD_ENCOUNTER_COUNT];
 static EWRAM_DATA const u8 *const *sSurveyMenuLabels;
 static EWRAM_DATA const u8 *const *sSurveyMenuDescs;
 static EWRAM_DATA bool8 sSurveyMenuIsWild;
+static EWRAM_DATA u8 sSurveyTextBuf[256];
 
 // Same horizontal panel width / positions as region select.
 #define SURVEY_PANEL_W             15
@@ -93,7 +95,7 @@ static EWRAM_DATA bool8 sSurveyMenuIsWild;
 #define SURVEY_RIGHT               15
 #define SURVEY_TOP                 0
 #define SURVEY_SCREEN_H            20
-#define SURVEY_DESC_H              9
+#define SURVEY_DESC_H              10  // +8px vs first pass; closes gap toward question
 #define SURVEY_QUESTION_TOP        11
 #define SURVEY_QUESTION_H          9
 // ~RGB(240,240,232) in 5-bit GBA space — matches region select.
@@ -107,6 +109,11 @@ static EWRAM_DATA bool8 sSurveyMenuIsWild;
 #define SURVEY_DESC_WIN_H          (SURVEY_DESC_H - 2)
 #define SURVEY_QUESTION_WIN_W      (SURVEY_PANEL_W - 2)
 #define SURVEY_QUESTION_WIN_H      (SURVEY_QUESTION_H - 2)
+
+// Printable width inside desc/question (4px pad each side).
+#define SURVEY_TEXT_WIDTH_PX       ((SURVEY_DESC_WIN_W * 8) - 8)
+#define SURVEY_DESC_MAX_LINES      5
+#define SURVEY_QUESTION_MAX_LINES  4
 
 #define SURVEY_BASE_MENU           1
 #define SURVEY_BASE_DESC           (SURVEY_BASE_MENU + SURVEY_MENU_WIN_W * SURVEY_MENU_WIN_H)
@@ -347,7 +354,6 @@ static void Task_NewGameSurvey(u8 taskId);
 static void Survey_BeginStep(u8 taskId);
 static void Survey_DrawRectBorder(u8 tileLeft, u8 tileTop, u8 width, u8 height);
 static void Survey_DrawChrome(void);
-static void Survey_FillPanel(u8 tileLeft, u8 tileTop, u8 width, u8 height);
 static void Survey_PrintQuestion(const u8 *str);
 static void Survey_UpdateDesc(void);
 static void Survey_ShowMenu(const u8 *const *labels, const u8 *const *descs, u8 count, u8 cursor);
@@ -373,17 +379,10 @@ static void Survey_DrawRectBorder(u8 tileLeft, u8 tileTop, u8 width, u8 height)
     FillBgTilemapBufferRect(0, tileNum + 8, tileLeft + width - 1, tileTop + height - 1,   1,         1,          palNum);
 }
 
-static void Survey_FillPanel(u8 tileLeft, u8 tileTop, u8 width, u8 height)
-{
-    // Opaque white fill (index 1 on text palette) behind window contents.
-    FillBgTilemapBufferRect(0, SURVEY_SOLID_TILE, tileLeft + 1, tileTop + 1, width - 2, height - 2, 15);
-}
-
 static void Survey_DrawChrome(void)
 {
-    Survey_FillPanel(SURVEY_LEFT, SURVEY_TOP, SURVEY_PANEL_W, SURVEY_SCREEN_H);
-    Survey_FillPanel(SURVEY_RIGHT, SURVEY_TOP, SURVEY_PANEL_W, SURVEY_DESC_H);
-    Survey_FillPanel(SURVEY_RIGHT, SURVEY_QUESTION_TOP, SURVEY_PANEL_W, SURVEY_QUESTION_H);
+    // Borders only — never fill panel interiors. Filling with solid tiles was
+    // overwriting PutWindowTilemap and blanking the question/desc after each step.
     Survey_DrawRectBorder(SURVEY_LEFT, SURVEY_TOP, SURVEY_PANEL_W, SURVEY_SCREEN_H);
     Survey_DrawRectBorder(SURVEY_RIGHT, SURVEY_TOP, SURVEY_PANEL_W, SURVEY_DESC_H);
     Survey_DrawRectBorder(SURVEY_RIGHT, SURVEY_QUESTION_TOP, SURVEY_PANEL_W, SURVEY_QUESTION_H);
@@ -395,20 +394,29 @@ static u8 Survey_RowHeight(void)
     return (sSurveyChoiceCount > 6) ? 12 : 16;
 }
 
+static void Survey_PrintWrapped(u8 windowId, const u8 *str, u32 maxLines)
+{
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    if (str != NULL)
+    {
+        StringCopy(sSurveyTextBuf, str);
+        BreakStringAutomatic(sSurveyTextBuf, SURVEY_TEXT_WIDTH_PX, maxLines, FONT_NORMAL, HIDE_SCROLL_PROMPT);
+        AddTextPrinterParameterized4(windowId, FONT_NORMAL, 4, 4, 0, 0,
+                                      sSurveyColorNormal, TEXT_SKIP_DRAW, sSurveyTextBuf);
+    }
+    PutWindowTilemap(windowId);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+
 static void Survey_PrintQuestion(const u8 *str)
 {
-    FillWindowPixelBuffer(WIN_SURVEY_QUESTION, PIXEL_FILL(1));
-    AddTextPrinterParameterized4(WIN_SURVEY_QUESTION, FONT_NORMAL, 4, 4, 0, 0,
-                                  sSurveyColorNormal, TEXT_SKIP_DRAW, str);
-    PutWindowTilemap(WIN_SURVEY_QUESTION);
-    CopyWindowToVram(WIN_SURVEY_QUESTION, COPYWIN_FULL);
+    Survey_PrintWrapped(WIN_SURVEY_QUESTION, str, SURVEY_QUESTION_MAX_LINES);
 }
 
 static void Survey_UpdateDesc(void)
 {
     const u8 *desc = NULL;
 
-    FillWindowPixelBuffer(WIN_SURVEY_DESC, PIXEL_FILL(1));
     if (sSurveyChoiceCount != 0 && sSurveyCursor < sSurveyChoiceCount)
     {
         if (sSurveyMenuIsWild)
@@ -416,13 +424,7 @@ static void Survey_UpdateDesc(void)
         else if (sSurveyMenuDescs != NULL)
             desc = sSurveyMenuDescs[sSurveyCursor];
     }
-    if (desc != NULL)
-    {
-        AddTextPrinterParameterized4(WIN_SURVEY_DESC, FONT_NORMAL, 4, 4, 0, 0,
-                                      sSurveyColorNormal, TEXT_SKIP_DRAW, desc);
-    }
-    PutWindowTilemap(WIN_SURVEY_DESC);
-    CopyWindowToVram(WIN_SURVEY_DESC, COPYWIN_FULL);
+    Survey_PrintWrapped(WIN_SURVEY_DESC, desc, SURVEY_DESC_MAX_LINES);
 }
 
 static void Survey_RedrawMenuChoices(void)
@@ -473,7 +475,6 @@ static void Survey_ShowMenu(const u8 *const *labels, const u8 *const *descs, u8 
     InitMenuNormal(WIN_SURVEY_MENU, FONT_NORMAL, 0, 2, rowH, count, sSurveyCursor);
     Survey_RedrawMenuChoices();
     Survey_UpdateDesc();
-    Survey_DrawChrome();
 }
 
 static void Survey_BuildWildChoices(void)
@@ -517,7 +518,6 @@ static void Survey_ShowWildMenu(void)
     InitMenuNormal(WIN_SURVEY_MENU, FONT_NARROW, 0, 2, rowH, sSurveyChoiceCount, sSurveyCursor);
     Survey_RedrawMenuChoices();
     Survey_UpdateDesc();
-    Survey_DrawChrome();
 }
 
 bool8 NewGameSurvey_HasStagedAnswers(void)
@@ -684,6 +684,7 @@ static void Survey_BeginStep(u8 taskId)
     static const u8 *const sStatsDescs[] = { sDesc_StatClassic, sDesc_StatRebalanced };
 
     sSurveyPhase = SURVEY_PHASE_MENU;
+    Survey_DrawChrome();
 
     switch (sSurveyStep)
     {
@@ -741,7 +742,6 @@ static void Survey_BeginStep(u8 taskId)
         PutWindowTilemap(WIN_SURVEY_DESC);
         CopyWindowToVram(WIN_SURVEY_DESC, COPYWIN_FULL);
         Survey_PrintQuestion(sText_SettingsHint);
-        Survey_DrawChrome();
         break;
     case SURVEY_STEP_DONE:
     default:

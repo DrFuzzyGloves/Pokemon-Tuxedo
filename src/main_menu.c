@@ -1679,6 +1679,7 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
 
 // Region select: cream BG, colored frames, gray underlay (BG1) + color overlay (BG0).
 // Swap only remaps which color overlay is visible — gray never disappears (no hole flash).
+// Chrome is title-strip only so BG0 charblock stays under 512 tiles (full 15x16 panels overflowed).
 #define WIN_REGION_HEADER        0
 #define WIN_REGION_HOENN         1
 #define WIN_REGION_KANTO         2
@@ -1690,17 +1691,20 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
 #define REGION_CHOICE_KANTO      1
 
 #define REGION_ART_SIZE            96
-#define REGION_ART_BLIT_X          4   // 4px nudge to keep art centered after 8px panel grow
-#define REGION_ART_WIN_W           13  // 104px — room for 96px blit at +4
+#define REGION_ART_BLIT_X          4
+#define REGION_ART_WIN_W           13
 #define REGION_ART_WIN_H           12
+#define REGION_CHROME_H            3
 #define REGION_PANEL_TILE_TOP      4
-#define REGION_PANEL_TILE_LEFT_H   0   // expanded 8px left (was 1)
-#define REGION_PANEL_TILE_LEFT_K   15  // left edge fixed; width grows right to tile 29
+#define REGION_PANEL_TILE_LEFT_H   0
+#define REGION_PANEL_TILE_LEFT_K   15
 #define REGION_PANEL_TILE_W        15
+#define REGION_PANEL_BORDER_H      (REGION_CHROME_H + REGION_ART_WIN_H) // title + art
 #define REGION_ART_PAL_COLOR_H     3
 #define REGION_ART_PAL_COLOR_K     4
 #define REGION_ART_PAL_GRAY        5
 #define REGION_BG_CREAM            RGB(30, 27, 20)
+#define REGION_HEADER_H            3
 
 static const u8 sText_WhichRegion[] = _("Where would you like your journey to begin?");
 static const u8 sText_RegionKanto[] = _("KANTO");
@@ -1714,11 +1718,11 @@ static const u8 sRegionColorKanto[] = INCBIN_U8("graphics/region_select/kanto_co
 static const u16 sRegionColorPalHoenn[] = INCBIN_U16("graphics/region_select/hoenn_composite_color.gbapal");
 static const u16 sRegionColorPalKanto[] = INCBIN_U16("graphics/region_select/kanto_composite_color.gbapal");
 
-// BG0 charbase 2: header + chrome + color overlays
+// BG0 charbase 2 must stay < 512 tiles.
 #define REGION_BASE_HEADER       1
-#define REGION_BASE_HOENN        (REGION_BASE_HEADER + 30 * 4)
-#define REGION_BASE_KANTO        (REGION_BASE_HOENN + REGION_PANEL_TILE_W * 16)
-#define REGION_BASE_HOENN_COLOR  (REGION_BASE_KANTO + REGION_PANEL_TILE_W * 16)
+#define REGION_BASE_HOENN        (REGION_BASE_HEADER + 30 * REGION_HEADER_H)
+#define REGION_BASE_KANTO        (REGION_BASE_HOENN + REGION_PANEL_TILE_W * REGION_CHROME_H)
+#define REGION_BASE_HOENN_COLOR  (REGION_BASE_KANTO + REGION_PANEL_TILE_W * REGION_CHROME_H)
 #define REGION_BASE_KANTO_COLOR  (REGION_BASE_HOENN_COLOR + REGION_ART_WIN_W * REGION_ART_WIN_H)
 #define REGION_BORDER_TILE       (REGION_BASE_KANTO_COLOR + REGION_ART_WIN_W * REGION_ART_WIN_H)
 // BG1 charbase 0: gray underlays only
@@ -1733,7 +1737,7 @@ static const struct BgTemplate sRegionSelectBgTemplates[] =
         .mapBaseIndex = 30,
         .screenSize = 0,
         .paletteMode = 0,
-        .priority = 0, // color overlay + chrome on top
+        .priority = 0,
         .baseTile = 0,
     },
     {
@@ -1742,7 +1746,7 @@ static const struct BgTemplate sRegionSelectBgTemplates[] =
         .mapBaseIndex = 7,
         .screenSize = 0,
         .paletteMode = 0,
-        .priority = 1, // gray underlay behind BG0
+        .priority = 1,
         .baseTile = 0,
     },
 };
@@ -1750,58 +1754,58 @@ static const struct BgTemplate sRegionSelectBgTemplates[] =
 static const struct WindowTemplate sRegionSelectWindows[] =
 {
     { // Header
-        .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 30, .height = 4,
+        .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 30, .height = REGION_HEADER_H,
         .paletteNum = 15, .baseBlock = REGION_BASE_HEADER,
     },
-    { // HOENN chrome
+    { // HOENN title strip only
         .bg = 0,
         .tilemapLeft = REGION_PANEL_TILE_LEFT_H,
         .tilemapTop = REGION_PANEL_TILE_TOP,
         .width = REGION_PANEL_TILE_W,
-        .height = 16,
+        .height = REGION_CHROME_H,
         .paletteNum = 15,
         .baseBlock = REGION_BASE_HOENN,
     },
-    { // KANTO chrome
+    { // KANTO title strip only
         .bg = 0,
         .tilemapLeft = REGION_PANEL_TILE_LEFT_K,
         .tilemapTop = REGION_PANEL_TILE_TOP,
         .width = REGION_PANEL_TILE_W,
-        .height = 16,
+        .height = REGION_CHROME_H,
         .paletteNum = 15,
         .baseBlock = REGION_BASE_KANTO,
     },
-    { // HOENN color overlay (BG0). Blit at x=4 to center after left grow.
+    { // HOENN color overlay
         .bg = 0,
         .tilemapLeft = REGION_PANEL_TILE_LEFT_H + 1,
-        .tilemapTop = REGION_PANEL_TILE_TOP + 3,
+        .tilemapTop = REGION_PANEL_TILE_TOP + REGION_CHROME_H,
         .width = REGION_ART_WIN_W,
         .height = REGION_ART_WIN_H,
         .paletteNum = REGION_ART_PAL_COLOR_H,
         .baseBlock = REGION_BASE_HOENN_COLOR,
     },
-    { // KANTO color overlay (BG0). Blit at x=4 to center after right grow.
+    { // KANTO color overlay
         .bg = 0,
         .tilemapLeft = REGION_PANEL_TILE_LEFT_K + 1,
-        .tilemapTop = REGION_PANEL_TILE_TOP + 3,
+        .tilemapTop = REGION_PANEL_TILE_TOP + REGION_CHROME_H,
         .width = REGION_ART_WIN_W,
         .height = REGION_ART_WIN_H,
         .paletteNum = REGION_ART_PAL_COLOR_K,
         .baseBlock = REGION_BASE_KANTO_COLOR,
     },
-    { // HOENN gray underlay (BG1)
+    { // HOENN gray underlay
         .bg = 1,
         .tilemapLeft = REGION_PANEL_TILE_LEFT_H + 1,
-        .tilemapTop = REGION_PANEL_TILE_TOP + 3,
+        .tilemapTop = REGION_PANEL_TILE_TOP + REGION_CHROME_H,
         .width = REGION_ART_WIN_W,
         .height = REGION_ART_WIN_H,
         .paletteNum = REGION_ART_PAL_GRAY,
         .baseBlock = REGION_BASE_HOENN_GRAY,
     },
-    { // KANTO gray underlay (BG1)
+    { // KANTO gray underlay
         .bg = 1,
         .tilemapLeft = REGION_PANEL_TILE_LEFT_K + 1,
-        .tilemapTop = REGION_PANEL_TILE_TOP + 3,
+        .tilemapTop = REGION_PANEL_TILE_TOP + REGION_CHROME_H,
         .width = REGION_ART_WIN_W,
         .height = REGION_ART_WIN_H,
         .paletteNum = REGION_ART_PAL_GRAY,
@@ -1810,11 +1814,25 @@ static const struct WindowTemplate sRegionSelectWindows[] =
     DUMMY_WIN_TEMPLATE
 };
 
-static void Task_NewGameRegionSelect_FinishWindowFrame(u8 windowId)
+static void Task_NewGameRegionSelect_DrawRectBorder(u8 tileLeft, u8 tileTop, u8 width, u8 height)
+{
+    u16 tileNum = REGION_BORDER_TILE;
+    u8 palNum = 2;
+
+    FillBgTilemapBufferRect(0, tileNum + 0, tileLeft,              tileTop,                 1,         1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 1, tileLeft + 1,          tileTop,                 width - 2, 1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 2, tileLeft + width - 1,  tileTop,                 1,         1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 3, tileLeft,              tileTop + 1,             1,         height - 2, palNum);
+    FillBgTilemapBufferRect(0, tileNum + 5, tileLeft + width - 1,  tileTop + 1,             1,         height - 2, palNum);
+    FillBgTilemapBufferRect(0, tileNum + 6, tileLeft,              tileTop + height - 1,    1,         1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 7, tileLeft + 1,          tileTop + height - 1,    width - 2, 1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 8, tileLeft + width - 1,  tileTop + height - 1,    1,         1,          palNum);
+}
+
+static void Task_NewGameRegionSelect_CommitWindow(u8 windowId)
 {
     PutWindowTilemap(windowId);
     CopyWindowToVram(windowId, COPYWIN_GFX);
-    DrawTextBorderInner(windowId, REGION_BORDER_TILE, 2);
 }
 
 static void Task_NewGameRegionSelect_PrintHeader(void)
@@ -1823,45 +1841,40 @@ static void Task_NewGameRegionSelect_PrintHeader(void)
     u8 x;
     u8 y;
     u8 contentW = (30 - 2) * 8;
-    u8 contentH = (4 - 2) * 8;
+    u8 contentH = (REGION_HEADER_H - 2) * 8;
 
     FillWindowPixelBuffer(WIN_REGION_HEADER, PIXEL_FILL(1));
     fontId = GetFontIdToFit(sText_WhichRegion, FONT_NORMAL, 0, contentW);
     x = 8 + GetStringCenterAlignXOffset(fontId, sText_WhichRegion, contentW);
     y = 8 + (contentH - GetFontAttribute(fontId, FONTATTR_MAX_LETTER_HEIGHT)) / 2;
     AddTextPrinterParameterized(WIN_REGION_HEADER, fontId, sText_WhichRegion, x, y, TEXT_SKIP_DRAW, NULL);
-    Task_NewGameRegionSelect_FinishWindowFrame(WIN_REGION_HEADER);
+    Task_NewGameRegionSelect_CommitWindow(WIN_REGION_HEADER);
+    Task_NewGameRegionSelect_DrawRectBorder(0, 0, 30, REGION_HEADER_H);
 }
 
 static void Task_NewGameRegionSelect_DrawChrome(u8 windowId, const u8 *label, bool8 selected)
 {
-    // Selected: dark header surround + light box around the label.
-    // Unselected: light surround, plain label (color art carries selection).
-    static const u8 sColorsOnLight[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
+    // Selected: whole title strip dark, light text. Unselected: light strip, dark text.
+    // No nested box around the word.
     static const u8 sColorsOnDark[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
+    static const u8 sColorsOnLight[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
     u8 winW = GetWindowAttribute(windowId, WINDOW_WIDTH) * 8;
     u8 contentW = winW - 16;
-    u8 textW;
-    u8 boxX;
+    u8 contentH = REGION_CHROME_H * 8 - 8;
     u8 x;
+    u8 y;
 
     if (selected)
-    {
-        FillWindowPixelBuffer(windowId, PIXEL_FILL(2)); // dark surround
-        textW = GetStringWidth(FONT_NORMAL, label, 0);
-        x = 8 + GetStringCenterAlignXOffset(FONT_NORMAL, label, contentW);
-        boxX = (x > 4) ? x - 4 : 8;
-        FillWindowPixelRect(windowId, PIXEL_FILL(1), boxX, 6, textW + 8, 16); // light box
-        AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, 8, 0, 0, sColorsOnLight, TEXT_SKIP_DRAW, label);
-    }
+        FillWindowPixelBuffer(windowId, PIXEL_FILL(2));
     else
-    {
-        FillWindowPixelBuffer(windowId, PIXEL_FILL(1)); // light surround
-        x = 8 + GetStringCenterAlignXOffset(FONT_NORMAL, label, contentW);
-        AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, 8, 0, 0, sColorsOnDark, TEXT_SKIP_DRAW, label);
-    }
+        FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
 
-    Task_NewGameRegionSelect_FinishWindowFrame(windowId);
+    x = 8 + GetStringCenterAlignXOffset(FONT_NORMAL, label, contentW);
+    y = 4 + (contentH - GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT)) / 2;
+    AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, y, 0, 0,
+                                 selected ? sColorsOnDark : sColorsOnLight,
+                                 TEXT_SKIP_DRAW, label);
+    Task_NewGameRegionSelect_CommitWindow(windowId);
 }
 
 static void Task_NewGameRegionSelect_ClearColorHole(u8 colorWindowId)
@@ -1869,30 +1882,68 @@ static void Task_NewGameRegionSelect_ClearColorHole(u8 colorWindowId)
     u8 tileLeft = GetWindowAttribute(colorWindowId, WINDOW_TILEMAP_LEFT);
     u8 tileTop = GetWindowAttribute(colorWindowId, WINDOW_TILEMAP_TOP);
 
-    // Tile 0 on BG0 is transparent → gray underlay on BG1 shows through.
     FillBgTilemapBufferRect(0, 0, tileLeft, tileTop, REGION_ART_WIN_W, REGION_ART_WIN_H, 0);
 }
 
-static void Task_NewGameRegionSelect_LoadStill(u8 windowId, const u8 *gfx, const u16 *pal, u8 palNum, u8 blitX)
+static void Task_NewGameRegionSelect_RemapColor0To1(u8 windowId)
+{
+    // Index 0 is BG-transparent; force opaque white (index 1) so the selected
+    // color side stays brightly lit instead of showing through to the underlay.
+    u8 *data = (u8 *)GetWindowAttribute(windowId, WINDOW_TILE_DATA);
+    u32 n = (u32)GetWindowAttribute(windowId, WINDOW_WIDTH)
+          * (u32)GetWindowAttribute(windowId, WINDOW_HEIGHT)
+          * TILE_SIZE_4BPP;
+    u32 i;
+
+    for (i = 0; i < n; i++)
+    {
+        u8 lo = data[i] & 0xF;
+        u8 hi = data[i] >> 4;
+        if (lo == 0)
+            lo = 1;
+        if (hi == 0)
+            hi = 1;
+        data[i] = lo | (hi << 4);
+    }
+}
+
+static void Task_NewGameRegionSelect_DimGrayPalette(void)
+{
+    u16 *pal = &gPlttBufferUnfaded[BG_PLTT_ID(REGION_ART_PAL_GRAY)];
+    u32 i;
+
+    for (i = 0; i < 16; i++)
+    {
+        u16 c = pal[i];
+        u32 r = (c & 0x1F) * 5 / 8;
+        u32 g = ((c >> 5) & 0x1F) * 5 / 8;
+        u32 b = ((c >> 10) & 0x1F) * 5 / 8;
+        pal[i] = RGB(r, g, b);
+    }
+    CpuCopy16(pal, &gPlttBufferFaded[BG_PLTT_ID(REGION_ART_PAL_GRAY)], PLTT_SIZE_4BPP);
+}
+
+static void Task_NewGameRegionSelect_LoadStill(u8 windowId, const u8 *gfx, const u16 *pal, u8 palNum, u8 blitX, bool8 opaqueWhiteBg)
 {
     LoadPalette(pal, BG_PLTT_ID(palNum), PLTT_SIZE_4BPP);
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
     BlitBitmapToWindow(windowId, gfx, blitX, 0, REGION_ART_SIZE, REGION_ART_SIZE);
+    if (opaqueWhiteBg)
+        Task_NewGameRegionSelect_RemapColor0To1(windowId);
     CopyWindowToVram(windowId, COPYWIN_GFX);
 }
 
 static void Task_NewGameRegionSelect_InitArt(void)
 {
-    // Gray underlays — stay mapped on BG1 for the whole screen.
-    Task_NewGameRegionSelect_LoadStill(WIN_REGION_HOENN_GRAY, sRegionGrayHoenn, sRegionGrayPal, REGION_ART_PAL_GRAY, REGION_ART_BLIT_X);
-    Task_NewGameRegionSelect_LoadStill(WIN_REGION_KANTO_GRAY, sRegionGrayKanto, sRegionGrayPal, REGION_ART_PAL_GRAY, REGION_ART_BLIT_X);
+    Task_NewGameRegionSelect_LoadStill(WIN_REGION_HOENN_GRAY, sRegionGrayHoenn, sRegionGrayPal, REGION_ART_PAL_GRAY, REGION_ART_BLIT_X, FALSE);
+    Task_NewGameRegionSelect_LoadStill(WIN_REGION_KANTO_GRAY, sRegionGrayKanto, sRegionGrayPal, REGION_ART_PAL_GRAY, REGION_ART_BLIT_X, FALSE);
+    Task_NewGameRegionSelect_DimGrayPalette();
     PutWindowTilemap(WIN_REGION_HOENN_GRAY);
     PutWindowTilemap(WIN_REGION_KANTO_GRAY);
     CopyBgTilemapBufferToVram(1);
 
-    // Color overlays — pixels live in VRAM; tilemap is toggled on swap only.
-    Task_NewGameRegionSelect_LoadStill(WIN_REGION_HOENN_COLOR, sRegionColorHoenn, sRegionColorPalHoenn, REGION_ART_PAL_COLOR_H, REGION_ART_BLIT_X);
-    Task_NewGameRegionSelect_LoadStill(WIN_REGION_KANTO_COLOR, sRegionColorKanto, sRegionColorPalKanto, REGION_ART_PAL_COLOR_K, REGION_ART_BLIT_X);
+    Task_NewGameRegionSelect_LoadStill(WIN_REGION_HOENN_COLOR, sRegionColorHoenn, sRegionColorPalHoenn, REGION_ART_PAL_COLOR_H, REGION_ART_BLIT_X, TRUE);
+    Task_NewGameRegionSelect_LoadStill(WIN_REGION_KANTO_COLOR, sRegionColorKanto, sRegionColorPalKanto, REGION_ART_PAL_COLOR_K, REGION_ART_BLIT_X, TRUE);
 }
 
 static void Task_NewGameRegionSelect(u8 taskId)
@@ -1907,7 +1958,6 @@ static void Task_NewGameRegionSelect(u8 taskId)
     InitWindows(sRegionSelectWindows);
     DeactivateAllTextPrinters();
     LoadPalette(sMainMenuBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-    // Cream backdrop (index 0) instead of the stock blue mid-stripe color.
     FillPalette(REGION_BG_CREAM, BG_PLTT_ID(0), PLTT_SIZEOF(1));
     LoadPalette(sMainMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     LoadMainMenuWindowFrameTiles(0, REGION_BORDER_TILE);
@@ -1932,7 +1982,6 @@ static void Task_NewGameRegionSelect_Redraw(u8 cursor)
     Task_NewGameRegionSelect_DrawChrome(WIN_REGION_HOENN, sText_RegionHoenn, hoennSelected);
     Task_NewGameRegionSelect_DrawChrome(WIN_REGION_KANTO, sText_RegionKanto, !hoennSelected);
 
-    // Punch transparent holes so gray underlay is visible, then map only the selected color.
     Task_NewGameRegionSelect_ClearColorHole(WIN_REGION_HOENN_COLOR);
     Task_NewGameRegionSelect_ClearColorHole(WIN_REGION_KANTO_COLOR);
     if (hoennSelected)
@@ -1940,9 +1989,9 @@ static void Task_NewGameRegionSelect_Redraw(u8 cursor)
     else
         PutWindowTilemap(WIN_REGION_KANTO_COLOR);
 
-    DrawTextBorderInner(WIN_REGION_HOENN, REGION_BORDER_TILE, 2);
-    DrawTextBorderInner(WIN_REGION_KANTO, REGION_BORDER_TILE, 2);
-    DrawTextBorderInner(WIN_REGION_HEADER, REGION_BORDER_TILE, 2);
+    Task_NewGameRegionSelect_DrawRectBorder(REGION_PANEL_TILE_LEFT_H, REGION_PANEL_TILE_TOP, REGION_PANEL_TILE_W, REGION_PANEL_BORDER_H);
+    Task_NewGameRegionSelect_DrawRectBorder(REGION_PANEL_TILE_LEFT_K, REGION_PANEL_TILE_TOP, REGION_PANEL_TILE_W, REGION_PANEL_BORDER_H);
+    Task_NewGameRegionSelect_DrawRectBorder(0, 0, 30, REGION_HEADER_H);
     CopyBgTilemapBufferToVram(0);
     CopyBgTilemapBufferToVram(1);
 }

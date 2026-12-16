@@ -11348,9 +11348,23 @@ static void Cmd_trygivecaughtmonnick(void)
         if (!gPaletteFade.active)
         {
             struct Pokemon *caughtMon = GetBattlerMon(gBattlerTarget);
+            MainCallback callback;
+            u32 partner = BATTLE_PARTNER(GetCatchingBattler());
+
             GetMonData(caughtMon, MON_DATA_NICKNAME, gBattleStruct->caughtMonNick);
             FreeAllWindowBuffers();
-            MainCallback callback = CalculatePlayerPartyCount() == PARTY_SIZE ? ReshowBlankBattleScreenAfterMenu : BattleMainCB2;
+            // Party-full uses a blank battle shell for the box-swap UI.
+            // OW doubles that will keep fighting need a full sprite rebuild —
+            // BattleMainCB2 alone leaves a wiped field (singles end anyway).
+            if (CalculatePlayerPartyCount() == PARTY_SIZE)
+                callback = ReshowBlankBattleScreenAfterMenu;
+            else if (OverworldWild_IsEnabled()
+                  && WILD_DOUBLE_BATTLE
+                  && partner < gBattlersCount
+                  && IsBattlerAlive(partner))
+                callback = ReshowBattleScreenAfterMenu;
+            else
+                callback = BattleMainCB2;
 
             DoNamingScreen(NAMING_SCREEN_CAUGHT_MON, gBattleStruct->caughtMonNick,
                            GetMonData(caughtMon, MON_DATA_SPECIES),
@@ -12074,7 +12088,10 @@ void BS_JumpIfNoPlayerXpAwarded(void)
 }
 
 // After a successful catch in an OW-gated wild double: if the partner is still
-// alive, remove the caught battler and resume; otherwise end the battle.
+// alive, finish catch UI then fully rebuild the battle screen and resume;
+// otherwise end the battle (classic Caught outcome).
+// Multi-frame: naming/party menus often return via BattleMainCB2 without a
+// sprite rebuild (OK when the battle ends; not OK when a foe remains).
 void BS_TryContinueAfterCatch(void)
 {
     NATIVE_ARGS(const u8 *continueInstr);
@@ -12082,32 +12099,47 @@ void BS_TryContinueAfterCatch(void)
     u32 partner = BATTLE_PARTNER(caught);
     u16 zero = 0;
 
-    if (OverworldWild_IsEnabled()
-     && WILD_DOUBLE_BATTLE
-     && partner < gBattlersCount
-     && IsBattlerAlive(partner))
+    switch (gBattleCommunication[MULTIUSE_STATE])
     {
+    case 0:
+        if (!(OverworldWild_IsEnabled()
+           && WILD_DOUBLE_BATTLE
+           && partner < gBattlersCount
+           && IsBattlerAlive(partner)))
+        {
+            gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
+            gBattleStruct->catchTargetLastBall = FALSE;
+            gBattlescriptCurrInstr = cmd->nextInstr;
+            return;
+        }
+
         gBattleMons[caught].hp = 0;
         SetMonData(GetBattlerMon(caught), MON_DATA_HP, &zero);
         gAbsentBattlerFlags |= 1u << caught;
-        // Do not set HITMARKER_FAINTED — that re-enters faint/exp handling for a
-        // mon that was already given via givecaughtmon.
+        // Do not set HITMARKER_FAINTED — avoid faint/exp for an already-given catch.
         gBattleStruct->givenExpMons |= 1u << gBattlerPartyIndexes[caught];
         gBattleStruct->battlerState[caught].notOnField = TRUE;
-        BtlController_EmitSpriteInvisibility(caught, B_COMM_TO_CONTROLLER, TRUE);
-        MarkBattlerForControllerExec(caught);
-        SetHealthboxSpriteInvisible(gHealthboxSpriteIds[caught]);
-        // Clear so later reshows still draw the remaining wild.
         gBattleScripting.monCaught = FALSE;
         gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
         gBattleStruct->catchTargetLastBall = FALSE;
-        gBattlescriptCurrInstr = cmd->continueInstr;
-    }
-    else
-    {
-        gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
-        gBattleStruct->catchTargetLastBall = FALSE;
-        gBattlescriptCurrInstr = cmd->nextInstr;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gBattleCommunication[MULTIUSE_STATE] = 1;
+        break;
+    case 1:
+        if (!gPaletteFade.active)
+        {
+            FreeAllWindowBuffers();
+            ReshowBattleScreenAfterMenu();
+            gBattleCommunication[MULTIUSE_STATE] = 2;
+        }
+        break;
+    case 2:
+        if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
+        {
+            gBattleCommunication[MULTIUSE_STATE] = 0;
+            gBattlescriptCurrInstr = cmd->continueInstr;
+        }
+        break;
     }
 }
 

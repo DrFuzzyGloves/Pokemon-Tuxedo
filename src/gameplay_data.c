@@ -7,6 +7,9 @@
 #include "constants/wild_encounter.h"
 #include "pokemon.h"
 
+// - XXXX - Gameplay Data (phys/spec split + gen cap)
+// - XXXX2 / XXXX5 - gen1To cap and wild/TM/learnset filter helpers
+
 u8 GetMaxAllowedGeneration(void)
 {
     switch (gSaveBlock3Ptr->gen1To)

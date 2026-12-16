@@ -1,7 +1,57 @@
 /* Kanto boss roster pools — included from boss_roster.c */
 
+  //=====================//
+ // Reference Table     //
+//=====================// 
+/*
+    HARDY      // 0    +Atk   / -Atk   (Neutral)
+    LONELY     // 1    +Atk   / -Def
+    BRAVE      // 2    +Atk   / -Speed
+    ADAMANT    // 3    +Atk   / -SpAtk
+    NAUGHTY    // 4    +Atk   / -SpDef
+    
+    BOLD       // 5    +Def   / -Atk
+    DOCILE     // 6    +Def   / -Def   (Neutral)
+    RELAXED    // 7    +Def   / -Speed
+    IMPISH     // 8    +Def   / -SpAtk
+    LAX        // 9    +Def   / -SpDef
+
+    TIMID      // 10   +Speed / -Atk
+    HASTY      // 11   +Speed / -Def
+    SERIOUS    // 12   +Speed / -Speed (Neutral)
+    JOLLY      // 13   +Speed / -SpAtk
+    NAIVE      // 14   +Speed / -SpDef
+
+    MODEST     // 15   +SpAtk / -Atk
+    MILD       // 16   +SpAtk / -Def
+    QUIET      // 17   +SpAtk / -Speed
+    BASHFUL    // 18   +SpAtk / -SpAtk (Neutral)
+    RASH       // 19   +SpAtk / -SpDef
+
+    CALM       // 20   +SpDef / -Atk
+    GENTLE     // 21   +SpDef / -Def
+    SASSY      // 22   +SpDef / -Speed
+    CAREFUL    // 23   +SpDef / -SpAtk
+    QUIRKY     // 24   +SpDef / -SpDef (Neutral)
+
+    evs: 
+    HP------0
+    Atk-----1
+    Def-----2
+    SpAtk---3
+    SpDef---4
+    Spe-----5
+    OSplit--6
+    DSplit--7
+
+    moves: PACK_BOSS_MOVES(MOVE_TACKLE, MOVE_DEFENSE_CURL, MOVE_ROCK_THROW, MOVE_ROCK_TOMB)
+    item:  .heldItem = ITEM_ORAN_BERRY
+           Given only with the mid and high sets (level 21+). Low leaves the hand empty.
+           ITEM_NONE until a real item is filled in.
+*/
+
   // ======================================================//
- // - Kanto Boss Battles - GYM LEADER: BROCK
+ // - KKKK44 - Boss Battles - GYM LEADER: BROCK
 // ======================================================//
 const struct BossRosterPool gBrockBossPool = {
     .pool = {
@@ -217,7 +267,7 @@ const struct BossRosterPool gBrockBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - GYM LEADER: MISTY
+ // - KKKK45 - Boss Battles - GYM LEADER: MISTY
 // ======================================================//
 const struct BossRosterPool gMistyBossPool = {
     .pool = {
@@ -433,7 +483,7 @@ const struct BossRosterPool gMistyBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - GYM LEADER: LT SURGE
+ // - KKKK46 - Boss Battles - GYM LEADER: LT SURGE
 // ======================================================//
 const struct BossRosterPool gLtSurgeBossPool = {
     .pool = {
@@ -649,7 +699,7 @@ const struct BossRosterPool gLtSurgeBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - GYM LEADER: ERIKA
+ // - KKKK47 - Boss Battles - GYM LEADER: ERIKA
 // ======================================================//
 const struct BossRosterPool gErikaBossPool = {
     .pool = {
@@ -865,7 +915,7 @@ const struct BossRosterPool gErikaBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - GYM LEADER: KOGA
+ // - KKKK48 - Boss Battles - GYM LEADER: KOGA
 // ======================================================//
 const struct BossRosterPool gKogaBossPool = {
     .pool = {
@@ -1081,7 +1131,7 @@ const struct BossRosterPool gKogaBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - GYM LEADER: SABRINA
+ // - KKKK49 - Boss Battles - GYM LEADER: SABRINA
 // ======================================================//
 const struct BossRosterPool gSabrinaBossPool = {
     .pool = {
@@ -1297,7 +1347,7 @@ const struct BossRosterPool gSabrinaBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - GYM LEADER: BLAINE
+ // - KKKK50 - Boss Battles - GYM LEADER: BLAINE
 // ======================================================//
 const struct BossRosterPool gBlaineBossPool = {
     .pool = {
@@ -1513,7 +1563,7 @@ const struct BossRosterPool gBlaineBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - TEAM BOSS: GIOVANNI
+ // - KKKK51 - Boss Battles - TEAM BOSS: GIOVANNI
 // ======================================================//
 const struct BossRosterPool gGiovanniBossPool = {
     .pool = {
@@ -1729,7 +1779,7 @@ const struct BossRosterPool gGiovanniBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - ELITE FOUR: LORELEI
+ // - KKKK52 - Boss Battles - ELITE FOUR: LORELEI
 // ======================================================//
 const struct BossRosterPool gLoreleiBossPool = {
     .pool = {
@@ -1945,7 +1995,7 @@ const struct BossRosterPool gLoreleiBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - ELITE FOUR: BRUNO
+ // - KKKK53 - Boss Battles - ELITE FOUR: BRUNO
 // ======================================================//
 const struct BossRosterPool gBrunoKantoBossPool = {
     .pool = {
@@ -2161,7 +2211,7 @@ const struct BossRosterPool gBrunoKantoBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - ELITE FOUR: AGATHA
+ // - KKKK54 - Boss Battles - ELITE FOUR: AGATHA
 // ======================================================//
 const struct BossRosterPool gAgathaBossPool = {
     .pool = {
@@ -2377,7 +2427,7 @@ const struct BossRosterPool gAgathaBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - ELITE FOUR: LANCE
+ // - KKKK55 - Boss Battles - ELITE FOUR: LANCE
 // ======================================================//
 const struct BossRosterPool gLanceKantoBossPool = {
     .pool = {
@@ -2593,7 +2643,7 @@ const struct BossRosterPool gLanceKantoBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - RIVAL: BLUE
+ // - KKKK56 - Boss Battles - RIVAL: BLUE
 // ======================================================//
 const struct BossRosterPool gRivalKantoBossPool = {
     .pool = {
@@ -2809,7 +2859,7 @@ const struct BossRosterPool gRivalKantoBossPool = {
 };
 
   // ======================================================//
- // - Kanto Boss Battles - CHAMPION: BLUE
+ // - KKKK57 - Boss Battles - CHAMPION: BLUE
 // ======================================================//
 const struct BossRosterPool gChampionKantoBossPool = {
     .pool = {

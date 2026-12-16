@@ -8985,7 +8985,7 @@ enum DamageCategory GetBattleMoveCategory(enum Move move)
             return DAMAGE_CATEGORY_STATUS;
     }
 
-    // Save option overrides the compile-time default: OFF = Gen 1-3 type split.
+    // - XXXX1 / XXXX4 - Gameplay Data: physSpecSplit OFF = Gen 1-3 type split.
     if (gSaveBlock3Ptr->physSpecSplit == PHYS_SPEC_OFF)
         return gTypesInfo[GetBattleMoveType(move)].damageCategory;
 

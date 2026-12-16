@@ -8,6 +8,9 @@
 #include "pokedex.h"
 #include "sprite.h"
 #include "type_icons.h"
+// - GGGGG - Show Types (GG): battle type icons beside HP bars
+// - GGGGG1 - Icons under the cream healthbox card
+// - GGGGG2 - Seen/caught gates via B_SHOW_TYPES
 
 static void LoadTypeSpritesAndPalettes(void);
 static void LoadTypeIconsPerBattler(enum BattlerId, u32);

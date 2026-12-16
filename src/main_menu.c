@@ -1703,6 +1703,7 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     }
 }
 
+// - MMMM1 / ZZZZ1 - Intro / Crossroads - New Game region picker (Kanto / Hoenn)
 // Region select: cream BG, colored frames, gray underlay (BG1) + color overlay (BG0).
 // Swap only remaps which color overlay is visible — gray never disappears (no hole flash).
 // Chrome is title-strip only so BG0 charblock stays under 512 tiles (full 15x16 panels overflowed).
@@ -2057,7 +2058,7 @@ static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
     {
         isFrlg = 1;
         isFrlgInt = 1;
-        gSaveBlock2Ptr->playerRegion = REGION_KANTO;
+        gSaveBlock2Ptr->playerRegion = REGION_KANTO; // - ZZZZ2 -
     }
     else // HOENN
     {

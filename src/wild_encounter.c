@@ -400,7 +400,7 @@ static u8 ApplyWildLevelScaling(u8 level)
 
         // Map the difficulty tiers
         // Index: 0 = Classic, 1 = Rookie, 2 = Novice, 3 = Average, 4 = Experienced, 5 = Veteran, 6 = Expert
-        // Separate floor/ceiling % (same value for now; matches prior ±20).
+        // - HHHH13 - Separate floor/ceiling % (same value for now; matches prior ±20).
         u8 lowerPercents[7] = {0, 20, 20, 20, 20, 20, 20};
         u8 upperPercents[7] = {0, 20, 20, 20, 20, 20, 20};
         s8 levelShifts[7]   = {0, -7, -4, -2, 1, 3, 5};

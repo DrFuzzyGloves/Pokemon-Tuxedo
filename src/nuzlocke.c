@@ -1,5 +1,11 @@
 #include "global.h"
 #include "nuzlocke.h"
+// - YYYY - Nuzlocke
+// - YYYY1 - SaveBlock3 NuzlockeSave
+// - YYYY2 - Catch key (map / MAPSEC / badge)
+// - YYYY3 - Mark on ball throw
+// - YYYY4 - Dupe / static / shiny / grace / nick / wipe
+// - YYYY5 - Desk reset warps to Birch Lab 2F
 #include "battle.h"
 #include "battle_setup.h"
 #include "data.h"

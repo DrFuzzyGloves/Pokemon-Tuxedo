@@ -40,7 +40,7 @@ void ApplyDynamicBossScaling(struct Pokemon *pool, u8 poolSize)
     u8 playerAvg = GetPlayerEffectiveAverage();
     u8 diffLevel = gSaveBlock2Ptr->diffLevel;
 
-    // Separate floor/ceiling % around the player average (was a single ± bound).
+    // - HHHH13 - Separate floor/ceiling % around the player average (was a single ± bound).
     // Same value for now; matches prior ±15.
     u8 lowerPercents[7] = {0, 15, 15, 15, 15, 15, 15};
     u8 upperPercents[7] = {0, 15, 15, 15, 15, 15, 15};

@@ -114,7 +114,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
     gSaveBlock2Ptr->optionsBattleSpeed = OPTIONS_BATTLE_SPEED_CLASSIC;
-    gSaveBlock2Ptr->optionsRunShoes = OPTIONS_RUN_B_TO_WALK;
+    gSaveBlock2Ptr->optionsRunShoes = OPTIONS_RUN_B_TO_WALK; // - NNNN3 -
     gSaveBlock2Ptr->optionsFollowersLegacy = 0; // legacy ON bit; real value on SaveBlock3
     gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
     gSaveBlock2Ptr->playerLevel = 1;

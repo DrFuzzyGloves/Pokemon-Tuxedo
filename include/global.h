@@ -257,16 +257,16 @@ struct NPCFollower
 
 struct NuzlockeSave
 {
-    u8 faint:2;             // YYYY1 NUZ_FAINT_*
-    u8 wipe:2;              // NUZ_WIPE_*
-    u8 catchClause:2;       // NUZ_CATCH_*
-    u8 dupe:2;              // NUZ_DUPE_*
+    u8 faint:2;             // - YYYY1 / YYYY4 - NUZ_FAINT_*
+    u8 wipe:2;              // - YYYY4 - NUZ_WIPE_*
+    u8 catchClause:2;       // - YYYY2 - NUZ_CATCH_*
+    u8 dupe:2;              // - YYYY4 - NUZ_DUPE_*
     u8 graceBallGot:1;
-    u8 staticGift:2;        // NUZ_STATIC_*
-    u8 shiny:2;             // NUZ_SHINY_*
-    u8 grace:2;             // NUZ_GRACE_*
-    u8 nickname:2;          // NUZ_NICK_*
-    u8 resets:2;            // NUZ_RESET_*
+    u8 staticGift:2;        // - YYYY4 - NUZ_STATIC_*
+    u8 shiny:2;             // - YYYY4 - NUZ_SHINY_*
+    u8 grace:2;             // - YYYY4 - NUZ_GRACE_*
+    u8 nickname:2;          // - YYYY4 - NUZ_NICK_*
+    u8 resets:2;            // - YYYY4 - NUZ_RESET_*
     u8 graceRivalDone:1;
     u8 graceGymDone:1;
     u8 starterGot:1;
@@ -290,13 +290,13 @@ struct SaveBlock3
     u8 dexNavSearchLevels[NUM_SPECIES];
 #endif
     u8 dexNavChain;
-    struct NuzlockeSave nuzlocke; // YYYY1
+    struct NuzlockeSave nuzlocke; // - YYYY1 -
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
-    // XXXX Gameplay Data (Options > Gameplay > Data)
-    u8 physSpecSplit:1; // PHYS_SPEC_OFF / PHYS_SPEC_ON
-    u8 gen1To:3;        // GEN1_TO_3 .. GEN1_TO_9
+    // - XXXX - Gameplay Data (Options > Gameplay > Data)
+    u8 physSpecSplit:1; // - XXXX1 - PHYS_SPEC_OFF / PHYS_SPEC_ON
+    u8 gen1To:3;        // - XXXX2 - GEN1_TO_3 .. GEN1_TO_9
     u8 grindMode:2;     // OPTIONS_GRIND_* (Experience > Grind)
     u8 shinyOdds:2;     // OPTIONS_SHINY_* (Appearance > Shiny Odds)
     u8 optionsFollowers:2; // OPTIONS_FOLLOWERS_[ON/OFF/SMART]

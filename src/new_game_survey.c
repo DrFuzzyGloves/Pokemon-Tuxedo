@@ -1,6 +1,7 @@
 #include "global.h"
 #include <string.h>
 #include "new_game_survey.h"
+// - MMMM4 - Intro - Post-name settings survey (Dive In / Set Up → hint)
 #include "bg.h"
 #include "event_data.h"
 #include "gpu_regs.h"

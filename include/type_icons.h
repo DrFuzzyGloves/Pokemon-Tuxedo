@@ -3,6 +3,7 @@
 
 void LoadTypeIcons(enum BattlerId battler);
 void LoadAllTypeIcons(void);
+void UpdateTypeIconsVisibilityForHealthbox(u8 healthboxSpriteId, bool32 invisible);
 
 #define TYPE_ICON_TAG 0x2720
 #define TYPE_ICON_TAG_2 0x2721

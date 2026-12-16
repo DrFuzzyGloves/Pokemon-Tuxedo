@@ -36,10 +36,7 @@ static void FreeAllTypeIconResources(void);
 static bool32 IsTypeIconSprite(struct Sprite *);
 static bool32 TypeIconExistsForPosition(u32);
 static void DestroyTypeIconsAtPosition(u32);
-static bool32 ShouldHideTypeIcon(u32);
-static s32 GetTypeIconHideMovement(bool32, u32);
 static s32 GetTypeIconSlideMovement(bool32, u32, s32);
-static s32 GetTypeIconBounceMovement(s32, u32);
 
 const struct Coords16 sTypeIconPositions[][2] =
 {
@@ -424,6 +421,7 @@ static void SetTypeIconXY(s32* x, s32* y, u32 position, bool32 useDoubleBattleCo
 static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y, u32 position, enum BattlerId battler, bool32 useDoubleBattleCoords)
 {
     struct Sprite* sprite;
+    struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[battler]];
     const struct SpriteTemplate* spriteTemplate = gTypesInfo[type].useSecondTypeIconPalette ? &sSpriteTemplate_TypeIcons2 : &sSpriteTemplate_TypeIcons1;
     u32 spriteId = CreateSpriteAtEnd(spriteTemplate, x, y, UCHAR_MAX);
 
@@ -434,6 +432,9 @@ static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y,
     sprite->tMonPosition = position;
     sprite->tBattlerId = battler;
     sprite->tVerticalPosition = y;
+    sprite->x2 = healthbox->x2;
+    sprite->y = y + healthbox->y2;
+    sprite->invisible = healthbox->invisible;
 
     sprite->hFlip = ShouldFlipTypeIcon(useDoubleBattleCoords, position, type);
 
@@ -453,28 +454,38 @@ static bool32 ShouldFlipTypeIcon(bool32 useDoubleBattleCoords, u32 position, enu
 static void SpriteCB_TypeIcon(struct Sprite *sprite)
 {
     u32 position = sprite->tMonPosition;
-    bool32 useDoubleBattleCoords = UseDoubleBattleCoords(GetBattlerAtPosition(position));
+    enum BattlerId battlerId = GetBattlerAtPosition(position);
+    struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[battlerId]];
+    bool32 useDoubleBattleCoords = UseDoubleBattleCoords(battlerId);
 
     // - WWWW1 - ExtraFrame would double-slide/hide icons.
     if (gBattleAnimExtraFrame)
         return;
 
-    if (sprite->tHideIconTimer == NUM_FRAMES_HIDE_TYPE_ICON)
+    // Ride the HP block's slide/bounce so icons appear and move with it.
+    sprite->x2 = healthbox->x2;
+    sprite->y = sprite->tVerticalPosition + healthbox->y2;
+
+    // Battler gone: drop icons (faint). Switch-out only mirrors healthbox visibility
+    // so temporary anim hides do not destroy them.
+    if (!IsBattlerAlive(battlerId))
     {
-        DestroyTypeIcon(sprite);
+        sprite->invisible = TRUE;
+        if (++sprite->tHideIconTimer >= NUM_FRAMES_HIDE_TYPE_ICON)
+            DestroyTypeIcon(sprite);
         return;
     }
 
-    if (ShouldHideTypeIcon(position))
-    {
-        sprite->x += GetTypeIconHideMovement(useDoubleBattleCoords, position);
-        ++sprite->tHideIconTimer;
-        return;
-    }
-
+    sprite->invisible = healthbox->invisible;
     sprite->tHideIconTimer = 0;
-    sprite->x += GetTypeIconSlideMovement(useDoubleBattleCoords, position, sprite->x);
-    sprite->y = GetTypeIconBounceMovement(sprite->tVerticalPosition, position);
+
+    if (healthbox->invisible)
+        return;
+
+    // Peek-slide only after the healthbox has finished sliding on-screen.
+    // Switch-in: icons arrive with the HP block, then slide out.
+    if (healthbox->x2 == 0 && healthbox->y2 == 0)
+        sprite->x += GetTypeIconSlideMovement(useDoubleBattleCoords, position, sprite->x);
 }
 
 static const u32 typeIconTags[] =
@@ -564,31 +575,31 @@ static void DestroyTypeIconsAtPosition(u32 position)
     }
 }
 
-// Stay visible after send-out; only hide/slide away when the battler is gone.
-static bool32 ShouldHideTypeIcon(u32 position)
+void UpdateTypeIconsVisibilityForHealthbox(u8 healthboxSpriteId, bool32 invisible)
 {
-    enum BattlerId battlerId = GetBattlerAtPosition(position);
+    enum BattlerId battler;
+    u32 position, spriteId;
 
-    if (!IsBattlerAlive(battlerId))
-        return TRUE;
+    if (B_SHOW_TYPES == SHOW_TYPES_NEVER)
+        return;
 
-    return FALSE;
-}
-
-static s32 GetTypeIconHideMovement(bool32 useDoubleBattleCoords, u32 position)
-{
-    if (useDoubleBattleCoords)
+    for (battler = 0; battler < gBattlersCount; battler++)
     {
-        if (position == B_POSITION_PLAYER_LEFT || position == B_POSITION_PLAYER_RIGHT)
-            return 1;
-        else
-            return -1;
+        if (gHealthboxSpriteIds[battler] == healthboxSpriteId)
+            break;
     }
+    if (battler >= gBattlersCount)
+        return;
 
-    if (position == B_POSITION_PLAYER_LEFT)
-        return -1;
-    else
-        return 1;
+    position = GetBattlerPosition(battler);
+    for (spriteId = 0; spriteId < MAX_SPRITES; spriteId++)
+    {
+        if (!IsTypeIconSprite(&gSprites[spriteId]))
+            continue;
+        if (gSprites[spriteId].tMonPosition != position)
+            continue;
+        gSprites[spriteId].invisible = invisible;
+    }
 }
 
 static s32 GetTypeIconSlideMovement(bool32 useDoubleBattleCoords, u32 position, s32 xPos)
@@ -623,10 +634,4 @@ static s32 GetTypeIconSlideMovement(bool32 useDoubleBattleCoords, u32 position, 
             return -1;
     }
     return 0;
-}
-
-static s32 GetTypeIconBounceMovement(s32 originalY, u32 position)
-{
-    struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[GetBattlerAtPosition(position)]];
-    return originalY + healthbox->y2;
 }

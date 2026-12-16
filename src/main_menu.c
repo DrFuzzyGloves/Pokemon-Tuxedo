@@ -1690,8 +1690,9 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
 
 #define REGION_ART_SIZE           96
 #define REGION_PANEL_TILE_TOP     4
-#define REGION_PANEL_TILE_LEFT_H  0
-#define REGION_PANEL_TILE_LEFT_K  16
+// Shifted 8px (1 tile) toward center so panels meet — kills the blue mid stripe.
+#define REGION_PANEL_TILE_LEFT_H  1
+#define REGION_PANEL_TILE_LEFT_K  15
 #define REGION_ART_PAL_HOENN      3
 #define REGION_ART_PAL_KANTO      4
 
@@ -1707,12 +1708,14 @@ static const u8 sRegionColorKanto[] = INCBIN_U8("graphics/region_select/kanto_co
 static const u16 sRegionColorPalHoenn[] = INCBIN_U16("graphics/region_select/hoenn_composite_color.gbapal");
 static const u16 sRegionColorPalKanto[] = INCBIN_U16("graphics/region_select/kanto_composite_color.gbapal");
 
-// baseBlock layout: header 120, each panel 224, each art 144 → total 856 tiles
+// baseBlock layout: header 120, each panel 224, each art 144
 #define REGION_BASE_HEADER     1
 #define REGION_BASE_HOENN      (REGION_BASE_HEADER + 30 * 4)
 #define REGION_BASE_KANTO      (REGION_BASE_HOENN + 14 * 16)
 #define REGION_BASE_HOENN_ART  (REGION_BASE_KANTO + 14 * 16)
 #define REGION_BASE_KANTO_ART  (REGION_BASE_HOENN_ART + 12 * 12)
+// Must sit AFTER all window tiles — MAIN_MENU_BORDER_TILE (0x1D5) collided with Kanto panel VRAM.
+#define REGION_BORDER_TILE     (REGION_BASE_KANTO_ART + 12 * 12)
 
 static const struct WindowTemplate sRegionSelectWindows[] =
 {
@@ -1764,11 +1767,17 @@ static const struct WindowTemplate sRegionSelectWindows[] =
     DUMMY_WIN_TEMPLATE
 };
 
+static void Task_NewGameRegionSelect_WaitBgCopy(void)
+{
+    while (IsDma3ManagerBusyWithBgCopy())
+        ;
+}
+
 static void Task_NewGameRegionSelect_FinishWindowFrame(u8 windowId)
 {
     PutWindowTilemap(windowId);
     CopyWindowToVram(windowId, COPYWIN_GFX);
-    DrawTextBorderInner(windowId, MAIN_MENU_BORDER_TILE, 2);
+    DrawTextBorderInner(windowId, REGION_BORDER_TILE, 2);
 }
 
 static void Task_NewGameRegionSelect_PrintHeader(void)
@@ -1806,6 +1815,15 @@ static void Task_NewGameRegionSelect_DrawChrome(u8 windowId, const u8 *label, bo
     Task_NewGameRegionSelect_FinishWindowFrame(windowId);
 }
 
+static void Task_NewGameRegionSelect_HideArt(u8 artWindowId)
+{
+    u8 tileLeft = GetWindowAttribute(artWindowId, WINDOW_TILEMAP_LEFT);
+    u8 tileTop = GetWindowAttribute(artWindowId, WINDOW_TILEMAP_TOP);
+
+    FillBgTilemapBufferRect(0, 0, tileLeft, tileTop, 12, 12, 0);
+}
+
+// Load palette + pixels only. Caller hides art first and PutWindowTilemap after both sides are ready.
 static void Task_NewGameRegionSelect_DrawArt(u8 artWindowId, u8 palNum, bool8 selected, bool8 isHoenn)
 {
     const u8 *gfx;
@@ -1825,7 +1843,6 @@ static void Task_NewGameRegionSelect_DrawArt(u8 artWindowId, u8 palNum, bool8 se
     LoadPalette(pal, BG_PLTT_ID(palNum), PLTT_SIZE_4BPP);
     FillWindowPixelBuffer(artWindowId, PIXEL_FILL(0));
     BlitBitmapToWindow(artWindowId, gfx, 0, 0, REGION_ART_SIZE, REGION_ART_SIZE);
-    PutWindowTilemap(artWindowId);
     CopyWindowToVram(artWindowId, COPYWIN_GFX);
 }
 
@@ -1838,7 +1855,7 @@ static void Task_NewGameRegionSelect(u8 taskId)
     DeactivateAllTextPrinters();
     LoadPalette(sMainMenuBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(sMainMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
-    LoadMainMenuWindowFrameTiles(0, MAIN_MENU_BORDER_TILE); // also loads colored frame pal → BG pal 2
+    LoadMainMenuWindowFrameTiles(0, REGION_BORDER_TILE); // colored frame pal → BG pal 2
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
     ShowBg(0);
 
@@ -1857,8 +1874,22 @@ static void Task_NewGameRegionSelect_Redraw(u8 cursor)
 
     Task_NewGameRegionSelect_DrawChrome(WIN_REGION_HOENN, sText_RegionHoenn, hoennSelected);
     Task_NewGameRegionSelect_DrawChrome(WIN_REGION_KANTO, sText_RegionKanto, !hoennSelected);
+
+    // Avoid negative flash: hide both art rects, retarget pal+pixels off-screen, then reveal together.
+    Task_NewGameRegionSelect_HideArt(WIN_REGION_HOENN_ART);
+    Task_NewGameRegionSelect_HideArt(WIN_REGION_KANTO_ART);
+    CopyBgTilemapBufferToVram(0);
+    Task_NewGameRegionSelect_WaitBgCopy();
+
     Task_NewGameRegionSelect_DrawArt(WIN_REGION_HOENN_ART, REGION_ART_PAL_HOENN, hoennSelected, TRUE);
     Task_NewGameRegionSelect_DrawArt(WIN_REGION_KANTO_ART, REGION_ART_PAL_KANTO, !hoennSelected, FALSE);
+    Task_NewGameRegionSelect_WaitBgCopy();
+
+    PutWindowTilemap(WIN_REGION_HOENN_ART);
+    PutWindowTilemap(WIN_REGION_KANTO_ART);
+    DrawTextBorderInner(WIN_REGION_HOENN, REGION_BORDER_TILE, 2);
+    DrawTextBorderInner(WIN_REGION_KANTO, REGION_BORDER_TILE, 2);
+    DrawTextBorderInner(WIN_REGION_HEADER, REGION_BORDER_TILE, 2);
     CopyBgTilemapBufferToVram(0);
 }
 

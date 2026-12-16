@@ -3131,13 +3131,14 @@ static void CB2_ShowPokemonSummaryScreen(void)
 {
     if (gPartyMenu.menuType == PARTY_MENU_TYPE_IN_BATTLE)
     {
-        if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
-        {
-            LoadBattlePartyCurrentOrderForLayout();
-            UpdatePartyToBattleOrder();
-            if (!AreMultiPartiesFullTeams())
-                GetMultiPartyForSummaryScreen();
-        }
+        // Task_ClosePartyMenu restores field order before this CB2 runs, but
+        // gPartyMenu.slotId is still the battle-order cursor. Re-apply battle
+        // order so Summary opens on the mon the player actually selected
+        // (otherwise slot 0 can snap to a fainted field-lead after a switch).
+        LoadBattlePartyCurrentOrderForLayout();
+        UpdatePartyToBattleOrder();
+        if (gBattleTypeFlags & BATTLE_TYPE_MULTI && !AreMultiPartiesFullTeams())
+            GetMultiPartyForSummaryScreen();
 
         if (gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER)
             ShowPokemonSummaryScreen(SUMMARY_MODE_LOCK_MOVES, gParties[B_TRAINER_2], gPartyMenu.slotId, CalculatePartyCount(B_TRAINER_2) - 1, CB2_ReturnToPartyMenuFromSummaryScreen);
@@ -3158,8 +3159,14 @@ static void CB2_ShowPokemonSummaryScreen(void)
 
 void CB2_ReturnToPartyMenuFromSummaryScreen(void)
 {
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI && !AreMultiPartiesFullTeams() && gPartyMenu.menuType == PARTY_MENU_TYPE_IN_BATTLE)
-        RestoreMultiPartyFromSummaryScreen();
+    if (gPartyMenu.menuType == PARTY_MENU_TYPE_IN_BATTLE)
+    {
+        if (gBattleTypeFlags & BATTLE_TYPE_MULTI && !AreMultiPartiesFullTeams())
+            RestoreMultiPartyFromSummaryScreen();
+        // Summary kept battle order; keep the party menu on that order too.
+        LoadBattlePartyCurrentOrderForLayout();
+        UpdatePartyToBattleOrder();
+    }
     gPaletteFade.bufferTransferDisabled = TRUE;
     gPartyMenu.slotId = gLastViewedMonIndex;
     InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_DO_WHAT_WITH_MON, Task_TryCreateSelectionWindow, gPartyMenu.exitCallback);

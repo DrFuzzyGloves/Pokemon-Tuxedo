@@ -692,6 +692,8 @@ static void CB2_EndWildBattle(void)
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InBattlePike())
     {
+        // Drop any remaining OW wild (queued 2nd) on whiteout.
+        OverworldWild_Clear();
         SetMainCallback2(CB2_WhiteOut);
     }
     else

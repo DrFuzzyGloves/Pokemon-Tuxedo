@@ -3,6 +3,7 @@
 
 bool8 OverworldWild_IsEnabled(void);
 bool8 OverworldWild_IsActive(void);
+bool8 OverworldWild_IsFull(void); // TRUE when both temp slots are occupied
 bool8 OverworldWild_TrySpawnFromPending(bool8 surfing);
 bool8 OverworldWild_TryRevealInFront(bool8 onWater); // fishing: spawn sprite only (no battle yet)
 bool8 OverworldWild_StartRevealedBattle(void); // start battle from a revealed OW sprite

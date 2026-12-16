@@ -489,6 +489,7 @@ enum
 #define OBJ_EVENT_ID_FOLLOWER              0xFE
 #define OBJ_EVENT_ID_NPC_FOLLOWER          0xFD
 #define OBJ_EVENT_ID_OW_WILD               0xFC
+#define OBJ_EVENT_ID_OW_WILD_2             0xFB // second simultaneous OW wild slot
 
 // Aliases for old names. "object event id" normally refers to an index into gObjectEvents, which these are not.
 // Used for link player OWs in CreateLinkPlayerSprite

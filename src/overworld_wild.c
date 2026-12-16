@@ -19,6 +19,8 @@
 #define OW_WILD_MAX_REROLLS   16
 #define OW_WILD_CELL_COUNT    72
 #define OW_WILD_SPAWN_DELAY   30 // frames after spawn before first wander roll
+#define OW_WILD_MAX_SLOTS     2
+#define OW_WILD_SLOT_NONE     OW_WILD_MAX_SLOTS // EWRAM must zero-init; 2 = "none"
 
 enum
 {
@@ -27,14 +29,26 @@ enum
     OW_WILD_STATE_STARTING_BATTLE,
 };
 
-static EWRAM_DATA u8 sOwWildState = OW_WILD_STATE_NONE;
-static EWRAM_DATA u8 sOwWildObjectId = 0;
-static EWRAM_DATA u8 sOwWildWanderTimer = 0;
-static EWRAM_DATA bool8 sOwWildSurfing = FALSE;
-static EWRAM_DATA bool8 sOwWildPaused = FALSE;
-static EWRAM_DATA s16 sOwWildX = 0;
-static EWRAM_DATA s16 sOwWildY = 0;
-static EWRAM_DATA struct Pokemon sOwWildPending;
+struct OwWildSlot
+{
+    u8 state;
+    u8 objectId;
+    u8 wanderTimer;
+    bool8 surfing;
+    s16 x;
+    s16 y;
+    struct Pokemon pending;
+};
+
+static EWRAM_DATA struct OwWildSlot sOwWildSlots[OW_WILD_MAX_SLOTS];
+static EWRAM_DATA bool8 sOwWildPaused;
+static EWRAM_DATA u8 sOwWildEngagedSlot; // OW_WILD_SLOT_NONE when idle
+static EWRAM_DATA u8 sOwWildQueuedSlot;  // OW_WILD_SLOT_NONE when idle
+
+static const u8 sOwWildLocalIds[OW_WILD_MAX_SLOTS] = {
+    OBJ_EVENT_ID_OW_WILD,
+    OBJ_EVENT_ID_OW_WILD_2,
+};
 
 static u16 GetOwWildGraphicsId(struct Pokemon *mon, bool8 allowShinyGfx)
 {
@@ -225,16 +239,43 @@ static bool8 PickSpawnTile(s16 *outX, s16 *outY, bool8 surfing)
     return FALSE;
 }
 
-static struct ObjectEvent *GetOwWildObject(void)
+static u8 CountActiveOwWildSlots(void)
+{
+    u8 i, n = 0;
+
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+    {
+        if (sOwWildSlots[i].state == OW_WILD_STATE_ACTIVE
+         || sOwWildSlots[i].state == OW_WILD_STATE_STARTING_BATTLE)
+            n++;
+    }
+    return n;
+}
+
+static u8 FindFreeOwWildSlot(void)
 {
     u8 i;
 
-    if (sOwWildState == OW_WILD_STATE_NONE)
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+    {
+        if (sOwWildSlots[i].state == OW_WILD_STATE_NONE)
+            return i;
+    }
+    return OW_WILD_SLOT_NONE;
+}
+
+static struct ObjectEvent *GetOwWildObject(u8 slot)
+{
+    u8 i;
+    u8 localId;
+
+    if (slot >= OW_WILD_MAX_SLOTS || sOwWildSlots[slot].state == OW_WILD_STATE_NONE)
         return NULL;
 
+    localId = sOwWildLocalIds[slot];
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        if (gObjectEvents[i].active && gObjectEvents[i].localId == OBJ_EVENT_ID_OW_WILD)
+        if (gObjectEvents[i].active && gObjectEvents[i].localId == localId)
             return &gObjectEvents[i];
     }
     return NULL;
@@ -265,67 +306,111 @@ static bool8 IsAdjacentToPlayer(s16 x, s16 y)
     return (dx <= 1 && dy <= 1);
 }
 
-static bool8 SpawnOwWildObjectAt(s16 x, s16 y, bool8 surfing, u8 movementType);
+static bool8 SpawnOwWildObjectAt(u8 slot, s16 x, s16 y, bool8 surfing, u8 movementType);
 
-static void RemoveOwWildObject(void)
+static void RemoveOwWildObject(u8 slot)
 {
-    struct ObjectEvent *objectEvent = GetOwWildObject();
+    struct ObjectEvent *objectEvent;
 
+    if (slot >= OW_WILD_MAX_SLOTS)
+        return;
+
+    objectEvent = GetOwWildObject(slot);
     if (objectEvent != NULL)
         RemoveObjectEvent(objectEvent);
-    sOwWildObjectId = 0;
+    sOwWildSlots[slot].objectId = 0;
+}
+
+static void ClearOwWildSlot(u8 slot)
+{
+    if (slot >= OW_WILD_MAX_SLOTS)
+        return;
+
+    RemoveOwWildObject(slot);
+    memset(&sOwWildSlots[slot], 0, sizeof(sOwWildSlots[slot]));
+    sOwWildSlots[slot].state = OW_WILD_STATE_NONE;
+    if (sOwWildEngagedSlot == slot)
+        sOwWildEngagedSlot = OW_WILD_SLOT_NONE;
+    if (sOwWildQueuedSlot == slot)
+        sOwWildQueuedSlot = OW_WILD_SLOT_NONE;
 }
 
 void OverworldWild_Clear(void)
 {
-    if (sOwWildState == OW_WILD_STATE_NONE)
-        return;
+    u8 i;
 
-    RemoveOwWildObject();
-    memset(&sOwWildPending, 0, sizeof(sOwWildPending));
-    sOwWildState = OW_WILD_STATE_NONE;
-    sOwWildWanderTimer = 0;
-    sOwWildSurfing = FALSE;
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+        ClearOwWildSlot(i);
     sOwWildPaused = FALSE;
-    sOwWildX = 0;
-    sOwWildY = 0;
+    sOwWildEngagedSlot = OW_WILD_SLOT_NONE;
+    sOwWildQueuedSlot = OW_WILD_SLOT_NONE;
 }
 
-static void RememberOwWildCoords(s16 x, s16 y)
+static void RememberOwWildCoords(u8 slot, s16 x, s16 y)
 {
-    sOwWildX = x;
-    sOwWildY = y;
+    sOwWildSlots[slot].x = x;
+    sOwWildSlots[slot].y = y;
 }
 
-static void SyncOwWildCoordsFromObject(struct ObjectEvent *objectEvent)
+static void SyncOwWildCoordsFromObject(u8 slot, struct ObjectEvent *objectEvent)
 {
     if (objectEvent != NULL)
-        RememberOwWildCoords(objectEvent->currentCoords.x, objectEvent->currentCoords.y);
+        RememberOwWildCoords(slot, objectEvent->currentCoords.x, objectEvent->currentCoords.y);
 }
 
 // Bag / Settings / Party leave the object-event slot but may drop the sprite.
-// Re-create the field sprite at the last known tile when coming back.
-static bool8 TryRestoreOwWildObject(void)
+static bool8 TryRestoreOwWildObject(u8 slot)
 {
-    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+    struct OwWildSlot *s;
+
+    if (slot >= OW_WILD_MAX_SLOTS)
         return FALSE;
-    if (GetOwWildObject() != NULL)
+    s = &sOwWildSlots[slot];
+    if (s->state != OW_WILD_STATE_ACTIVE)
+        return FALSE;
+    if (GetOwWildObject(slot) != NULL)
         return TRUE;
-    if (GetMonData(&sOwWildPending, MON_DATA_SPECIES) == SPECIES_NONE)
+    if (GetMonData(&s->pending, MON_DATA_SPECIES) == SPECIES_NONE)
         return FALSE;
-    if (IsOutsideView(sOwWildX, sOwWildY))
+    if (IsOutsideView(s->x, s->y))
         return FALSE;
-    if (!SpawnOwWildObjectAt(sOwWildX, sOwWildY, sOwWildSurfing, MOVEMENT_TYPE_FACE_DOWN))
+    if (!SpawnOwWildObjectAt(slot, s->x, s->y, s->surfing, MOVEMENT_TYPE_FACE_DOWN))
         return FALSE;
     return TRUE;
 }
 
 void OverworldWild_OnReturnToField(void)
 {
-    if (sOwWildState != OW_WILD_STATE_ACTIVE)
-        return;
-    if (!TryRestoreOwWildObject())
-        OverworldWild_Clear();
+    u8 i;
+
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+    {
+        if (sOwWildSlots[i].state == OW_WILD_STATE_ACTIVE)
+        {
+            if (!TryRestoreOwWildObject(i))
+                ClearOwWildSlot(i);
+        }
+    }
+
+    // Sequential path: after battling one of two adjacent OW wilds, start the other.
+    if (sOwWildQueuedSlot < OW_WILD_MAX_SLOTS
+     && sOwWildSlots[sOwWildQueuedSlot].state == OW_WILD_STATE_ACTIVE)
+    {
+        u8 slot = sOwWildQueuedSlot;
+        sOwWildQueuedSlot = OW_WILD_SLOT_NONE;
+        // Fall through into battle start below via helper.
+        {
+            struct OwWildSlot *s = &sOwWildSlots[slot];
+            s->state = OW_WILD_STATE_STARTING_BATTLE;
+            sOwWildEngagedSlot = slot;
+            gParties[B_TRAINER_1][0] = s->pending;
+            if (s->surfing)
+                gIsSurfingEncounter = TRUE;
+            s->wanderTimer = 0;
+            sOwWildPaused = TRUE;
+            BattleSetup_StartWildBattle();
+        }
+    }
 }
 
 bool8 OverworldWild_IsEnabled(void)
@@ -335,8 +420,12 @@ bool8 OverworldWild_IsEnabled(void)
 
 bool8 OverworldWild_IsActive(void)
 {
-    return sOwWildState == OW_WILD_STATE_ACTIVE
-        || sOwWildState == OW_WILD_STATE_STARTING_BATTLE;
+    return CountActiveOwWildSlots() != 0;
+}
+
+bool8 OverworldWild_IsFull(void)
+{
+    return CountActiveOwWildSlots() >= OW_WILD_MAX_SLOTS;
 }
 
 void OverworldWild_Pause(void)
@@ -349,11 +438,12 @@ void OverworldWild_Unpause(void)
     sOwWildPaused = FALSE;
 }
 
-// Drop the field sprite once the battle transition finishes and CB2_InitBattle is about to run.
+// Drop the engaged field sprite once the battle transition finishes.
 void OverworldWild_OnBattleBegin(void)
 {
-    if (sOwWildState == OW_WILD_STATE_STARTING_BATTLE)
-        OverworldWild_Clear();
+    if (sOwWildEngagedSlot < OW_WILD_MAX_SLOTS
+     && sOwWildSlots[sOwWildEngagedSlot].state == OW_WILD_STATE_STARTING_BATTLE)
+        ClearOwWildSlot(sOwWildEngagedSlot);
 }
 
 static u8 MovementTypeFacingPlayer(u8 playerDir)
@@ -388,22 +478,23 @@ static bool8 IsRevealTileOk(s16 x, s16 y, bool8 onWater)
     return TRUE;
 }
 
-static bool8 SpawnOwWildObjectAt(s16 x, s16 y, bool8 surfing, u8 movementType)
+static bool8 SpawnOwWildObjectAt(u8 slot, s16 x, s16 y, bool8 surfing, u8 movementType)
 {
     u16 graphicsId;
     u8 objectId;
     struct ObjectEventTemplate template;
-    bool8 shinyWanted = IsMonShiny(&sOwWildPending);
+    struct OwWildSlot *s = &sOwWildSlots[slot];
+    bool8 shinyWanted = IsMonShiny(&s->pending);
 
-    if (!OwWildHasGraphics(&sOwWildPending, FALSE))
+    if (!OwWildHasGraphics(&s->pending, FALSE))
         return FALSE;
 
-    if (shinyWanted && OwWildHasGraphics(&sOwWildPending, TRUE))
-        graphicsId = GetOwWildGraphicsId(&sOwWildPending, TRUE);
+    if (shinyWanted && OwWildHasGraphics(&s->pending, TRUE))
+        graphicsId = GetOwWildGraphicsId(&s->pending, TRUE);
     else
-        graphicsId = GetOwWildGraphicsId(&sOwWildPending, FALSE);
+        graphicsId = GetOwWildGraphicsId(&s->pending, FALSE);
 
-    template.localId = OBJ_EVENT_ID_OW_WILD;
+    template.localId = sOwWildLocalIds[slot];
     template.graphicsId = graphicsId;
     template.kind = OBJ_KIND_NORMAL;
     template.x = x - MAP_OFFSET;
@@ -420,25 +511,54 @@ static bool8 SpawnOwWildObjectAt(s16 x, s16 y, bool8 surfing, u8 movementType)
     if (objectId >= OBJECT_EVENTS_COUNT)
         return FALSE;
 
-    sOwWildObjectId = objectId;
-    sOwWildSurfing = surfing;
-    RememberOwWildCoords(x, y);
+    s->objectId = objectId;
+    s->surfing = surfing;
+    RememberOwWildCoords(slot, x, y);
     return TRUE;
 }
 
-static bool8 TryStartOwWildBattle(void)
+static bool8 TryStartOwWildBattle(u8 slot, bool8 queueOtherIfAdjacent)
 {
-    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+    struct OwWildSlot *s;
+    u8 other;
+
+    if (slot >= OW_WILD_MAX_SLOTS)
+        return FALSE;
+    // Already transitioning into a wild battle from another slot this frame.
+    // (Engaged index alone is not enough — EWRAM zero-init looks like slot 0.)
+    for (other = 0; other < OW_WILD_MAX_SLOTS; other++)
+    {
+        if (sOwWildSlots[other].state == OW_WILD_STATE_STARTING_BATTLE)
+            return FALSE;
+    }
+    s = &sOwWildSlots[slot];
+    if (s->state != OW_WILD_STATE_ACTIVE)
         return FALSE;
 
+    // If both are adjacent, fight this one first and queue the other.
+    if (queueOtherIfAdjacent)
+    {
+        for (other = 0; other < OW_WILD_MAX_SLOTS; other++)
+        {
+            if (other == slot)
+                continue;
+            if (sOwWildSlots[other].state == OW_WILD_STATE_ACTIVE
+             && IsAdjacentToPlayer(sOwWildSlots[other].x, sOwWildSlots[other].y))
+            {
+                sOwWildQueuedSlot = other;
+                break;
+            }
+        }
+    }
+
     // Keep the OW sprite frozen on-field through the wipe transition.
-    // OverworldWild_OnBattleBegin removes it when the battle actually starts.
-    sOwWildState = OW_WILD_STATE_STARTING_BATTLE;
-    gParties[B_TRAINER_1][0] = sOwWildPending;
-    if (sOwWildSurfing)
+    s->state = OW_WILD_STATE_STARTING_BATTLE;
+    sOwWildEngagedSlot = slot;
+    gParties[B_TRAINER_1][0] = s->pending;
+    if (s->surfing)
         gIsSurfingEncounter = TRUE;
 
-    sOwWildWanderTimer = 0;
+    s->wanderTimer = 0;
     sOwWildPaused = TRUE;
 
     BattleSetup_StartWildBattle();
@@ -448,42 +568,48 @@ static bool8 TryStartOwWildBattle(void)
 bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
 {
     s16 x, y;
+    u8 slot;
 
     if (!OverworldWild_IsEnabled())
         return FALSE;
-    if (OverworldWild_IsActive())
+    if (OverworldWild_IsFull())
         return FALSE;
 
-    sOwWildPending = gParties[B_TRAINER_1][0];
+    slot = FindFreeOwWildSlot();
+    if (slot == OW_WILD_SLOT_NONE)
+        return FALSE;
+
+    sOwWildSlots[slot].pending = gParties[B_TRAINER_1][0];
 
     if (!PickSpawnTile(&x, &y, surfing)
-     || !SpawnOwWildObjectAt(x, y, surfing, MOVEMENT_TYPE_FACE_DOWN))
+     || !SpawnOwWildObjectAt(slot, x, y, surfing, MOVEMENT_TYPE_FACE_DOWN))
     {
-        memset(&sOwWildPending, 0, sizeof(sOwWildPending));
+        ClearOwWildSlot(slot);
         return FALSE;
     }
 
-    sOwWildWanderTimer = OW_WILD_SPAWN_DELAY; // sit 30 frames, then begin wander loop
+    sOwWildSlots[slot].wanderTimer = OW_WILD_SPAWN_DELAY;
+    sOwWildSlots[slot].state = OW_WILD_STATE_ACTIVE;
     sOwWildPaused = FALSE;
-    sOwWildState = OW_WILD_STATE_ACTIVE;
     return TRUE;
 }
 
 // Spawn the pending wild mon on the tile in front of the player (no battle yet).
-// Used when fishing shows "on the hook" so the sprite is visible during that message.
+// Fishing reveal replaces any existing OW wilds so the hook mon is alone.
 bool8 OverworldWild_TryRevealInFront(bool8 onWater)
 {
     s16 playerX, playerY, x, y;
     u8 dir;
+    u8 slot;
 
     if (!OverworldWild_IsEnabled())
         return FALSE;
 
-    if (OverworldWild_IsActive())
-        OverworldWild_Clear();
+    OverworldWild_Clear();
 
-    sOwWildPending = gParties[B_TRAINER_1][0];
-    if (GetMonData(&sOwWildPending, MON_DATA_SPECIES) == SPECIES_NONE)
+    slot = 0;
+    sOwWildSlots[slot].pending = gParties[B_TRAINER_1][0];
+    if (GetMonData(&sOwWildSlots[slot].pending, MON_DATA_SPECIES) == SPECIES_NONE)
         return FALSE;
 
     dir = GetPlayerFacingDirection();
@@ -492,29 +618,28 @@ bool8 OverworldWild_TryRevealInFront(bool8 onWater)
     y = playerY + gDirectionToVectors[dir].y;
 
     if (!IsRevealTileOk(x, y, onWater)
-     || !SpawnOwWildObjectAt(x, y, onWater, MovementTypeFacingPlayer(dir)))
+     || !SpawnOwWildObjectAt(slot, x, y, onWater, MovementTypeFacingPlayer(dir)))
     {
-        memset(&sOwWildPending, 0, sizeof(sOwWildPending));
+        ClearOwWildSlot(slot);
         return FALSE;
     }
 
-    sOwWildWanderTimer = 0;
+    sOwWildSlots[slot].wanderTimer = 0;
     sOwWildPaused = TRUE; // hold still through the hook message
-    sOwWildState = OW_WILD_STATE_ACTIVE;
+    sOwWildSlots[slot].state = OW_WILD_STATE_ACTIVE;
     return TRUE;
 }
 
 bool8 OverworldWild_StartRevealedBattle(void)
 {
-    if (sOwWildState != OW_WILD_STATE_ACTIVE)
-        return FALSE;
+    u8 i;
 
-    sOwWildState = OW_WILD_STATE_STARTING_BATTLE;
-    gParties[B_TRAINER_1][0] = sOwWildPending;
-    sOwWildWanderTimer = 0;
-    sOwWildPaused = TRUE;
-    BattleSetup_StartWildBattle();
-    return TRUE;
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+    {
+        if (sOwWildSlots[i].state == OW_WILD_STATE_ACTIVE)
+            return TryStartOwWildBattle(i, FALSE);
+    }
+    return FALSE;
 }
 
 // Roll 0-1023 for the wait before the next wander step.
@@ -531,7 +656,7 @@ static u8 RollWanderDelay(void)
     return 96;
 }
 
-static bool8 TryWanderOneStep(struct ObjectEvent *objectEvent)
+static bool8 TryWanderOneStep(u8 slot, struct ObjectEvent *objectEvent)
 {
     u8 dirs[4] = { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST };
     u8 i;
@@ -544,7 +669,7 @@ static bool8 TryWanderOneStep(struct ObjectEvent *objectEvent)
         s16 y = objectEvent->currentCoords.y + gDirectionToVectors[dir].y;
         u8 action;
 
-        if (!IsOwWildTileValid(x, y, sOwWildSurfing, FALSE))
+        if (!IsOwWildTileValid(x, y, sOwWildSlots[slot].surfing, FALSE))
             continue;
 
         switch (dir)
@@ -565,87 +690,126 @@ static bool8 TryWanderOneStep(struct ObjectEvent *objectEvent)
 
 bool8 OverworldWild_OnPlayerStep(void)
 {
-    struct ObjectEvent *objectEvent;
+    u8 i;
+    u8 adjacent[OW_WILD_MAX_SLOTS];
+    u8 adjCount = 0;
 
-    if (sOwWildState != OW_WILD_STATE_ACTIVE)
-        return FALSE;
-
-    objectEvent = GetOwWildObject();
-    if (objectEvent == NULL)
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
     {
-        if (!TryRestoreOwWildObject())
-            OverworldWild_Clear();
-        return FALSE;
+        struct ObjectEvent *objectEvent;
+
+        if (sOwWildSlots[i].state != OW_WILD_STATE_ACTIVE)
+            continue;
+
+        objectEvent = GetOwWildObject(i);
+        if (objectEvent == NULL)
+        {
+            if (!TryRestoreOwWildObject(i))
+                ClearOwWildSlot(i);
+            continue;
+        }
+
+        SyncOwWildCoordsFromObject(i, objectEvent);
+
+        if (IsOutsideView(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+        {
+            ClearOwWildSlot(i);
+            continue;
+        }
+
+        if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+            adjacent[adjCount++] = i;
     }
 
-    SyncOwWildCoordsFromObject(objectEvent);
-
-    if (IsOutsideView(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
-    {
-        OverworldWild_Clear();
+    if (adjCount == 0)
         return FALSE;
-    }
 
-    if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
-        return TryStartOwWildBattle();
-
-    return FALSE;
+    // Lowest index first; if both adjacent, queue the other for after this battle.
+    return TryStartOwWildBattle(adjacent[0], adjCount > 1);
 }
 
-void OverworldWild_Update(void)
+static void UpdateOwWildSlot(u8 slot)
 {
+    struct OwWildSlot *s = &sOwWildSlots[slot];
     struct ObjectEvent *objectEvent;
 
-    if (sOwWildState != OW_WILD_STATE_ACTIVE)
+    if (s->state != OW_WILD_STATE_ACTIVE)
         return;
 
-    objectEvent = GetOwWildObject();
+    objectEvent = GetOwWildObject(slot);
     if (objectEvent == NULL)
     {
-        // Paused in bag/settings: wait for OnReturnToField restore.
-        // Otherwise try once, then give up.
         if (sOwWildPaused)
             return;
-        if (!TryRestoreOwWildObject())
-            OverworldWild_Clear();
+        if (!TryRestoreOwWildObject(slot))
+            ClearOwWildSlot(slot);
         return;
     }
 
-    SyncOwWildCoordsFromObject(objectEvent);
+    SyncOwWildCoordsFromObject(slot, objectEvent);
 
     if (IsOutsideView(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
     {
-        OverworldWild_Clear();
+        ClearOwWildSlot(slot);
         return;
     }
 
-    // Held walks finish with heldMovementFinished but stay "overridden" until cleared.
-    // Without this, the sprite moves once and never accepts another step.
     ObjectEventClearHeldMovementIfFinished(objectEvent);
 
     if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
     {
-        TryStartOwWildBattle();
+        // Collect both in OnPlayerStep; Update only starts if exactly one is adjacent
+        // to avoid racing a second start. Prefer OnPlayerStep for engage.
+        u8 other;
+        bool8 otherAdj = FALSE;
+
+        for (other = 0; other < OW_WILD_MAX_SLOTS; other++)
+        {
+            if (other != slot
+             && sOwWildSlots[other].state == OW_WILD_STATE_ACTIVE
+             && IsAdjacentToPlayer(sOwWildSlots[other].x, sOwWildSlots[other].y))
+                otherAdj = TRUE;
+        }
+        TryStartOwWildBattle(slot, otherAdj);
         return;
     }
 
     if (ArePlayerFieldControlsLocked() || sOwWildPaused)
         return;
 
-    if (sOwWildWanderTimer > 0)
+    if (s->wanderTimer > 0)
     {
-        sOwWildWanderTimer--;
+        s->wanderTimer--;
         return;
     }
 
-    // Still mid-step — wait until ClearHeldMovementIfFinished frees it.
     if (ObjectEventIsMovementOverridden(objectEvent))
         return;
 
-    TryWanderOneStep(objectEvent);
-    SyncOwWildCoordsFromObject(objectEvent);
-    sOwWildWanderTimer = RollWanderDelay();
+    TryWanderOneStep(slot, objectEvent);
+    SyncOwWildCoordsFromObject(slot, objectEvent);
+    s->wanderTimer = RollWanderDelay();
 
     if (IsAdjacentToPlayer(objectEvent->currentCoords.x, objectEvent->currentCoords.y))
-        TryStartOwWildBattle();
+    {
+        u8 other;
+        bool8 otherAdj = FALSE;
+
+        for (other = 0; other < OW_WILD_MAX_SLOTS; other++)
+        {
+            if (other != slot
+             && sOwWildSlots[other].state == OW_WILD_STATE_ACTIVE
+             && IsAdjacentToPlayer(sOwWildSlots[other].x, sOwWildSlots[other].y))
+                otherAdj = TRUE;
+        }
+        TryStartOwWildBattle(slot, otherAdj);
+    }
+}
+
+void OverworldWild_Update(void)
+{
+    u8 i;
+
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+        UpdateOwWildSlot(i);
 }

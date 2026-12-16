@@ -945,7 +945,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                         // Never fall through to a normal battle while OW Wild is on
                         // (e.g. after flee / off-screen despawn); reroll until spawn.
                         u8 owAttempt;
-                        if (OverworldWild_IsActive())
+                        // Cap at 2 simultaneous OW wilds; allow a 2nd while one is out.
+                        if (OverworldWild_IsFull())
                             return FALSE;
                         for (owAttempt = 0; owAttempt < 8; owAttempt++)
                         {
@@ -1005,7 +1006,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                     else if (OverworldWild_IsEnabled())
                     {
                         u8 owAttempt;
-                        if (OverworldWild_IsActive())
+                        if (OverworldWild_IsFull())
                             return FALSE;
                         for (owAttempt = 0; owAttempt < 8; owAttempt++)
                         {

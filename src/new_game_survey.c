@@ -30,13 +30,13 @@
 #include "constants/wild_encounter.h"
 
 // Runs as its own menu screen (after region select, before Birch/Oak intro).
-// Embedding inside those intros fights their BG/VRAM layout and produces garbage tiles.
+// Layout mirrors region select: cream BG, frame borders, left choices / right desc+question.
 
 enum {
-    SURVEY_STEP_DIVE_IN,   // Set up vs Dive in (first after region)
+    SURVEY_STEP_DIVE_IN,
     SURVEY_STEP_NUZLOCKE,
     SURVEY_STEP_NUZ_MODE,
-    SURVEY_STEP_GRIND,     // How would you like to train?
+    SURVEY_STEP_GRIND,
     SURVEY_STEP_EXPERIENCE,
     SURVEY_STEP_LOCK_ASK,
     SURVEY_STEP_LOCK_CONFIRM,
@@ -49,15 +49,14 @@ enum {
 };
 
 enum {
-    SURVEY_PHASE_PRINT,
-    SURVEY_PHASE_YESNO,
     SURVEY_PHASE_MENU,
+    SURVEY_PHASE_HINT,
 };
 
 enum {
-    WIN_SURVEY_DIALOG,
     WIN_SURVEY_MENU,
     WIN_SURVEY_DESC,
+    WIN_SURVEY_QUESTION,
 };
 
 struct NewGameSurveyStaging
@@ -84,19 +83,41 @@ static EWRAM_DATA u8 sSurveyPhase;
 static EWRAM_DATA u8 sSurveyCursor;
 static EWRAM_DATA u8 sSurveyChoiceCount;
 static EWRAM_DATA u8 sSurveyWildChoices[WILD_ENCOUNTER_COUNT];
-static EWRAM_DATA u16 sSurveyBorderTile;
 static EWRAM_DATA const u8 *const *sSurveyMenuLabels;
+static EWRAM_DATA const u8 *const *sSurveyMenuDescs;
 static EWRAM_DATA bool8 sSurveyMenuIsWild;
-static EWRAM_DATA bool8 sSurveyYesNoActive;
-static EWRAM_DATA bool8 sSurveyMenuVisible;
-static EWRAM_DATA bool8 sSurveyDescVisible;
 
-#define SURVEY_BORDER_TILE 0x1D5
-#define SURVEY_YESNO_BASE_BLOCK 0x170
+// Same horizontal panel width / positions as region select.
+#define SURVEY_PANEL_W             15
+#define SURVEY_LEFT                0
+#define SURVEY_RIGHT               15
+#define SURVEY_TOP                 0
+#define SURVEY_SCREEN_H            20
+#define SURVEY_DESC_H              9
+#define SURVEY_QUESTION_TOP        11
+#define SURVEY_QUESTION_H          9
+// ~RGB(240,240,232) in 5-bit GBA space — matches region select.
+#define SURVEY_BG_CREAM            RGB(29, 29, 28)
+
+#define SURVEY_WIN_INSET_L         1
+#define SURVEY_WIN_INSET_T         1
+#define SURVEY_MENU_WIN_W          (SURVEY_PANEL_W - 2)
+#define SURVEY_MENU_WIN_H          (SURVEY_SCREEN_H - 2)
+#define SURVEY_DESC_WIN_W          (SURVEY_PANEL_W - 2)
+#define SURVEY_DESC_WIN_H          (SURVEY_DESC_H - 2)
+#define SURVEY_QUESTION_WIN_W      (SURVEY_PANEL_W - 2)
+#define SURVEY_QUESTION_WIN_H      (SURVEY_QUESTION_H - 2)
+
+#define SURVEY_BASE_MENU           1
+#define SURVEY_BASE_DESC           (SURVEY_BASE_MENU + SURVEY_MENU_WIN_W * SURVEY_MENU_WIN_H)
+#define SURVEY_BASE_QUESTION       (SURVEY_BASE_DESC + SURVEY_DESC_WIN_W * SURVEY_DESC_WIN_H)
+#define SURVEY_BORDER_TILE         (SURVEY_BASE_QUESTION + SURVEY_QUESTION_WIN_W * SURVEY_QUESTION_WIN_H)
+#define SURVEY_SOLID_TILE          (SURVEY_BORDER_TILE + 9)
 
 static const u8 sText_MenuCursor[] = _("▶");
 static const u8 sText_MenuPad[] = _(" ");
-static const u8 sSurveyColorNormal[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
+// Bright chrome: white fill always. Selection = dark text + cursor only.
+static const u8 sSurveyColorNormal[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 static const u8 sSurveyColorSelected[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 
 static const u8 sText_DiveInAsk[] = _("Would you like to pick settings\nor dive in?");
@@ -129,13 +150,6 @@ static const u8 sText_Gen18[] = _("1-8");
 static const u8 sText_Gen19[] = _("1-9");
 static const u8 sText_WildAsk[] = _("How would you like enemy\nencounters to be?");
 static const u8 sText_Classic[] = _("CLASSIC");
-static const u8 *const sGrindLabels[] =
-{
-    sText_Classic,
-    sText_Candy,
-    sText_CandyEv,
-    sText_FreeTrain,
-};
 static const u8 sText_Expanded[] = _("EXPANDED");
 static const u8 sText_Habitat[] = _("HABITAT");
 static const u8 sText_HabLegend[] = _("HAB + LEGEND");
@@ -149,15 +163,58 @@ static const u8 sText_Independent[] = _("INDEPENDENT");
 static const u8 sText_StatsAsk[] = _("Do you want classic POKéMON\nstats or rebalanced?");
 static const u8 sText_Rebalanced[] = _("REBALANCED");
 static const u8 sText_SettingsHint[] = _("You can visit Settings to change\nany of these later.");
+static const u8 sText_Yes[] = _("YES");
+static const u8 sText_No[] = _("NO");
 
-static const u8 sDesc_WildClassic[] = _("Stock wild tables for each area.");
-static const u8 sDesc_WildExpanded[] = _("Expanded wild tables. Gens 1-9.");
-static const u8 sDesc_WildHabitat[] = _("Habitat zones. Weighted. No legends.");
-static const u8 sDesc_WildHabLegend[] = _("Habitat zones. Weighted. No mythicals.");
-static const u8 sDesc_WildHabAll[] = _("Habitat zones. Weighted. All Pokémon.");
-static const u8 sDesc_WildRandom[] = _("Any family. Weighted. No legends.");
-static const u8 sDesc_WildRndLegend[] = _("Random system. Weighted. No mythicals.");
-static const u8 sDesc_WildRndAll[] = _("Random system. Weighted. All Pokémon.");
+// Option-menu wording (kept in sync with src/option_menu.c).
+static const u8 sDesc_SetUp[] = _("Answer each question to tune your run.");
+static const u8 sDesc_DiveIn[] = _("Start with the recommended defaults.");
+static const u8 sDesc_NuzYes[] = _("Turn on nuzlocke rules for this run.");
+static const u8 sDesc_NuzNo[] = _("Play without nuzlocke rules.");
+static const u8 sDesc_Casual[] = _("Softer nuzlocke rules for a casual run.");
+static const u8 sDesc_HardCore[] = _("Strict nuzlocke rules for a hard-core run.");
+static const u8 sDesc_GrindClassic[] = _("Gain XP through battles.");
+static const u8 sDesc_GrindCandy[] = _("Rare Candy is always free in shops.");
+static const u8 sDesc_GrindCandyEv[] = _("Free Rare Candy, vitamins, and feathers always in shops.");
+static const u8 sDesc_GrindFreeTrain[] = _("Free Rare Candy, vitamins, feathers, mints, ability caps, and bottle caps always in shops.");
+static const u8 sDesc_AiRookie[] = _("Trainers play poorly.");
+static const u8 sDesc_AiNovice[] = _("Trainers play a bit softer.");
+static const u8 sDesc_AiAverage[] = _("Trainers use solid basic play.");
+static const u8 sDesc_AiExperienced[] = _("Trainers play smarter.");
+static const u8 sDesc_AiVeteran[] = _("Trainers play very well.");
+static const u8 sDesc_AiExpert[] = _("Trainers play very smart. Wild pokemon also play smarter.");
+static const u8 sDesc_LockYes[] = _("Lock difficulty settings until you become Champion.");
+static const u8 sDesc_LockNo[] = _("Keep difficulty settings changeable in the menu.");
+static const u8 sDesc_LockConfirmYes[] = _("Lock them now. You won't be able to change them.");
+static const u8 sDesc_LockConfirmNo[] = _("Do not lock. You can still change them later.");
+static const u8 sDesc_Gen1To[] = _("Allow this generation range for future encounters.");
+static const u8 sDesc_WildClassic[] = _("Stock wild encounter tables for each area.");
+static const u8 sDesc_WildExpanded[] = _("Expanded wild encounter tables for each area. Gens 1-9.");
+static const u8 sDesc_WildHabitat[] = _("Zone rolls smart based on habitats. Weighted by strength. No legends or mythics.");
+static const u8 sDesc_WildRandom[] = _("Any family can roll. Weighted by strength. No legends or mythics.");
+static const u8 sDesc_WildHabLegend[] = _("Habitat system. Weighted by strength. No mythical.");
+static const u8 sDesc_WildHabAll[] = _("Habitat system. Weighted by strength. All Pokemon.");
+static const u8 sDesc_WildRndLegend[] = _("Random system. Weighted by strength. No Mythical.");
+static const u8 sDesc_WildRndAll[] = _("Random system. Weighted by strength. All Pokemon.");
+static const u8 sDesc_WeightsOn[] = _("Weighted tiers and table slots. Weaker are more common.");
+static const u8 sDesc_WeightsOff[] = _("Equal odds for each avalable Pokemon in the pool.");
+static const u8 sDesc_StatClassic[] = _("Stock base stats and evolution methods.");
+static const u8 sDesc_StatRebalanced[] = _("Rebalanced base stats and evolution methods.");
+
+static const u8 *const sGrindLabels[] =
+{
+    sText_Classic,
+    sText_Candy,
+    sText_CandyEv,
+    sText_FreeTrain,
+};
+static const u8 *const sGrindDescs[] =
+{
+    sDesc_GrindClassic,
+    sDesc_GrindCandy,
+    sDesc_GrindCandyEv,
+    sDesc_GrindFreeTrain,
+};
 
 static const u8 *const sExperienceLabels[] =
 {
@@ -168,8 +225,16 @@ static const u8 *const sExperienceLabels[] =
     sText_Veteran,
     sText_Expert,
 };
+static const u8 *const sExperienceDescs[] =
+{
+    sDesc_AiRookie,
+    sDesc_AiNovice,
+    sDesc_AiAverage,
+    sDesc_AiExperienced,
+    sDesc_AiVeteran,
+    sDesc_AiExpert,
+};
 
-// Top-to-bottom: 1-9 first so the default cursor lands on the usual pick.
 static const u8 *const sGenLabels[] =
 {
     sText_Gen19,
@@ -179,6 +244,16 @@ static const u8 *const sGenLabels[] =
     sText_Gen15,
     sText_Gen14,
     sText_Gen13,
+};
+static const u8 *const sGenDescs[] =
+{
+    sDesc_Gen1To,
+    sDesc_Gen1To,
+    sDesc_Gen1To,
+    sDesc_Gen1To,
+    sDesc_Gen1To,
+    sDesc_Gen1To,
+    sDesc_Gen1To,
 };
 
 static const u8 *const sWildDescs[] =
@@ -233,93 +308,85 @@ static const struct BgTemplate sSurveyBgTemplates[] =
     }
 };
 
-// Fixed windows (no AddWindow against an intro scene).
 static const struct WindowTemplate sSurveyWindowTemplates[] =
 {
-    [WIN_SURVEY_DIALOG] =
-    {
-        .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 15,
-        .width = 26,
-        .height = 4,
-        .paletteNum = 15,
-        .baseBlock = 1,
-    },
     [WIN_SURVEY_MENU] =
     {
         .bg = 0,
-        .tilemapLeft = 1,
-        .tilemapTop = 1,
-        .width = 14,
-        .height = 13,
+        .tilemapLeft = SURVEY_LEFT + SURVEY_WIN_INSET_L,
+        .tilemapTop = SURVEY_TOP + SURVEY_WIN_INSET_T,
+        .width = SURVEY_MENU_WIN_W,
+        .height = SURVEY_MENU_WIN_H,
         .paletteNum = 15,
-        .baseBlock = 0x69,
+        .baseBlock = SURVEY_BASE_MENU,
     },
     [WIN_SURVEY_DESC] =
     {
         .bg = 0,
-        .tilemapLeft = 16,
-        .tilemapTop = 1,
-        .width = 13,
-        .height = 6,
+        .tilemapLeft = SURVEY_RIGHT + SURVEY_WIN_INSET_L,
+        .tilemapTop = SURVEY_TOP + SURVEY_WIN_INSET_T,
+        .width = SURVEY_DESC_WIN_W,
+        .height = SURVEY_DESC_WIN_H,
         .paletteNum = 15,
-        .baseBlock = 0x11F,
+        .baseBlock = SURVEY_BASE_DESC,
+    },
+    [WIN_SURVEY_QUESTION] =
+    {
+        .bg = 0,
+        .tilemapLeft = SURVEY_RIGHT + SURVEY_WIN_INSET_L,
+        .tilemapTop = SURVEY_QUESTION_TOP + SURVEY_WIN_INSET_T,
+        .width = SURVEY_QUESTION_WIN_W,
+        .height = SURVEY_QUESTION_WIN_H,
+        .paletteNum = 15,
+        .baseBlock = SURVEY_BASE_QUESTION,
     },
     DUMMY_WIN_TEMPLATE
 };
 
-static const struct WindowTemplate sSurveyYesNoTemplate =
-{
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 6,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = SURVEY_YESNO_BASE_BLOCK,
-};
-
 static void Task_NewGameSurvey(u8 taskId);
 static void Survey_BeginStep(u8 taskId);
-static void Survey_CloseChoiceUi(void);
+static void Survey_DrawRectBorder(u8 tileLeft, u8 tileTop, u8 width, u8 height);
+static void Survey_DrawChrome(void);
+static void Survey_FillPanel(u8 tileLeft, u8 tileTop, u8 width, u8 height);
 static void Survey_PrintQuestion(const u8 *str);
-static void Survey_ShowYesNo(void);
-static void Survey_ShowMenu(const u8 *const *labels, u8 count);
+static void Survey_UpdateDesc(void);
+static void Survey_ShowMenu(const u8 *const *labels, const u8 *const *descs, u8 count, u8 cursor);
 static void Survey_ShowWildMenu(void);
 static void Survey_RedrawMenuChoices(void);
-static void Survey_UpdateWildDesc(void);
 static void Survey_MapWildToRosters(u8 wildMode);
 static void Survey_Finish(u8 taskId);
-static void Survey_LoadFrameTiles(void);
+static void Survey_BuildWildChoices(void);
+static u8 Survey_RowHeight(void);
 
-static void Survey_LoadFrameTiles(void)
+static void Survey_DrawRectBorder(u8 tileLeft, u8 tileTop, u8 width, u8 height)
 {
-    // Match main-menu / region-select: frame tiles + pal slot 2, draw with pal 15 text colors.
-    LoadBgTiles(0, GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->tiles, 0x120, SURVEY_BORDER_TILE);
-    LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
-    sSurveyBorderTile = SURVEY_BORDER_TILE;
+    u16 tileNum = SURVEY_BORDER_TILE;
+    u8 palNum = 2;
+
+    FillBgTilemapBufferRect(0, tileNum + 0, tileLeft,             tileTop,                1,         1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 1, tileLeft + 1,         tileTop,                width - 2, 1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 2, tileLeft + width - 1, tileTop,                1,         1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 3, tileLeft,             tileTop + 1,            1,         height - 2, palNum);
+    FillBgTilemapBufferRect(0, tileNum + 5, tileLeft + width - 1, tileTop + 1,            1,         height - 2, palNum);
+    FillBgTilemapBufferRect(0, tileNum + 6, tileLeft,             tileTop + height - 1,   1,         1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 7, tileLeft + 1,         tileTop + height - 1,   width - 2, 1,          palNum);
+    FillBgTilemapBufferRect(0, tileNum + 8, tileLeft + width - 1, tileTop + height - 1,   1,         1,          palNum);
 }
 
-static void Survey_CloseChoiceUi(void)
+static void Survey_FillPanel(u8 tileLeft, u8 tileTop, u8 width, u8 height)
 {
-    if (sSurveyYesNoActive)
-    {
-        EraseYesNoWindow();
-        sSurveyYesNoActive = FALSE;
-    }
-    if (sSurveyMenuVisible)
-    {
-        ClearStdWindowAndFrameToTransparent(WIN_SURVEY_MENU, FALSE);
-        ClearWindowTilemap(WIN_SURVEY_MENU);
-        sSurveyMenuVisible = FALSE;
-    }
-    if (sSurveyDescVisible)
-    {
-        ClearStdWindowAndFrameToTransparent(WIN_SURVEY_DESC, FALSE);
-        ClearWindowTilemap(WIN_SURVEY_DESC);
-        sSurveyDescVisible = FALSE;
-    }
+    // Opaque white fill (index 1 on text palette) behind window contents.
+    FillBgTilemapBufferRect(0, SURVEY_SOLID_TILE, tileLeft + 1, tileTop + 1, width - 2, height - 2, 15);
+}
+
+static void Survey_DrawChrome(void)
+{
+    Survey_FillPanel(SURVEY_LEFT, SURVEY_TOP, SURVEY_PANEL_W, SURVEY_SCREEN_H);
+    Survey_FillPanel(SURVEY_RIGHT, SURVEY_TOP, SURVEY_PANEL_W, SURVEY_DESC_H);
+    Survey_FillPanel(SURVEY_RIGHT, SURVEY_QUESTION_TOP, SURVEY_PANEL_W, SURVEY_QUESTION_H);
+    Survey_DrawRectBorder(SURVEY_LEFT, SURVEY_TOP, SURVEY_PANEL_W, SURVEY_SCREEN_H);
+    Survey_DrawRectBorder(SURVEY_RIGHT, SURVEY_TOP, SURVEY_PANEL_W, SURVEY_DESC_H);
+    Survey_DrawRectBorder(SURVEY_RIGHT, SURVEY_QUESTION_TOP, SURVEY_PANEL_W, SURVEY_QUESTION_H);
     CopyBgTilemapBufferToVram(0);
 }
 
@@ -328,23 +395,49 @@ static u8 Survey_RowHeight(void)
     return (sSurveyChoiceCount > 6) ? 12 : 16;
 }
 
+static void Survey_PrintQuestion(const u8 *str)
+{
+    FillWindowPixelBuffer(WIN_SURVEY_QUESTION, PIXEL_FILL(1));
+    AddTextPrinterParameterized4(WIN_SURVEY_QUESTION, FONT_NORMAL, 4, 4, 0, 0,
+                                  sSurveyColorNormal, TEXT_SKIP_DRAW, str);
+    PutWindowTilemap(WIN_SURVEY_QUESTION);
+    CopyWindowToVram(WIN_SURVEY_QUESTION, COPYWIN_FULL);
+}
+
+static void Survey_UpdateDesc(void)
+{
+    const u8 *desc = NULL;
+
+    FillWindowPixelBuffer(WIN_SURVEY_DESC, PIXEL_FILL(1));
+    if (sSurveyChoiceCount != 0 && sSurveyCursor < sSurveyChoiceCount)
+    {
+        if (sSurveyMenuIsWild)
+            desc = sWildDescs[sSurveyWildChoices[sSurveyCursor]];
+        else if (sSurveyMenuDescs != NULL)
+            desc = sSurveyMenuDescs[sSurveyCursor];
+    }
+    if (desc != NULL)
+    {
+        AddTextPrinterParameterized4(WIN_SURVEY_DESC, FONT_NORMAL, 4, 4, 0, 0,
+                                      sSurveyColorNormal, TEXT_SKIP_DRAW, desc);
+    }
+    PutWindowTilemap(WIN_SURVEY_DESC);
+    CopyWindowToVram(WIN_SURVEY_DESC, COPYWIN_FULL);
+}
+
 static void Survey_RedrawMenuChoices(void)
 {
     u8 i;
     u8 font = sSurveyMenuIsWild ? FONT_NARROW : FONT_NORMAL;
-    u8 winW;
     u8 rowH = Survey_RowHeight();
 
-    if (!sSurveyMenuVisible || sSurveyChoiceCount == 0)
-        return;
-
-    winW = GetWindowAttribute(WIN_SURVEY_MENU, WINDOW_WIDTH) * 8;
     FillWindowPixelBuffer(WIN_SURVEY_MENU, PIXEL_FILL(1));
     for (i = 0; i < sSurveyChoiceCount; i++)
     {
         const u8 *label;
-        const u8 *colors;
-        u8 y = 1 + i * rowH;
+        const u8 *colors = sSurveyColorNormal;
+        u8 y = 2 + i * rowH;
+        const u8 *cursorGlyph = sText_MenuPad;
 
         if (sSurveyMenuIsWild)
             label = sWildLabels[sSurveyWildChoices[i]];
@@ -354,18 +447,77 @@ static void Survey_RedrawMenuChoices(void)
         if (i == sSurveyCursor)
         {
             colors = sSurveyColorSelected;
-            FillWindowPixelRect(WIN_SURVEY_MENU, PIXEL_FILL(2), 1, y - 1, winW - 2, rowH - 2);
-            AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, sText_MenuCursor);
+            cursorGlyph = sText_MenuCursor;
         }
-        else
-        {
-            colors = sSurveyColorNormal;
-            AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, sText_MenuPad);
-        }
+
+        AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 2, y, 0, 0, colors, TEXT_SKIP_DRAW, cursorGlyph);
         AddTextPrinterParameterized4(WIN_SURVEY_MENU, font, 14, y, 0, 0, colors, TEXT_SKIP_DRAW, label);
     }
     PutWindowTilemap(WIN_SURVEY_MENU);
     CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_FULL);
+}
+
+static void Survey_ShowMenu(const u8 *const *labels, const u8 *const *descs, u8 count, u8 cursor)
+{
+    u8 rowH;
+
+    sSurveyMenuLabels = labels;
+    sSurveyMenuDescs = descs;
+    sSurveyMenuIsWild = FALSE;
+    sSurveyChoiceCount = count;
+    sSurveyCursor = cursor;
+    if (sSurveyCursor >= sSurveyChoiceCount)
+        sSurveyCursor = 0;
+    rowH = Survey_RowHeight();
+
+    InitMenuNormal(WIN_SURVEY_MENU, FONT_NORMAL, 0, 2, rowH, count, sSurveyCursor);
+    Survey_RedrawMenuChoices();
+    Survey_UpdateDesc();
+    Survey_DrawChrome();
+}
+
+static void Survey_BuildWildChoices(void)
+{
+    u8 i;
+    u8 count = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sWildOrderAll); i++)
+    {
+        u8 mode = sWildOrderAll[i];
+        if (mode == WILD_ENCOUNTER_EXPANDED && sSurveyStaging.gen1To != GEN1_TO_9)
+            continue;
+        sSurveyWildChoices[count++] = mode;
+    }
+    sSurveyChoiceCount = count;
+}
+
+static void Survey_ShowWildMenu(void)
+{
+    u8 rowH;
+    u8 cursor = 0;
+    u8 i;
+
+    Survey_BuildWildChoices();
+    sSurveyMenuLabels = NULL;
+    sSurveyMenuDescs = NULL;
+    sSurveyMenuIsWild = TRUE;
+
+    // Default cursor on Habitat when present.
+    for (i = 0; i < sSurveyChoiceCount; i++)
+    {
+        if (sSurveyWildChoices[i] == WILD_ENCOUNTER_HABITAT)
+        {
+            cursor = i;
+            break;
+        }
+    }
+    sSurveyCursor = cursor;
+    rowH = Survey_RowHeight();
+
+    InitMenuNormal(WIN_SURVEY_MENU, FONT_NARROW, 0, 2, rowH, sSurveyChoiceCount, sSurveyCursor);
+    Survey_RedrawMenuChoices();
+    Survey_UpdateDesc();
+    Survey_DrawChrome();
 }
 
 bool8 NewGameSurvey_HasStagedAnswers(void)
@@ -405,19 +557,17 @@ void ApplyStagedNewGameSurvey(void)
         FlagClear(FLAG_DIFF_LOCKED);
     }
 
-    // Do not call ClampModesForGenCap here: Random may keep RANDOM/DYNAMIC
-    // under a lower gen cap, matching the survey mapping.
     sSurveyStaging.valid = FALSE;
 }
 
 void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
 {
+    u32 i;
+    static EWRAM_DATA ALIGNED(4) u8 sSolidTile[TILE_SIZE_4BPP] = {0};
+
     (void)borderTile;
 
     memset(&sSurveyStaging, 0, sizeof(sSurveyStaging));
-    sSurveyYesNoActive = FALSE;
-    sSurveyMenuVisible = FALSE;
-    sSurveyDescVisible = FALSE;
     sSurveyStaging.valid = TRUE;
     sSurveyStaging.nuzlockeOn = FALSE;
     sSurveyStaging.nuzlockePreset = 0;
@@ -434,116 +584,61 @@ void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
 
     sSurveyResumeFunc = resumeFunc;
     sSurveyStep = SURVEY_STEP_DIVE_IN;
-    sSurveyPhase = SURVEY_PHASE_PRINT;
+    sSurveyPhase = SURVEY_PHASE_MENU;
     sSurveyCursor = 0;
+    sSurveyChoiceCount = 0;
+    sSurveyMenuLabels = NULL;
+    sSurveyMenuDescs = NULL;
+    sSurveyMenuIsWild = FALSE;
 
+    // Kill any leftover main-menu / region WIN0 dimmer.
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    SetGpuReg(REG_OFFSET_WIN0H, 0);
+    SetGpuReg(REG_OFFSET_WIN0V, 0);
+    SetGpuReg(REG_OFFSET_WININ, 0);
+    SetGpuReg(REG_OFFSET_WINOUT, 0);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
     SetGpuReg(REG_OFFSET_BLDY, 0);
     ScanlineEffect_Stop();
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sSurveyBgTemplates, ARRAY_COUNT(sSurveyBgTemplates));
+    ChangeBgX(0, 0, BG_COORD_SET);
+    ChangeBgY(0, 0, BG_COORD_SET);
     InitWindows(sSurveyWindowTemplates);
     DeactivateAllTextPrinters();
     ResetSpriteData();
     FreeAllSpritePalettes();
 
     LoadPalette(sSurveyBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    FillPalette(SURVEY_BG_CREAM, BG_PLTT_ID(0), PLTT_SIZEOF(1));
     LoadPalette(sSurveyTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
-    Survey_LoadFrameTiles();
+    FillPalette(RGB_WHITE, BG_PLTT_ID(15), PLTT_SIZEOF(2));
+
+    LoadBgTiles(0, GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->tiles, 0x120, SURVEY_BORDER_TILE);
+    LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+
+    for (i = 0; i < TILE_SIZE_4BPP; i++)
+        sSolidTile[i] = 0x11;
+    LoadBgTiles(0, sSolidTile, sizeof(sSolidTile), SURVEY_SOLID_TILE);
+
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
     ShowBg(0);
+    Survey_DrawChrome();
 
-    DrawStdFrameWithCustomTileAndPalette(WIN_SURVEY_DIALOG, FALSE, sSurveyBorderTile, 15);
-    FillWindowPixelBuffer(WIN_SURVEY_DIALOG, PIXEL_FILL(1));
-    PutWindowTilemap(WIN_SURVEY_DIALOG);
-    CopyWindowToVram(WIN_SURVEY_DIALOG, COPYWIN_FULL);
+    FillWindowPixelBuffer(WIN_SURVEY_MENU, PIXEL_FILL(1));
+    FillWindowPixelBuffer(WIN_SURVEY_DESC, PIXEL_FILL(1));
+    FillWindowPixelBuffer(WIN_SURVEY_QUESTION, PIXEL_FILL(1));
+    PutWindowTilemap(WIN_SURVEY_MENU);
+    PutWindowTilemap(WIN_SURVEY_DESC);
+    PutWindowTilemap(WIN_SURVEY_QUESTION);
+    CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_FULL);
+    CopyWindowToVram(WIN_SURVEY_DESC, COPYWIN_FULL);
+    CopyWindowToVram(WIN_SURVEY_QUESTION, COPYWIN_FULL);
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].func = Task_NewGameSurvey;
     Survey_BeginStep(taskId);
-}
-
-static void Survey_PrintQuestion(const u8 *str)
-{
-    FillWindowPixelBuffer(WIN_SURVEY_DIALOG, PIXEL_FILL(1));
-    AddTextPrinterParameterized2(WIN_SURVEY_DIALOG, FONT_NORMAL, str, 0, NULL,
-                                  TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-    PutWindowTilemap(WIN_SURVEY_DIALOG);
-    CopyWindowToVram(WIN_SURVEY_DIALOG, COPYWIN_FULL);
-}
-
-static void Survey_ShowYesNo(void)
-{
-    Survey_CloseChoiceUi();
-    CreateYesNoMenu(&sSurveyYesNoTemplate, sSurveyBorderTile, 15, 0);
-    sSurveyYesNoActive = TRUE;
-}
-
-static void Survey_ShowMenu(const u8 *const *labels, u8 count)
-{
-    u8 rowH;
-
-    Survey_CloseChoiceUi();
-    sSurveyMenuLabels = labels;
-    sSurveyMenuIsWild = FALSE;
-    sSurveyChoiceCount = count;
-    sSurveyCursor = 0;
-    rowH = Survey_RowHeight();
-
-    DrawStdFrameWithCustomTileAndPalette(WIN_SURVEY_MENU, FALSE, sSurveyBorderTile, 15);
-    sSurveyMenuVisible = TRUE;
-    InitMenuNormal(WIN_SURVEY_MENU, FONT_NORMAL, 0, 1, rowH, count, 0);
-    Survey_RedrawMenuChoices();
-}
-
-static void Survey_BuildWildChoices(void)
-{
-    u8 i;
-    u8 count = 0;
-
-    for (i = 0; i < ARRAY_COUNT(sWildOrderAll); i++)
-    {
-        u8 mode = sWildOrderAll[i];
-        if (mode == WILD_ENCOUNTER_EXPANDED && sSurveyStaging.gen1To != GEN1_TO_9)
-            continue;
-        sSurveyWildChoices[count++] = mode;
-    }
-    sSurveyChoiceCount = count;
-}
-
-static void Survey_UpdateWildDesc(void)
-{
-    u8 mode = sSurveyWildChoices[sSurveyCursor];
-    if (!sSurveyDescVisible)
-        return;
-    FillWindowPixelBuffer(WIN_SURVEY_DESC, PIXEL_FILL(1));
-    AddTextPrinterParameterized(WIN_SURVEY_DESC, FONT_NORMAL, sWildDescs[mode], 2, 1, TEXT_SKIP_DRAW, NULL);
-    PutWindowTilemap(WIN_SURVEY_DESC);
-    CopyWindowToVram(WIN_SURVEY_DESC, COPYWIN_FULL);
-}
-
-static void Survey_ShowWildMenu(void)
-{
-    u8 rowH;
-
-    Survey_BuildWildChoices();
-    Survey_CloseChoiceUi();
-
-    sSurveyMenuLabels = NULL;
-    sSurveyMenuIsWild = TRUE;
-    sSurveyCursor = 0;
-    rowH = Survey_RowHeight();
-
-    DrawStdFrameWithCustomTileAndPalette(WIN_SURVEY_MENU, FALSE, sSurveyBorderTile, 15);
-    sSurveyMenuVisible = TRUE;
-    InitMenuNormal(WIN_SURVEY_MENU, FONT_NARROW, 0, 1, rowH, sSurveyChoiceCount, 0);
-    Survey_RedrawMenuChoices();
-
-    DrawStdFrameWithCustomTileAndPalette(WIN_SURVEY_DESC, FALSE, sSurveyBorderTile, 15);
-    sSurveyDescVisible = TRUE;
-    Survey_UpdateWildDesc();
 }
 
 static void Survey_MapWildToRosters(u8 wildMode)
@@ -574,46 +669,79 @@ static void Survey_MapWildToRosters(u8 wildMode)
 
 static void Survey_BeginStep(u8 taskId)
 {
-    Survey_CloseChoiceUi();
-    sSurveyPhase = SURVEY_PHASE_PRINT;
+    static const u8 *const sDiveLabels[] = { sText_SetUp, sText_DiveIn };
+    static const u8 *const sDiveDescs[] = { sDesc_SetUp, sDesc_DiveIn };
+    static const u8 *const sNuzLabels[] = { sText_Yes, sText_No };
+    static const u8 *const sNuzDescs[] = { sDesc_NuzYes, sDesc_NuzNo };
+    static const u8 *const sNuzModeLabels[] = { sText_Casual, sText_HardCore };
+    static const u8 *const sNuzModeDescs[] = { sDesc_Casual, sDesc_HardCore };
+    static const u8 *const sLockLabels[] = { sText_Yes, sText_No };
+    static const u8 *const sLockDescs[] = { sDesc_LockYes, sDesc_LockNo };
+    static const u8 *const sLockConfirmDescs[] = { sDesc_LockConfirmYes, sDesc_LockConfirmNo };
+    static const u8 *const sWeightLabels[] = { sText_Weighted, sText_Independent };
+    static const u8 *const sWeightDescs[] = { sDesc_WeightsOn, sDesc_WeightsOff };
+    static const u8 *const sStatsLabels[] = { sText_Classic, sText_Rebalanced };
+    static const u8 *const sStatsDescs[] = { sDesc_StatClassic, sDesc_StatRebalanced };
+
+    sSurveyPhase = SURVEY_PHASE_MENU;
 
     switch (sSurveyStep)
     {
     case SURVEY_STEP_DIVE_IN:
         Survey_PrintQuestion(sText_DiveInAsk);
+        Survey_ShowMenu(sDiveLabels, sDiveDescs, 2, 0);
         break;
     case SURVEY_STEP_NUZLOCKE:
         Survey_PrintQuestion(sText_NuzlockeAsk);
+        Survey_ShowMenu(sNuzLabels, sNuzDescs, 2, 1);
         break;
     case SURVEY_STEP_NUZ_MODE:
         Survey_PrintQuestion(sText_NuzModeAsk);
+        Survey_ShowMenu(sNuzModeLabels, sNuzModeDescs, 2, 0);
         break;
     case SURVEY_STEP_GRIND:
         Survey_PrintQuestion(sText_GrindAsk);
+        Survey_ShowMenu(sGrindLabels, sGrindDescs, ARRAY_COUNT(sGrindLabels), 0);
         break;
     case SURVEY_STEP_EXPERIENCE:
         Survey_PrintQuestion(sText_ExperienceAsk);
+        Survey_ShowMenu(sExperienceLabels, sExperienceDescs, ARRAY_COUNT(sExperienceLabels), 2);
         break;
     case SURVEY_STEP_LOCK_ASK:
         Survey_PrintQuestion(sText_LockAsk);
+        Survey_ShowMenu(sLockLabels, sLockDescs, 2, 1);
         break;
     case SURVEY_STEP_LOCK_CONFIRM:
         Survey_PrintQuestion(sText_LockConfirm);
+        Survey_ShowMenu(sLockLabels, sLockConfirmDescs, 2, 1);
         break;
     case SURVEY_STEP_GENERATION:
         Survey_PrintQuestion(sText_GenAsk);
+        Survey_ShowMenu(sGenLabels, sGenDescs, ARRAY_COUNT(sGenLabels), 0);
         break;
     case SURVEY_STEP_WILD:
         Survey_PrintQuestion(sText_WildAsk);
+        Survey_ShowWildMenu();
         break;
     case SURVEY_STEP_WEIGHT:
         Survey_PrintQuestion(sText_WeightAsk);
+        Survey_ShowMenu(sWeightLabels, sWeightDescs, 2, 0);
         break;
     case SURVEY_STEP_STATS:
         Survey_PrintQuestion(sText_StatsAsk);
+        Survey_ShowMenu(sStatsLabels, sStatsDescs, 2, 1);
         break;
     case SURVEY_STEP_HINT:
+        sSurveyPhase = SURVEY_PHASE_HINT;
+        sSurveyChoiceCount = 0;
+        FillWindowPixelBuffer(WIN_SURVEY_MENU, PIXEL_FILL(1));
+        PutWindowTilemap(WIN_SURVEY_MENU);
+        CopyWindowToVram(WIN_SURVEY_MENU, COPYWIN_FULL);
+        FillWindowPixelBuffer(WIN_SURVEY_DESC, PIXEL_FILL(1));
+        PutWindowTilemap(WIN_SURVEY_DESC);
+        CopyWindowToVram(WIN_SURVEY_DESC, COPYWIN_FULL);
         Survey_PrintQuestion(sText_SettingsHint);
+        Survey_DrawChrome();
         break;
     case SURVEY_STEP_DONE:
     default:
@@ -622,81 +750,19 @@ static void Survey_BeginStep(u8 taskId)
     }
 }
 
-static void Survey_AdvanceAfterPrint(u8 taskId)
+static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
 {
-    switch (sSurveyStep)
-    {
-    case SURVEY_STEP_NUZLOCKE:
-    case SURVEY_STEP_LOCK_ASK:
-    case SURVEY_STEP_LOCK_CONFIRM:
-        sSurveyPhase = SURVEY_PHASE_YESNO;
-        Survey_ShowYesNo();
-        break;
-    case SURVEY_STEP_DIVE_IN:
-    {
-        static const u8 *const labels[] = { sText_SetUp, sText_DiveIn };
-        sSurveyPhase = SURVEY_PHASE_MENU;
-        Survey_ShowMenu(labels, 2);
-        break;
-    }
-    case SURVEY_STEP_NUZ_MODE:
-    {
-        static const u8 *const labels[] = { sText_Casual, sText_HardCore };
-        sSurveyPhase = SURVEY_PHASE_MENU;
-        Survey_ShowMenu(labels, 2);
-        break;
-    }
-    case SURVEY_STEP_GRIND:
-        sSurveyPhase = SURVEY_PHASE_MENU;
-        Survey_ShowMenu(sGrindLabels, ARRAY_COUNT(sGrindLabels));
-        break;
-    case SURVEY_STEP_EXPERIENCE:
-        sSurveyPhase = SURVEY_PHASE_MENU;
-        Survey_ShowMenu(sExperienceLabels, ARRAY_COUNT(sExperienceLabels));
-        break;
-    case SURVEY_STEP_GENERATION:
-        sSurveyPhase = SURVEY_PHASE_MENU;
-        Survey_ShowMenu(sGenLabels, ARRAY_COUNT(sGenLabels));
-        break;
-    case SURVEY_STEP_WILD:
-        sSurveyPhase = SURVEY_PHASE_MENU;
-        Survey_ShowWildMenu();
-        break;
-    case SURVEY_STEP_WEIGHT:
-    {
-        static const u8 *const labels[] = { sText_Weighted, sText_Independent };
-        sSurveyPhase = SURVEY_PHASE_MENU;
-        Survey_ShowMenu(labels, 2);
-        break;
-    }
-    case SURVEY_STEP_STATS:
-    {
-        static const u8 *const labels[] = { sText_Classic, sText_Rebalanced };
-        sSurveyPhase = SURVEY_PHASE_MENU;
-        Survey_ShowMenu(labels, 2);
-        break;
-    }
-    case SURVEY_STEP_HINT:
-        sSurveyPhase = SURVEY_PHASE_PRINT;
-        break;
-    default:
-        Survey_Finish(taskId);
-        break;
-    }
-}
-
-static void Survey_HandleYesNo(u8 taskId, s8 input)
-{
-    if (input == MENU_NOTHING_CHOSEN)
-        return;
-
-    // Menu_ProcessInputNoWrapClearOnChoose already erased the yes/no window.
-    sSurveyYesNoActive = FALSE;
     PlaySE(SE_SELECT);
     switch (sSurveyStep)
     {
+    case SURVEY_STEP_DIVE_IN:
+        if (choice == 0)
+            sSurveyStep = SURVEY_STEP_NUZLOCKE;
+        else
+            sSurveyStep = SURVEY_STEP_DONE;
+        break;
     case SURVEY_STEP_NUZLOCKE:
-        if (input == 0) // YES
+        if (choice == 0)
         {
             sSurveyStaging.nuzlockeOn = TRUE;
             sSurveyStep = SURVEY_STEP_NUZ_MODE;
@@ -707,50 +773,16 @@ static void Survey_HandleYesNo(u8 taskId, s8 input)
             sSurveyStep = SURVEY_STEP_GRIND;
         }
         break;
-    case SURVEY_STEP_LOCK_ASK:
-        if (input == 0)
-            sSurveyStep = SURVEY_STEP_LOCK_CONFIRM;
-        else
-        {
-            sSurveyStaging.locked = FALSE;
-            sSurveyStep = SURVEY_STEP_GENERATION;
-        }
-        break;
-    case SURVEY_STEP_LOCK_CONFIRM:
-        sSurveyStaging.locked = (input == 0);
-        sSurveyStep = SURVEY_STEP_GENERATION;
-        break;
-    default:
-        break;
-    }
-    Survey_BeginStep(taskId);
-}
-
-static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
-{
-    PlaySE(SE_SELECT);
-    switch (sSurveyStep)
-    {
-    case SURVEY_STEP_DIVE_IN:
-        if (choice == 0) // SET UP
-        {
-            sSurveyStep = SURVEY_STEP_NUZLOCKE;
-        }
-        else // DIVE IN — keep staged defaults, skip remaining questions
-        {
-            sSurveyStep = SURVEY_STEP_DONE;
-        }
-        break;
     case SURVEY_STEP_NUZ_MODE:
-        sSurveyStaging.nuzlockePreset = choice; // 0 Casual, 1 Hard-Core
+        sSurveyStaging.nuzlockePreset = choice;
         sSurveyStep = SURVEY_STEP_GRIND;
         break;
     case SURVEY_STEP_GRIND:
-        sSurveyStaging.grindMode = choice; // OPTIONS_GRIND_*
+        sSurveyStaging.grindMode = choice;
         sSurveyStep = SURVEY_STEP_EXPERIENCE;
         break;
     case SURVEY_STEP_EXPERIENCE:
-        sSurveyStaging.diffAI = choice + 1; // Rookie=1 .. Expert=6
+        sSurveyStaging.diffAI = choice + 1;
         sSurveyStaging.diffLevel = choice + 1;
         if (sSurveyStaging.diffLevel >= 4)
             sSurveyStep = SURVEY_STEP_LOCK_ASK;
@@ -760,8 +792,20 @@ static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
             sSurveyStep = SURVEY_STEP_GENERATION;
         }
         break;
+    case SURVEY_STEP_LOCK_ASK:
+        if (choice == 0)
+            sSurveyStep = SURVEY_STEP_LOCK_CONFIRM;
+        else
+        {
+            sSurveyStaging.locked = FALSE;
+            sSurveyStep = SURVEY_STEP_GENERATION;
+        }
+        break;
+    case SURVEY_STEP_LOCK_CONFIRM:
+        sSurveyStaging.locked = (choice == 0);
+        sSurveyStep = SURVEY_STEP_GENERATION;
+        break;
     case SURVEY_STEP_GENERATION:
-        // Menu is shown 1-9 .. 1-3; map cursor back to GEN1_TO_* values.
         sSurveyStaging.gen1To = GEN1_TO_9 - choice;
         sSurveyStep = SURVEY_STEP_WILD;
         break;
@@ -770,11 +814,11 @@ static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
         sSurveyStep = SURVEY_STEP_WEIGHT;
         break;
     case SURVEY_STEP_WEIGHT:
-        sSurveyStaging.wildWeightsOff = (choice != 0); // 0 Weighted, 1 Independent
+        sSurveyStaging.wildWeightsOff = (choice != 0);
         sSurveyStep = SURVEY_STEP_STATS;
         break;
     case SURVEY_STEP_STATS:
-        sSurveyStaging.diffStatEvolve = choice; // 0 Classic, 1 Rebalanced
+        sSurveyStaging.diffStatEvolve = choice;
         if (!sSurveyStaging.locked)
             sSurveyStep = SURVEY_STEP_HINT;
         else
@@ -784,7 +828,6 @@ static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
         sSurveyStep = SURVEY_STEP_DONE;
         break;
     }
-    Survey_CloseChoiceUi();
     Survey_BeginStep(taskId);
 }
 
@@ -792,9 +835,10 @@ static void Survey_Finish(u8 taskId)
 {
     TaskFunc resume = sSurveyResumeFunc;
 
-    Survey_CloseChoiceUi();
-    ClearStdWindowAndFrameToTransparent(WIN_SURVEY_DIALOG, FALSE);
-    ClearWindowTilemap(WIN_SURVEY_DIALOG);
+    ClearWindowTilemap(WIN_SURVEY_MENU);
+    ClearWindowTilemap(WIN_SURVEY_DESC);
+    ClearWindowTilemap(WIN_SURVEY_QUESTION);
+    FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
     CopyBgTilemapBufferToVram(0);
     FreeAllWindowBuffers();
     sSurveyResumeFunc = NULL;
@@ -811,24 +855,13 @@ static void Task_NewGameSurvey(u8 taskId)
 
     switch (sSurveyPhase)
     {
-    case SURVEY_PHASE_PRINT:
-        if (IsTextPrinterActiveOnWindow(WIN_SURVEY_DIALOG))
-            return;
-        if (sSurveyStep == SURVEY_STEP_HINT)
+    case SURVEY_PHASE_HINT:
+        if (JOY_NEW(A_BUTTON | B_BUTTON))
         {
-            if (JOY_NEW(A_BUTTON | B_BUTTON))
-            {
-                PlaySE(SE_SELECT);
-                sSurveyStep = SURVEY_STEP_DONE;
-                Survey_BeginStep(taskId);
-            }
-            return;
+            PlaySE(SE_SELECT);
+            sSurveyStep = SURVEY_STEP_DONE;
+            Survey_BeginStep(taskId);
         }
-        Survey_AdvanceAfterPrint(taskId);
-        break;
-    case SURVEY_PHASE_YESNO:
-        input = Menu_ProcessInputNoWrapClearOnChoose();
-        Survey_HandleYesNo(taskId, input);
         break;
     case SURVEY_PHASE_MENU:
         input = Menu_ProcessInputNoWrap();
@@ -839,8 +872,7 @@ static void Task_NewGameSurvey(u8 taskId)
             {
                 sSurveyCursor = newCursor;
                 Survey_RedrawMenuChoices();
-                if (sSurveyStep == SURVEY_STEP_WILD)
-                    Survey_UpdateWildDesc();
+                Survey_UpdateDesc();
             }
             return;
         }

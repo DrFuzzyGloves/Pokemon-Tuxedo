@@ -23,11 +23,13 @@
 #include "overworld.h"
 #include "new_game_survey.h"
 #include "constants/regions.h"
+#include "constants/species.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokeball.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_animation.h"
 #include "random.h"
 #include "rtc.h"
 #include "save.h"
@@ -42,6 +44,7 @@
 #include "title_screen.h"
 #include "window.h"
 #include "mystery_gift_menu.h"
+#include "malloc.h"
 
 /*
  * Main menu state machine
@@ -1675,23 +1678,46 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     }
 }
 
-// Region select layout (pixel targets from design, snapped to 8px tiles).
-// Standard window frames are 8px; inner border so window rect == outer box.
-// Header: y 0-32 (≈2..28), full width. Panels: y 32-160 (≈30..158),
-// Hoenn x 0-120 (≈2..119), Kanto x 128-240 (≈121..238), 8px center gap.
+// Region select: header + two panels (title + 96x96 art).
+// Selected side = live layered sprites with mon front anims.
+// Unselected side = grayscale 96x96 composite blit (no live sprites).
 #define WIN_REGION_HEADER  0
 #define WIN_REGION_HOENN   1
 #define WIN_REGION_KANTO   2
 #define REGION_CHOICE_HOENN 0
 #define REGION_CHOICE_KANTO 1
 
+#define REGION_ART_SIZE           96
+#define REGION_ART_OFFSET_X       8   // inside panel content (after 8px frame)
+#define REGION_ART_OFFSET_Y       24  // below title row
+#define REGION_PANEL_TILE_TOP     4
+#define REGION_PANEL_TILE_LEFT_H  0
+#define REGION_PANEL_TILE_LEFT_K  16
+#define REGION_LIVE_SCALE_PA      0x1C0 // ~0.56x (0x100 = 1.0; larger = smaller)
+#define REGION_SPRITE_NONE        0xFF
+
+enum {
+    REGION_SPR_PROF,
+    REGION_SPR_TRAINER_L,
+    REGION_SPR_TRAINER_R,
+    REGION_SPR_MON_L,
+    REGION_SPR_MON_C,
+    REGION_SPR_MON_R,
+    REGION_SPR_COUNT
+};
+
 static const u8 sText_WhichRegion[] = _("Where would you like your journey to begin?");
 static const u8 sText_RegionKanto[] = _("KANTO");
 static const u8 sText_RegionHoenn[] = _("HOENN");
 
+static const u8 sRegionCompositeHoenn[] = INCBIN_U8("graphics/region_select/hoenn_composite.4bpp");
+static const u8 sRegionCompositeKanto[] = INCBIN_U8("graphics/region_select/kanto_composite.4bpp");
+static const u16 sRegionCompositePal[] = INCBIN_U16("graphics/region_select/hoenn_composite.gbapal");
+static const u8 sRegionOvalGfx[] = INCBIN_U8("graphics/birch_speech/shadow.4bpp");
+
 static const struct WindowTemplate sRegionSelectWindows[] =
 {
-    { // Header prompt — outer box across top
+    { // Header prompt
         .bg = 0,
         .tilemapLeft = 0,
         .tilemapTop = 0,
@@ -1700,30 +1726,40 @@ static const struct WindowTemplate sRegionSelectWindows[] =
         .paletteNum = 15,
         .baseBlock = 1,
     },
-    { // HOENN (left) — ≈ x 0-112
+    { // HOENN (left): title + 96x96 slot
         .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 4,
+        .tilemapLeft = REGION_PANEL_TILE_LEFT_H,
+        .tilemapTop = REGION_PANEL_TILE_TOP,
         .width = 14,
         .height = 16,
-        .paletteNum = 15,
+        .paletteNum = 3,
         .baseBlock = 1 + 30 * 4,
     },
-    { // KANTO (right) — ≈ x 128-240; 16px gap at center
+    { // KANTO (right)
         .bg = 0,
-        .tilemapLeft = 16,
-        .tilemapTop = 4,
+        .tilemapLeft = REGION_PANEL_TILE_LEFT_K,
+        .tilemapTop = REGION_PANEL_TILE_TOP,
         .width = 14,
         .height = 16,
-        .paletteNum = 15,
+        .paletteNum = 3,
         .baseBlock = 1 + 30 * 4 + 14 * 16,
     },
     DUMMY_WIN_TEMPLATE
 };
 
+// Character centers inside the 96x96 slot (matches mock composition).
+static const s8 sRegionSprCenterX[REGION_SPR_COUNT] = { 48, 22, 74, 18, 48, 78 };
+static const s8 sRegionSprCenterY[REGION_SPR_COUNT] = { 30, 38, 38, 70, 72, 70 };
+static const u8 sRegionSprSubpriority[REGION_SPR_COUNT] = { 30, 20, 20, 5, 4, 5 };
+
+static EWRAM_DATA u8 sRegionLiveSprites[REGION_SPR_COUNT] = {0};
+static EWRAM_DATA bool8 sRegionLiveActive = FALSE;
+
+static void Task_NewGameRegionSelect_DestroyLive(void);
+static void Task_NewGameRegionSelect_SpawnLive(u8 choice);
+
 static void Task_NewGameRegionSelect_FinishWindowFrame(u8 windowId)
 {
-    // PutWindowTilemap would overwrite an inner frame, so frame last.
     PutWindowTilemap(windowId);
     CopyWindowToVram(windowId, COPYWIN_GFX);
     DrawTextBorderInner(windowId, MAIN_MENU_BORDER_TILE, 2);
@@ -1734,7 +1770,6 @@ static void Task_NewGameRegionSelect_PrintHeader(void)
     u8 fontId;
     u8 x;
     u8 y;
-    // Inner content area is inset 8px by the frame tiles on each side.
     u8 contentW = (30 - 2) * 8;
     u8 contentH = (4 - 2) * 8;
 
@@ -1746,28 +1781,206 @@ static void Task_NewGameRegionSelect_PrintHeader(void)
     Task_NewGameRegionSelect_FinishWindowFrame(WIN_REGION_HEADER);
 }
 
-static void Task_NewGameRegionSelect_DrawPanel(u8 windowId, const u8 *label, bool8 selected)
+static void Task_NewGameRegionSelect_GetArtOrigin(u8 choice, s16 *outX, s16 *outY)
+{
+    u8 tileLeft = (choice == REGION_CHOICE_HOENN) ? REGION_PANEL_TILE_LEFT_H : REGION_PANEL_TILE_LEFT_K;
+    *outX = tileLeft * 8 + REGION_ART_OFFSET_X;
+    *outY = REGION_PANEL_TILE_TOP * 8 + REGION_ART_OFFSET_Y;
+}
+
+static void Task_NewGameRegionSelect_DrawPanel(u8 windowId, const u8 *label, bool8 selected, const u8 *stillGfx)
 {
     static const u8 sRegionColorsSel[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
     static const u8 sRegionColorsNorm[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
     const u8 *colors = selected ? sRegionColorsSel : sRegionColorsNorm;
     u8 winW = GetWindowAttribute(windowId, WINDOW_WIDTH) * 8;
-    u8 winH = GetWindowAttribute(windowId, WINDOW_HEIGHT) * 8;
     u8 contentW = winW - 16;
     u8 x;
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     if (selected)
-        FillWindowPixelRect(windowId, PIXEL_FILL(2), 8, 8, contentW, winH - 16);
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 8, 8, contentW, 16);
 
-    // Label top-centered; y=8 is first content row under the 8px frame (≈ requested 6px).
     x = 8 + GetStringCenterAlignXOffset(FONT_NORMAL, label, contentW);
     AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, 8, 0, 0, colors, TEXT_SKIP_DRAW, label);
+
+    if (selected)
+    {
+        // Birch-speech oval under the live sprite cluster (center 96 of the 128-wide shadow).
+        BlitBitmapRectToWindow(windowId, sRegionOvalGfx,
+                               16, 0, 128, 24,
+                               REGION_ART_OFFSET_X, REGION_ART_OFFSET_Y + 64,
+                               96, 24);
+    }
+    else if (stillGfx != NULL)
+    {
+        BlitBitmapToWindow(windowId, stillGfx, REGION_ART_OFFSET_X, REGION_ART_OFFSET_Y, REGION_ART_SIZE, REGION_ART_SIZE);
+    }
+
     Task_NewGameRegionSelect_FinishWindowFrame(windowId);
+}
+
+static void Task_NewGameRegionSelect_ApplyAffine(u8 spriteId)
+{
+    u8 matrix;
+
+    if (spriteId >= MAX_SPRITES)
+        return;
+
+    // Per-sprite matrix so front anims can take over a mon without fighting humans.
+    matrix = AllocOamMatrix();
+    if (matrix == 0xFF)
+        return;
+    SetOamMatrix(matrix, REGION_LIVE_SCALE_PA, 0, 0, REGION_LIVE_SCALE_PA);
+    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
+    gSprites[spriteId].oam.matrixNum = matrix;
+    gSprites[spriteId].oam.priority = 1;
+}
+
+static u8 Task_NewGameRegionSelect_CreateMon(enum Species species, s16 x, s16 y, u8 paletteSlot, u8 subpriority)
+{
+    u16 spriteId = CreateMonPicSprite(species, FALSE, 0x8000, TRUE, x, y, paletteSlot, TAG_NONE);
+    if (spriteId == 0xFFFF)
+        return REGION_SPRITE_NONE;
+    gSprites[spriteId].callback = SpriteCallbackDummy;
+    gSprites[spriteId].subpriority = subpriority;
+    Task_NewGameRegionSelect_ApplyAffine(spriteId);
+    return spriteId;
+}
+
+static u8 Task_NewGameRegionSelect_CreateTrainer(enum TrainerPicID picId, s16 x, s16 y, u8 subpriority)
+{
+    u8 spriteId = CreateTrainerSprite(picId, x, y, subpriority, NULL);
+    if (spriteId >= MAX_SPRITES)
+        return REGION_SPRITE_NONE;
+    gSprites[spriteId].callback = SpriteCallbackDummy;
+    Task_NewGameRegionSelect_ApplyAffine(spriteId);
+    return spriteId;
+}
+
+static void Task_NewGameRegionSelect_StartMonFrontAnim(u8 spriteId, enum Species species)
+{
+    if (spriteId == REGION_SPRITE_NONE || spriteId >= MAX_SPRITES)
+        return;
+
+    // Drop our shrink matrix; summary/front anims allocate their own when needed.
+    FreeSpriteOamMatrix(&gSprites[spriteId]);
+    gSprites[spriteId].oam.priority = 1;
+
+    if (HasTwoFramesAnimation(species))
+        StartSpriteAnim(&gSprites[spriteId], 1);
+    StartMonSummaryAnimation(&gSprites[spriteId], gSpeciesInfo[species].frontAnimId);
+}
+
+static void Task_NewGameRegionSelect_DestroyLive(void)
+{
+    u8 i;
+
+    if (!sRegionLiveActive)
+        return;
+
+    // In case any summary delay tasks were left around.
+    StopPokemonAnimationDelayTask();
+    StopPokemonAnimationDelayTask();
+    StopPokemonAnimationDelayTask();
+
+    for (i = 0; i < REGION_SPR_COUNT; i++)
+    {
+        u8 spriteId = sRegionLiveSprites[i];
+        if (spriteId == REGION_SPRITE_NONE || spriteId >= MAX_SPRITES)
+            continue;
+
+        FreeSpriteOamMatrix(&gSprites[spriteId]);
+        gSprites[spriteId].callback = SpriteCallbackDummy;
+
+        if (i >= REGION_SPR_MON_L)
+        {
+            FreeAndDestroyMonPicSprite(spriteId);
+        }
+        else if (i == REGION_SPR_PROF && gSprites[spriteId].template->images != NULL)
+        {
+            FreeSpritePalette(&gSprites[spriteId]);
+            DestroySprite(&gSprites[spriteId]); // Birch uses frame images, no tile tag
+        }
+        else
+        {
+            DestroySpriteAndFreeResources(&gSprites[spriteId]);
+        }
+
+        sRegionLiveSprites[i] = REGION_SPRITE_NONE;
+    }
+
+    sRegionLiveActive = FALSE;
+}
+
+static void Task_NewGameRegionSelect_SpawnLive(u8 choice)
+{
+    s16 artX, artY;
+    s16 sprX, sprY;
+    u8 i;
+    enum Species monL, monC, monR;
+
+    Task_NewGameRegionSelect_DestroyLive();
+    Task_NewGameRegionSelect_GetArtOrigin(choice, &artX, &artY);
+
+    for (i = 0; i < REGION_SPR_COUNT; i++)
+        sRegionLiveSprites[i] = REGION_SPRITE_NONE;
+
+    // Sprite CreateSprite x/y is top-left of 64x64; center within slot = art + center - 32.
+    #define REGION_SPR_POS(idx) \
+        (sprX = artX + sRegionSprCenterX[(idx)] - 32), \
+        (sprY = artY + sRegionSprCenterY[(idx)] - 32)
+
+    if (choice == REGION_CHOICE_HOENN)
+    {
+        REGION_SPR_POS(REGION_SPR_PROF);
+        sRegionLiveSprites[REGION_SPR_PROF] = AddNewGameBirchObject(sprX, sprY, sRegionSprSubpriority[REGION_SPR_PROF]);
+        gSprites[sRegionLiveSprites[REGION_SPR_PROF]].callback = SpriteCallbackDummy;
+        Task_NewGameRegionSelect_ApplyAffine(sRegionLiveSprites[REGION_SPR_PROF]);
+
+        REGION_SPR_POS(REGION_SPR_TRAINER_L);
+        sRegionLiveSprites[REGION_SPR_TRAINER_L] = Task_NewGameRegionSelect_CreateTrainer(TRAINER_PIC_BRENDAN, sprX, sprY, sRegionSprSubpriority[REGION_SPR_TRAINER_L]);
+        REGION_SPR_POS(REGION_SPR_TRAINER_R);
+        sRegionLiveSprites[REGION_SPR_TRAINER_R] = Task_NewGameRegionSelect_CreateTrainer(TRAINER_PIC_MAY, sprX, sprY, sRegionSprSubpriority[REGION_SPR_TRAINER_R]);
+
+        monL = SPECIES_TREECKO;
+        monC = SPECIES_TORCHIC;
+        monR = SPECIES_MUDKIP;
+    }
+    else
+    {
+        REGION_SPR_POS(REGION_SPR_PROF);
+        sRegionLiveSprites[REGION_SPR_PROF] = Task_NewGameRegionSelect_CreateTrainer(TRAINER_PIC_PROFESSOR_OAK_FRLG, sprX, sprY, sRegionSprSubpriority[REGION_SPR_PROF]);
+        REGION_SPR_POS(REGION_SPR_TRAINER_L);
+        sRegionLiveSprites[REGION_SPR_TRAINER_L] = Task_NewGameRegionSelect_CreateTrainer(TRAINER_PIC_LEAF, sprX, sprY, sRegionSprSubpriority[REGION_SPR_TRAINER_L]);
+        REGION_SPR_POS(REGION_SPR_TRAINER_R);
+        sRegionLiveSprites[REGION_SPR_TRAINER_R] = Task_NewGameRegionSelect_CreateTrainer(TRAINER_PIC_RED, sprX, sprY, sRegionSprSubpriority[REGION_SPR_TRAINER_R]);
+
+        monL = SPECIES_BULBASAUR;
+        monC = SPECIES_CHARMANDER;
+        monR = SPECIES_SQUIRTLE;
+    }
+
+    REGION_SPR_POS(REGION_SPR_MON_L);
+    sRegionLiveSprites[REGION_SPR_MON_L] = Task_NewGameRegionSelect_CreateMon(monL, sprX, sprY, 0, sRegionSprSubpriority[REGION_SPR_MON_L]);
+    REGION_SPR_POS(REGION_SPR_MON_C);
+    sRegionLiveSprites[REGION_SPR_MON_C] = Task_NewGameRegionSelect_CreateMon(monC, sprX, sprY, 1, sRegionSprSubpriority[REGION_SPR_MON_C]);
+    REGION_SPR_POS(REGION_SPR_MON_R);
+    sRegionLiveSprites[REGION_SPR_MON_R] = Task_NewGameRegionSelect_CreateMon(monR, sprX, sprY, 2, sRegionSprSubpriority[REGION_SPR_MON_R]);
+
+    #undef REGION_SPR_POS
+
+    Task_NewGameRegionSelect_StartMonFrontAnim(sRegionLiveSprites[REGION_SPR_MON_L], monL);
+    Task_NewGameRegionSelect_StartMonFrontAnim(sRegionLiveSprites[REGION_SPR_MON_C], monC);
+    Task_NewGameRegionSelect_StartMonFrontAnim(sRegionLiveSprites[REGION_SPR_MON_R], monR);
+
+    sRegionLiveActive = TRUE;
 }
 
 static void Task_NewGameRegionSelect(u8 taskId)
 {
+    u8 i;
+
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sMainMenuBgTemplates, ARRAY_COUNT(sMainMenuBgTemplates));
@@ -1775,9 +1988,17 @@ static void Task_NewGameRegionSelect(u8 taskId)
     DeactivateAllTextPrinters();
     LoadPalette(sMainMenuBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(sMainMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    LoadPalette(sRegionCompositePal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
     LoadMainMenuWindowFrameTiles(0, MAIN_MENU_BORDER_TILE);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
     ShowBg(0);
+
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    ResetAllPicSprites();
+    for (i = 0; i < REGION_SPR_COUNT; i++)
+        sRegionLiveSprites[i] = REGION_SPRITE_NONE;
+    sRegionLiveActive = FALSE;
 
     Task_NewGameRegionSelect_PrintHeader();
     gTasks[taskId].data[0] = REGION_CHOICE_HOENN;
@@ -1790,8 +2011,13 @@ static void Task_NewGameRegionSelect(u8 taskId)
 
 static void Task_NewGameRegionSelect_Redraw(u8 cursor)
 {
-    Task_NewGameRegionSelect_DrawPanel(WIN_REGION_HOENN, sText_RegionHoenn, cursor == REGION_CHOICE_HOENN);
-    Task_NewGameRegionSelect_DrawPanel(WIN_REGION_KANTO, sText_RegionKanto, cursor == REGION_CHOICE_KANTO);
+    Task_NewGameRegionSelect_DrawPanel(WIN_REGION_HOENN, sText_RegionHoenn,
+                                      cursor == REGION_CHOICE_HOENN,
+                                      (cursor == REGION_CHOICE_HOENN) ? NULL : sRegionCompositeHoenn);
+    Task_NewGameRegionSelect_DrawPanel(WIN_REGION_KANTO, sText_RegionKanto,
+                                      cursor == REGION_CHOICE_KANTO,
+                                      (cursor == REGION_CHOICE_KANTO) ? NULL : sRegionCompositeKanto);
+    Task_NewGameRegionSelect_SpawnLive(cursor);
     CopyBgTilemapBufferToVram(0);
 }
 
@@ -1830,6 +2056,10 @@ static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
         return;
 
     PlaySE(SE_SELECT);
+    Task_NewGameRegionSelect_DestroyLive();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    ResetAllPicSprites();
     FreeAllWindowBuffers();
 
     if (cursor == REGION_CHOICE_KANTO)

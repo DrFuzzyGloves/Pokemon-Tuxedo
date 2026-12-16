@@ -4191,7 +4191,9 @@ u8 *UseStatIncreaseItem(enum Item itemId)
 
 u8 GetNature(struct Pokemon *mon)
 {
-    return GetMonData(mon, MON_DATA_PERSONALITY, 0) % NUM_NATURES;
+    // Prefer hidden nature so mints update display, flavors, and other callers
+    // the same way CalculateMonStats already applies them.
+    return GetMonData(mon, MON_DATA_HIDDEN_NATURE);
 }
 
 u8 GetNatureFromPersonality(u32 personality)

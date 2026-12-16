@@ -410,7 +410,12 @@ void OverworldWild_OnReturnToField(void)
             sOwWildPaused = TRUE;
             BattleSetup_StartWildBattle();
         }
+        return;
     }
+
+    // Battle (or bag) pause freezes remaining OW wilds; resume their wander cycle.
+    if (CountActiveOwWildSlots() != 0)
+        sOwWildPaused = FALSE;
 }
 
 bool8 OverworldWild_IsEnabled(void)

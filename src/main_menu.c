@@ -1675,32 +1675,96 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     }
 }
 
-static const u8 sText_WhichRegion[] = _("Which region?");
+// Region select layout (pixel targets from design, snapped to 8px tiles).
+// Standard window frames are 8px; inner border so window rect == outer box.
+// Header: y 0-32 (≈2..28), full width. Panels: y 32-160 (≈30..158),
+// Hoenn x 0-120 (≈2..119), Kanto x 128-240 (≈121..238), 8px center gap.
+#define WIN_REGION_HEADER  0
+#define WIN_REGION_HOENN   1
+#define WIN_REGION_KANTO   2
+#define REGION_CHOICE_HOENN 0
+#define REGION_CHOICE_KANTO 1
+
+static const u8 sText_WhichRegion[] = _("Where would you like your journey to begin?");
 static const u8 sText_RegionKanto[] = _("KANTO");
 static const u8 sText_RegionHoenn[] = _("HOENN");
 
 static const struct WindowTemplate sRegionSelectWindows[] =
 {
-    {
+    { // Header prompt — outer box across top
         .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 7,
-        .width = 26,
+        .tilemapLeft = 0,
+        .tilemapTop = 0,
+        .width = 30,
         .height = 4,
         .paletteNum = 15,
         .baseBlock = 1,
     },
-    {
+    { // HOENN (left) — ≈ x 0-112
         .bg = 0,
-        .tilemapLeft = 11,
-        .tilemapTop = 12,
-        .width = 8,
-        .height = 4,
+        .tilemapLeft = 0,
+        .tilemapTop = 4,
+        .width = 14,
+        .height = 16,
         .paletteNum = 15,
-        .baseBlock = 0x80,
+        .baseBlock = 1 + 30 * 4,
+    },
+    { // KANTO (right) — ≈ x 128-240; 16px gap at center
+        .bg = 0,
+        .tilemapLeft = 16,
+        .tilemapTop = 4,
+        .width = 14,
+        .height = 16,
+        .paletteNum = 15,
+        .baseBlock = 1 + 30 * 4 + 14 * 16,
     },
     DUMMY_WIN_TEMPLATE
 };
+
+static void Task_NewGameRegionSelect_FinishWindowFrame(u8 windowId)
+{
+    // PutWindowTilemap would overwrite an inner frame, so frame last.
+    PutWindowTilemap(windowId);
+    CopyWindowToVram(windowId, COPYWIN_GFX);
+    DrawTextBorderInner(windowId, MAIN_MENU_BORDER_TILE, 2);
+}
+
+static void Task_NewGameRegionSelect_PrintHeader(void)
+{
+    u8 fontId;
+    u8 x;
+    u8 y;
+    // Inner content area is inset 8px by the frame tiles on each side.
+    u8 contentW = (30 - 2) * 8;
+    u8 contentH = (4 - 2) * 8;
+
+    FillWindowPixelBuffer(WIN_REGION_HEADER, PIXEL_FILL(1));
+    fontId = GetFontIdToFit(sText_WhichRegion, FONT_NORMAL, 0, contentW);
+    x = 8 + GetStringCenterAlignXOffset(fontId, sText_WhichRegion, contentW);
+    y = 8 + (contentH - GetFontAttribute(fontId, FONTATTR_MAX_LETTER_HEIGHT)) / 2;
+    AddTextPrinterParameterized(WIN_REGION_HEADER, fontId, sText_WhichRegion, x, y, TEXT_SKIP_DRAW, NULL);
+    Task_NewGameRegionSelect_FinishWindowFrame(WIN_REGION_HEADER);
+}
+
+static void Task_NewGameRegionSelect_DrawPanel(u8 windowId, const u8 *label, bool8 selected)
+{
+    static const u8 sRegionColorsSel[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
+    static const u8 sRegionColorsNorm[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
+    const u8 *colors = selected ? sRegionColorsSel : sRegionColorsNorm;
+    u8 winW = GetWindowAttribute(windowId, WINDOW_WIDTH) * 8;
+    u8 winH = GetWindowAttribute(windowId, WINDOW_HEIGHT) * 8;
+    u8 contentW = winW - 16;
+    u8 x;
+
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    if (selected)
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 8, 8, contentW, winH - 16);
+
+    // Label top-centered; y=8 is first content row under the 8px frame (≈ requested 6px).
+    x = 8 + GetStringCenterAlignXOffset(FONT_NORMAL, label, contentW);
+    AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, 8, 0, 0, colors, TEXT_SKIP_DRAW, label);
+    Task_NewGameRegionSelect_FinishWindowFrame(windowId);
+}
 
 static void Task_NewGameRegionSelect(u8 taskId)
 {
@@ -1715,16 +1779,10 @@ static void Task_NewGameRegionSelect(u8 taskId)
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
     ShowBg(0);
 
-    DrawStdFrameWithCustomTileAndPalette(0, FALSE, MAIN_MENU_BORDER_TILE, 15);
-    FillWindowPixelBuffer(0, PIXEL_FILL(1));
-    AddTextPrinterParameterized(0, FONT_NORMAL, sText_WhichRegion, 8, 4, TEXT_SKIP_DRAW, NULL);
-    PutWindowTilemap(0);
-    CopyWindowToVram(0, COPYWIN_FULL);
-
-    DrawStdFrameWithCustomTileAndPalette(1, FALSE, MAIN_MENU_BORDER_TILE, 15);
-    InitMenuNormal(1, FONT_NORMAL, 0, 1, 16, 2, 0);
-    gTasks[taskId].data[0] = 0;
-    Task_NewGameRegionSelect_Redraw(0);
+    Task_NewGameRegionSelect_PrintHeader();
+    gTasks[taskId].data[0] = REGION_CHOICE_HOENN;
+    Task_NewGameRegionSelect_Redraw(REGION_CHOICE_HOENN);
+    CopyBgTilemapBufferToVram(0);
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].func = Task_NewGameRegionSelect_HandleInput;
@@ -1732,51 +1790,49 @@ static void Task_NewGameRegionSelect(u8 taskId)
 
 static void Task_NewGameRegionSelect_Redraw(u8 cursor)
 {
-    static const u8 sRegionCursor[] = _("▶");
-    static const u8 sRegionColorsSel[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
-    static const u8 sRegionColorsNorm[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
-
-    FillWindowPixelBuffer(1, PIXEL_FILL(1));
-    if (cursor == 0)
-        FillWindowPixelRect(1, PIXEL_FILL(2), 1, 0, 62, 15);
-    else
-        FillWindowPixelRect(1, PIXEL_FILL(2), 1, 16, 62, 15);
-    if (cursor == 0)
-        AddTextPrinterParameterized4(1, FONT_NORMAL, 2, 1, 0, 0, sRegionColorsSel, TEXT_SKIP_DRAW, sRegionCursor);
-    AddTextPrinterParameterized4(1, FONT_NORMAL, 14, 1, 0, 0, cursor == 0 ? sRegionColorsSel : sRegionColorsNorm, TEXT_SKIP_DRAW, sText_RegionKanto);
-    if (cursor == 1)
-        AddTextPrinterParameterized4(1, FONT_NORMAL, 2, 17, 0, 0, sRegionColorsSel, TEXT_SKIP_DRAW, sRegionCursor);
-    AddTextPrinterParameterized4(1, FONT_NORMAL, 14, 17, 0, 0, cursor == 1 ? sRegionColorsSel : sRegionColorsNorm, TEXT_SKIP_DRAW, sText_RegionHoenn);
-    PutWindowTilemap(1);
-    CopyWindowToVram(1, COPYWIN_FULL);
+    Task_NewGameRegionSelect_DrawPanel(WIN_REGION_HOENN, sText_RegionHoenn, cursor == REGION_CHOICE_HOENN);
+    Task_NewGameRegionSelect_DrawPanel(WIN_REGION_KANTO, sText_RegionKanto, cursor == REGION_CHOICE_KANTO);
+    CopyBgTilemapBufferToVram(0);
 }
 
 static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
 {
-    s8 input;
-    u8 cursor;
+    u8 cursor = gTasks[taskId].data[0];
 
     if (gPaletteFade.active)
         return;
 
-    input = Menu_ProcessInputNoWrap();
-    cursor = Menu_GetCursorPos();
-    if (input == MENU_NOTHING_CHOSEN)
+    if (JOY_NEW(DPAD_LEFT))
     {
-        if (gTasks[taskId].data[0] != cursor)
+        if (cursor != REGION_CHOICE_HOENN)
         {
+            PlaySE(SE_SELECT);
+            cursor = REGION_CHOICE_HOENN;
             gTasks[taskId].data[0] = cursor;
             Task_NewGameRegionSelect_Redraw(cursor);
         }
         return;
     }
-    if (input == MENU_B_PRESSED)
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        if (cursor != REGION_CHOICE_KANTO)
+        {
+            PlaySE(SE_SELECT);
+            cursor = REGION_CHOICE_KANTO;
+            gTasks[taskId].data[0] = cursor;
+            Task_NewGameRegionSelect_Redraw(cursor);
+        }
+        return;
+    }
+    if (JOY_NEW(B_BUTTON))
+        return;
+    if (!JOY_NEW(A_BUTTON))
         return;
 
     PlaySE(SE_SELECT);
     FreeAllWindowBuffers();
 
-    if (input == 0) // KANTO
+    if (cursor == REGION_CHOICE_KANTO)
     {
         isFrlg = 1;
         isFrlgInt = 1;

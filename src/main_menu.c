@@ -1701,7 +1701,7 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
 #define REGION_PANEL_TILE_W        15
 #define REGION_ART_TILE_LEFT_H     (REGION_PANEL_TILE_LEFT_H + 1) // inner content; 1-tile right gutter
 #define REGION_ART_TILE_LEFT_K     (REGION_PANEL_TILE_LEFT_K + 1)
-#define REGION_PANEL_BORDER_H      (REGION_CHROME_H + REGION_ART_WIN_H) // title + art
+#define REGION_PANEL_BORDER_H      (REGION_CHROME_H + REGION_ART_WIN_H + 1) // +8px bottom so art isn't clipped
 #define REGION_ART_PAL_COLOR_H     3
 #define REGION_ART_PAL_COLOR_K     4
 #define REGION_ART_PAL_GRAY        5
@@ -1858,26 +1858,21 @@ static void Task_NewGameRegionSelect_PrintHeader(void)
 
 static void Task_NewGameRegionSelect_DrawChrome(u8 windowId, const u8 *label, bool8 selected)
 {
-    // Selected: dark title strip + light text. Unselected: light strip + dark text.
-    // Color vs gray on the art is the real selection cue — no nested text box.
-    static const u8 sColorsOnDark[] = { TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY };
-    static const u8 sColorsOnLight[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
+    // No selected-side dimming / dark highlight strip. Color vs gray on the art
+    // is the only selection cue — both title strips stay bright and identical.
+    static const u8 sColors[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
     u8 winW = GetWindowAttribute(windowId, WINDOW_WIDTH) * 8;
     u8 contentW = winW - 16;
     u8 contentH = REGION_CHROME_H * 8;
     u8 x;
     u8 y;
+    (void)selected;
 
-    if (selected)
-        FillWindowPixelBuffer(windowId, PIXEL_FILL(2));
-    else
-        FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
-
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     x = 8 + GetStringCenterAlignXOffset(FONT_NORMAL, label, contentW);
-    y = (contentH - GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT)) / 2;
-    AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, y, 0, 0,
-                                 selected ? sColorsOnDark : sColorsOnLight,
-                                 TEXT_SKIP_DRAW, label);
+    // Center, then nudge 4px down per layout request.
+    y = (contentH - GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT)) / 2 + 4;
+    AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, y, 0, 0, sColors, TEXT_SKIP_DRAW, label);
     Task_NewGameRegionSelect_CommitWindow(windowId);
 }
 
@@ -1893,8 +1888,10 @@ static void Task_NewGameRegionSelect_FillArtGutters(u8 panelLeft)
 {
     u8 artTop = REGION_PANEL_TILE_TOP + REGION_CHROME_H;
 
-    // 15-wide panel with border on edges: art at +1 covers 12 tiles, 1-tile white gutter before right border.
+    // Right-side 1-tile gutter beside the 96x96 art.
     FillBgTilemapBufferRect(0, REGION_SOLID_TILE, panelLeft + 13, artTop, 1, REGION_ART_WIN_H, 15);
+    // Extra +8px bottom padding under the art (border grew 1 tile; images stay put).
+    FillBgTilemapBufferRect(0, REGION_SOLID_TILE, panelLeft + 1, artTop + REGION_ART_WIN_H, REGION_PANEL_TILE_W - 2, 1, 15);
 }
 
 static void Task_NewGameRegionSelect_RemapColor0To1(u8 windowId)
@@ -1921,8 +1918,8 @@ static void Task_NewGameRegionSelect_RemapColor0To1(u8 windowId)
 static void Task_NewGameRegionSelect_LoadStill(u8 windowId, const u8 *gfx, const u16 *pal, u8 palNum)
 {
     LoadPalette(pal, BG_PLTT_ID(palNum), PLTT_SIZE_4BPP);
-    // Ensure palette index 1 is bright white for the opaque backdrop.
-    FillPalette(RGB_WHITE, BG_PLTT_ID(palNum) + 1, PLTT_SIZEOF(1));
+    // Force indexes 0 and 1 to pure white so art backdrops match the bright gray side.
+    FillPalette(RGB_WHITE, BG_PLTT_ID(palNum), PLTT_SIZEOF(2));
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     BlitBitmapToWindow(windowId, gfx, REGION_ART_BLIT_X, 0, REGION_ART_SIZE, REGION_ART_SIZE);
     Task_NewGameRegionSelect_RemapColor0To1(windowId);

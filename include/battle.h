@@ -709,7 +709,9 @@ struct BattleStruct
     u32 bouncedMoveIsUsed:1;
     u32 dancerSavedAttacker:3;
     u32 dancerSavedTarget:3;
-    u32 padding:7;
+    u32 catchTargetLastBall:1; // TRUE = last-used-ball path awaiting catch target
+    u32 padding:6;
+    u8 catchingBattler; // OW doubles catch target; MAX_BATTLERS_COUNT when unset
 };
 
 struct AiBattleData

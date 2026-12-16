@@ -2235,3 +2235,8 @@
 	callnative BS_JumpIfNoPlayerLevelUp
 	.4byte \jumpInstr
 	.endm
+
+	.macro trycontinueaftercatch continueInstr:req
+	callnative BS_TryContinueAfterCatch
+	.4byte \continueInstr
+	.endm

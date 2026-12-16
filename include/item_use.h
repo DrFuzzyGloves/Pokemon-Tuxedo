@@ -66,6 +66,7 @@ enum {
 };
 
 bool32 CanThrowBall(void);
+bool32 IsOwDoubleCatchTargetNeeded(void); // OW on + wild double + both foes alive
 bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon);
 
 enum ItemTMHMOrEvolutionStone

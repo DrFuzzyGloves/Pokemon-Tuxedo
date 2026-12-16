@@ -443,12 +443,17 @@ void OverworldWild_Unpause(void)
     sOwWildPaused = FALSE;
 }
 
-// Drop the engaged field sprite once the battle transition finishes.
+// Drop engaged field sprite(s) once the battle transition finishes.
 void OverworldWild_OnBattleBegin(void)
 {
-    if (sOwWildEngagedSlot < OW_WILD_MAX_SLOTS
-     && sOwWildSlots[sOwWildEngagedSlot].state == OW_WILD_STATE_STARTING_BATTLE)
-        ClearOwWildSlot(sOwWildEngagedSlot);
+    u8 i;
+
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+    {
+        if (sOwWildSlots[i].state == OW_WILD_STATE_STARTING_BATTLE)
+            ClearOwWildSlot(i);
+    }
+    sOwWildEngagedSlot = OW_WILD_SLOT_NONE;
 }
 
 static u8 MovementTypeFacingPlayer(u8 playerDir)
@@ -525,7 +530,9 @@ static bool8 SpawnOwWildObjectAt(u8 slot, s16 x, s16 y, bool8 surfing, u8 moveme
 static bool8 TryStartOwWildBattle(u8 slot, bool8 queueOtherIfAdjacent)
 {
     struct OwWildSlot *s;
+    struct OwWildSlot *otherSlot;
     u8 other;
+    u8 partnerSlot = OW_WILD_SLOT_NONE;
 
     if (slot >= OW_WILD_MAX_SLOTS)
         return FALSE;
@@ -540,7 +547,7 @@ static bool8 TryStartOwWildBattle(u8 slot, bool8 queueOtherIfAdjacent)
     if (s->state != OW_WILD_STATE_ACTIVE)
         return FALSE;
 
-    // If both are adjacent, fight this one first and queue the other.
+    // If both are adjacent, start a true wild double (catch can target one).
     if (queueOtherIfAdjacent)
     {
         for (other = 0; other < OW_WILD_MAX_SLOTS; other++)
@@ -550,22 +557,34 @@ static bool8 TryStartOwWildBattle(u8 slot, bool8 queueOtherIfAdjacent)
             if (sOwWildSlots[other].state == OW_WILD_STATE_ACTIVE
              && IsAdjacentToPlayer(sOwWildSlots[other].x, sOwWildSlots[other].y))
             {
-                sOwWildQueuedSlot = other;
+                partnerSlot = other;
                 break;
             }
         }
     }
 
-    // Keep the OW sprite frozen on-field through the wipe transition.
+    sOwWildQueuedSlot = OW_WILD_SLOT_NONE;
+    s->wanderTimer = 0;
+    sOwWildPaused = TRUE;
     s->state = OW_WILD_STATE_STARTING_BATTLE;
     sOwWildEngagedSlot = slot;
-    gParties[B_TRAINER_1][0] = s->pending;
     if (s->surfing)
         gIsSurfingEncounter = TRUE;
 
-    s->wanderTimer = 0;
-    sOwWildPaused = TRUE;
+    if (partnerSlot < OW_WILD_MAX_SLOTS)
+    {
+        otherSlot = &sOwWildSlots[partnerSlot];
+        otherSlot->state = OW_WILD_STATE_STARTING_BATTLE;
+        otherSlot->wanderTimer = 0;
+        ZeroEnemyPartyMons();
+        gParties[B_TRAINER_1][0] = s->pending;
+        gParties[B_TRAINER_1][1] = otherSlot->pending;
+        BattleSetup_StartDoubleWildBattle();
+        return TRUE;
+    }
 
+    // Single: keep the OW sprite frozen on-field through the wipe transition.
+    gParties[B_TRAINER_1][0] = s->pending;
     BattleSetup_StartWildBattle();
     return TRUE;
 }

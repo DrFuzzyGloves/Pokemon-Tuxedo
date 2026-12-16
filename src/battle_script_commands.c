@@ -39,6 +39,7 @@
 #include "naming_screen.h"
 #include "battle_setup.h"
 #include "overworld.h"
+#include "overworld_wild.h"
 #include "wild_encounter.h"
 #include "rtc.h"
 #include "party_menu.h"
@@ -10480,6 +10481,14 @@ static void Cmd_snatchsetbattlers(void)
 
 u8 GetCatchingBattler(void)
 {
+    u8 chosen = gBattleStruct->catchingBattler;
+
+    // OW doubles catch: use the battler selected in the battle UI when valid.
+    if (chosen < MAX_BATTLERS_COUNT
+     && !IsOnPlayerSide(chosen)
+     && IsBattlerAlive(chosen))
+        return chosen;
+
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
         return GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     else
@@ -12060,6 +12069,39 @@ void BS_JumpIfNoPlayerXpAwarded(void)
     else
     {
         PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, awarded);
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    }
+}
+
+// After a successful catch in an OW-gated wild double: if the partner is still
+// alive, remove the caught battler and resume; otherwise end the battle.
+void BS_TryContinueAfterCatch(void)
+{
+    NATIVE_ARGS(const u8 *continueInstr);
+    u32 caught = GetCatchingBattler();
+    u32 partner = BATTLE_PARTNER(caught);
+    u16 zero = 0;
+
+    if (OverworldWild_IsEnabled()
+     && WILD_DOUBLE_BATTLE
+     && partner < gBattlersCount
+     && IsBattlerAlive(partner))
+    {
+        gBattleMons[caught].hp = 0;
+        SetMonData(GetBattlerMon(caught), MON_DATA_HP, &zero);
+        gAbsentBattlerFlags |= 1u << caught;
+        gHitMarker |= HITMARKER_FAINTED(caught);
+        BtlController_EmitSpriteInvisibility(caught, B_COMM_TO_CONTROLLER, TRUE);
+        MarkBattlerForControllerExec(caught);
+        SetHealthboxSpriteInvisible(gHealthboxSpriteIds[caught]);
+        gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
+        gBattleStruct->catchTargetLastBall = FALSE;
+        gBattlescriptCurrInstr = cmd->continueInstr;
+    }
+    else
+    {
+        gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
+        gBattleStruct->catchTargetLastBall = FALSE;
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
 }

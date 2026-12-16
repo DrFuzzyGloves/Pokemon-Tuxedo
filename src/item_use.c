@@ -33,6 +33,7 @@
 #include "metatile_behavior.h"
 #include "oras_dowse.h"
 #include "overworld.h"
+#include "overworld_wild.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokeblock.h"
@@ -1177,10 +1178,20 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+bool32 IsOwDoubleCatchTargetNeeded(void)
+{
+    return OverworldWild_IsEnabled()
+        && (WILD_DOUBLE_BATTLE)
+        && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
+        && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT));
+}
+
 static u32 GetBallThrowableState(void)
 {
+    // Classic block when both foes are out — unless OW wilds are on (doubles catch fork).
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
-     && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
+     && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))
+     && !OverworldWild_IsEnabled())
         return BALL_THROW_UNABLE_TWO_MONS;
     else if (IsPlayerPartyAndPokemonStorageFull() == TRUE)
         return BALL_THROW_UNABLE_NO_ROOM;

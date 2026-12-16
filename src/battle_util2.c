@@ -26,6 +26,7 @@ void AllocateBattleResources(void)
     gAiLogicData = AllocZeroed(sizeof(*gAiLogicData));
     gAiPartyData = AllocZeroed(sizeof(*gAiPartyData));
     gBattleHistory = AllocZeroed(sizeof(*gBattleHistory));
+    gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
 
 #if B_FLAG_SKY_BATTLE
     gBattleStruct->isSkyBattle = FlagGet(B_FLAG_SKY_BATTLE);

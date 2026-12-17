@@ -3376,7 +3376,7 @@ static void ClearPageWindowTilemaps(u8 page)
         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_LEFT);
         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_RIGHT);
         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_EXP);
-        if (ShouldShowIvEvPrompt())
+        if (ShouldShowIvEvHoldHint() || ShouldShowIvEvPrompt())
             ClearWindowTilemap(PSS_LABEL_WINDOW_PROMPT_UTILITY);
         ClearWindowTilemap(PSS_LABEL_WINDOW_PROMPT_RELEARN);
         break;
@@ -4739,7 +4739,8 @@ static inline bool32 ShouldShowRename(void)
 
 static inline bool32 ShouldShowIvEvHoldHint(void)
 {
-    return !gMain.inBattle && !sMonSummaryScreen->summary.isEgg;
+    // Top-right "{L}IV {R}EV" on the skills page (field and mid-battle summary).
+    return !sMonSummaryScreen->summary.isEgg;
 }
 
 static inline bool32 ShouldShowIvEvPrompt(void)

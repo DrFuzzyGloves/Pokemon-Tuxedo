@@ -1,25 +1,37 @@
 #ifndef GUARD_CONSTANTS_WILD_FAMILIES_H
 #define GUARD_CONSTANTS_WILD_FAMILIES_H
 
-// Habitats. A family can have more than one. Join them with |.
-// H_NONE means the family has not been tagged yet.
-#define H_NONE          0
-#define H_CAVE          (1 << 0)
-#define H_HOT           (1 << 1)
-#define H_COLD          (1 << 2)
-#define H_DARK          (1 << 3)
-#define H_SUNNY         (1 << 4)
-#define H_WATER         (1 << 5)
-#define H_LAND          (1 << 6)
-#define H_FOREST        (1 << 7)
-#define H_SAFARI        (1 << 8)
-#define H_AIR           (1 << 9)
-#define H_GRASS         (1 << 10)
-#define H_WET           (1 << 11)
-#define H_DRY           (1 << 12)
-#define H_ROCKY         (1 << 13)
-#define H_UNDERWATER    (1 << 14)
-#define H_URBAN         (1 << 15)
+// Three-layer wild tags. Join flags within a layer with |.
+//
+// Exclude (channel veto): land and/or air, or underwater. Zones exclude the
+// opposite channel. Never a positive match bit.
+#define X_NONE          0
+#define X_LAND          (1 << 0)
+#define X_AIR           (1 << 1)
+#define X_UNDERWATER    (1 << 2)
+
+// Biome (positive match): family must share at least one with the zone.
+// Prefer specific biomes; B_GRASS is the catch-all for commons.
+#define B_NONE          0
+#define B_CAVE          (1 << 0)
+#define B_FOREST        (1 << 1)
+#define B_SAFARI        (1 << 2)
+#define B_ROCKY         (1 << 3)
+#define B_WATER         (1 << 4)
+#define B_URBAN         (1 << 5)
+#define B_GRASS         (1 << 6)
+
+// Climate (hard filters after biome):
+// Wet xor Dry on both sides. Sunny and/or Dark on families; zone has one.
+// Hot xor Cold xor neither (mild). Zone Hot → Hot only; Cold → Cold only;
+// neither → family must have neither Hot nor Cold.
+#define C_NONE          0
+#define C_WET           (1 << 0)
+#define C_DRY           (1 << 1)
+#define C_SUNNY         (1 << 2)
+#define C_DARK          (1 << 3)
+#define C_HOT           (1 << 4)
+#define C_COLD          (1 << 5)
 
 // Tiers. One per family.
 // T_0 means the tier has not been set.
@@ -34,7 +46,8 @@
 #define T_6  6
 #define T_7  7
 
-// Type flags. Same idea as habitats: join every type the family has with |.
+// Type flags. Same idea as biomes: join every type the family has with |.
+// Kept on families/zones as an ice lever; habitat rolls ignore them for now.
 #define F_NORMAL    (1u << TYPE_NORMAL)
 #define F_FIGHTING  (1u << TYPE_FIGHTING)
 #define F_FLYING    (1u << TYPE_FLYING)
@@ -77,7 +90,9 @@ struct WildFamilyStageForms
 struct WildFamilyInfo
 {
     enum Species spawn;
-    u16 habitat;
+    u8 exclude;
+    u16 biome;
+    u8 climate;
     u8 tier;
     u32 types;
     const struct WildFamilyForm *forms;

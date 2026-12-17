@@ -3,20 +3,20 @@
 
 #include "constants/wild_families.h"
 
-// One battle kind on a map. habitats and types are what a family must match.
-// exclude drops a family that matched anyway.
+// One battle kind on a map.
+// exclude       Channel vetoes (X_*). Family dropped if it shares any.
+// biome         Positive match; family needs at least one shared B_*.
+// climate       Hard climate gates (C_*). See FamilyFitsZone.
+// types         Ice lever; habitat rolls ignore for now.
+// excludeTypes  Ice lever type veto; habitat rolls ignore for now.
 // A missing pointer means this map does not have that kind of battle.
-struct WildZoneExclude
-{
-    u16 habitats;
-    u32 types;
-};
-
 struct WildZonePool
 {
-    u16 habitats;
+    u8 exclude;
+    u16 biome;
+    u8 climate;
     u32 types;
-    struct WildZoneExclude exclude;
+    u32 excludeTypes;
     u8 minLevel;
     u8 maxLevel;
     u8 encounterRate;
@@ -32,11 +32,6 @@ struct WildZoneInfo
 };
 
 #define ZONE(...) &(const struct WildZonePool){ __VA_ARGS__ }
-
-// .exclude = EXCLUDE(habitats, types)
-// The first group is habitats. The second is types. Use 0 for a group you skip.
-// H_AIR and F_STEEL are the same bit, so they stay in separate groups.
-#define EXCLUDE(habitats, types) { (habitats), (types) }
 
 extern const struct WildZoneInfo gWildZones[];
 extern const u32 gWildZoneCount;

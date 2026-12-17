@@ -144,11 +144,8 @@ static u8 NextWildTier(u8 tier, u8 tried, u8 maxTier)
     return T_0;
 }
 
-// - OOOO3 - Wild tables - Habitat roster
-// - OOOO6 - Wild tables - Zone type filter
-// A type line of 0 is not tagged, so it does not filter.
-// A tagged line is the types from the original table for that battle.
-// The family must share at least one of them.
+// - OOOO3 - Wild tables - Exclude / Biome / Climate roster
+// Type filters (pool->types / excludeTypes) are an ice lever and ignored here.
 // T5–T7 (sub-legend / legend / mythical): once caught, leave the wild roll pool
 // so habitat/random modes treat them as one-ofs. Empty tiers still fall via
 // NextWildTier (T7→T6→…→T4).
@@ -166,7 +163,56 @@ static bool8 FamilyLegendCaught(const struct WildFamilyInfo *family)
     return GetSetPokedexFlag(num, FLAG_GET_CAUGHT) != 0;
 }
 
-static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat)
+static bool8 FamilyMatchesClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
+{
+    u8 zoneClim = pool->climate;
+    u8 famClim = family->climate;
+
+    // Wet xor Dry on the zone: family must share that bit.
+    if (zoneClim & C_WET)
+    {
+        if (!(famClim & C_WET))
+            return FALSE;
+    }
+    else if (zoneClim & C_DRY)
+    {
+        if (!(famClim & C_DRY))
+            return FALSE;
+    }
+
+    // Sunny / Dark: zone has one; family must share it (family may have both).
+    if (zoneClim & C_SUNNY)
+    {
+        if (!(famClim & C_SUNNY))
+            return FALSE;
+    }
+    else if (zoneClim & C_DARK)
+    {
+        if (!(famClim & C_DARK))
+            return FALSE;
+    }
+
+    // Hot / Cold / mild: zone Hot → Hot only; Cold → Cold only;
+    // neither → family must have neither (mild).
+    if (zoneClim & C_HOT)
+    {
+        if (!(famClim & C_HOT))
+            return FALSE;
+    }
+    else if (zoneClim & C_COLD)
+    {
+        if (!(famClim & C_COLD))
+            return FALSE;
+    }
+    else if (famClim & (C_HOT | C_COLD))
+    {
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
     // Gen cap applies to habitat and random; classic/expanded tables ignore this path.
     if (!IsSpeciesAllowedByGenCap(family->spawn))
@@ -178,15 +224,19 @@ static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct Wi
     if (ignoreHabitat)
         return TRUE;
 
-    if ((family->habitat & pool->exclude.habitats) != 0)
-        return FALSE;
-    if ((family->types & pool->exclude.types) != 0)
-        return FALSE;
-    if ((family->habitat & pool->habitats) == 0)
-        return FALSE;
-    if (pool->types != 0 && (family->types & pool->types) == 0)
+    // 1) Exclude channel veto
+    if ((family->exclude & pool->exclude) != 0)
         return FALSE;
 
+    // 2) Biome: must share at least one
+    if ((family->biome & pool->biome) == 0)
+        return FALSE;
+
+    // 3) Climate hard match (dropped on full-tier miss)
+    if (!ignoreClimate && !FamilyMatchesClimate(family, pool))
+        return FALSE;
+
+    // types / excludeTypes intentionally unused (ice lever).
     return TRUE;
 }
 
@@ -198,8 +248,8 @@ static u8 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZo
     if (ignoreHabitat)
         return 1;
 
-    // - OOOO3 - Matching habitats each add a ticket.
-    tickets = PopCount16(family->habitat & pool->habitats);
+    // - OOOO3 - Matching biomes each add a ticket.
+    tickets = PopCount16(family->biome & pool->biome);
     if (tickets == 0)
         return 0;
 
@@ -208,7 +258,7 @@ static u8 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZo
     return tickets;
 }
 
-static u16 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat)
+static u16 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
     u32 i;
     u16 total = 0;
@@ -219,7 +269,7 @@ static u16 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
 
         if (family->tier != tier)
             continue;
-        if (!FamilyFitsZone(family, pool, ignoreHabitat))
+        if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
         total += FamilyTickets(family, pool, ignoreHabitat);
@@ -228,7 +278,7 @@ static u16 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
     return total;
 }
 
-static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, u16 total)
+static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, u16 total)
 {
     u32 i;
     u16 roll = Random() % total;
@@ -240,7 +290,7 @@ static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *po
 
         if (family->tier != tier)
             continue;
-        if (!FamilyFitsZone(family, pool, ignoreHabitat))
+        if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
         tickets = FamilyTickets(family, pool, ignoreHabitat);
@@ -271,16 +321,16 @@ static enum Species RollFormList(const struct WildFamilyForm *forms, enum Specie
     return fallback;
 }
 
-static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat)
+static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
     if (family->tier < T_1 || family->tier > maxTier)
         return FALSE;
-    return FamilyFitsZone(family, pool, ignoreHabitat);
+    return FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate);
 }
 
 // Weights off: every family the mode allows is one ticket. Habitat still filters.
 // Random ignores habitat, so the ticket is the whole tier range.
-static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat)
+static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
     u32 i;
     u16 total = 0;
@@ -288,7 +338,7 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
 
     for (i = 0; i < gWildFamilyCount; i++)
     {
-        if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat))
+        if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
             total++;
     }
     if (total == 0)
@@ -297,7 +347,7 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
     roll = Random() % total;
     for (i = 0; i < gWildFamilyCount; i++)
     {
-        if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat))
+        if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
             continue;
         if (roll == 0)
             return &gWildFamilies[i];
@@ -306,19 +356,15 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
     return NULL;
 }
 
-u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out)
+static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, struct WildZoneRoll *out)
 {
-    const struct WildZonePool *pool = GetZonePool(GetCurrentWildZone(), area);
     u8 maxTier = WildEncounterMaxTier();
     u8 tier;
     u8 tried = 0;
 
-    if (pool == NULL)
-        return WILD_ZONE_NONE;
-
     if (WildEncounterWeightsOff())
     {
-        const struct WildFamilyInfo *family = PickFlatFamily(pool, maxTier, ignoreHabitat);
+        const struct WildFamilyInfo *family = PickFlatFamily(pool, maxTier, ignoreHabitat, ignoreClimate);
 
         if (family == NULL)
             return WILD_ZONE_EMPTY;
@@ -336,10 +382,10 @@ u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZo
         u16 total;
 
         tried |= 1 << tier;
-        total = CountTierTickets(pool, tier, ignoreHabitat);
+        total = CountTierTickets(pool, tier, ignoreHabitat, ignoreClimate);
         if (total != 0)
         {
-            const struct WildFamilyInfo *family = PickTierFamily(pool, tier, ignoreHabitat, total);
+            const struct WildFamilyInfo *family = PickTierFamily(pool, tier, ignoreHabitat, ignoreClimate, total);
 
             if (family != NULL)
             {
@@ -355,6 +401,22 @@ u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZo
     }
 
     return WILD_ZONE_EMPTY;
+}
+
+u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out)
+{
+    const struct WildZonePool *pool = GetZonePool(GetCurrentWildZone(), area);
+    u8 result;
+
+    if (pool == NULL)
+        return WILD_ZONE_NONE;
+
+    // Habitat modes: exclude → biome → climate → tiers; if empty, drop climate once.
+    result = TryRollWildZoneMon(pool, ignoreHabitat, FALSE, out);
+    if (result != WILD_ZONE_EMPTY || ignoreHabitat)
+        return result;
+
+    return TryRollWildZoneMon(pool, FALSE, TRUE, out);
 }
 
 // - OOOO9 - Expanded runtime form roll

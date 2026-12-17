@@ -1,144 +1,56 @@
-![Pokémon Crossroads Logo](crossroads_logo.png)
+# Pokémon Tuxedo
 
-# Pokémon Crossroads
+**Pokémon Tuxedo** is a ROM hack of *Pokémon Emerald* forked from Pokémon Crossroads developed by the **Crossroads Dev Team**. Using the platform of a completed Kanto and Hoenn adventure as the foundation to build from. 
 
-**Pokémon Crossroads** is a ROM hack of *Pokémon Emerald* developed by the **Crossroads Dev Team**.  
-It combines the regions of **Hoenn**, **Kanto**, and (in development) **Johto** into one seamless, epic adventure — the kind of ultimate Game Boy Advance experience Game Freak might have created if they had merged these regions back in the day.
+The goal of this particular stage is jot to develop a revolutionary piece in terms of narrative, graphics, music, or mechanics, but instead prove a robust baseline of settings and integral systems to build upon.
 
-Discussion thread:  
-https://www.pokecommunity.com/threads/pok%C3%A9mon-crossroads-kanto-johto-and-hoenn-joined.536507/
+Current options include a multitude of categories and levels of settings:
 
-## New Discord Link!
-You can join our Discord community with this link: https://discord.gg/ReWmTP86Ap
+# Difficulty:
+1. Level Scaling (6 levels & off)
+2. AI intelligence (6 levels & classic)
+3. Shop prices (6 levels, off, & free)
+4. Level cap (6 levels & off)
+5. Battle item (off, 1/battle, held only, banned)
+6. settings lock optional at start, cleared when the region is beaten.
 
-## Beta 1.4 – Now Available! (April 25, 2026)
+# Systems:
+1. Boss Rosters (Classic, Seeded, Dynamic)
+2. Enemy rosters (classic, seeded, dynamic, Random )
+3. RESET System allows you to play the narrative again without clearing the save. (2 versions. play with all items, Pokémon, and money from prior run, or play with a selected set from party cloned to level 5 and store money, items, & lock boxed Pokémon until game is beaten when all are given back.)
+4. Legend Hunt allows you to receive a mission in the post game to investigate an area allowing a legendary to appear as a wild encounter.
+5. Trainer Level gives perks and access to shop items. ( off, fast xp, normal xp, complete)
+6. Grind type (Classic battle for xp, Candy puts rsre candy in the shop for free, candy + ev puts candy and ev items in shops for free, free train puts candy, ev items, ability capsuls, and bottlecaps in shops for free.)
+   
+# Wild Encounters
+1. Encounter tables.
+   - Classic (stock wild tables)
+   - Expanded (tables procedurally generated to include gen 1-9)
+   - Habitat (tags Pokémon and mapsec with flags allowing them to spawn in sensible areas. No legendary or mythical.
+   - Habitat + legendary (Habitat system with legendary. No mythical.)
+   - Habitat All (Habitat system with all Pokémon. )
+   - Random (Random Pokémon. No Legendary or Mythical.)
+   - Random + Legendary (Random with legendary. No mythical)
+   - Random All (Random with all Pokémon.)
+2. Wild weighting (on makes weaker Pokémon more common. off removes strength weighthing.)
+3. Overworld Wilds (Off uses stock systems. On spawns wilds in the overworld to run into to battle)
 
-The **Beta 1.4** release is live and ready to play.  
-Download the .ups patch file from the [Releases section on GitHub](https://github.com/eonlynx/pokecrossroads/releases).
+# Nuzlocke Options
+1. Catch limits (off, mapsec, zone, badge)
+2. Faint rule (off, graveyard, locked party slot, auto release)
+3. Grace period (off, Pokeball, rival, gym.)
+4. Shiny Clause (off, catch only, free use, immortal)
+5. Party Wipe (off, continue from box, run over)
+6. Run over reset with same settings (off, prompt, automatic)
 
-Main devs:
-- eonlynx
-- justgoose
+ 
+# QOL Features not necessarily options:
+1. Running shoes on from start with options (hold b to walk, hold b to run)
+2. IV & EV visible in summary.
+3. Overworld HM use without slave including auto flash in caves and L to fly from overworld where possible.
+4. Increased bag space
+5. Unlimited TM use (TMs more costly to balance)
+6. See stage changes in battle
 
-Special thanks to:
-- The pokeemerald-expansion team
 
-![Pokémon Crossroads Layout](crossroads_layout.jpeg)
-
-### Key Features in Beta 1.4
-
-- Three fully explorable regions: **Hoenn**, **Kanto**, and the **Sevii Islands**.
-- Dual complete storylines: Play through the full stories of *Pokémon Emerald* and *Pokémon FireRed* — in any order you choose.
-- **16 Gym Badges** total (8 from Hoenn + 8 from Kanto), with a major surprise planned for Beta 2.0.
-
-### Known Issues
-
-- **Trainer Card**: Kanto badges do not currently appear on your Trainer ID card.
-- **Regional Travel**: Travel between Kanto and Hoenn via the Pokémon Centers in **Viridian City** or **Oldale Town**.
-- **Save Compatibility**: Existing *Pokémon Emerald* save files are **not compatible** due to expanded memory allocation. Old saves are unlikely to ever work.
-- Some specific items ported from *FireRed* are currently non-functional.
-
-### What's Coming in Beta 2.0?
-
-(Clue [here](https://www.pokecommunity.com/threads/pok%C3%A9mon-crossroads-kanto-johto-and-hoenn-joined.536507/) – keeping the mystery as in the original announcement)
-
-## Story
-
-What if Game Freak had built the ultimate Game Boy Advance Pokémon adventure?
-
-**Pokémon Crossroads** lets you step into the shoes of a young trainer journeying across not just Hoenn, but also Kanto and (coming soon) Johto — all connected seamlessly into one grand storyline.  
-Built on the powerful **pokeemerald-expansion** engine, we've integrated systems to bring these worlds to life authentically.
-
-## How to Patch the ROM (Play the Beta)
-
-You will need a legally obtained copy of **Pokémon Emerald (U)** (USA version, .gba file).
-
-1. Go to: https://www.marcrobledo.com/RomPatcher.js/legacy/
-2. Click "ROM file" and upload your **Pokemon - Emerald Version (U).gba**
-3. Click "Patch file" and upload the **pokemon_crossroads_beta1.4.ups** file from our Releases
-4. Wait for the green checkmark to appear
-5. Click "Apply patch"
-6. The patched ROM (**pokemon_crossroads_beta1.4.gba**) will download automatically
-
-Play the resulting .gba file on your favorite GBA emulator.
-
-## Recommended Emulators
-
-- **PC / Mac / Linux**: [mGBA](https://mgba.io/) (highly recommended — best accuracy and debugging)
-- **Android**: Pizza Boy GBA, Lemuroid, or RetroArch (with mGBA core)
-- **iOS**: Delta, RetroArch (with mGBA core), or Ignited
-- **Handhelds** (Steam Deck, Anbernic, etc.): RetroArch with mGBA core
-
-## For Developers – How to Compile
-
-This project is based on **pokeemerald-expansion** with custom multi-region features.
-
-### Requirements
-- devkitARM (version 65 or older recommended for compatibility)
-- git, make, python3, and other standard build tools
-
-### Steps
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/eonlynx/pokecrossroads.git
-   cd pokecrossroads
-   ```
-2. (Optional but recommended) Initialize submodules if any are present:
-   ```bash
-   git submodule update --init --recursive
-   ```
-3. Build using the modern compiler:
-   ```bash
-   make modern
-   ```
-   - This produces `poke_crossroads.gba` in the project root.
-   - Use `make clean` first if you want to rebuild from scratch.
-
-For full setup details check [INSTALL.md](INSTALL.md).
-
-**Note**: This project is not yet compatible with the latest Porymap versions. Use **Porymap 5** for mapping work.
-
-## Current Progress
-
-Development is moving steadily!
-
-Completed core systems:
-
-- ✅ Region switching: Seamless transitions between Hoenn, Kanto, and Johto with proper flag handling.
-- ✅ Map integration: All major Kanto overworlds ported and functional with *FireRed* layouts and palettes.
-- ✅ Multi-region minimaps: Each region displays its own map in the AreaNav with correct location names.
-- ✅ Updated Fly system: Respects your current region and available landing points without cross-region bugs.
-
-Current focus: Porting events, scripts, gym logic, dialogues, and cutscenes from Johto and Kanto into the Emerald engine.
-
-**Actively looking for scripters and event designers** familiar with Gen III decompilation!
-
-## Team & Help Wanted
-
-Building a four-region adventure is a massive project.  
-If you're a scripter, mapper, composer, or programmer, we'd love your help.
-
-To contribute:
-- Fork / join the repository: [https://github.com/eonlynx/pokecrossroads](https://github.com/eonlynx/pokecrossroads)
-- Join the discussion: [PokeCommunity Thread](https://www.pokecommunity.com/threads/pok%C3%A9mon-crossroads-kanto-johto-and-hoenn-joined.536507/)
-- Join the community: [Discord Server](https://discord.gg/ReWmTP86Ap)
-
-## Credits
-
-- **Game Base**: pokeemerald-expansion by rh-hideout.
-- **Engine Logic**: cawtds for importing FireRed logic into Emerald.
-- **Travel System**: AsparagusEduardo for fixing Kanto/Hoenn travel.
-- **Sprites**: @h y o for Gold / Ethan sprites.
-- **Community**: Special thanks to the decompilation and ROM hacking communities.
-
-Full and continuously updated credits available on the [GitHub repository](https://github.com/eonlynx/pokecrossroads).
-
-## Reporting Bugs
-
-Please report all issues, glitches, or oddities on the [GitHub Issues page](https://github.com/eonlynx/pokecrossroads/issues).  
-You can also post in the [PokeCommunity thread](https://www.pokecommunity.com/threads/pok%C3%A9mon-crossroads-kanto-johto-and-hoenn-joined.536507/).
-
-Your feedback helps make the project better!
-
-Thanks for playing **Pokémon Crossroads**!  
-Enjoy the journey across the regions!
+AI disclaimer: AI usage in coding assistance was extensive, but exclusive to coding. No "creative" input was assisted. systems were conceived of, fleshed out, and developed before AI was part of the project. it merely assisted in code implementation. 0 usage for any UI elements, sprites, logos, music, etc. I understand this will turn people away, thats understandable and expected. this was a project for myself I'm sharing incase anyone wants to take this baseline and expand upon it. I dont want any credit. 

@@ -1,5 +1,6 @@
 .equ SIGN_LADY_READY, VAR_TEMP_2
 
+@ - ZZZZ5 - FRLG map _Frlg folders / MAP_ ids
 PalletTown_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PalletTown_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, PalletTown_OnFrame

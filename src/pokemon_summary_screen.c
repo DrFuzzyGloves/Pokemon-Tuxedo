@@ -1823,6 +1823,7 @@ static void Task_HandleInput(u8 taskId)
             HandleMoveRelearnerInput(taskId);
         }
 
+        // - JJJJ16 - Hold L/R on skills page for IVs/EVs (not stages)
         // Hold L for IVs and R for EVs. Releasing returns to normal stats.
         if (gTasks[taskId].func == Task_HandleInput
          && sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS
@@ -1836,6 +1837,7 @@ static void Task_HandleInput(u8 taskId)
     }
 }
 
+// - JJJJ16 - Hold L = IVs, hold R = EVs
 static u8 HeldSkillsMode(void)
 {
     if (JOY_HELD(L_BUTTON) && !JOY_HELD(R_BUTTON))

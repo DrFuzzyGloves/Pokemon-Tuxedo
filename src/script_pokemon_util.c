@@ -113,6 +113,7 @@ bool8 DoesPartyHaveEnigmaBerry(void)
     return hasItem;
 }
 
+// - LLLL2 - Legendary/scripted wild levels come from the script (no HHHH wild band)
 void CreateScriptedWildMon(enum Species species, u8 level, enum Item item)
 {
     u8 heldItem[2];

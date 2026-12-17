@@ -692,6 +692,7 @@ static void LoadCurrentMapData(void)
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
+    // - ZZZZ5 - FRLG map _Frlg folders / MAP_ ids
     if (GetCurrentRegion() == REGION_KANTO)
         isFrlg = 1;
     else if (GetCurrentRegion() == REGION_HOENN)

@@ -122,7 +122,10 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_CROSSOVER_IS_FRLG               0x68
+  //================================================================//
+ // - ZZZZ - Crossroads kept hooks                                  //
+//================================================================//
+#define FLAG_CROSSOVER_IS_FRLG               0x68 // - ZZZZ3 -
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A

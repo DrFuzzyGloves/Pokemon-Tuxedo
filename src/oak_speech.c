@@ -761,6 +761,7 @@ static void Task_NewGameScene(u8 taskId)
         LoadPalette(GetTextWindowPalette(2) + 15, BG_PLTT_ID(0), PLTT_SIZEOF(1));
         break;
     case 5:
+        // - MMMM3 - Region intro: Kanto skips controls/Pikachu tutorials → Oak
         // Skip the controls guide and Pikachu intro; go straight to Oak.
         sOakSpeechResources->textSpeed = GetPlayerTextSpeedDelay();
         gTextFlags.canABSpeedUpPrint = TRUE;

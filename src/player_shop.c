@@ -654,6 +654,7 @@ static void Task_PShop(u8 taskId)
         PShop_Back(taskId);
 }
 
+// - UUUU10 - Classic mart list when Player Level is Classic (off)
 bool8 PlayerShop_ShouldOverrideMart(void)
 {
     return IsPlayerLevelSystemActive();

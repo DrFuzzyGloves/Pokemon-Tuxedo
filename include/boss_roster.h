@@ -6,7 +6,12 @@
 
 u8 GetLeaderIdFromTrainerId(u16 trainerId);
 
-// - KKKK3 - Data structures ---
+  //================================================================//
+ // - KKKK - Boss battles                                          //
+//================================================================//
+// - KKKK1 - How many bosses and how big a draft can be stored (pool[16]: 12 fillers + 4 aces)
+// - KKKK2 - Saved static roster (const BossRosterPool tables in boss_roster.c / boss_rosters_kanto.h)
+// - KKKK3 - One Pokemon's packed data
 struct BossMonEntry {
     u32 coreData;      // Packed: Species(11), Level(7), Nature(5), Ability(3), EV Slot 1(3), EV Slot 2(3)
     u16 heldItem;      // Given with the mid and high move sets. Low leaves the hand empty.
@@ -16,7 +21,7 @@ struct BossMonEntry {
     u64 moveSetHigh;   // 4 move ids, 16 bits each. Level range 36+
 };
 
-// - KKKK4 - Boss categories and roster ids
+// - KKKK4 - Gym draft versus rival draft, and the roster ids
 enum BossTypes {
     BOSS_TYPE_NORMAL,
     BOSS_TYPE_RIVAL,

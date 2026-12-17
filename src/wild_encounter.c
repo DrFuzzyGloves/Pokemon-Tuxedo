@@ -125,6 +125,7 @@ static bool8 WildUsesClassicTable(void)
     return GetWildEncounterMode() == WILD_ENCOUNTER_CLASSIC;
 }
 
+// - OOOO8 - Expanded rebuild: Hoenn + Kanto + Sevii only; remap by map NAME
 // Expanded encounter header not generated for Stage 1 — non-Classic modes
 // fall back to the Classic Hoenn/Kanto/Sevii table. Habitat/zone modes use
 // wild_zones.h instead of these headers for rolling.
@@ -387,7 +388,7 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
     return wildMonIndex;
 }
 
-// --- HHHH5 Level Scaling Wild Level Modifier
+// - HHHH5 - Level Scaling - Wild level band
 static u8 ApplyWildLevelScaling(u8 level)
 {
     if (gSaveBlock2Ptr->diffLevel == 0)     // If classic skip level scaling
@@ -573,6 +574,7 @@ static u8 PickWildMonNature(enum Species species)
 }
 
 
+// - OOOO5 - Zone level and scaling handoff
 static u8 ChooseZoneWildLevel(u8 minLevel, u8 maxLevel)
 {
     u8 min;
@@ -618,7 +620,8 @@ static u8 ChooseZoneWildLevel(u8 minLevel, u8 maxLevel)
     else if (level > MAX_LEVEL)
         level = MAX_LEVEL;
 
-    // - OOOO5 / HHHH5 - Classic NPC levels keep this roll. Anything else scales it.
+    // - OOOO5 - Zone level and scaling handoff
+    // - HHHH5 - Classic NPC levels keep this roll. Anything else scales it.
     return ApplyWildLevelScaling(level);
 }
 
@@ -666,6 +669,7 @@ static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, 
     return TryGenerateWildMon(wildMonInfo, area, flags);
 }
 
+// - SSSS2 - Create wild mon (base species before stage form roll)
 void CreateWildMon(enum Species species, u8 level)
 {
     ZeroEnemyPartyMons();

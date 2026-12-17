@@ -29,6 +29,7 @@ PalletTown_PlayersHouse_2F_EventScript_Sign::
 	msgbox PalletTown_PlayersHouse_2F_Text_PressLRForHelp, MSGBOX_SIGN
 	end
 
+@ - MMMM3 - Region intro scripts (Kanto house → Oak path)
 PalletTown_PlayersHouse_2F_EventScript_SetIntroFlags::
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK

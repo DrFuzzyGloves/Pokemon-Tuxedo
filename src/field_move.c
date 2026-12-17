@@ -107,6 +107,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
 {
     [FIELD_MOVE_CUT] =
     {
+        // - QQQQ1 - Field move table entry points
         .fieldMoveFunc = SetUpFieldMove_Cut,
         .isUnlockedFunc = IsFieldMoveUnlocked_Cut,
         .moveID = MOVE_CUT,

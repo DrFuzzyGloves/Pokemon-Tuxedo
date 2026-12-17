@@ -27,9 +27,12 @@
 #include "gameplay_data.h"
 #include "line_break.h"
 
-// Nested Options menu. B returns one level; Exit leaves settings entirely.
-// Gameplay is inaccessible while isDifficultyLocked (shows (LOCKED)).
-// - JJJJ12 - Bottom 3 rows hold setting descriptions on leaf menus with choices.
+  //================================================================//
+ // - JJJJ - Difficulty / Options tree                             //
+//================================================================//
+// - JJJJ10 - Nested Options: Game speed / Controls / Sound / Appearance / Gameplay
+// - JJJJ11 - B backs up a level; root Exit leaves settings; locked Gameplay shows (LOCKED)
+// - JJJJ12 - Option description panel on leaf menus (bottom 3 rows)
 
 #define tMenuSelection data[0]
 #define tTextSpeed data[1]
@@ -487,6 +490,7 @@ static const u8 *const sGimmickMenuNames[MENUITEM_GIM_COUNT] =
     [MENUITEM_GIM_TERA]     = COMPOUND_STRING("TERASTALIZE"),
 };
 
+// - JJJJ4 - Difficulty menu text
 static const u8 *const sDiffMenuNames[MENUITEM_DIFF_COUNT] =
 {
     [MENUITEM_DIFF_SHOP]  = COMPOUND_STRING("SHOP PRICE"),
@@ -658,7 +662,7 @@ static const u8 sDesc_FrameType[] = _("Choose the window border style.");
 // Edit this line anytime — shown under {PKMN} FOLLOWER in Appearance.
 static const u8 sDesc_FollowerOn[] = _("Your lead {PKMN} walks behind you.");
 static const u8 sDesc_FollowerOff[] = _("Hide the overworld {PKMN} follower.");
-static const u8 sDesc_FollowerSmart[] = _("Hide indoors on building tilesets. Exceptions editable in code.");
+static const u8 sDesc_FollowerSmart[] = _("Hide inside buildings.");
 static const u8 *const sFollowerDescs[] = { sDesc_FollowerOn, sDesc_FollowerOff, sDesc_FollowerSmart };
 
 static const u8 sDesc_ShinyClassic[] = _("No change to shiny chance.");
@@ -725,7 +729,7 @@ static const u8 *const sLevelDescs[] =
 static const u8 sDesc_ItemsClassic[] = _("Bag and held items work as usual. Poke Balls are always allowed.");
 static const u8 sDesc_ItemsOne[] = _("One bag item per battle. Poke Balls are not counted.");
 static const u8 sDesc_ItemsHeld[] = _("No bag items. Held items still work. Poke Balls still work.");
-static const u8 sDesc_ItemsOff[] = _("Held items do nothing and cannot be given. Bag items blocked. Poke Balls work. Enemies unchanged.");
+static const u8 sDesc_ItemsOff[] = _("Held items do nothing and cannot be given. Bag items blocked.");
 static const u8 *const sBattleItemDescs[] = { sDesc_ItemsClassic, sDesc_ItemsOne, sDesc_ItemsHeld, sDesc_ItemsOff };
 
 static const u8 sDesc_XpSmooth[] = _("XP scales with level gap. Mild drop-off when you outlevel foes.");
@@ -771,7 +775,7 @@ static const u8 *const sEnemyRosterDescs[] =
     sDesc_EnemyClassic, sDesc_EnemySeeded, sDesc_EnemyDynamic, sDesc_EnemyRandom,
 };
 
-static const u8 sDesc_BossClassic[] = _("Gym Leaders and bosses keep their stock parties.");
+static const u8 sDesc_BossClassic[] = _("Gym Leaders and bosses keep their classic parties.");
 static const u8 sDesc_BossSeeded[] = _("Bosses rosters are pulled from a lineup. Seeded has lower variance.");
 static const u8 sDesc_BossDynamic[] = _("Bosses rosters are pulled from a lineup. Dynamic has high varinace.");
 static const u8 *const sBossRosterDescs[] = { sDesc_BossClassic, sDesc_BossSeeded, sDesc_BossDynamic };
@@ -799,7 +803,7 @@ static const u8 *const sGimmickTDescs[] = { sDesc_GimmickTOff, sDesc_GimmickTOn 
 static const u8 sDesc_FaintNormal[] = _("Fainted Pokemon can be healed as usual.");
 static const u8 sDesc_FaintGrave[] = _("Fainted Pokemon are sent to the PC and locked there.");
 static const u8 sDesc_FaintLock[] = _("Fainted Pokemon stay in the party and cannot be healed.");
-static const u8 sDesc_FaintRelease[] = _("Fainted Pokemon cannot be revived, and are released after battle.");
+static const u8 sDesc_FaintRelease[] = _("Fainted Pokemon cannot be revived, and are released.");
 static const u8 *const sFaintDescs[] = { sDesc_FaintNormal, sDesc_FaintGrave, sDesc_FaintLock, sDesc_FaintRelease };
 
 static const u8 sDesc_WipeNormal[] = _("Blacking out heals you at a Pokemon Center.");
@@ -821,8 +825,8 @@ static const u8 *const sDupeDescs[] = { sDesc_DupeOff, sDesc_DupeExact, sDesc_Du
 
 static const u8 sDesc_StaticBonus[] = _("Static Pokemon and gifts do not use your catch slot.");
 static const u8 sDesc_StaticZone[] = _("Static Pokemon and gifts count for the area you were in.");
-static const u8 sDesc_StaticGift[] = _("Gifts are allowed. Static catches and trades are not. Grass catches still follow Catch.");
-static const u8 sDesc_StaticBanned[] = _("No statics, gifts, or trades after the starter. Grass catches still follow Catch.");
+static const u8 sDesc_StaticGift[] = _("Gifts allowed. Static and trades are not.");
+static const u8 sDesc_StaticBanned[] = _("No statics, gifts, or trades after the starter.");
 static const u8 *const sStaticDescs[] = { sDesc_StaticBonus, sDesc_StaticZone, sDesc_StaticGift, sDesc_StaticBanned };
 
 static const u8 sDesc_ShinyOff[] = _("Shinies follow the other Nuzlocke rules.");
@@ -904,12 +908,12 @@ static const u8 sWildEncounterOrder[] =
 
 static const u8 sDesc_WildClassic[] = _("Stock wild encounter tables for each area.");
 static const u8 sDesc_WildExpanded[] = _("Expanded wild encounter tables for each area. Gens 1-9.");
-static const u8 sDesc_WildHabitat[] = _("Zone rolls smart based on habitats. Weighted by strength. No legends or mythics.");
-static const u8 sDesc_WildRandom[] = _("Any family can roll. Weighted by strength. No legends or mythics.");
-static const u8 sDesc_WildHabLegend[] = _("Habitat system. Weighted by strength. No mythical.");
-static const u8 sDesc_WildHabAll[] = _("Habitat system. Weighted by strength. All Pokemon.");
-static const u8 sDesc_WildRndLegend[] = _("Random system. Weighted by strength. No Mythical.");
-static const u8 sDesc_WildRndAll[] = _("Random system. Weighted by strength. All Pokemon.");
+static const u8 sDesc_WildHabitat[] = _("Zone rolls smart based on habitats. No legends or mythics.");
+static const u8 sDesc_WildRandom[] = _("Any family can roll. No legends or mythics.");
+static const u8 sDesc_WildHabLegend[] = _("Habitat system. No mythical.");
+static const u8 sDesc_WildHabAll[] = _("Habitat system. All Pokemon.");
+static const u8 sDesc_WildRndLegend[] = _("Random system. No Mythical.");
+static const u8 sDesc_WildRndAll[] = _("Random system. All Pokemon.");
 static const u8 *const sWildEncounterDescs[] =
 {
     [WILD_ENCOUNTER_CLASSIC]        = sDesc_WildClassic,
@@ -1120,6 +1124,7 @@ static void VBlankCB(void)
     TransferPlttBuffer();
 }
 
+// - JJJJ5 - Difficulty menu drawing
 static void DrawDifficultyChoice(const u8 *text, u8 y)
 {
     FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), 104, y, 100, 16);
@@ -1586,6 +1591,8 @@ static bool8 ProcessVerticalCursor(u8 taskId, u8 lastIndex)
     return FALSE;
 }
 
+// - JJJJ2 - Difficulty / Options menu preload
+// - JJJJ3 - Open the Options menu
 void CB2_InitOptionMenu(void)
 {
     switch (gMain.state)
@@ -1870,6 +1877,7 @@ static void Task_ShowExperienceMenu(u8 taskId)
     gTasks[taskId].func = Task_ExperienceMenuProcessInput;
 }
 
+// - VVVV4 - Options Encounters menu (wild / enemy rosters / boss / weights)
 static void Task_ShowEncountersMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -1887,6 +1895,7 @@ static void Task_ShowEncountersMenu(u8 taskId)
     gTasks[taskId].func = Task_EncountersMenuProcessInput;
 }
 
+// - XXXX3 - Options > Gameplay > Data page
 static void Task_ShowDataMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -1903,6 +1912,7 @@ static void Task_ShowDataMenu(u8 taskId)
     gTasks[taskId].func = Task_DataMenuProcessInput;
 }
 
+// - JJJJ14 - Gameplay Gimmicks submenu (Z / Mega / D-G Max / Tera)
 static void Task_ShowGimmicksMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -2330,6 +2340,7 @@ static void Task_GameplayMenuProcessInput(u8 taskId)
     }
 }
 
+// - JJJJ6 - Difficulty menu input
 static void Task_DifficultyMenuProcessInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tMenuSelection;
@@ -3445,7 +3456,7 @@ static void DrawBgWindowFrames(void)
     CopyBgTilemapBufferToVram(1);
 }
 
-// - JJJJ - Difficulty Setup Helpers
+// - JJJJ1 - New game writes the starting difficulty
 void SetInitialDifficulty(void)
 {
     u16 choice = VarGet(VAR_0x8004);
@@ -3471,16 +3482,19 @@ void SetInitialDifficulty(void)
     gSaveBlock2Ptr->isDifficultyLocked = FALSE;
 }
 
+// - JJJJ7 - Saved difficulty and the lock flag
 void LockDifficulty(void)
 {
     gSaveBlock2Ptr->isDifficultyLocked = TRUE;
 }
 
+// - JJJJ8 - Unlock difficulty after Hall of Fame / survey
 void UnlockDifficulty(void)
 {
     gSaveBlock2Ptr->isDifficultyLocked = FALSE;
 }
 
+// - JJJJ8 - Award clear mark after locked HoF (paired with EnterHallOfFame)
 // - JJJJ9 - Locked Hall of Fame clear mark (bronze / silver / gold).
 void AwardLockedClearMark(void)
 {

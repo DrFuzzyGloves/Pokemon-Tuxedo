@@ -8,7 +8,8 @@
 #include "pokemon.h"
 
 // - XXXX - Gameplay Data (phys/spec split + gen cap)
-// - XXXX2 / XXXX5 - gen1To cap and wild/TM/learnset filter helpers
+// - XXXX2 - gen1To cap (SaveBlock3)
+// - XXXX5 - Wild/TM/learnset gen filter
 
 u8 GetMaxAllowedGeneration(void)
 {

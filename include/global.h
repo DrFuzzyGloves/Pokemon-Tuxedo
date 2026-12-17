@@ -294,6 +294,9 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
+  //================================================================//
+ // - XXXX - Gameplay Data                                          //
+//================================================================//
     // - XXXX - Gameplay Data (Options > Gameplay > Data)
     u8 physSpecSplit:1; // - XXXX1 - PHYS_SPEC_OFF / PHYS_SPEC_ON
     u8 gen1To:3;        // - XXXX2 - GEN1_TO_3 .. GEN1_TO_9
@@ -621,7 +624,10 @@ struct SaveBlock2
     /*0x00*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
     /*0x08*/ u8 playerGender; // MALE, FEMALE
-    /*0x08*/ u8 playerRegion; // REGION_KANTO, REGION_HOENN
+  //================================================================//
+ // - PPPP - Region selection                                       //
+//================================================================//
+    /*0x08*/ u8 playerRegion; // - PPPP1 - / - ZZZZ2 - REGION_KANTO, REGION_HOENN
     /*0x09*/ u8 specialSaveWarpFlags;
     /*0x0A*/ u8 playerTrainerId[TRAINER_ID_LENGTH];
     /*0x0E*/ u16 playTimeHours;
@@ -1190,7 +1196,7 @@ struct SaveBlock1
     /*0x560*/ struct Bag bag; // size = 4 * (BAG_ITEMS+KEY+BALLS+TMHM+BERRIES)
               struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
 #if FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1 == FALSE
-    /*0x988*/ struct LegendHuntSave legendHunt; // TTTT1
+    /*0x988*/ struct LegendHuntSave legendHunt; // - TTTT1 - Save record
     /*0x9B0*/ u8 seenFlagsFiller[0x0C];
 #endif //FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1
     /*0x9BC*/ u16 berryBlenderRecords[3];

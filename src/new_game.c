@@ -270,6 +270,7 @@ void NewGameInitData(void)
     gSaveBlock2Ptr->battleItems = NUZ_ITEMS_CLASSIC;
     gSaveBlock2Ptr->optionsFollowersLegacy = 0;
 
+    // - NNNN2 - Running shoes / PokéNav defaults as needed
     // Running shoes from the start. Narrative gift scripts skip when this is set.
     FlagSet(FLAG_SYS_B_DASH);
     FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
@@ -362,6 +363,7 @@ void SyncDifficultyToSaveBlock(void)
     }
 }
 
+// - RRRR10 - Story flags reset, the rest of the save stays
 void ResetPlusInitData(void)
 {
     // --- 1. THE SNAPSHOT ---
@@ -371,7 +373,7 @@ void ResetPlusInitData(void)
 
 
     // --- 2. THE SAFE NUKE & CLEANUP ---
-    InitEventData(); // Wipes flags and vars to 0
+    InitEventData(); // - RRRR10 - Wipes flags and vars to 0
     
     ClearTVShowData();
     ResetGabbyAndTy();

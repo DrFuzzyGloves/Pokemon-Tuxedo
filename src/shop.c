@@ -56,7 +56,10 @@
 #define MAX_ITEMS_SHOWN 8
 #define SHOP_MENU_PALETTE_ID (gMapHeader.mapLayout->isFrlg ? 11 : 12)
 
-// --- NNNN1 Dynamic Shop Helpers ---
+  //================================================================//
+ // - NNNN - Start conditions                                       //
+//================================================================//
+// - NNNN1 - Shop prices (diffShop % + player-level catalog)
 // - UUUU8 - Player Level Shop - Price overrides from the level catalog
 // diffShop (0-7): 0 NORMAL, 1 -75%, 2 -50%, 3 +50%, 4 +100%, 5 +150%, 6 +200%, 7 FREE
 static u32 GetDynamicItemPrice(u16 itemId)
@@ -89,7 +92,7 @@ static u32 GetDynamicItemPrice(u16 itemId)
     return basePrice;
 }
 
-// --- NNNN1 Dynamic Decor Helpers ---
+// - NNNN1 - Dynamic Decor Helpers
 /* static u32 GetDynamicDecorPrice(u16 decorId) // DISABLED: If you want to really be cruel, you can scale cosmetics too. Included this incase. Replace "gDecorations[decorId].price" with "GetDynamicDecorPrice" throughout
 {
     u32 basePrice = gDecorations[decorId].price;
@@ -884,7 +887,7 @@ static void BuyMenuBuildListMenuTemplate(void)
 static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u8 *name)
 {
     if (sMartInfo.martType == MART_TYPE_NORMAL)
-        CopyItemName(item, name); // Player Level TMs: CopyItemName returns the move name
+        CopyItemName(item, name); // - UUUU12 - Shop list shows move name for Player Level TMs
     else
         StringCopy(name, gDecorations[item].name);
 
@@ -933,7 +936,7 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     if (item != LIST_CANCEL)
     {
         if (sMartInfo.martType == MART_TYPE_NORMAL)
-            description = GetItemDescription(item); // Player Level TMs: "TMXX: " + move desc
+            description = GetItemDescription(item); // - UUUU12 - Description is "TMXX: " + move text
         else
             description = gDecorations[item].description;
     }

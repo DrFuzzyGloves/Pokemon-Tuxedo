@@ -1679,6 +1679,7 @@ static void Task_NewGameBirchSpeech_WaitPressBeforeNameChoice(u8 taskId)
     }
 }
 
+// - MMMM2 - Naming screen (Hoenn Birch intro)
 static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -1726,7 +1727,8 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     }
 }
 
-// - MMMM1 / ZZZZ1 - Intro / Crossroads - New Game region picker (Kanto / Hoenn)
+// - MMMM1 - New Game region picker (Kanto / Hoenn) then Oak or Birch
+// - ZZZZ1 - Dual-start title / main_menu
 // Region select: cream BG, colored frames, gray underlay (BG1) + color overlay (BG0).
 // Swap only remaps which color overlay is visible — gray never disappears (no hole flash).
 // Chrome is title-strip only so BG0 charblock stays under 512 tiles (full 15x16 panels overflowed).

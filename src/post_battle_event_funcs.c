@@ -11,6 +11,7 @@
 #include "tv.h"
 #include "constants/heal_locations.h"
 
+// - JJJJ8 - Hall of Fame unlocks (Hoenn GameClear path)
 int GameClear(void)
 {
     int i;
@@ -95,6 +96,7 @@ bool8 SetCB2WhiteOut(void)
     return FALSE;
 }
 
+// - JJJJ8 - Hall of Fame unlocks the difficulty menu / clear mark
 bool8 EnterHallOfFame(void)
 {
     bool8 ribbonState;

@@ -357,6 +357,8 @@ u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZo
     return WILD_ZONE_EMPTY;
 }
 
+// - OOOO9 - Expanded runtime form roll
+// - SSSS2 - Wild Pokemon start from the stage form list (first form / roll)
 void ApplyWildStageForm(const struct WildFamilyInfo *family)
 {
     struct Pokemon *mon;

@@ -1,6 +1,9 @@
 #include "global.h"
 #include <string.h>
 #include "new_game_survey.h"
+  //================================================================//
+ // - MMMM - Intro                                                  //
+//================================================================//
 // - MMMM4 - Intro - Post-name settings survey (Dive In / Set Up → hint)
 #include "bg.h"
 #include "event_data.h"
@@ -164,7 +167,7 @@ static const u8 sText_Average[] = _("AVERAGE");
 static const u8 sText_Experienced[] = _("EXPERIENCED");
 static const u8 sText_Veteran[] = _("VETERAN");
 static const u8 sText_Expert[] = _("EXPERT");
-static const u8 sText_LockAsk[] = _("Lock these settings until you become CHAMPION for a card mark?");
+static const u8 sText_LockAsk[] = _("Lock settings until CHAMPION for a card mark?");
 static const u8 sText_LockConfirm[] = _("Confirm lock? You won't be able to change them.");
 static const u8 sText_GenAsk[] = _("What generations are you interested in experiencing?");
 static const u8 sText_Gen13[] = _("1-3");
@@ -202,7 +205,7 @@ static const u8 sDesc_HardCore[] = _("Strict nuzlocke rules for a hard-core run.
 static const u8 sDesc_GrindClassic[] = _("Gain XP through battles.");
 static const u8 sDesc_GrindCandy[] = _("Rare Candy is always free in shops.");
 static const u8 sDesc_GrindCandyEv[] = _("Free Rare Candy, vitamins, and feathers always in shops.");
-static const u8 sDesc_GrindFreeTrain[] = _("Free Rare Candy, vitamins, feathers, mints, ability caps, and bottle caps always in shops.");
+static const u8 sDesc_GrindFreeTrain[] = _("Free Candy, EV items, mints, ability and bottle caps always in shops.");
 static const u8 sDesc_AiRookie[] = _("Trainers play poorly.");
 static const u8 sDesc_AiNovice[] = _("Trainers play a bit softer.");
 static const u8 sDesc_AiAverage[] = _("Trainers use solid basic play.");
@@ -216,12 +219,12 @@ static const u8 sDesc_LockConfirmNo[] = _("Do not lock. You can still change the
 static const u8 sDesc_Gen1To[] = _("Allow this generation range for future encounters.");
 static const u8 sDesc_WildClassic[] = _("Stock wild encounter tables for each area.");
 static const u8 sDesc_WildExpanded[] = _("Expanded wild encounter tables for each area. Gens 1-9.");
-static const u8 sDesc_WildHabitat[] = _("Zone rolls smart based on habitats. Weighted by strength. No legends or mythics.");
-static const u8 sDesc_WildRandom[] = _("Any family can roll. Weighted by strength. No legends or mythics.");
-static const u8 sDesc_WildHabLegend[] = _("Habitat system. Weighted by strength. No mythical.");
-static const u8 sDesc_WildHabAll[] = _("Habitat system. Weighted by strength. All Pokemon.");
-static const u8 sDesc_WildRndLegend[] = _("Random system. Weighted by strength. No Mythical.");
-static const u8 sDesc_WildRndAll[] = _("Random system. Weighted by strength. All Pokemon.");
+static const u8 sDesc_WildHabitat[] = _("Zone rolls smart based on habitats. No legends or mythics.");
+static const u8 sDesc_WildRandom[] = _("Any family can roll. No legends or mythics.");
+static const u8 sDesc_WildHabLegend[] = _("Habitat system. No mythical.");
+static const u8 sDesc_WildHabAll[] = _("Habitat system. All Pokemon.");
+static const u8 sDesc_WildRndLegend[] = _("Random system. No Mythical.");
+static const u8 sDesc_WildRndAll[] = _("Random system. All Pokemon.");
 static const u8 sDesc_WeightsOn[] = _("Weighted tiers and table slots. Weaker are more common.");
 static const u8 sDesc_WeightsOff[] = _("Equal odds for each avalable Pokemon in the pool.");
 static const u8 sDesc_StatClassic[] = _("Stock base stats and evolution methods.");

@@ -45,6 +45,9 @@ enum {
 // The save tracks 128 legends. 0xFF stays free for "no active hunt".
 #define LEGEND_HUNT_MAX (LEGEND_HUNT_BIT_WORDS * 32)
 
+  //================================================================//
+ // - TTTT - Legend hunt                                            //
+//================================================================//
 // - TTTT2 - Legend Hunt - Roster
 // T_5, T_6, and T_7 on the wild family sheet are this roster.
 // The Pokémon offered is that family's spawn.
@@ -908,6 +911,7 @@ bool8 LegendHunt_ClaimWildBattle(void)
 }
 
 // - TTTT8 - Legend Hunt - Ball block and run off
+// - LLLL1 - Legendary battles outside the hunt: balls fail (story legends)
 bool8 LegendHunt_BlocksBall(void)
 {
     return (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY) && !sLegendHuntBattle;

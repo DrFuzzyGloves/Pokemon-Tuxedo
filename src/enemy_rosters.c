@@ -7,6 +7,9 @@
 #include "wild_families.h"
 #include "constants/wild_families.h"
 
+  //================================================================//
+ // - VVVV - Enemy Rosters                                          //
+//================================================================//
 // - VVVV - Enemy Rosters
 // Species-only swap for regular trainers. Boss battles keep using KKKK.
 

@@ -2152,6 +2152,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         retVal = CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum), halfTeam, gBattleTypeFlags);
     }
 
+    // - VVVV4 - Hook after NPC party create; Options Encounters menu
     // - VVVV - Enemy Rosters hook. Species-only; levels stay. Classic is a no-op.
     TryApplyEnemyRosters(party, trainerNum, retVal);
 
@@ -3036,8 +3037,8 @@ void SpriteCB_PlayerMonFromBall(struct Sprite *sprite)
 
 void SpriteCB_PlayerMonSlideIn(struct Sprite *sprite)
 {
-    // - WWWW1 - FAST: bigger steps for a snappy player mon slide-in. ExtraFrame
-    // is already cut before send-out; do not double-step if it somehow runs.
+    // - WWWW6 - FAST player mon slide-in uses bigger steps (not ExtraFrame)
+    // ExtraFrame is already cut before send-out; do not double-step if it somehow runs.
     s16 step = IsBattleSpeedFast() ? 8 : 4;
     s16 endAt = IsBattleSpeedFast() ? 15 : 27;
 

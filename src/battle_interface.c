@@ -814,7 +814,8 @@ static void TryToggleHealboxVisibility(u32 priority, u32 healthboxLeftSpriteId, 
 
 void UpdateOamPriorityInAllHealthboxes(u8 priority, bool32 hideHPBoxes)
 {
-    // - WWWW - Under FAST, hiding boxes mid-drain lets the next anim flash the
+    // - WWWW7 - Keep healthboxes visible during move anims under FAST
+    // Under FAST, hiding boxes mid-drain lets the next anim flash the
     // old HP then snap. Keep them visible; bars are already sped up.
     if (IsBattleSpeedFast())
         hideHPBoxes = FALSE;
@@ -2066,7 +2067,7 @@ s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8 
 
     if (whichBar == HEALTH_BAR) // health bar
     {
-        // - WWWW - FAST: expansion B_FAST_HP_DRAIN pacing. Classic = 1 px/step.
+        // - WWWW5 - FAST = B_FAST_HP_DRAIN pacing. Classic = 1 px/step.
         u16 hpFraction = !IsBattleSpeedFast() ? 1 : max(gBattleSpritesDataPtr->battleBars[battler].maxValue / (B_HEALTHBAR_PIXELS / 2), 1);
         currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
                     gBattleSpritesDataPtr->battleBars[battler].oldValue,
@@ -2311,7 +2312,7 @@ static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8
     s32 newVal, result;
     s8 oldToMax, newToMax;
 
-    // - WWWW - FAST: expansion B_FAST_EXP_GROW pacing. Classic = stock *8.
+    // - WWWW5 - FAST = B_FAST_EXP_GROW pacing. Classic = stock *8.
     scale *= IsBattleSpeedFast() ? 2 : 8;
     newVal = SubtractClamped(HP_EMPTY, maxValue, oldValue, receivedValue);
 

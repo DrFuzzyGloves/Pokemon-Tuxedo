@@ -11964,14 +11964,16 @@ u8 GetFirstFaintedPartyIndex(enum BattlerId battler)
     return PARTY_SIZE;
 }
 
-//--- GGGG Experience modifer ---
-// GGGG5 modes: Smooth (current), Steep (harsher K/blunt), Classic (stock scaled), Flat (stock raw, no level scale).
+  //================================================================//
+ // - GGGG - Experience modifier                                   //
+//================================================================//
+// - GGGG5 - XP Rate: Smooth / Steep / Classic / Flat
 void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBattler)
 {
     u8 xpRate = gSaveBlock2Ptr->xpRate;
     enum HoldEffect holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_0][expGetterMonId]);
 
-    // Classic / Flat: stock multiplicative bonuses. Classic then applies Gen5+ level scale; Flat skips it.
+    // - GGGG6 - Classic = stock scaled; Flat = stock raw before level scale
     if (xpRate == OPTIONS_XP_RATE_CLASSIC || xpRate == OPTIONS_XP_RATE_FLAT)
     {
         if (IsTradedMon(&gParties[B_TRAINER_0][expGetterMonId]))
@@ -12002,7 +12004,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
         return;
     }
 
-    // 1. GGGG1 XP Modifier Additive Adjustment (Smooth / Steep)
+    // - GGGG1 - Additive bonus pool (Smooth / Steep)
     {
         u32 modifierPool = 100; // Base EXP is 100%
 
@@ -12020,7 +12022,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
         *expAmount = (*expAmount * modifierPool) / 100;
     }
 
-    // 2. GGGG2 XP Modifier Dynamic Scaling
+    // - GGGG2 - Dynamic scaled formula (Smooth / Steep)
     {
         s64 value = *expAmount;
         s64 baseNormalizedExp;
@@ -12031,14 +12033,17 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
         s64 bluntPct;
         s64 maxAllowedExp;
 
-        // Normalize the raw base xp (replacing the existing divisor)
+  //================================================================//
+ // - IIII - Old experience factor                                  //
+//================================================================//
+        // - IIII1 - Divide by 7 for Smooth/Steep (Classic/Flat use stock path above)
         value = value / 7;
         baseNormalizedExp = value;
 
         levelNpc = gBattleMons[faintedBattler].level;
         levelPlayer = GetMonData(&gParties[B_TRAINER_0][expGetterMonId], MON_DATA_LEVEL);
 
-        // GGGG3 XP Modifier Blunting Factor
+        // - GGGG3 - Blunting factor
         // Smooth: K=30, blunt=115. Steep: K=12, blunt=145 (5+ levels ahead crawls).
         if (xpRate == OPTIONS_XP_RATE_STEEP)
         {
@@ -12057,7 +12062,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
 
         value = (value * ((smoothK * levelNpc) + (bluntedPlayer * (levelNpc - levelPlayer)))) / (smoothK * bluntedPlayer);
 
-        // GGGG4 Xp Modifier Safety Bounds
+        // - GGGG4 - Floor and 3x ceiling
         if (value < 1)
             value = 1;
 

@@ -2,6 +2,9 @@
 #define GUARD_CONSTANTS_WILD_ENCOUNTER_H
 
 #define LAND_WILD_COUNT     12
+  //================================================================//
+ // - SSSS - Wild tables                                            //
+//================================================================//
 #define WATER_WILD_COUNT    12  // - SSSS1 - Wild Tables - Original (5)
 #define ROCK_WILD_COUNT     12  // - SSSS1 - Wild Tables - Original (5)
 #define FISH_WILD_COUNT     12  // - SSSS1 - Wild Tables - Original (10)
@@ -12,6 +15,9 @@
 #define WILD_CHECK_REPEL    (1 << 0)
 #define WILD_CHECK_KEEN_EYE (1 << 1)
 
+  //================================================================//
+ // - OOOO - Wild Tables                                            //
+//================================================================//
 // - OOOO1 - Wild tables - Which table a wild battle uses.
 // Stored across wildEncounter (low 2 bits) and wildEncounterHi.
 // Values 0-3 match older saves. The menu order is the cycle below, not the numbers.

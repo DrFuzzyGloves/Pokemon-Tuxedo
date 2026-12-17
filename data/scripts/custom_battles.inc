@@ -1,4 +1,4 @@
-@ - KKKK19 - Boss Battles - Pre-battle script
+@ - KKKK19 - Shared pre-battle script (format ask + party trim + arm)
 EventScript_BossRoster_Setup::
     @ 1. Check if Boss Rosters are enabled
     callnative Special_GetBossRosterSetting

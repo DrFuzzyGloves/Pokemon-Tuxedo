@@ -556,6 +556,10 @@ void BattleSetup_StartLatiBattle(void)
     Nuzlocke_NoteWildEncounter(TRUE);
 }
 
+  //================================================================//
+ // - LLLL - Legendary battles outside the hunt                    //
+//================================================================//
+// - LLLL1 - Filter: hunt vs scripted/story legendary start
 void BattleSetup_StartLegendaryBattle(void)
 {
     LockPlayerFieldControls();
@@ -2187,6 +2191,9 @@ void SetMultiTrainerBattle(struct ScriptContext *ctx)
     gPartnerTrainerId = TRAINER_PARTNER(ScriptReadHalfword(ctx));
 };
 
+  //================================================================//
+ // - HHHH - Level Scaling                                         //
+//================================================================//
 // - HHHH1 - Level Scaling - Player's average (anti-cheese vs highest)
 u8 GetPlayerEffectiveAverage(void)
 {
@@ -2220,8 +2227,9 @@ u8 GetPlayerEffectiveAverage(void)
         return averageLevel;
     }
 }
-
-// - HHHH2 - Level Scaling - Enemy Adjust Start
+  //================================================================//
+ // - HHHH2 - Level Scaling - Enemy Adjust Start                   //
+//================================================================//
 void ApplyDynamicTrainerScaling(struct Pokemon *party)
 {
     u8 i;
@@ -2238,10 +2246,10 @@ void ApplyDynamicTrainerScaling(struct Pokemon *party)
         // Map the difficulty tiers.
         // Var:{0, 1, 2, 3, 4, 5, 6} Diff Name:{Classic, Rookie, Novice, Average, Experienced, Veteran, Expert}
         // - HHHH13 - Separate floor/ceiling % around the player average (was a single ± bound).
-        u8 lowerPercents[7] = {0, 12, 11, 10, 9, 8, 8};
-        u8 upperPercents[7] = {0,  8,  8,  9, 10, 11, 12};
+        u8 lowerPercents[7] = {0, 10, 9, 8, 7, 6, 5};
+        u8 upperPercents[7] = {0,  5,  6,  7, 8, 8, 8};
         s8 levelShifts[7]   = {0, -2, -1, 0, 1, 2, 3};
-        s8 percentShifts[7] = {0, -4, -2, 0, 3, 7, 10};
+        s8 percentShifts[7] = {0, -4, -2, 0, 2, 4, 6};
 
         u8 minBound = ((u32)playerAvg * (100 - lowerPercents[diffLevel])) / 100;
         u8 maxBound = ((u32)playerAvg * (100 + upperPercents[diffLevel])) / 100;

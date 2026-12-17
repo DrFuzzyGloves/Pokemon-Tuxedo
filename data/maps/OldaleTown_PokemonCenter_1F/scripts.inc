@@ -1,3 +1,5 @@
+@ - PPPP2 - PC travel Oldale <-> Viridian (warp in map.json / events)
+@ - ZZZZ4 - Oldale/Viridian PC travel
 OldaleTown_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, OldaleTown_PokemonCenter_1F_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume

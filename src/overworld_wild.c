@@ -85,8 +85,6 @@ static u8 RollToCellIndex(u16 roll)
     return 56 + (roll - 544) / 30;
 }
 
-// Corner-ring d4 cells remapped to cardinal stubs at |coord|=5.
-// Same cell count / odds; only the landing tile changes.
 static void RemapOwWildSpawnOffset(s8 *dx, s8 *dy)
 {
     static const s8 sRemap[][4] =

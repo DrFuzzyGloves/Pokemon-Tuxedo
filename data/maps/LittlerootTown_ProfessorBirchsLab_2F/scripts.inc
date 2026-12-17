@@ -80,7 +80,7 @@ LittlerootTown_ProfessorBirchsLab_2F_EventScript_LegendHunt_Release::
 
 
 
-@ - RRRR5 - R.E.S.E.T. Systems - Terminal script
+@ - RRRR5 - Birch Lab 2F ResetMachine script
 LittlerootTown_ProfessorBirchsLab_2F_EventScript_ResetMachine::
     lockall
     goto_if_unset FLAG_SYS_GAME_CLEAR, LittlerootTown_ProfessorBirchsLab_2F_EventScript_ResetMachineOffline

@@ -6926,6 +6926,10 @@ bool32 HasShedinjaHPHandling(enum Species species)
     return FALSE;
 }
 
+  //================================================================//
+ // - RRRR - R.E.S.E.T.                                             //
+//================================================================//
+// - RRRR2 - Lock boxed Pokemon
 void LockAllBoxedPokemon(void)
 {
     int i, j;
@@ -6942,6 +6946,7 @@ void LockAllBoxedPokemon(void)
     }
 }
 
+// - RRRR2 - Unlock boxed Pokemon
 void UnlockAllBoxedPokemon(void)
 {
     u32 box, pos;

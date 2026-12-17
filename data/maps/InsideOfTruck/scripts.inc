@@ -13,6 +13,7 @@ InsideOfTruck_OnResume:
 	setstepcallback STEP_CB_TRUCK
 	end
 
+@ - MMMM3 - Region intro scripts (Hoenn truck)
 InsideOfTruck_EventScript_SetIntroFlags::
 	lockall
 	setflag FLAG_HIDE_MAP_NAME_POPUP

@@ -6,7 +6,11 @@
 #include "random.h"
 #include "wild_families.h"
 
-// - UUUU1 / UUUU3 / UUUU5 / UUUU6 / UUUU9 - Player level core + unlock labels
+// - UUUU1 - Mode Classic / Fast / Normal / Complete
+// - UUUU3 - Effective level for unlocks / XP awards
+// - UUUU5 - Catch boost
+// - UUUU6 - Friend boost
+// - UUUU9 - Skills / XP dialog
 
 // Total XP required to reach each level. Index 0 unused; level 1 starts at 0.
 static const u16 sPlayerLevelTotalXp[PLAYER_LEVEL_MAX + 1] =
@@ -400,6 +404,7 @@ u8 GetPlayerCatchBoostRank(void)
     return sCatchBoostByLevel[GetEffectivePlayerLevel()];
 }
 
+// - UUUU6 - Friend boost rank from effective player level
 u8 GetPlayerFriendBoostRank(void)
 {
     return sFriendBoostByLevel[GetEffectivePlayerLevel()];

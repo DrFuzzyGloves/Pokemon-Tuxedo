@@ -36,7 +36,7 @@ H12 Regional form from a held item
 H13 Separate lower/upper bound % (trainer asymmetric; wild/boss split-ready)
 
 I   Old experience factor
-I1  Divide by 5 or 7 off for Smooth/Steep; on for Classic/Flat
+I1  Divide by 7 for Smooth/Steep; Classic/Flat use stock path
 
 J   Difficulty / Options tree
 J1  New game writes the starting difficulty
@@ -54,7 +54,7 @@ J12 Option description panel on leaf menus (bottom 3 rows; placeholder <NAME> at
 J13 Mute ON/OFF in Sound; optionsMute gates BGM/SE via ApplyOptionsMute
 J14 Gameplay Gimmicks submenu (Z / Mega / D-G Max / Tera); default off; CanActivate gate
 J15 Header L EXIT (SELECT EXIT while L=A); Exit row only on root Options
-J16 In-battle summary: hold L/R on skills page for stages (-6..+6); header L/R STAGE
+J16 In-battle summary: hold L/R on skills page for IVs/EVs; header L/R
 
 K   Boss battles
 K1  How many bosses and how big a draft can be stored
@@ -117,7 +117,7 @@ K57 Champion Blue
 
 L   Legendary battles outside the hunt
 L1  Filter
-L2  Their level scaling
+L2  Scripted/fixed levels (no HHHH wild band)
 
 M   Intro (Crossroads dual-start; no school map)
 M1  New Game region picker (Kanto / Hoenn) then Oak or Birch
@@ -152,8 +152,8 @@ Q2  A party member can use it
 R   R.E.S.E.T.
 R1  Locked box flag
 R2  Lock and unlock boxed Pokemon
-R3  Locked Pokemon look faded in the PC
-R4  Fifth and sixth party labels
+R3  Locked Pokemon fade gate (Nuzlocke_MonIsLocked)
+R4  Party carryover order labels
 R5  Lab terminal (Birch Lab 2F)
 R6  Room check before a reset
 R7  Bag and PC items are archived
@@ -189,7 +189,7 @@ U5  Catch boost
 U6  Friend boost
 U7  Mart Buy opens the buy-menu catalog (not the old field list)
 U8  Category / subcategory pages with money, descriptions, SELECT exit
-U9  Price overrides from the level catalog (+ difficulty shop %); Skills / XP dialog
+U9  Skills / XP dialog (price overrides are U8 / N1)
 U10 Classic mart list when Player Level is Classic (off)
 U11 TM01–TM100 teach list forks when Player Level is ON (classic FOREACH_TM when off)
 U12 Shop list shows move name; description is "TMXX: " + move text (auto-wrap)
@@ -204,8 +204,6 @@ V5  Home-region ticket weight on Seeded/Dynamic (not Random)
 W   Battle Speed pacing (CLASSIC / FAST)
 W1  ExtraFrame only for early intro slides (BG/party); cut before first mon send
 W2  FAST halves waitmessage/pause (~B_WAIT_TIME / 2; reintroduced after HP fix)
-W3  (stock) Exit fade
-W4  (stock) Field wipe
 W5  FAST = B_FAST_HP_DRAIN / B_FAST_EXP_GROW (reintroduced after HP snap fix)
 W6  FAST player mon slide-in uses bigger steps (not ExtraFrame)
 W7  Keep healthboxes visible during move anims under FAST
@@ -234,6 +232,7 @@ Z5  FRLG map _Frlg folders / MAP_ ids
 GG  Show Types (battle type icons)
 GG1 Type icons beside HP bars (under cream healthbox card)
 GG2 Seen/caught gates (B_SHOW_TYPES)
+GG3 Send-out / switch-in: replace leftover icons at this position
 
 Notes:
 - Search uses the four-letter form in comments (HHHH, XXXX, YYYY, ZZZZ).
@@ -241,6 +240,7 @@ Notes:
 - H7/H8 and K21/K22 tag the same boss band and evolution paths from both systems.
 - H13 trainer lower 12/11/10/9/8/8 and upper 8/8/9/10/11/12 (Rookie→Expert).
 - O2 tier cutoffs in code: 0-450 T1, 451-800 T2, 801-975 T3, 976-1023 T4 (roll 0-1023).
+- P and Z overlap on purpose: P1/P2 tag the Tuxedo region/PC travel sites; Z2/Z4 tag the same Crossroads hooks kept from the donor.
 - V defaults to Classic.
 - W Options FAST = snappy intro slides + fast HP/EXP bars + halved script waits.
 - Git tags: tuxedo-baseline, tuxedo-p0-options-data … tuxedo-p8-lab-reset-hunt.

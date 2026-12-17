@@ -1,6 +1,9 @@
 #ifndef GUARD_PLAYER_LEVEL_H
 #define GUARD_PLAYER_LEVEL_H
 
+  //================================================================//
+ // - UUUU - Player Level                                           //
+//================================================================//
 // - UUUU - Player Level
 // - UUUU1 - Save fields  UUUU2 - Options  UUUU3 - XP awards  UUUU4 - Trainer card
 // - UUUU5 - Catch boost  UUUU6 - Friend boost  UUUU7 - Shop catalog  UUUU8 - Shop prices

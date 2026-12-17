@@ -23,12 +23,12 @@ static const u32 sGymAceLevelCapMap[][2] =
 static const s8 sXpCapOffsets[] =
 {
     [OPTIONS_XP_CAP_CLASSIC]     = 0,
-    [OPTIONS_XP_CAP_ROOKIE]      = 3,
-    [OPTIONS_XP_CAP_NOVICE]      = 2,
-    [OPTIONS_XP_CAP_AVERAGE]     = 1,
-    [OPTIONS_XP_CAP_EXPERIENCED] = 0,
-    [OPTIONS_XP_CAP_VETERAN]     = -1,
-    [OPTIONS_XP_CAP_EXPERT]      = -2,
+    [OPTIONS_XP_CAP_ROOKIE]      = 4,
+    [OPTIONS_XP_CAP_NOVICE]      = 3,
+    [OPTIONS_XP_CAP_AVERAGE]     = 2,
+    [OPTIONS_XP_CAP_EXPERIENCED] = 1,
+    [OPTIONS_XP_CAP_VETERAN]     = 0,
+    [OPTIONS_XP_CAP_EXPERT]      = -1,
 };
 
 bool32 IsCustomXpCapActive(void)

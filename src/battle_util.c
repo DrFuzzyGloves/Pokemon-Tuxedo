@@ -8989,7 +8989,8 @@ enum DamageCategory GetBattleMoveCategory(enum Move move)
             return DAMAGE_CATEGORY_STATUS;
     }
 
-    // - XXXX1 / XXXX4 - Gameplay Data: physSpecSplit OFF = Gen 1-3 type split.
+    // - XXXX1 - physSpecSplit (SaveBlock3)
+    // - XXXX4 - GetBattleMoveCategory when split OFF
     if (gSaveBlock3Ptr->physSpecSplit == PHYS_SPEC_OFF)
         return gTypesInfo[GetBattleMoveType(move)].damageCategory;
 
@@ -9526,6 +9527,9 @@ bool32 IsGen6ExpShareEnabled(void)
 
 
 
+  //================================================================//
+ // - WWWW - Battle Speed pacing                                    //
+//================================================================//
 // - WWWW - Battle Speed. Classic = stock. FAST = fast HP/EXP bars + snappy
 // intro visuals only (ExtraFrame for BG/party slides; faster player mon
 // slide-in). Mid-battle waits/anims stay at normal pace — wait-halving was

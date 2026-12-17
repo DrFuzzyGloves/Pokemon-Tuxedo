@@ -1,5 +1,8 @@
 #include "global.h"
 #include "nuzlocke.h"
+  //================================================================//
+ // - YYYY - Nuzlocke                                               //
+//================================================================//
 // - YYYY - Nuzlocke
 // - YYYY1 - SaveBlock3 NuzlockeSave
 // - YYYY2 - Catch key (map / MAPSEC / badge)
@@ -282,6 +285,7 @@ static void CompactPlayerParty(void)
     gPartiesCount[B_TRAINER_PLAYER] = CalculatePlayerPartyCount();
 }
 
+// - RRRR2 - Nuzlocke SendToBox (optional lock)
 static void SendToBox(struct Pokemon *mon, bool32 lock)
 {
     mon->box.isResetLocked = lock;
@@ -659,6 +663,7 @@ void Nuzlocke_DeclineTrade(void)
     CreateTask(Task_NuzlockeDeclineTrade, 10);
 }
 
+// - RRRR3 - Locked Pokemon fade gate (PC)
 bool32 Nuzlocke_MonIsLocked(struct Pokemon *mon)
 {
     return mon->box.isResetLocked && !ShinySpared(mon);

@@ -517,6 +517,7 @@ void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
                 }
                 else
                 {
+                    // - HHHH11 - Evolution items / stones on scaled wild/trainer/boss mons
                     requiredLevel = 50;
                     evoType = 2;
                 }

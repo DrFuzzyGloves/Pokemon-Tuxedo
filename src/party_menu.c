@@ -1095,6 +1095,7 @@ static void DisplayPartyPokemonDescriptionData(u8 slot, u8 stringID)
     DisplayPartyPokemonDescriptionText(stringID, &sPartyMenuBoxes[slot], 0);
 }
 
+// - RRRR4 - Party carryover order labels (1st..; Standard keep up to 5)
 static void DisplayPartyPokemonDataForChooseHalf(u8 slot)
 {
     u8 i;
@@ -4124,6 +4125,7 @@ static void CursorCb_FieldMove(u8 taskId)
             DisplayPartyMenuMessage(gText_CantUseUntilNewBadge, TRUE);
             gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
         }
+        // - QQQQ1 - Party menu launches field move setup
         else if (SetUpFieldMove(fieldMove) == TRUE)
         {
             switch (fieldMove)
@@ -5802,6 +5804,7 @@ enum Move ItemIdToBattleMoveId(enum Item item)
     if (GetItemPocket(item) != POCKET_TM_HM)
         return MOVE_NONE;
 
+    // - UUUU11 - TM01–TM100 teach list forks when Player Level is ON
     // Player Level uses the updated TM01-TM100 list; Classic keeps FOREACH_TM.
     if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(item))
         return GetPlayerLevelTmMove(item);
@@ -5809,6 +5812,7 @@ enum Move ItemIdToBattleMoveId(enum Item item)
     return GetItemTMHMMoveId(item);
 }
 
+// - QQQQ2 - A party member can use it
 bool8 MonKnowsMove(struct Pokemon *mon, enum Move move)
 {
     u8 i;
@@ -9004,7 +9008,7 @@ static u8 IndividualToCombinedPartyId(u8 index, enum BattlerId battler)
     return index;
 }
 
-// - RRRR9 - R.E.S.E.T. Systems - Party select
+// - RRRR9 - Choose which party members carry over
 static void Task_ValidateResetPlusParty(u8 taskId)
 {
     u8 maxKeep = gSpecialVar_0x8005;

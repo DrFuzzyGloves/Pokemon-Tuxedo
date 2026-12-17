@@ -14,6 +14,10 @@ struct FieldMoveInfo
 
 extern const struct FieldMoveInfo gFieldMoveInfo[];
 
+  //================================================================//
+ // - QQQQ - HM field use                                           //
+//================================================================//
+// - QQQQ1 - Using the move in the overworld
 static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
 {
     return gFieldMoveInfo[fieldMove].fieldMoveFunc();

@@ -71,6 +71,7 @@ enum {
     OPTION_WITHDRAW,
 #endif
     OPTION_MOVE_ITEMS,
+    OPTION_RELEASE,
     OPTION_EXIT,
     OPTIONS_COUNT,
     OPTION_SELECT_MON
@@ -109,6 +110,9 @@ enum {
     MSG_ITEM_IS_HELD,
     MSG_CHANGED_TO_ITEM,
     MSG_CANT_STORE_MAIL,
+    MSG_STOP_RELEASE,
+    MSG_RELEASE_THESE,
+    MSG_CANT_RELEASE,
 };
 
 // IDs for how to resolve variables in the above messages
@@ -188,6 +192,8 @@ enum {
     INPUT_MOVE_MON,
     INPUT_SHIFT_MON,
     INPUT_PLACE_MON,
+    INPUT_RELEASE_MON,
+    INPUT_RELEASE_GROUP,
     INPUT_TAKE_ITEM,
     INPUT_GIVE_ITEM,
     INPUT_SWITCH_ITEMS,
@@ -555,6 +561,14 @@ EWRAM_DATA static bool8 sIsMonBeingMoved = 0;
 EWRAM_DATA static u8 sMovingMonOrigBoxId = 0;
 EWRAM_DATA static u8 sMovingMonOrigBoxPos = 0;
 EWRAM_DATA static bool8 sAutoActionOn = 0;
+EWRAM_DATA static bool8 sReleaseGroup = FALSE;
+EWRAM_DATA static u8 sReleaseMinCol = 0;
+EWRAM_DATA static u8 sReleaseMinRow = 0;
+EWRAM_DATA static u8 sReleaseCols = 0;
+EWRAM_DATA static u8 sReleaseRows = 0;
+
+#define RELEASE_OK   0xFF
+#define RELEASE_SKIP 0xFE
 EWRAM_DATA static bool8 sJustOpenedBag = 0;
 EWRAM_DATA static bool8 sRefreshDisplayMonGfx = FALSE;
 
@@ -583,6 +597,7 @@ static void Task_TakeItemForMoving(u8);
 static void Task_ShowMarkMenu(u8);
 static void Task_ShowMonSummary(u8);
 static void Task_ReleaseMon(u8);
+static void Task_QuickRelease(u8);
 static void Task_ReshowPokeStorage(u8);
 static void Task_PokeStorageMain(u8);
 static void Task_JumpBox(u8);
@@ -650,6 +665,9 @@ static void InitReleaseMon(void);
 static bool8 TryHideReleaseMon(void);
 static void InitCanReleaseMonVars(void);
 static void ReleaseMon(void);
+static void ReleaseMonInPlace(u8, u8);
+static u8 WhyMonCannotBeReleased(u8, u8);
+static u8 ReleaseSelectedMons(void);
 static bool32 AtLeastThreeUsableMons(void);
 static s8 RunCanReleaseMon(void);
 static void SaveMovingMon(void);
@@ -673,6 +691,7 @@ static bool8 MultiMove_TryMoveGroup(u8);
 static bool8 MultiMove_CanPlaceSelection(void);
 static void MultiMove_SetFunction(u8);
 static u8 MultiMove_GetOrigin(void);
+static void MultiMove_CopySelection(u8 *, u8 *, u8 *, u8 *);
 static bool8 MultiMove_Start(void);
 static bool8 MultiMove_Cancel(void);
 static bool8 MultiMove_ChangeSelection(void);
@@ -870,6 +889,7 @@ struct {
     [OPTION_DEPOSIT]    = {COMPOUND_STRING("DEPOSIT POKéMON"),  COMPOUND_STRING("Store POKéMON in your party in BOXES.")},
     [OPTION_MOVE_MONS]  = {COMPOUND_STRING("MOVE POKéMON"),     COMPOUND_STRING("Organize the POKéMON in BOXES and\nin your party.")},
     [OPTION_MOVE_ITEMS] = {COMPOUND_STRING("MOVE ITEMS"),       COMPOUND_STRING("Move items held by any POKéMON\nin a BOX or your party.")},
+    [OPTION_RELEASE]    = {COMPOUND_STRING("RELEASE"),          COMPOUND_STRING("Let a POKéMON go. Press SELECT\nto choose more than one.")},
     [OPTION_EXIT]       = {COMPOUND_STRING("SEE YA!"),          COMPOUND_STRING("Return to the previous menu.")}
 };
 
@@ -879,7 +899,7 @@ static const struct WindowTemplate sWindowTemplate_MainMenu =
     .tilemapLeft = 1,
     .tilemapTop = 1,
     .width = 17,
-    .height = 10,
+    .height = 12,
     .paletteNum = 15,
     .baseBlock = 0x1,
 };
@@ -1078,6 +1098,9 @@ static const struct StorageMessage sMessages[] =
     [MSG_ITEM_IS_HELD]         = {COMPOUND_STRING("{DYNAMIC 0} is now held."),   MSG_VAR_ITEM_NAME},
     [MSG_CHANGED_TO_ITEM]      = {COMPOUND_STRING("Changed to {DYNAMIC 0}."),    MSG_VAR_ITEM_NAME},
     [MSG_CANT_STORE_MAIL]      = {COMPOUND_STRING("MAIL can't be stored!"),      MSG_VAR_NONE},
+    [MSG_STOP_RELEASE]         = {COMPOUND_STRING("Stop releasing POKéMON?"),    MSG_VAR_NONE},
+    [MSG_RELEASE_THESE]        = {COMPOUND_STRING("Release these POKéMON?"),     MSG_VAR_NONE},
+    [MSG_CANT_RELEASE]         = {COMPOUND_STRING("This POKéMON can't be\nreleased."), MSG_VAR_NONE},
 };
 
 static const struct WindowTemplate sYesNoWindowTemplate =
@@ -2257,7 +2280,7 @@ static void Task_PokeStorageMain(u8 taskId)
             sStorage->state = MSTATE_MOVE_CURSOR;
             break;
         case INPUT_SHOW_PARTY:
-            if (sStorage->boxOption != OPTION_MOVE_MONS && sStorage->boxOption != OPTION_MOVE_ITEMS && sStorage->boxOption != OPTION_SELECT_MON)
+            if (sStorage->boxOption != OPTION_MOVE_MONS && sStorage->boxOption != OPTION_MOVE_ITEMS && sStorage->boxOption != OPTION_SELECT_MON && sStorage->boxOption != OPTION_RELEASE)
             {
                 PrintMessage(MSG_WHICH_ONE_WILL_TAKE);
                 sStorage->state = MSTATE_WAIT_MSG;
@@ -2269,7 +2292,7 @@ static void Task_PokeStorageMain(u8 taskId)
             }
             break;
         case INPUT_HIDE_PARTY:
-            if (sStorage->boxOption == OPTION_MOVE_MONS || sStorage->boxOption == OPTION_SELECT_MON)
+            if (sStorage->boxOption == OPTION_MOVE_MONS || sStorage->boxOption == OPTION_SELECT_MON || sStorage->boxOption == OPTION_RELEASE)
             {
                 if (IsMonBeingMoved() && ItemIsMail(sStorage->displayMonItemId))
                     sStorage->state = MSTATE_ERROR_HAS_MAIL;
@@ -2373,6 +2396,15 @@ static void Task_PokeStorageMain(u8 taskId)
         case INPUT_PLACE_MON:
             PlaySE(SE_SELECT);
             SetPokeStorageTask(Task_PlaceMon);
+            break;
+        case INPUT_RELEASE_MON:
+            sReleaseGroup = FALSE;
+            PlaySE(SE_SELECT);
+            SetPokeStorageTask(Task_QuickRelease);
+            break;
+        case INPUT_RELEASE_GROUP:
+            PlaySE(SE_SELECT);
+            SetPokeStorageTask(Task_QuickRelease);
             break;
         case INPUT_TAKE_ITEM:
             PlaySE(SE_SELECT);
@@ -2487,9 +2519,20 @@ static void Task_PokeStorageMain(u8 taskId)
         // Began a multiple Pokémon selection but
         // ended up selecting a single Pokémon.
         // Wait for multi move to cancel, then
-        // do a normal move.
+        // do a normal move (or quick release).
         if (!MultiMove_RunFunction())
-            SetPokeStorageTask(Task_MoveMon);
+        {
+            if (sStorage->boxOption == OPTION_RELEASE)
+            {
+                sReleaseGroup = FALSE;
+                sStorage->inBoxMovingMode = MOVE_MODE_NORMAL;
+                SetPokeStorageTask(Task_QuickRelease);
+            }
+            else
+            {
+                SetPokeStorageTask(Task_MoveMon);
+            }
+        }
         break;
     case MSTATE_MULTIMOVE_RUN_MOVED:
         if (!MultiMove_RunFunction())
@@ -3702,9 +3745,18 @@ static void Task_OnBPressed(u8 taskId)
         else
         {
             PlaySE(SE_SELECT);
-            PrintMessage(MSG_CONTINUE_BOX);
-            ShowYesNoWindow(0);
-            sStorage->state = 2;
+            if (sStorage->boxOption == OPTION_RELEASE)
+            {
+                PrintMessage(MSG_STOP_RELEASE);
+                ShowYesNoWindow(1);
+                sStorage->state = 5;
+            }
+            else
+            {
+                PrintMessage(MSG_CONTINUE_BOX);
+                ShowYesNoWindow(0);
+                sStorage->state = 2;
+            }
         }
         break;
     case 1:
@@ -3745,6 +3797,21 @@ static void Task_OnBPressed(u8 taskId)
             }
             sStorage->screenChangeType = SCREEN_CHANGE_EXIT_BOX;
             SetPokeStorageTask(Task_ChangeScreen);
+        }
+        break;
+    case 5:
+        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        {
+        case 0: // Yes. Leave release mode.
+            PlaySE(SE_PC_OFF);
+            ClearBottomWindow();
+            sStorage->state = 3;
+            break;
+        case 1: // No
+        case MENU_B_PRESSED:
+            ClearBottomWindow();
+            SetPokeStorageTask(Task_PokeStorageMain);
+            break;
         }
         break;
     }
@@ -6550,6 +6617,230 @@ static void ReleaseMon(void)
     TryRefreshDisplayMon();
 }
 
+static void ReleaseMonInPlace(u8 area, u8 position)
+{
+    enum Item item = ITEM_NONE;
+
+    if (OW_PC_RELEASE_ITEM >= GEN_8)
+    {
+        if (area == CURSOR_AREA_IN_PARTY)
+            item = GetMonData(&gParties[B_TRAINER_0][position], MON_DATA_HELD_ITEM);
+        else
+            item = GetBoxMonDataAt(StorageGetCurrentBox(), position, MON_DATA_HELD_ITEM);
+    }
+
+    if (area == CURSOR_AREA_IN_PARTY)
+    {
+        PurgeMonOrBoxMon(TOTAL_BOXES_COUNT, position);
+        DestroyPartyMonIcon(position);
+    }
+    else
+    {
+        PurgeMonOrBoxMon(StorageGetCurrentBox(), position);
+        DestroyBoxMonIconAtPosition(position);
+    }
+
+    if (item != ITEM_NONE)
+        AddBagItem(item, 1);
+}
+
+// RELEASE_OK means it can go. RELEASE_SKIP means the spot is empty.
+// Any other value is a message to show.
+static u8 WhyMonCannotBeReleased(u8 area, u8 position)
+{
+    s8 savedArea = sCursorArea;
+    s8 savedPos = sCursorPosition;
+    struct BoxPokemon *mon;
+    enum Item item;
+    u8 reason;
+
+    if (area == CURSOR_AREA_IN_PARTY)
+        mon = &gParties[B_TRAINER_0][position].box;
+    else
+        mon = GetBoxedMonPtr(StorageGetCurrentBox(), position);
+
+    if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+        return RELEASE_SKIP;
+    if (GetBoxMonData(mon, MON_DATA_IS_EGG))
+        return MSG_CANT_RELEASE_EGG;
+
+    item = GetBoxMonData(mon, MON_DATA_HELD_ITEM);
+    if (ItemIsMail(item))
+        return MSG_PLEASE_REMOVE_MAIL;
+
+    sCursorArea = area;
+    sCursorPosition = position;
+    InitCanReleaseMonVars();
+    while (RunCanReleaseMon() < 0)
+        ;
+
+    if (sStorage->canReleaseMon)
+        reason = RELEASE_OK;
+    else if (!AtLeastThreeUsableMons())
+        reason = MSG_LAST_POKE;
+    else
+        reason = MSG_CANT_RELEASE;
+
+    sCursorArea = savedArea;
+    sCursorPosition = savedPos;
+    return reason;
+}
+
+static u8 ReleaseSelectedMons(void)
+{
+    u8 row, col;
+    u8 released = 0;
+    u8 blocked = 0;
+
+    for (row = 0; row < sReleaseRows; row++)
+    {
+        for (col = 0; col < sReleaseCols; col++)
+        {
+            u8 position = (sReleaseMinRow + row) * IN_BOX_COLUMNS + (sReleaseMinCol + col);
+            u8 reason = WhyMonCannotBeReleased(CURSOR_AREA_IN_BOX, position);
+
+            if (reason == RELEASE_OK)
+            {
+                ReleaseMonInPlace(CURSOR_AREA_IN_BOX, position);
+                released++;
+            }
+            else if (reason != RELEASE_SKIP)
+            {
+                blocked = reason;
+            }
+        }
+    }
+
+    TryRefreshDisplayMon();
+    if (released != 0)
+        return RELEASE_OK;
+    if (blocked != 0)
+        return blocked;
+    return RELEASE_SKIP;
+}
+
+static void Task_QuickRelease(u8 taskId)
+{
+    switch (sStorage->state)
+    {
+    case 0:
+        if (!sReleaseGroup)
+        {
+            u8 reason = WhyMonCannotBeReleased(sCursorArea, sCursorPosition);
+
+            if (reason == RELEASE_SKIP)
+            {
+                SetPokeStorageTask(Task_PokeStorageMain);
+                break;
+            }
+            if (reason != RELEASE_OK)
+            {
+                PlaySE(SE_FAILURE);
+                PrintMessage(reason);
+                sStorage->state = 4;
+                break;
+            }
+            PrintMessage(MSG_RELEASE_POKE);
+        }
+        else
+        {
+            PrintMessage(MSG_RELEASE_THESE);
+        }
+        ShowYesNoWindow(0);
+        sStorage->state = 1;
+        break;
+    case 1:
+        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        {
+        case 0: // Yes
+            ClearBottomWindow();
+            sStorage->state = 2;
+            break;
+        case 1: // No
+        case MENU_B_PRESSED:
+            ClearBottomWindow();
+            sStorage->state = 3;
+            break;
+        }
+        break;
+    case 2:
+        if (sReleaseGroup)
+        {
+            u8 reason = ReleaseSelectedMons();
+
+            if (reason == RELEASE_OK)
+                PlaySE(SE_SUCCESS);
+            else if (reason != RELEASE_SKIP)
+            {
+                PlaySE(SE_FAILURE);
+                PrintMessage(reason);
+                sStorage->state = 4;
+                break;
+            }
+        }
+        else
+        {
+            u8 reason = WhyMonCannotBeReleased(sCursorArea, sCursorPosition);
+
+            if (reason == RELEASE_OK)
+            {
+                ReleaseMonInPlace(sCursorArea, sCursorPosition);
+                PlaySE(SE_SUCCESS);
+                TryRefreshDisplayMon();
+                if (sCursorArea == CURSOR_AREA_IN_PARTY)
+                {
+                    CompactPartySlots();
+                    CompactPartySprites();
+                    sStorage->state = 5;
+                    break;
+                }
+            }
+            else if (reason != RELEASE_SKIP)
+            {
+                PlaySE(SE_FAILURE);
+                PrintMessage(reason);
+                sStorage->state = 4;
+                break;
+            }
+        }
+        sStorage->state = 3;
+        break;
+    case 3:
+        if (sReleaseGroup)
+        {
+            MultiMove_SetFunction(MULTIMOVE_CANCEL);
+            sStorage->state = 6;
+            break;
+        }
+        SetPokeStorageTask(Task_PokeStorageMain);
+        break;
+    case 4:
+        if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
+        {
+            ClearBottomWindow();
+            sStorage->state = 3;
+        }
+        break;
+    case 5:
+        if (GetNumPartySpritesCompacting() == 0)
+        {
+            UpdatePartySlotColors();
+            sStorage->state = 3;
+        }
+        break;
+    case 6:
+        if (!MultiMove_RunFunction())
+        {
+            sStorage->inBoxMovingMode = MOVE_MODE_NORMAL;
+            sStorage->cursorShadowSprite->invisible = FALSE;
+            sReleaseGroup = FALSE;
+            SetPokeStorageTask(Task_PokeStorageMain);
+        }
+        break;
+    }
+}
+
+
 static void TrySetCursorFistAnim(void)
 {
     if (sIsMonBeingMoved)
@@ -7191,6 +7482,21 @@ static u8 InBoxInput_Normal(void)
             break;
         }
 
+        if (JOY_NEW(A_BUTTON) && sStorage->boxOption == OPTION_RELEASE)
+        {
+            if (GetSpeciesAtCursorPosition() == SPECIES_NONE)
+            {
+                PlaySE(SE_FAILURE);
+                return INPUT_NONE;
+            }
+            if (sAutoActionOn)
+            {
+                sStorage->inBoxMovingMode = MOVE_MODE_MULTIPLE_SELECTING;
+                return INPUT_MULTIMOVE_START;
+            }
+            return INPUT_RELEASE_MON;
+        }
+
         if ((JOY_NEW(A_BUTTON)) && SetSelectionMenuTexts())
         {
             if (!sAutoActionOn)
@@ -7319,6 +7625,12 @@ static u8 InBoxInput_SelectingMultiple(void)
             sStorage->inBoxMovingMode = MOVE_MODE_NORMAL;
             sStorage->cursorShadowSprite->invisible = FALSE;
             return INPUT_MULTIMOVE_SINGLE;
+        }
+        else if (sStorage->boxOption == OPTION_RELEASE)
+        {
+            MultiMove_CopySelection(&sReleaseMinCol, &sReleaseMinRow, &sReleaseCols, &sReleaseRows);
+            sReleaseGroup = TRUE;
+            return INPUT_RELEASE_GROUP;
         }
         else
         {
@@ -7475,6 +7787,15 @@ static u8 HandleInput_InParty(void)
                     return INPUT_CLOSE_BOX;
 
                 gotoBox = TRUE;
+            }
+            else if (sStorage->boxOption == OPTION_RELEASE)
+            {
+                if (GetSpeciesAtCursorPosition() == SPECIES_NONE)
+                {
+                    PlaySE(SE_FAILURE);
+                    return INPUT_NONE;
+                }
+                return INPUT_RELEASE_MON;
             }
             else if (SetSelectionMenuTexts())
             {
@@ -8712,6 +9033,14 @@ static void MultiMove_ResetBg(void)
 static u8 MultiMove_GetOrigin(void)
 {
     return (IN_BOX_COLUMNS * sMultiMove->fromRow) + sMultiMove->fromColumn;
+}
+
+static void MultiMove_CopySelection(u8 *minColumn, u8 *minRow, u8 *columns, u8 *rows)
+{
+    *minColumn = min(sMultiMove->fromColumn, sMultiMove->toColumn);
+    *minRow = min(sMultiMove->fromRow, sMultiMove->toRow);
+    *columns = abs((s16)sMultiMove->fromColumn - (s16)sMultiMove->toColumn) + 1;
+    *rows = abs((s16)sMultiMove->fromRow - (s16)sMultiMove->toRow) + 1;
 }
 
 static bool8 MultiMove_CanPlaceSelection(void)

@@ -279,13 +279,21 @@ void LoadAllTypeIcons(void)
 
 static void LoadTypeSpritesAndPalettes(void)
 {
-    if (IndexOfSpritePaletteTag(TYPE_ICON_TAG) != UCHAR_MAX)
+    // Sheets and pals are shared across all type icons. Reload if either tag is gone
+    // (DestroySpriteAndFreeResources used to free them while siblings still pointed at VRAM).
+    if (IndexOfSpritePaletteTag(TYPE_ICON_TAG) != UCHAR_MAX
+     && IndexOfSpriteTileTag(TYPE_ICON_TAG) != 0xFF
+     && IndexOfSpriteTileTag(TYPE_ICON_TAG_2) != 0xFF)
         return;
 
-    LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons1);
-    LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons2);
-    LoadSpritePalette(&sTypeIconPal1);
-    LoadSpritePalette(&sTypeIconPal2);
+    if (IndexOfSpriteTileTag(TYPE_ICON_TAG) == 0xFF)
+        LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons1);
+    if (IndexOfSpriteTileTag(TYPE_ICON_TAG_2) == 0xFF)
+        LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons2);
+    if (IndexOfSpritePaletteTag(TYPE_ICON_TAG) == UCHAR_MAX)
+        LoadSpritePalette(&sTypeIconPal1);
+    if (IndexOfSpritePaletteTag(TYPE_ICON_TAG_2) == UCHAR_MAX)
+        LoadSpritePalette(&sTypeIconPal2);
 }
 
 static void LoadTypeIconsPerBattler(enum BattlerId battler, u32 position)
@@ -499,23 +507,18 @@ static const u32 typeIconTags[] =
 
 static void DestroyTypeIcon(struct Sprite* sprite)
 {
-    u32 spriteId, tag;
+    u32 spriteId;
 
-    DestroySpriteAndFreeResources(sprite);
+    // Do NOT DestroySpriteAndFreeResources here: type icons share two sheet/palette
+    // tags. Freeing on the first destroy orphans every other icon's tileNums and
+    // they start showing garbage from reused VRAM.
+    DestroySprite(sprite);
 
     for (spriteId = 0; spriteId < MAX_SPRITES; ++spriteId)
     {
-        if (!gSprites[spriteId].inUse)
+        if (!IsTypeIconSprite(&gSprites[spriteId]))
             continue;
-
-        for (tag = 0; tag < 2; tag++)
-        {
-            if (gSprites[spriteId].template->paletteTag == typeIconTags[tag])
-                return;
-
-            if (gSprites[spriteId].template->tileTag == typeIconTags[tag])
-                return;
-        }
+        return;
     }
 
     FreeAllTypeIconResources();

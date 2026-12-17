@@ -40,12 +40,12 @@ static const u8 sCatchBoostByLevel[PLAYER_LEVEL_MAX + 1] =
     [11] = 6, [12] = 7, [13] = 8, [14] = 9, [15] = 10,
 };
 
-// Friend boost: flat friendship points added to each positive gain. Levels 6..15 → +1..+10.
+// Friend boost: off until Player Level 15, then +10 flat on each positive gain.
 static const u8 sFriendBoostByLevel[PLAYER_LEVEL_MAX + 1] =
 {
     [1] = 0, [2] = 0, [3] = 0, [4] = 0, [5] = 0,
-    [6] = 1, [7] = 2, [8] = 3, [9] = 4, [10] = 5,
-    [11] = 6, [12] = 7, [13] = 8, [14] = 9, [15] = 10,
+    [6] = 0, [7] = 0, [8] = 0, [9] = 0, [10] = 0,
+    [11] = 0, [12] = 0, [13] = 0, [14] = 0, [15] = 10,
 };
 
 struct UnlockLabel
@@ -212,15 +212,7 @@ static const struct UnlockLabel sCatchPctUnlocks[] =
 
 static const struct UnlockLabel sFriendUnlocks[] =
 {
-    {6, sText_Friend1},
-    {7, sText_Friend2},
-    {8, sText_Friend3},
-    {9, sText_Friend4},
-    {10, sText_Friend5},
-    {11, sText_Friend6},
-    {12, sText_Friend7},
-    {13, sText_Friend8},
-    {14, sText_Friend9},
+    // - UUUU6 - Friendship perk unlocks only at Player Level 15
     {15, sText_Friend10},
 };
 
@@ -404,9 +396,12 @@ u8 GetPlayerCatchBoostRank(void)
     return sCatchBoostByLevel[GetEffectivePlayerLevel()];
 }
 
-// - UUUU6 - Friend boost rank from effective player level
+// - UUUU6 - Friend boost rank from effective player level (0 until Lv 15)
 u8 GetPlayerFriendBoostRank(void)
 {
+    if (!IsPlayerLevelSystemActive())
+        return 0;
+
     return sFriendBoostByLevel[GetEffectivePlayerLevel()];
 }
 

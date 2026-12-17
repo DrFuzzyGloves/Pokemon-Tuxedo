@@ -34,6 +34,7 @@
 #include "naming_screen.h"
 #include "overworld.h"
 #include "party_menu.h"
+#include "player_level.h"
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
@@ -5055,6 +5056,10 @@ s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffec
 
     if (GetMonData(mon, MON_DATA_MET_LOCATION) == GetCurrentRegionMapSectionId())
         bonus += ITEM_FRIENDSHIP_MAPSEC_BONUS;
+
+    // - UUUU6 - Player Level friendship perk (0 until Lv 15, then +10 on gains)
+    if (modifier > 0)
+        bonus += GetPlayerFriendBoostRank();
 
     return bonus;
 }

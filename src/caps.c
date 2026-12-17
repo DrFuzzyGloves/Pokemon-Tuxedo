@@ -102,6 +102,15 @@ u32 GetCurrentLevelCap(void)
     return (u32)cap;
 }
 
+// Obedience uses max(badge floor, this). Classic still tracks the next gym ace
+// so early catches around the upcoming gym don't disobey under Gen8 metLevel rules.
+u32 GetObedienceLevelCap(void)
+{
+    if (IsCustomXpCapActive())
+        return GetCurrentLevelCap();
+    return GetGymAceLevelCapBase();
+}
+
 u32 GetSoftLevelCapExpValue(u32 level, u32 expValue)
 {
     static const u32 sExpScalingDown[5] = { 4, 8, 16, 32, 64 };

@@ -33,6 +33,7 @@
 #include "battle_ai_record.h"
 #include "battle_ai_util.h"
 #include "event_data.h"
+#include "caps.h"
 #include "link.h"
 #include "malloc.h"
 #include "berry.h"
@@ -5574,6 +5575,15 @@ enum Obedience GetAttackerObedienceForAction(void)
         obedienceLevel = 70;
     if (FlagGet(FLAG_BADGE07_GET)) // Mind Badge
         obedienceLevel = 80;
+
+    // Obey through the higher of badge floor and next-gym / Options XP Cap.
+    // Catches are not false trades (mints only touch hidden nature); Gen8+ uses
+    // metLevel for own mons, so a badge floor of 10 alone caused early disobedience.
+    {
+        u32 levelCap = GetObedienceLevelCap();
+        if (levelCap > obedienceLevel)
+            obedienceLevel = levelCap;
+    }
 
     if (B_OBEDIENCE_MECHANICS >= GEN_8
      && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))

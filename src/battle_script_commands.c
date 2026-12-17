@@ -12023,6 +12023,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
     }
 
     // - GGGG2 - Dynamic scaled formula (Smooth / Steep)
+    // Xp * (Npc/plyr + (Npc-plyr)/X)  with integer math; X = smoothK.
     {
         s64 value = *expAmount;
         s64 baseNormalizedExp;
@@ -12032,6 +12033,12 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
         s64 smoothK;
         s64 bluntPct;
         s64 maxAllowedExp;
+        s64 softLevelCap;
+        s64 xpToNext;
+        s64 pctHundredths;
+        s64 variance;
+        enum Species species;
+        enum GrowthRate growthRate;
 
   //================================================================//
  // - IIII - Old experience factor                                  //
@@ -12044,15 +12051,16 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
         levelPlayer = GetMonData(&gParties[B_TRAINER_0][expGetterMonId], MON_DATA_LEVEL);
 
         // - GGGG3 - Blunting factor
-        // Smooth: K=30, blunt=115. Steep: K=12, blunt=145 (5+ levels ahead crawls).
+        // X (smoothK) +25%: Steep 12→15, Smooth 30→38. Higher X = milder curve.
+        // bluntPct unchanged (ahead-of-curve crawl).
         if (xpRate == OPTIONS_XP_RATE_STEEP)
         {
-            smoothK = 12;
+            smoothK = 15;
             bluntPct = 145;
         }
         else
         {
-            smoothK = 30;
+            smoothK = 38;
             bluntPct = 115;
         }
 
@@ -12062,13 +12070,42 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
 
         value = (value * ((smoothK * levelNpc) + (bluntedPlayer * (levelNpc - levelPlayer)))) / (smoothK * bluntedPlayer);
 
-        // - GGGG4 - Floor and 3x ceiling
+        // - GGGG4 - Floor, 3x ceiling, and % of level-to-next soft cap
+        // softCap = Xpcn * (0.6 + x*(npc-plyr)) * (9500..10523) / 10000
+        // x = 0.30 Steep / 0.15 Smooth  →  same-level ~60% of a level with jitter
         if (value < 1)
             value = 1;
 
         maxAllowedExp = baseNormalizedExp * 3;
         if (value > maxAllowedExp)
             value = maxAllowedExp;
+
+        if (levelPlayer < MAX_LEVEL)
+        {
+            species = GetMonData(&gParties[B_TRAINER_0][expGetterMonId], MON_DATA_SPECIES);
+            growthRate = gSpeciesInfo[species].growthRate;
+            xpToNext = (s64)gExperienceTables[growthRate][levelPlayer + 1]
+                     - (s64)gExperienceTables[growthRate][levelPlayer];
+            if (xpToNext < 1)
+                xpToNext = 1;
+
+            if (xpRate == OPTIONS_XP_RATE_STEEP)
+                pctHundredths = 60 + 30 * (levelNpc - levelPlayer);
+            else
+                pctHundredths = 60 + 15 * (levelNpc - levelPlayer);
+            if (pctHundredths < 0)
+                pctHundredths = 0;
+
+            variance = 9500 + (Random() & 1023);
+            softLevelCap = (xpToNext * pctHundredths * variance) / (100 * 10000);
+            if (softLevelCap < 1)
+                softLevelCap = 1;
+            if (value > softLevelCap)
+                value = softLevelCap;
+        }
+
+        if (value < 1)
+            value = 1;
 
         *expAmount = (s32)value;
     }

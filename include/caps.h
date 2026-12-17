@@ -19,6 +19,7 @@
 #endif
 
 u32 GetCurrentLevelCap(void);
+u32 GetObedienceLevelCap(void); // - GGGG7 / obedience: next gym (or Options XP Cap)
 u32 GetSoftLevelCapExpValue(u32 level, u32 expValue);
 u32 GetCurrentEVCap(void);
 bool32 IsCustomXpCapActive(void); // - GGGG7 -

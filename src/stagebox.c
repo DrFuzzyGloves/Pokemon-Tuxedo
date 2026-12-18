@@ -7,9 +7,9 @@
 
 // Singles Select overlay:
 // - Player/opponent stagebox art, anchored to each healthbox.
-// - up/down marker sheets (left 64x64) at +14px per ATT/DEF/SPA/SPD/SPE/ACC.
+// - up/down marker sheets (left 64x64) at +13px per ATT/DEF/SPA/SPD/SPE/ACC/EVA.
 // - Player box: +8x/+2y from healthbox; opponent: +0x.
-// - Markers: -7x from box origin (attack), then +14 per column.
+// - Markers: -10x from box origin (attack), then +13 per column.
 // - Player side copies healthbox bounce (y2).
 
 #define TAG_STAGEBOX_PLAYER_TILE    0xD7E0
@@ -20,14 +20,14 @@
 #define STAGEBOX_SHEET_SIZE         0x1000  // 128x64 @ 4bpp
 #define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only
 #define STAGEBOX_RIGHT_TILE_OFF     64
-#define STAGE_COLUMN_STRIDE         14
-#define STAGE_MARKER_X_SHIFT        (-7) // markers only; box origin unchanged
-#define STAGE_PLAYER_MARKER_X_NUDGE 1    // player markers only; opponent stays at STAGE_MARKER_X_SHIFT
+#define STAGE_COLUMN_STRIDE         13
+#define STAGE_MARKER_X_SHIFT        (-10) // markers only; box origin unchanged
+#define STAGE_PLAYER_MARKER_X_NUDGE 1     // player markers only; opponent stays at STAGE_MARKER_X_SHIFT
 #define STAGE_PLAYER_X_SHIFT        8
 #define STAGE_PLAYER_Y_SHIFT        2
 #define STAGE_OPPONENT_X_SHIFT      0
 #define STAGE_OPPONENT_Y_SHIFT      0
-#define STAGE_STAT_COUNT            6
+#define STAGE_STAT_COUNT            7
 #define STAGE_MARKER_SLOT_COUNT     (STAGE_STAT_COUNT * 2)
 
 #define sFollowBattler              data[0]
@@ -55,7 +55,7 @@ static const u32 sStageDown6Gfx[] = INCBIN_U32("graphics/battle_interface/stage_
 
 static const u8 sStageboxStats[STAGE_STAT_COUNT] =
 {
-    STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC
+    STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC, STAT_EVASION
 };
 
 static const u32 *const sStageMarkerGfx[12] =
@@ -275,7 +275,7 @@ static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, boo
     u32 col;
     s16 baseX, baseY;
 
-    // Attack marker shares the stagebox origin; each next stat is +17px.
+    // Attack marker is STAGE_MARKER_X_SHIFT from box origin; each next stat +STAGE_COLUMN_STRIDE.
     GetStageboxBaseOffsets(isPlayer, &baseX, &baseY);
 
     for (col = 0; col < STAGE_STAT_COUNT; col++)

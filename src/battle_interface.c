@@ -2877,13 +2877,13 @@ static const struct SpriteTemplate sSpriteTemplate_StageInfo =
 
 #define LAST_USED_BALL_X_F    14
 #define LAST_USED_BALL_X_0    -14
-#define LAST_USED_BALL_Y      ((IsDoubleBattle()) ? 80 : 70) // +2 from prior layouts
-#define LAST_USED_BALL_Y_BNC  ((IsDoubleBattle()) ? 78 : 68)
+#define LAST_USED_BALL_Y      ((IsDoubleBattle()) ? 81 : 71) // +3 from original layouts
+#define LAST_USED_BALL_Y_BNC  ((IsDoubleBattle()) ? 79 : 69)
 
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
 #define LAST_USED_WIN_Y         (LAST_USED_BALL_Y - 8)
-#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 30)
+#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 34) // +5 from prior (ball also +1)
 
 #define sHide  data[0]
 #define sTimer  data[1]

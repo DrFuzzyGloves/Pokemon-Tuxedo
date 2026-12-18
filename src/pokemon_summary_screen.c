@@ -4820,7 +4820,8 @@ static inline void ShowUtilityPrompt(s16 mode)
     // Hold L/R IV/EV hint has no A action — omit the A icon.
     if (promptText == sText_IvEvHold)
     {
-        int stringXPos = GetStringRightAlignXOffset(FONT_NORMAL, promptText, 78);
+        // Nudge ~15px left so L/R icons clear the page edge chrome.
+        int stringXPos = GetStringRightAlignXOffset(FONT_NORMAL, promptText, 63);
         PrintTextOnWindow(PSS_LABEL_WINDOW_PROMPT_UTILITY, promptText, stringXPos, 1, 0, 0);
     }
     else

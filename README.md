@@ -1,4 +1,4 @@
-<img width="1080" height="717" alt="Screenshot_20261218_071617_My Boy!" src="https://github.com/user-attachments/assets/adcc4ba8-1e3e-419b-ba71-bf82ea3713c2" />
+<img width="1079" height="714" alt="Screenshot_20261217_170845_My Boy!" src="https://github.com/user-attachments/assets/ebd38e01-5274-4209-bc45-a8add31ff38d" />
 
 # Pokémon Tuxedo
 
@@ -54,7 +54,6 @@ Current options include a multitude of categories and levels of settings:
 5. Unlimited TM use (TMs more costly to balance)
 6. See stage changes in battle
 
-
 <img width="1080" height="718" alt="Screenshot_20261217_185157_My Boy!" src="https://github.com/user-attachments/assets/a1ab1372-db2e-4445-b90a-50665c9fa099" />
 <img width="1080" height="718" alt="Screenshot_20261217_184841_My Boy!" src="https://github.com/user-attachments/assets/2e507565-0a68-4306-a290-0712b1099777" />
 <img width="1080" height="718" alt="Screenshot_20261217_171418_My Boy!" src="https://github.com/user-attachments/assets/11007d36-b468-410f-8863-ee8bdec770fb" />
@@ -62,7 +61,6 @@ Current options include a multitude of categories and levels of settings:
 <img width="1080" height="718" alt="Screenshot_20261217_171052_My Boy!" src="https://github.com/user-attachments/assets/d126ae40-2b11-47b2-803d-7547e432e040" />
 <img width="1080" height="718" alt="Screenshot_20261217_170939_My Boy!" src="https://github.com/user-attachments/assets/816e28a0-9bf8-4cb4-996b-70913a818dab" />
 <img width="1080" height="716" alt="Screenshot_20261217_170907_My Boy!" src="https://github.com/user-attachments/assets/69b97f0a-cd89-4999-adee-99066751ee05" />
-<img width="1079" height="714" alt="Screenshot_20261217_170845_My Boy!" src="https://github.com/user-attachments/assets/ebd38e01-5274-4209-bc45-a8add31ff38d" />
-
+<img width="1080" height="717" alt="Screenshot_20261218_071617_My Boy!" src="https://github.com/user-attachments/assets/adcc4ba8-1e3e-419b-ba71-bf82ea3713c2" />
 
 AI disclaimer: AI usage in coding assistance was extensive, but exclusive to coding. No "creative" input was assisted. systems were conceived of, fleshed out, and developed before AI was part of the project. it merely assisted in code implementation. 0 usage for any UI elements, sprites, logos, music, etc. I understand this will turn people away, thats understandable and expected. this was a project for myself I'm sharing incase anyone wants to take this baseline and expand upon it. I dont want any credit. 

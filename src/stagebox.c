@@ -5,37 +5,50 @@
 #include "sprite.h"
 #include "stagebox.h"
 
-// Singles Select overlay: one stagebox (left+right halves) per side.
-// ± rungs are painted with FillSpriteRectColor into the loaded base art.
+// Singles Select overlay:
+// - Stagebox halves sit on the same coords as the healthbox.
+// - ±N marker sheets (left 64x64) sit on the stagebox, shifted +17px per column
+//   (ATT=0, DEF=17, SPA=34, SPD=51, SPE=68). Drawn above the box.
 
 #define TAG_STAGEBOX_PLAYER_TILE    0xD7E0
 #define TAG_STAGEBOX_OPPONENT_TILE  0xD7E1
 #define TAG_STAGEBOX_PAL            0xD7E2
-
-#define STAGEBOX_PAL_EMPTY_RUNG     3
-#define STAGEBOX_PAL_MINUS          12  // blue
-#define STAGEBOX_PAL_PLUS           14  // red
+#define TAG_STAGE_MARKER_FIRST      0xD7E3  // through +11 for 12 ± sheets
 
 #define STAGEBOX_SHEET_SIZE         0x1000  // 128x64 @ 4bpp
+#define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only (marker lives here)
 #define STAGEBOX_RIGHT_TILE_OFF     64
+#define STAGE_COLUMN_STRIDE         17
+#define STAGE_STAT_COUNT            5
+#define STAGE_MARKER_SLOT_COUNT     (STAGE_STAT_COUNT * 2) // player + opponent
 
-#define sMainBattler                data[0]
 #define sLinkedSpriteId             data[1]
 
 static const u32 sStageboxPlayerGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles_player.4bpp");
 static const u32 sStageboxOpponentGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles_opponent.4bpp");
 static const u16 sStageboxPal[] = INCBIN_U16("graphics/battle_interface/stage_box/stagebox_singles_player.gbapal");
 
-// ATT DEF SPA SPD SPE column left edges in the 128-wide sheet.
-static const u8 sPlayerColumnX[5] = { 16, 32, 49, 65, 81 };
-static const u8 sOpponentColumnX[5] = { 8, 24, 41, 57, 73 };
-static const u8 sColumnWidth[5] = { 9, 10, 9, 9, 9 };
+static const u32 sStagePlus1Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+1_stagebox_singles_player.4bpp");
+static const u32 sStagePlus2Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+2_stagebox_singles_player.4bpp");
+static const u32 sStagePlus3Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+3_stagebox_singles_player.4bpp");
+static const u32 sStagePlus4Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+4_stagebox_singles_player.4bpp");
+static const u32 sStagePlus5Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+5_stagebox_singles_player.4bpp");
+static const u32 sStagePlus6Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+6_stagebox_singles_player.4bpp");
+static const u32 sStageMinus1Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-1_stagebox_singles_player.4bpp");
+static const u32 sStageMinus2Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-2_stagebox_singles_player.4bpp");
+static const u32 sStageMinus3Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-3_stagebox_singles_player.4bpp");
+static const u32 sStageMinus4Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-4_stagebox_singles_player.4bpp");
+static const u32 sStageMinus5Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-5_stagebox_singles_player.4bpp");
+static const u32 sStageMinus6Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-6_stagebox_singles_player.4bpp");
 
-// Bottom → top rung tops for +1…+6 / -1…-6 (2px tall, 1px gap).
-static const u8 sRungTopY[6] = { 24, 21, 18, 15, 12, 9 };
+// ATT, DEF, SPA, SPD, SPE — art order, not Stat enum order.
+static const u8 sStageboxStats[STAGE_STAT_COUNT] = { STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED };
 
-// Display order matches the art, not Stat enum order (SPEED sits between DEF and SPATK).
-static const u8 sStageboxStats[5] = { STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED };
+static const u32 *const sStageMarkerGfx[12] =
+{
+    sStageMinus6Gfx, sStageMinus5Gfx, sStageMinus4Gfx, sStageMinus3Gfx, sStageMinus2Gfx, sStageMinus1Gfx,
+    sStagePlus1Gfx,  sStagePlus2Gfx,  sStagePlus3Gfx,  sStagePlus4Gfx,  sStagePlus5Gfx,  sStagePlus6Gfx,
+};
 
 static const struct OamData sOam_Stagebox =
 {
@@ -96,7 +109,10 @@ static const struct SpritePalette sStageboxSpritePal =
     .tag = TAG_STAGEBOX_PAL,
 };
 
-static u8 sStageboxMainSpriteIds[2]; // [0]=player, [1]=opponent; MAX_SPRITES = hidden
+static u8 sStageboxMainSpriteIds[2];
+static u8 sMarkerSpriteIds[STAGE_MARKER_SLOT_COUNT];
+static u16 sLoadedMarkerTags[12];
+static u8 sLoadedMarkerCount;
 static bool8 sStageboxesVisible;
 
 static void SpriteCB_StageboxRight(struct Sprite *sprite)
@@ -123,80 +139,64 @@ static void DestroyStageboxPair(u8 mainId)
     DestroySprite(&gSprites[mainId]);
 }
 
-static void PaintColumnRungs(u8 leftSpriteId, u8 rightSpriteId, u8 sheetX, u8 width, s8 delta)
+static s8 GetStageDelta(enum BattlerId battler, u32 column)
 {
-    u32 i;
-    u32 absDelta;
-    u32 color;
-    u8 spriteId;
-    u8 localX;
+    s8 stage = gBattleMons[battler].statStages[sStageboxStats[column]];
+    s8 delta = stage - DEFAULT_STAT_STAGE;
 
-    absDelta = (delta < 0) ? -delta : delta;
-    if (absDelta > 6)
-        absDelta = 6;
-    color = (delta < 0) ? STAGEBOX_PAL_MINUS : STAGEBOX_PAL_PLUS;
-
-    for (i = 0; i < 6; i++)
-    {
-        if (sheetX < 64)
-        {
-            spriteId = leftSpriteId;
-            localX = sheetX;
-        }
-        else
-        {
-            spriteId = rightSpriteId;
-            localX = sheetX - 64;
-        }
-
-        // Reset rung to empty, then fill if this rung is active (bottom-up).
-        FillSpriteRectColor(spriteId, localX, sRungTopY[i], width, 2, STAGEBOX_PAL_EMPTY_RUNG);
-        if (i < absDelta && delta != 0)
-            FillSpriteRectColor(spriteId, localX, sRungTopY[i], width, 2, color);
-    }
+    if (delta > 6)
+        delta = 6;
+    if (delta < -6)
+        delta = -6;
+    return delta;
 }
 
-static void UpdateStageboxForBattler(u8 mainId, enum BattlerId battler, bool32 isPlayer)
+// Map delta (-6..-1, +1..+6) → index into sStageMarkerGfx / tag pool.
+static u32 MarkerIndexFromDelta(s8 delta)
+{
+    if (delta < 0)
+        return (u32)(delta + 6); // -6→0 … -1→5
+    return (u32)(delta + 5);     // +1→6 … +6→11
+}
+
+static u16 EnsureMarkerSheetLoaded(s8 delta)
 {
     u32 i;
-    u8 rightId = gSprites[mainId].sLinkedSpriteId;
-    const u8 *cols = isPlayer ? sPlayerColumnX : sOpponentColumnX;
+    u32 idx = MarkerIndexFromDelta(delta);
+    u16 tag = TAG_STAGE_MARKER_FIRST + idx;
+    struct SpriteSheet sheet;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < sLoadedMarkerCount; i++)
     {
-        s8 stage = gBattleMons[battler].statStages[sStageboxStats[i]];
-        s8 delta = stage - DEFAULT_STAT_STAGE;
-        PaintColumnRungs(mainId, rightId, cols[i], sColumnWidth[i], delta);
+        if (sLoadedMarkerTags[i] == tag)
+            return tag;
     }
+
+    sheet.data = sStageMarkerGfx[idx];
+    sheet.size = STAGE_MARKER_SHEET_SIZE;
+    sheet.tag = tag;
+    LoadSpriteSheet(&sheet);
+    sLoadedMarkerTags[sLoadedMarkerCount++] = tag;
+    return tag;
 }
 
 static u8 CreateStageboxPair(bool32 isPlayer, enum BattlerId battler)
 {
     u8 leftId, rightId;
-    s16 hbX, hbY;
     s16 x, y;
     const struct SpriteTemplate *tmpl = isPlayer ? &sSpriteTemplate_StageboxPlayer : &sSpriteTemplate_StageboxOpponent;
 
-    GetBattlerHealthboxCoords(battler, &hbX, &hbY);
-    if (isPlayer)
-    {
-        x = hbX - 20;
-        y = hbY - 52;
-    }
-    else
-    {
-        x = hbX + 8;
-        y = hbY + 36;
-    }
+    GetBattlerHealthboxCoords(battler, &x, &y);
 
-    leftId = CreateSprite(tmpl, x, y, 0);
+    // Same anchor as the healthbox left sprite; right half tracks +64.
+    leftId = CreateSprite(tmpl, x, y, 1);
     if (leftId == MAX_SPRITES)
         return MAX_SPRITES;
 
-    rightId = CreateSpriteAtEnd(tmpl, x + 64, y, 0);
+    rightId = CreateSpriteAtEnd(tmpl, x + 64, y, 1);
     if (rightId == MAX_SPRITES)
     {
-        DestroySpriteAndFreeResources(&gSprites[leftId]);
+        DestroySprite(&gSprites[leftId]);
         return MAX_SPRITES;
     }
 
@@ -204,20 +204,78 @@ static u8 CreateStageboxPair(bool32 isPlayer, enum BattlerId battler)
     gSprites[rightId].sLinkedSpriteId = leftId;
     gSprites[rightId].callback = SpriteCB_StageboxRight;
 
-    gSprites[leftId].sMainBattler = battler;
     gSprites[leftId].sLinkedSpriteId = rightId;
-
-    UpdateStageboxForBattler(leftId, battler, isPlayer);
     return leftId;
+}
+
+static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, u32 slotBase)
+{
+    u32 col;
+    s16 baseX, baseY;
+
+    GetBattlerHealthboxCoords(battler, &baseX, &baseY);
+
+    for (col = 0; col < STAGE_STAT_COUNT; col++)
+    {
+        s8 delta = GetStageDelta(battler, col);
+        u32 slot = slotBase + col;
+        struct SpriteTemplate tmpl;
+        u16 tag;
+        u8 spriteId;
+
+        sMarkerSpriteIds[slot] = MAX_SPRITES;
+        if (delta == 0)
+            continue;
+
+        tag = EnsureMarkerSheetLoaded(delta);
+        tmpl.tileTag = tag;
+        tmpl.paletteTag = TAG_STAGEBOX_PAL;
+        tmpl.oam = &sOam_Stagebox;
+        tmpl.anims = gDummySpriteAnimTable;
+        tmpl.images = NULL;
+        tmpl.affineAnims = gDummySpriteAffineAnimTable;
+        tmpl.callback = SpriteCallbackDummy;
+
+        // Attack at stagebox origin; each next stat +17px. Subpriority 0 = above the box.
+        spriteId = CreateSprite(&tmpl, baseX + (s16)(col * STAGE_COLUMN_STRIDE), baseY, 0);
+        if (spriteId == MAX_SPRITES)
+            continue;
+
+        gSprites[spriteId].oam.priority = 0;
+        sMarkerSpriteIds[slot] = spriteId;
+    }
+}
+
+static void DestroyAllMarkers(void)
+{
+    u32 i;
+
+    for (i = 0; i < STAGE_MARKER_SLOT_COUNT; i++)
+    {
+        if (sMarkerSpriteIds[i] < MAX_SPRITES)
+        {
+            DestroySprite(&gSprites[sMarkerSpriteIds[i]]);
+            sMarkerSpriteIds[i] = MAX_SPRITES;
+        }
+    }
+
+    for (i = 0; i < sLoadedMarkerCount; i++)
+        FreeSpriteTilesByTag(sLoadedMarkerTags[i]);
+    sLoadedMarkerCount = 0;
 }
 
 static void ShowBattleStageboxes(void)
 {
     enum BattlerId player = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
     enum BattlerId opponent = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    u32 i;
 
     if (sStageboxesVisible)
         return;
+
+    for (i = 0; i < STAGE_MARKER_SLOT_COUNT; i++)
+        sMarkerSpriteIds[i] = MAX_SPRITES;
+    sLoadedMarkerCount = 0;
 
     LoadSpritePalette(&sStageboxSpritePal);
     LoadSpriteSheet(&sStageboxPlayerSheet);
@@ -225,6 +283,10 @@ static void ShowBattleStageboxes(void)
 
     sStageboxMainSpriteIds[0] = CreateStageboxPair(TRUE, player);
     sStageboxMainSpriteIds[1] = CreateStageboxPair(FALSE, opponent);
+
+    CreateMarkersForBattler(player, TRUE, 0);
+    CreateMarkersForBattler(opponent, FALSE, STAGE_STAT_COUNT);
+
     sStageboxesVisible = TRUE;
 }
 
@@ -233,6 +295,7 @@ void HideBattleStageboxes(void)
     if (!sStageboxesVisible)
         return;
 
+    DestroyAllMarkers();
     DestroyStageboxPair(sStageboxMainSpriteIds[0]);
     DestroyStageboxPair(sStageboxMainSpriteIds[1]);
     sStageboxMainSpriteIds[0] = MAX_SPRITES;

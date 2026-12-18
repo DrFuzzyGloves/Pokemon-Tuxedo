@@ -702,6 +702,32 @@ s16 AllocSpriteTiles(u16 tileCount)
     return start;
 }
 
+u16 CountFreeSpriteTiles(void)
+{
+    u16 i;
+    u16 free = 0;
+
+    for (i = gReservedSpriteTileCount; i < TOTAL_OBJ_TILE_COUNT; i++)
+    {
+        if (!SPRITE_TILE_IS_ALLOCATED(i))
+            free++;
+    }
+    return free;
+}
+
+u32 CountFreeSpritePalettes(void)
+{
+    u32 i;
+    u32 free = 0;
+
+    for (i = gReservedSpritePaletteCount; i < 16; i++)
+    {
+        if (sSpritePaletteTags[i] == TAG_NONE)
+            free++;
+    }
+    return free;
+}
+
 u8 SpriteTileAllocBitmapOp(u16 bit, u8 op)
 {
     u8 index = bit / 8;

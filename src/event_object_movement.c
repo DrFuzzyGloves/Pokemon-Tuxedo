@@ -28,6 +28,7 @@
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#include "overworld_wild.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokemon.h"
@@ -1899,6 +1900,22 @@ u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemp
     const struct ObjectEventGraphicsInfo *graphicsInfo;
     const struct SubspriteTable *subspriteTables = NULL;
 
+    // Real map objects (NPCs, cut bushes, etc.) may need a slot while OW wilds fill the pool.
+    // Evict the furthest temp OW wild once when headroom is gone; never evict for another OW wild.
+    if (!IsOwWildLocalId(objectEventTemplate->localId))
+    {
+        u8 i;
+        u8 active = 0;
+
+        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            if (gObjectEvents[i].active)
+                active++;
+        }
+        if (active >= 15)
+            OverworldWild_EvictFurthestFromPlayer();
+    }
+
     graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     CopyObjectGraphicsInfoToSpriteTemplate_WithMovementType(graphicsId, objectEventTemplate->movementType, &spriteTemplate, &subspriteTables);
     spriteFrameImage.size = graphicsInfo->size;
@@ -2989,7 +3006,7 @@ void RemoveObjectEventsOutsideView(void)
             // such as Wally's Ralts catch sequence
             if (objectEvent->active && !objectEvent->isPlayer && objectEvent->localId != OBJ_EVENT_ID_FOLLOWER
              && objectEvent->localId != OBJ_EVENT_ID_NPC_FOLLOWER
-             && objectEvent->localId != OBJ_EVENT_ID_OW_WILD)
+             && !IsOwWildLocalId(objectEvent->localId))
                 RemoveObjectEventIfOutsideView(objectEvent);
         }
     }

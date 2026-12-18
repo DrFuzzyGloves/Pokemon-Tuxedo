@@ -488,8 +488,13 @@ enum
 #define LOCALID_PLAYER                     255
 #define OBJ_EVENT_ID_FOLLOWER              0xFE
 #define OBJ_EVENT_ID_NPC_FOLLOWER          0xFD
-#define OBJ_EVENT_ID_OW_WILD               0xFC
-#define OBJ_EVENT_ID_OW_WILD_2             0xFB // second simultaneous OW wild slot
+// Temp OW-wild localIds (10 slots). Keep clear of 0xF0 dynamic/link and 0xFD-0xFF.
+#define OBJ_EVENT_ID_OW_WILD_FIRST         0xF2
+#define OBJ_EVENT_ID_OW_WILD_COUNT         10
+#define OBJ_EVENT_ID_OW_WILD_LAST          (OBJ_EVENT_ID_OW_WILD_FIRST + OBJ_EVENT_ID_OW_WILD_COUNT - 1) // 0xFB
+#define OBJ_EVENT_ID_OW_WILD               OBJ_EVENT_ID_OW_WILD_FIRST
+#define OBJ_EVENT_ID_OW_WILD_2             (OBJ_EVENT_ID_OW_WILD_FIRST + 1)
+#define IsOwWildLocalId(id) ((u8)(id) >= OBJ_EVENT_ID_OW_WILD_FIRST && (u8)(id) <= OBJ_EVENT_ID_OW_WILD_LAST)
 
 // Aliases for old names. "object event id" normally refers to an index into gObjectEvents, which these are not.
 // Used for link player OWs in CreateLinkPlayerSprite

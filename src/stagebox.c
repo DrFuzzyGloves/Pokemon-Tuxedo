@@ -9,7 +9,7 @@
 // - Player/opponent stagebox art, anchored to each healthbox.
 // - up/down marker sheets (left 64x64) at +13px per ATT/DEF/SPA/SPD/SPE/ACC/EVA.
 // - Player box: +8x/+2y from healthbox; opponent: +0x.
-// - Markers: -10x from box origin (attack), then +13 per column.
+// - Markers: opponent -11x / player -12x from box origin (attack), then +13 per column.
 // - Player side copies healthbox bounce (y2).
 
 #define TAG_STAGEBOX_PLAYER_TILE    0xD7E0
@@ -21,8 +21,8 @@
 #define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only
 #define STAGEBOX_RIGHT_TILE_OFF     64
 #define STAGE_COLUMN_STRIDE         13
-#define STAGE_MARKER_X_SHIFT        (-10) // markers only; box origin unchanged
-#define STAGE_PLAYER_MARKER_X_NUDGE 1     // player markers only; opponent stays at STAGE_MARKER_X_SHIFT
+#define STAGE_MARKER_X_SHIFT        (-11) // opponent markers; box origin unchanged
+#define STAGE_PLAYER_MARKER_X_NUDGE (-1)  // player = STAGE_MARKER_X_SHIFT + nudge (-12 total)
 #define STAGE_PLAYER_X_SHIFT        8
 #define STAGE_PLAYER_Y_SHIFT        2
 #define STAGE_OPPONENT_X_SHIFT      0

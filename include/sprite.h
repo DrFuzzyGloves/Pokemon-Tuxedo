@@ -311,6 +311,7 @@ void LoadSpriteSheets(const struct SpriteSheet *sheets);
 s16 AllocSpriteTiles(u16 tileCount);
 u16 CountFreeSpriteTiles(void);
 u32 CountFreeSpritePalettes(void);
+u32 CountFreeSprites(void);
 void FreeSpriteTilesByTag(u16 tag);
 void FreeSpriteTileRanges(void);
 u16 GetSpriteTileStartByTag(u16 tag);

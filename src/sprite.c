@@ -728,6 +728,19 @@ u32 CountFreeSpritePalettes(void)
     return free;
 }
 
+u32 CountFreeSprites(void)
+{
+    u32 i;
+    u32 free = 0;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (!gSprites[i].inUse)
+            free++;
+    }
+    return free;
+}
+
 u8 SpriteTileAllocBitmapOp(u16 bit, u8 op)
 {
     u8 index = bit / 8;

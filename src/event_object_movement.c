@@ -1693,6 +1693,9 @@ static void RemoveObjectEventInternal(struct ObjectEvent *objectEvent)
     struct SpriteFrameImage image;
     image.size = GetObjectEventGraphicsInfo(objectEvent->graphicsId)->size;
     gSprites[objectEvent->spriteId].images = &image;
+    // Free reflection sprites in the same frame so OW wild churn cannot leak slots.
+    objectEvent->hasReflection = FALSE;
+    DestroyObjectEventReflectionSprites(objectEvent);
     // It's possible that this function is called while the sprite pointed to `== sDummySprite`, i.e during map resume;
     // In this case, don't free the palette as `paletteNum` is likely blank dummy data
     if (!gSprites[objectEvent->spriteId].inUse &&

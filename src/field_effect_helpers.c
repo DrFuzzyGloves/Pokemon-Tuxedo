@@ -65,8 +65,17 @@ void SetUpShadow(struct ObjectEvent *objectEvent)
 void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, bool8 stillReflection)
 {
     struct Sprite *reflectionSprite;
+    u8 spriteId = CreateCopySpriteAt(sprite, sprite->x, sprite->y, 152);
 
-    reflectionSprite = &gSprites[CreateCopySpriteAt(sprite, sprite->x, sprite->y, 152)];
+    // CreateCopySpriteAt returns MAX_SPRITES when the pool is full; writing
+    // through that index corrupts the dummy sprite and leaves hasReflection stuck.
+    if (spriteId >= MAX_SPRITES)
+    {
+        objectEvent->hasReflection = FALSE;
+        return;
+    }
+
+    reflectionSprite = &gSprites[spriteId];
     reflectionSprite->callback = UpdateObjectReflectionSprite;
     reflectionSprite->oam.priority = 3;
     reflectionSprite->usingSheet = TRUE;
@@ -83,6 +92,26 @@ void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo
 
     if (!stillReflection)
         reflectionSprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+}
+
+void DestroyObjectEventReflectionSprites(struct ObjectEvent *objectEvent)
+{
+    u8 i;
+    u8 objectEventId = objectEvent - gObjectEvents;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        struct Sprite *sprite = &gSprites[i];
+
+        if (sprite->inUse
+         && sprite->callback == UpdateObjectReflectionSprite
+         && (u8)sprite->sReflectionObjEventId == objectEventId
+         && (u8)sprite->sReflectionObjEventLocalId == objectEvent->localId)
+        {
+            FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
+            DestroySprite(sprite);
+        }
+    }
 }
 
 static s16 GetReflectionVerticalOffset(struct ObjectEvent *objectEvent)
@@ -197,8 +226,9 @@ static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
 
     if (!objectEvent->active || !objectEvent->hasReflection || objectEvent->localId != reflectionSprite->sReflectionObjEventLocalId)
     {
-        reflectionSprite->inUse = FALSE;
+        // Fully reset the sprite so the slot cannot linger as a half-freed leak.
         FieldEffectFreePaletteIfUnused(reflectionSprite->oam.paletteNum);
+        DestroySprite(reflectionSprite);
         return;
     }
 
@@ -350,7 +380,8 @@ u32 FldEff_Shadow(void)
     if (graphicsInfo->shadowSize == SHADOW_SIZE_NONE) // don't create a shadow at all
         return 0;
     LoadSpriteSheetByTemplate(gFieldEffectObjectTemplatePointers[sShadowEffectTemplateIds[graphicsInfo->shadowSize]], 0, 0);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[sShadowEffectTemplateIds[graphicsInfo->shadowSize]], 0, 0, OW_OBJECT_SUBPRIORITY + 1);
+    // Unchecked: callers may race the sprite pool; skip shadow rather than assert.
+    spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[sShadowEffectTemplateIds[graphicsInfo->shadowSize]], 0, 0, OW_OBJECT_SUBPRIORITY + 1);
     if (spriteId != MAX_SPRITES)
     {
         // SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(8, 12));

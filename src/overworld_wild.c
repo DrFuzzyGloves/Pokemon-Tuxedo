@@ -27,6 +27,7 @@
 #define OW_WILD_OBJECT_SOFT_CAP  15 // leave one object-event slot free
 #define OW_WILD_MIN_FREE_TILES   64
 #define OW_WILD_MIN_FREE_PALS    1
+#define OW_WILD_SPRITE_RESERVE   4  // leave room for transient field FX / UI
 #define OW_WILD_IDLE_ARMED       180
 #define OW_WILD_POPULATE_COUNT   3
 #define OW_WILD_POPULATE_INTERVAL 30 // 0.5s between populate spawns
@@ -628,6 +629,17 @@ bool8 OverworldWild_IsFull(void)
         || CountActiveOwWildSlots() >= OW_WILD_MAX_SLOTS;
 }
 
+static u8 OwWildSpritesNeededForTile(s16 x, s16 y)
+{
+    // Main OW sprite + optional reflection + typical shadow.
+    return TileCausesObjectReflection(x, y) ? 3 : 2;
+}
+
+static bool8 OwWildSpritePoolAllows(u8 spritesNeeded)
+{
+    return CountFreeSprites() >= (u32)(spritesNeeded + OW_WILD_SPRITE_RESERVE);
+}
+
 bool8 OverworldWild_CanSpawnNow(void)
 {
     if (!OverworldWild_IsEnabled())
@@ -635,6 +647,9 @@ bool8 OverworldWild_CanSpawnNow(void)
     if (OverworldWild_IsFull())
         return FALSE;
     if (CountActiveObjectEvents() >= OW_WILD_OBJECT_SOFT_CAP)
+        return FALSE;
+    // Worst-case reflective spawn (main + reflection + shadow) + reserve.
+    if (!OwWildSpritePoolAllows(3))
         return FALSE;
     if (CountFreeSpriteTiles() < OW_WILD_MIN_FREE_TILES)
         return FALSE;
@@ -821,11 +836,21 @@ static bool8 TrySpawnPendingAt(s16 x, s16 y, bool8 surfing, bool8 playCry)
 {
     u8 slot;
     u8 cost = TileCausesObjectReflection(x, y) ? 2 : 1;
+    u8 spritesNeeded = OwWildSpritesNeededForTile(x, y);
 
-    if (!OverworldWild_CanSpawnNow())
+    if (!OverworldWild_IsEnabled())
+        return FALSE;
+    if (CountActiveObjectEvents() >= OW_WILD_OBJECT_SOFT_CAP)
+        return FALSE;
+    if (CountFreeSpriteTiles() < OW_WILD_MIN_FREE_TILES)
+        return FALSE;
+    if (CountFreeSpritePalettes() < OW_WILD_MIN_FREE_PALS)
         return FALSE;
     // Reflective calm/pond water draws a second sprite; budget it as 2 wild slots.
     if (!OwWildVisualBudgetAllows(cost))
+        return FALSE;
+    // Hard gate: keep enough free sprite slots so CreateSpriteAtEnd cannot assert.
+    if (!OwWildSpritePoolAllows(spritesNeeded))
         return FALSE;
 
     slot = FindFreeOwWildSlot();

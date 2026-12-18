@@ -3,6 +3,7 @@
 #include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "metatile_behavior.h"
@@ -536,11 +537,30 @@ void OverworldWild_Clear(void)
 
     for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
         ClearOwWildSlot(i);
+
+    // Sweep orphans: connection transitions can leave OW-wild localIds active
+    // after slot state was already wiped, which shows up as negative sprites.
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && IsOwWildLocalId(gObjectEvents[i].localId))
+        {
+            gObjectEvents[i].hasReflection = FALSE;
+            DestroyObjectEventReflectionSprites(&gObjectEvents[i]);
+            RemoveObjectEvent(&gObjectEvents[i]);
+        }
+    }
+
+    // Belt-and-suspenders: kill any flipped reflection still tagged with an
+    // OW-wild localId even if its object event slot was already reused/cleared.
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+        DestroyReflectionSpritesForLocalId(OwWildLocalIdForSlot(i));
+
     sOwWildPaused = FALSE;
     sOwWildEngagedSlot = OW_WILD_SLOT_NONE;
     sOwWildQueuedSlot = OW_WILD_SLOT_NONE;
     sOwPopulateRemaining = 0;
     sOwPopulateTimer = 0;
+    // Force UpdateMapEnterPopulate to re-arm on the next map.
     sOwMapTrackValid = FALSE;
     ResetIdleTimer();
 }
@@ -1213,21 +1233,21 @@ static void UpdatePopulateSpawns(void)
         return;
     }
 
-    // Attempt one populate spawn; always consume the slot attempt.
-    if (OverworldWild_CanSpawnNow())
+    // Attempt one populate spawn.
+    if (!OverworldWild_CanSpawnNow())
     {
-        if (!TrySpawnPendingOnVisibleWildTile())
-        {
-            // No visible wild tile (or generate failed): skip remaining populate.
-            sOwPopulateRemaining = 0;
-            sOwPopulateTimer = 0;
-            return;
-        }
-    }
-    // If gated, soft-retry next interval without consuming the burst count.
-    else
-    {
+        // Soft-retry next interval without consuming the burst count.
         sOwPopulateTimer = OW_WILD_POPULATE_INTERVAL;
+        return;
+    }
+
+    if (!TrySpawnPendingOnVisibleWildTile())
+    {
+        // Transient spawn miss (tile/gen/VRAM): soft-retry once per remaining
+        // burst slot rather than wiping the whole populate on first failure.
+        sOwPopulateRemaining--;
+        if (sOwPopulateRemaining > 0)
+            sOwPopulateTimer = OW_WILD_POPULATE_INTERVAL;
         return;
     }
 

@@ -45,6 +45,7 @@
 #include "constants/songs.h"
 #include "constants/pokemon_icon.h"
 #include "chooseboxmon.h"
+#include "nuzlocke.h"
 #include "party_menu.h"
 
 /*
@@ -113,6 +114,7 @@ enum {
     MSG_STOP_RELEASE,
     MSG_RELEASE_THESE,
     MSG_CANT_RELEASE,
+    MSG_LOCKED_POKE, // RESET / Nuzlocke locked box mon
 };
 
 // IDs for how to resolve variables in the above messages
@@ -679,6 +681,8 @@ static bool8 IsRemovingLastPartyMon(void);
 static bool8 CanPlaceMon(void);
 static bool8 CanShiftMon(void);
 static bool8 IsMonBeingMoved(void);
+static bool32 CursorMonIsResetLocked(void);
+static bool32 SelectionContainsResetLockedMon(void);
 static void TryRefreshDisplayMon(void);
 static void ReshowDisplayMon(void);
 static void SetDisplayMonData(void *, u8);
@@ -1101,6 +1105,7 @@ static const struct StorageMessage sMessages[] =
     [MSG_STOP_RELEASE]         = {COMPOUND_STRING("Stop releasing POKéMON?"),    MSG_VAR_NONE},
     [MSG_RELEASE_THESE]        = {COMPOUND_STRING("Release these POKéMON?"),     MSG_VAR_NONE},
     [MSG_CANT_RELEASE]         = {COMPOUND_STRING("This POKéMON can't be\nreleased."), MSG_VAR_NONE},
+    [MSG_LOCKED_POKE]          = {COMPOUND_STRING("This POKéMON is locked\nfor this run."), MSG_VAR_NONE},
 };
 
 static const struct WindowTemplate sYesNoWindowTemplate =
@@ -2260,6 +2265,7 @@ enum {
     MSTATE_WAIT_MSG,
     MSTATE_ERROR_LAST_PARTY_MON,
     MSTATE_ERROR_HAS_MAIL,
+    MSTATE_ERROR_LOCKED,
     MSTATE_WAIT_ERROR_MSG,
     MSTATE_MULTIMOVE_RUN,
     MSTATE_MULTIMOVE_RUN_CANCEL,
@@ -2350,7 +2356,11 @@ static void Task_PokeStorageMain(u8 taskId)
             }
             break;
         case INPUT_DEPOSIT:
-            if (!IsRemovingLastPartyMon())
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = MSTATE_ERROR_LOCKED;
+            }
+            else if (!IsRemovingLastPartyMon())
             {
                 if (ItemIsMail(sStorage->displayMonItemId))
                 {
@@ -2368,7 +2378,11 @@ static void Task_PokeStorageMain(u8 taskId)
             }
             break;
         case INPUT_MOVE_MON:
-            if (IsRemovingLastPartyMon())
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = MSTATE_ERROR_LOCKED;
+            }
+            else if (IsRemovingLastPartyMon())
             {
                 sStorage->state = MSTATE_ERROR_LAST_PARTY_MON;
             }
@@ -2379,7 +2393,11 @@ static void Task_PokeStorageMain(u8 taskId)
             }
             break;
         case INPUT_SHIFT_MON:
-            if (!CanShiftMon())
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = MSTATE_ERROR_LOCKED;
+            }
+            else if (!CanShiftMon())
             {
                 sStorage->state = MSTATE_ERROR_LAST_PARTY_MON;
             }
@@ -2390,17 +2408,31 @@ static void Task_PokeStorageMain(u8 taskId)
             }
             break;
         case INPUT_WITHDRAW:
-            PlaySE(SE_SELECT);
-            SetPokeStorageTask(Task_WithdrawMon);
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = MSTATE_ERROR_LOCKED;
+            }
+            else
+            {
+                PlaySE(SE_SELECT);
+                SetPokeStorageTask(Task_WithdrawMon);
+            }
             break;
         case INPUT_PLACE_MON:
             PlaySE(SE_SELECT);
             SetPokeStorageTask(Task_PlaceMon);
             break;
         case INPUT_RELEASE_MON:
-            sReleaseGroup = FALSE;
-            PlaySE(SE_SELECT);
-            SetPokeStorageTask(Task_QuickRelease);
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = MSTATE_ERROR_LOCKED;
+            }
+            else
+            {
+                sReleaseGroup = FALSE;
+                PlaySE(SE_SELECT);
+                SetPokeStorageTask(Task_QuickRelease);
+            }
             break;
         case INPUT_RELEASE_GROUP:
             PlaySE(SE_SELECT);
@@ -2419,9 +2451,16 @@ static void Task_PokeStorageMain(u8 taskId)
             SetPokeStorageTask(Task_SwitchSelectedItem);
             break;
         case INPUT_MULTIMOVE_START:
-            PlaySE(SE_SELECT);
-            MultiMove_SetFunction(MULTIMOVE_START);
-            sStorage->state = MSTATE_MULTIMOVE_RUN;
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = MSTATE_ERROR_LOCKED;
+            }
+            else
+            {
+                PlaySE(SE_SELECT);
+                MultiMove_SetFunction(MULTIMOVE_START);
+                sStorage->state = MSTATE_MULTIMOVE_RUN;
+            }
             break;
         case INPUT_MULTIMOVE_SINGLE:
             MultiMove_SetFunction(MULTIMOVE_CANCEL);
@@ -2502,6 +2541,11 @@ static void Task_PokeStorageMain(u8 taskId)
     case MSTATE_ERROR_HAS_MAIL:
         PlaySE(SE_FAILURE);
         PrintMessage(MSG_PLEASE_REMOVE_MAIL);
+        sStorage->state = MSTATE_WAIT_ERROR_MSG;
+        break;
+    case MSTATE_ERROR_LOCKED:
+        PlaySE(SE_FAILURE);
+        PrintMessage(MSG_LOCKED_POKE);
         sStorage->state = MSTATE_WAIT_ERROR_MSG;
         break;
     case MSTATE_WAIT_ERROR_MSG:
@@ -2630,7 +2674,11 @@ static void Task_OnSelectedMon(u8 taskId)
             SetPokeStorageTask(Task_PokeStorageMain);
             break;
         case MENU_MOVE:
-            if (IsRemovingLastPartyMon())
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = 7;
+            }
+            else if (IsRemovingLastPartyMon())
             {
                 sStorage->state = 3;
             }
@@ -2647,7 +2695,11 @@ static void Task_OnSelectedMon(u8 taskId)
             SetPokeStorageTask(Task_PlaceMon);
             break;
         case MENU_SHIFT:
-            if (!CanShiftMon())
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = 7;
+            }
+            else if (!CanShiftMon())
             {
                 sStorage->state = 3;
             }
@@ -2659,12 +2711,23 @@ static void Task_OnSelectedMon(u8 taskId)
             }
             break;
         case MENU_WITHDRAW:
-            PlaySE(SE_SELECT);
-            ClearBottomWindow();
-            SetPokeStorageTask(Task_WithdrawMon);
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = 7;
+            }
+            else
+            {
+                PlaySE(SE_SELECT);
+                ClearBottomWindow();
+                SetPokeStorageTask(Task_WithdrawMon);
+            }
             break;
         case MENU_STORE:
-            if (IsRemovingLastPartyMon())
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = 7;
+            }
+            else if (IsRemovingLastPartyMon())
             {
                 sStorage->state = 3;
             }
@@ -2680,7 +2743,11 @@ static void Task_OnSelectedMon(u8 taskId)
             }
             break;
         case MENU_RELEASE:
-            if (IsRemovingLastPartyMon())
+            if (CursorMonIsResetLocked())
+            {
+                sStorage->state = 7;
+            }
+            else if (IsRemovingLastPartyMon())
             {
                 sStorage->state = 3;
             }
@@ -2763,6 +2830,11 @@ static void Task_OnSelectedMon(u8 taskId)
     case 4:
         PlaySE(SE_FAILURE);
         PrintMessage(MSG_PLEASE_REMOVE_MAIL);
+        sStorage->state = 6;
+        break;
+    case 7:
+        PlaySE(SE_FAILURE);
+        PrintMessage(MSG_LOCKED_POKE);
         sStorage->state = 6;
         break;
     case 6:
@@ -4528,6 +4600,8 @@ static void CreateMovingMonIcon(void)
 
 static bool32 ShouldBoxmonSpriteBeTransparent(u32 boxId, u32 boxPosition)
 {
+    if (Nuzlocke_BoxMonIsLocked(GetBoxedMonPtr(boxId, boxPosition)))
+        return TRUE;
     if (sStorage->boxOption == OPTION_MOVE_ITEMS
      && GetBoxMonDataAt(boxId, boxPosition, MON_DATA_HELD_ITEM) == ITEM_NONE)
         return TRUE;
@@ -4858,6 +4932,13 @@ static void CreatePartyMonsSprites(bool8 visible)
             if (sStorage->partySprites[i] != NULL && IsBoxMonExcluded(&(gParties[B_TRAINER_0][i].box)))
                 sStorage->partySprites[i]->oam.objMode = ST_OAM_OBJ_BLEND;
         }
+    }
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (sStorage->partySprites[i] != NULL
+         && Nuzlocke_BoxMonIsLocked(&gParties[B_TRAINER_0][i].box))
+            sStorage->partySprites[i]->oam.objMode = ST_OAM_OBJ_BLEND;
     }
 }
 
@@ -6661,6 +6742,8 @@ static u8 WhyMonCannotBeReleased(u8 area, u8 position)
 
     if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
         return RELEASE_SKIP;
+    if (Nuzlocke_BoxMonIsLocked(mon))
+        return MSG_LOCKED_POKE;
     if (GetBoxMonData(mon, MON_DATA_IS_EGG))
         return MSG_CANT_RELEASE_EGG;
 
@@ -7625,6 +7708,10 @@ static u8 InBoxInput_SelectingMultiple(void)
             sStorage->inBoxMovingMode = MOVE_MODE_NORMAL;
             sStorage->cursorShadowSprite->invisible = FALSE;
             return INPUT_MULTIMOVE_SINGLE;
+        }
+        else if (SelectionContainsResetLockedMon())
+        {
+            return INPUT_MULTIMOVE_UNABLE;
         }
         else if (sStorage->boxOption == OPTION_RELEASE)
         {
@@ -9859,6 +9946,38 @@ static struct BoxPokemon *GetCursorBoxMon(void)
     else
         boxmon = GetBoxedMonPtr(StorageGetCurrentBox(), sCursorPosition);
     return boxmon;
+}
+
+static bool32 CursorMonIsResetLocked(void)
+{
+    struct BoxPokemon *boxMon = GetCursorBoxMon();
+
+    if (boxMon == NULL || GetBoxMonData(boxMon, MON_DATA_SPECIES) == SPECIES_NONE)
+        return FALSE;
+    return Nuzlocke_BoxMonIsLocked(boxMon);
+}
+
+static bool32 SelectionContainsResetLockedMon(void)
+{
+    u8 minCol, minRow, cols, rows;
+    u8 row, col;
+    u8 boxId = StorageGetCurrentBox();
+
+    MultiMove_CopySelection(&minCol, &minRow, &cols, &rows);
+    for (row = 0; row < rows; row++)
+    {
+        for (col = 0; col < cols; col++)
+        {
+            u8 position = (minRow + row) * IN_BOX_COLUMNS + (minCol + col);
+            struct BoxPokemon *boxMon = GetBoxedMonPtr(boxId, position);
+
+            if (boxMon != NULL
+             && GetBoxMonData(boxMon, MON_DATA_SPECIES) != SPECIES_NONE
+             && Nuzlocke_BoxMonIsLocked(boxMon))
+                return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 u32 GetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request)

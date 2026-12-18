@@ -910,6 +910,11 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
         TransitionMapMusic();
 
+    // Seamless connections never hit WarpIntoMap/InitObjectEventsLocal, so OW
+    // wilds must be dropped here or they linger as orphaned/corrupt sprites and
+    // keep the slot budget full (blocking later mapsec populate).
+    OverworldWild_Clear();
+
     ApplyCurrentWarp();
     LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();

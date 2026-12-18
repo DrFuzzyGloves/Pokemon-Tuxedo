@@ -114,6 +114,26 @@ void DestroyObjectEventReflectionSprites(struct ObjectEvent *objectEvent)
     }
 }
 
+// Drop reflections by localId alone — used when OW-wild object events were already
+// wiped or reused and a flipped "negative" reflection sprite would otherwise stick.
+void DestroyReflectionSpritesForLocalId(u8 localId)
+{
+    u8 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        struct Sprite *sprite = &gSprites[i];
+
+        if (sprite->inUse
+         && sprite->callback == UpdateObjectReflectionSprite
+         && (u8)sprite->sReflectionObjEventLocalId == localId)
+        {
+            FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
+            DestroySprite(sprite);
+        }
+    }
+}
+
 static s16 GetReflectionVerticalOffset(struct ObjectEvent *objectEvent)
 {
     return GetObjectEventGraphicsInfo(objectEvent->graphicsId)->height - 2;

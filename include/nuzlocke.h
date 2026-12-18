@@ -32,6 +32,7 @@ void Nuzlocke_OnGiftGiven(void);
 bool32 Nuzlocke_TradesBlocked(void);
 void Nuzlocke_DeclineTrade(void);
 bool32 Nuzlocke_MonIsLocked(struct Pokemon *mon);
+bool32 Nuzlocke_BoxMonIsLocked(const struct BoxPokemon *boxMon);
 
 u8 Nuzlocke_BeginWhiteout(void);
 u8 Nuzlocke_WhiteoutAction(void);

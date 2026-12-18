@@ -9094,8 +9094,11 @@ static bool8 DepositPartyForReset(void)
         if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
             continue;
 
+        // Mark locked before deposit so the PC flag is already set in storage.
+        mon->box.isResetLocked = TRUE;
         if (CopyMonToPC(mon) != MON_GIVEN_TO_PC)
         {
+            mon->box.isResetLocked = FALSE;
             CompactPartySlots();
             CalculatePlayerPartyCount();
             return FALSE;

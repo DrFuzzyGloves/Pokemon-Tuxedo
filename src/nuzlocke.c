@@ -669,6 +669,16 @@ bool32 Nuzlocke_MonIsLocked(struct Pokemon *mon)
     return mon->box.isResetLocked && !ShinySpared(mon);
 }
 
+bool32 Nuzlocke_BoxMonIsLocked(const struct BoxPokemon *boxMon)
+{
+    struct Pokemon temp;
+
+    if (boxMon == NULL || !boxMon->hasSpecies)
+        return FALSE;
+    BoxMonToMon(boxMon, &temp);
+    return Nuzlocke_MonIsLocked(&temp);
+}
+
 u8 Nuzlocke_BeginWhiteout(void)
 {
     sWhiteoutAction = NUZ_WO_NORMAL;

@@ -47,6 +47,7 @@
 #include "menu.h"
 #include "pokemon_summary_screen.h"
 #include "type_icons.h"
+#include "stagebox.h"
 #include "pokedex.h"
 #include "test/battle.h"
 
@@ -314,6 +315,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
     {
         PlaySE(SE_SELECT);
         TryHideLastUsedBall();
+        HideBattleStageboxes();
 
         switch (gActionSelectionCursor[battler])
         {
@@ -403,10 +405,20 @@ static void HandleInputChooseAction(enum BattlerId battler)
     {
         SwapHpBarsWithHpText();
     }
-    else if (DEBUG_BATTLE_MENU == TRUE && JOY_NEW(SELECT_BUTTON))
+    else if (JOY_NEW(SELECT_BUTTON))
     {
-        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_DEBUG, 0);
-        BtlController_Complete(battler);
+        // Singles stagebox overlay. Debug battle menu keeps L+Select when enabled.
+        if (DEBUG_BATTLE_MENU == TRUE && JOY_HELD(L_BUTTON))
+        {
+            HideBattleStageboxes();
+            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_DEBUG, 0);
+            BtlController_Complete(battler);
+        }
+        else
+        {
+            PlaySE(SE_SELECT);
+            ToggleBattleStageboxes();
+        }
     }
     else if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == FALSE
              && JOY_NEW(B_LAST_USED_BALL_BUTTON) && CanThrowLastUsedBall())

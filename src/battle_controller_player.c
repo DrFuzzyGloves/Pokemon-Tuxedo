@@ -246,7 +246,8 @@ static void HandleInputChooseAction(enum BattlerId battler)
         gPlayerDpadHoldFrames = 0;
 
     if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == TRUE
-    && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A))
+    && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
+    && !AreBattleStageboxesVisible())
     {
         if (!gLastUsedBallMenuPresent)
         {
@@ -314,6 +315,18 @@ static void HandleInputChooseAction(enum BattlerId battler)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
+
+        // Wild + stagebox: Bag/Ball only dismisses the overlay (healthboxes + last-ball
+        // return). No item/ball use while stage info is pulled up.
+        if (AreBattleStageboxesVisible()
+         && gActionSelectionCursor[battler] == 1
+         && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        {
+            HideBattleStageboxes();
+            TryRestoreLastUsedBall();
+            return;
+        }
+
         TryHideLastUsedBall();
         HideBattleStageboxes();
 
@@ -421,6 +434,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
         }
     }
     else if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == FALSE
+             && !AreBattleStageboxesVisible()
              && JOY_NEW(B_LAST_USED_BALL_BUTTON) && CanThrowLastUsedBall())
     {
         PlaySE(SE_SELECT);

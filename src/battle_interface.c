@@ -35,6 +35,7 @@
 #include "constants/songs.h"
 #include "constants/items.h"
 #include "caps.h"
+#include "stagebox.h"
 #include "type_icons.h"
 
 #define HEALTHBOX_BG_INDEX 2
@@ -2900,6 +2901,9 @@ bool32 CanThrowLastUsedBall(void)
     if (!CanThrowBall())
         return FALSE;
     if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_FRONTIER))
+        return FALSE;
+    // No ball throws while the stagebox overlay is up.
+    if (AreBattleStageboxesVisible())
         return FALSE;
     if (!CheckBagHasItem(gBallToDisplay, 1))
         return FALSE;

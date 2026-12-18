@@ -376,13 +376,15 @@ static void ShowBattleStageboxes(void)
     sStageboxMainSpriteIds[0] = MAX_SPRITES;
     sStageboxMainSpriteIds[1] = MAX_SPRITES;
 
-    TryHideStageInfoSprite();
+    // Hide last-used-ball chrome while stagebox owns the corner UI.
+    TryHideLastUsedBall();
     SetOverlayHealthboxesInvisible(TRUE);
 
     if (!PaintStageboxIntoHealthboxVram(TRUE) || !PaintStageboxIntoHealthboxVram(FALSE))
     {
         SetOverlayHealthboxesInvisible(FALSE);
         TryRestoreStageInfoSprite();
+        TryRestoreLastUsedBall();
         return;
     }
 
@@ -401,6 +403,7 @@ static void ShowBattleStageboxes(void)
         RestoreHealthboxVram(opponent, FALSE);
         SetOverlayHealthboxesInvisible(FALSE);
         TryRestoreStageInfoSprite();
+        TryRestoreLastUsedBall();
         return;
     }
 
@@ -439,9 +442,15 @@ void ToggleBattleStageboxes(void)
         return;
 
     if (sStageboxesVisible)
+    {
         HideBattleStageboxes();
+        // Stagebox took the last-ball icon down; bring it back on dismiss.
+        TryRestoreLastUsedBall();
+    }
     else
+    {
         ShowBattleStageboxes();
+    }
 }
 
 bool32 AreBattleStageboxesVisible(void)

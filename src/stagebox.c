@@ -2,19 +2,20 @@
 #include "battle.h"
 #include "battle_interface.h"
 #include "constants/pokemon.h"
+#include "decompress.h"
+#include "graphics.h"
 #include "sprite.h"
 #include "stagebox.h"
 
 // Singles Select overlay:
-// - Shared 128x64 stagebox sheet for both sides (two unique sheets need 256
-//   OBJ tiles and routinely fail AllocSpriteTiles mid-battle, which left the
-//   opponent box pointing at tile 0x3FF garbage).
+// - Reuses each side's healthbox OBJ VRAM (0x1000 tiles already allocated) so
+//   unique player/opponent stagebox art fits without a second 256-tile alloc.
+// - Healthboxes are hidden while the overlay is up (avoids nameplate bleed).
 // - up/down marker sheets (left 64x64) for ATT/DEF/SPA/SPD/SPE/ACC/EVA.
 // - Player box: +8x/+2y from healthbox; opponent: +0x.
 // - Markers: -10x from box origin (attack), then +12 per column (both sides).
 // - Player side copies healthbox bounce (y2).
 
-#define TAG_STAGEBOX_TILE           0xD7E0
 #define TAG_STAGEBOX_PAL            0xD7E2
 #define TAG_STAGE_MARKER_FIRST      0xD7E3  // through +11 for 12 up/down sheets
 
@@ -36,8 +37,8 @@
 #define sOffsetY                    data[3]
 #define sFollowHealthbox            data[4] // TRUE = copy player healthbox bounce
 
-// Player sheet is shared for both sides to stay within OBJ VRAM budget.
-static const u32 sStageboxGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles.4bpp");
+static const u32 sStageboxPlayerGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles.4bpp");
+static const u32 sStageboxOpponentGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles_opponent.4bpp");
 static const u16 sStageboxPal[] = INCBIN_U16("graphics/battle_interface/stage_box/stagebox_singles.gbapal");
 
 static const u32 sStageUp1Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/up1_stagebox_singles.4bpp");
@@ -81,24 +82,6 @@ static const struct OamData sOam_Stagebox =
     .affineParam = 0,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_Stagebox =
-{
-    .tileTag = TAG_STAGEBOX_TILE,
-    .paletteTag = TAG_STAGEBOX_PAL,
-    .oam = &sOam_Stagebox,
-    .anims = gDummySpriteAnimTable,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
-};
-
-static const struct SpriteSheet sStageboxSheet =
-{
-    .data = sStageboxGfx,
-    .size = STAGEBOX_SHEET_SIZE,
-    .tag = TAG_STAGEBOX_TILE,
-};
-
 static const struct SpritePalette sStageboxSpritePal =
 {
     .data = sStageboxPal,
@@ -136,7 +119,6 @@ static void SpriteCB_StageboxLeft(struct Sprite *sprite)
 
 static void SpriteCB_StageboxRight(struct Sprite *sprite)
 {
-    // Right half: same follow as left, with +64 baked into sOffsetX.
     SyncToHealthbox(sprite);
 }
 
@@ -183,7 +165,6 @@ static u16 EnsureMarkerSheetLoaded(s8 delta)
     u32 idx = MarkerIndexFromDelta(delta);
     u16 tag = TAG_STAGE_MARKER_FIRST + idx;
     struct SpriteSheet sheet;
-    u16 tileStart;
 
     for (i = 0; i < sLoadedMarkerCount; i++)
     {
@@ -194,14 +175,11 @@ static u16 EnsureMarkerSheetLoaded(s8 delta)
     sheet.data = sStageMarkerGfx[idx];
     sheet.size = STAGE_MARKER_SHEET_SIZE;
     sheet.tag = tag;
-    tileStart = LoadSpriteSheet(&sheet);
-    // LoadSpriteSheet returns 0 both for real tile 0 and on alloc failure;
-    // failed loads never register the tag, so treat missing tag as failure.
+    LoadSpriteSheet(&sheet);
     if (GetSpriteTileStartByTag(tag) == 0xFFFF)
         return TAG_NONE;
 
     sLoadedMarkerTags[sLoadedMarkerCount++] = tag;
-    (void)tileStart;
     return tag;
 }
 
@@ -219,21 +197,62 @@ static void GetStageboxBaseOffsets(bool32 isPlayer, s16 *baseX, s16 *baseY)
     }
 }
 
+static u16 GetHealthboxTileTag(bool32 isPlayer)
+{
+    return isPlayer ? TAG_HEALTHBOX_PLAYER1_TILE : TAG_HEALTHBOX_OPPONENT1_TILE;
+}
+
+static bool32 PaintStageboxIntoHealthboxVram(bool32 isPlayer)
+{
+    u16 tag = GetHealthboxTileTag(isPlayer);
+    u16 tileStart = GetSpriteTileStartByTag(tag);
+    const u32 *src = isPlayer ? sStageboxPlayerGfx : sStageboxOpponentGfx;
+
+    if (tileStart == 0xFFFF)
+        return FALSE;
+
+    CpuCopy16(src, (void *)(OBJ_VRAM0 + TILE_SIZE_4BPP * tileStart), STAGEBOX_SHEET_SIZE);
+    return TRUE;
+}
+
+static void RestoreHealthboxVram(enum BattlerId battler, bool32 isPlayer)
+{
+    u16 tag = GetHealthboxTileTag(isPlayer);
+    u16 tileStart = GetSpriteTileStartByTag(tag);
+    const u32 *src = isPlayer ? gHealthboxSinglesPlayerGfx : gHealthboxSinglesOpponentGfx;
+
+    if (tileStart == 0xFFFF)
+        return;
+
+    DecompressDataWithHeaderVram(src, (void *)(OBJ_VRAM0 + TILE_SIZE_4BPP * tileStart));
+    UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], GetBattlerMon(battler), HEALTHBOX_ALL);
+}
+
 static u8 CreateStageboxPair(enum BattlerId battler, bool32 isPlayer, bool32 followBounce)
 {
     u8 leftId, rightId;
     s16 baseX, baseY;
+    u16 tileTag = GetHealthboxTileTag(isPlayer);
+    struct SpriteTemplate tmpl;
 
-    if (GetSpriteTileStartByTag(TAG_STAGEBOX_TILE) == 0xFFFF)
+    if (GetSpriteTileStartByTag(tileTag) == 0xFFFF)
         return MAX_SPRITES;
 
     GetStageboxBaseOffsets(isPlayer, &baseX, &baseY);
 
-    leftId = CreateSprite(&sSpriteTemplate_Stagebox, 0, 0, 1);
+    tmpl.tileTag = tileTag;
+    tmpl.paletteTag = TAG_STAGEBOX_PAL;
+    tmpl.oam = &sOam_Stagebox;
+    tmpl.anims = gDummySpriteAnimTable;
+    tmpl.images = NULL;
+    tmpl.affineAnims = gDummySpriteAffineAnimTable;
+    tmpl.callback = SpriteCallbackDummy;
+
+    leftId = CreateSprite(&tmpl, 0, 0, 1);
     if (leftId == MAX_SPRITES)
         return MAX_SPRITES;
 
-    rightId = CreateSpriteAtEnd(&sSpriteTemplate_Stagebox, 0, 0, 1);
+    rightId = CreateSpriteAtEnd(&tmpl, 0, 0, 1);
     if (rightId == MAX_SPRITES)
     {
         DestroySprite(&gSprites[leftId]);
@@ -266,7 +285,6 @@ static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, boo
     u32 col;
     s16 baseX, baseY;
 
-    // Attack at STAGE_MARKER_X_SHIFT; each next stat +STAGE_COLUMN_STRIDE.
     GetStageboxBaseOffsets(isPlayer, &baseX, &baseY);
 
     for (col = 0; col < STAGE_STAT_COUNT; col++)
@@ -326,6 +344,23 @@ static void DestroyAllMarkers(void)
     sLoadedMarkerCount = 0;
 }
 
+static void SetOverlayHealthboxesInvisible(bool32 invisible)
+{
+    enum BattlerId player = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+    enum BattlerId opponent = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+
+    if (invisible)
+    {
+        SetHealthboxSpriteInvisible(gHealthboxSpriteIds[player]);
+        SetHealthboxSpriteInvisible(gHealthboxSpriteIds[opponent]);
+    }
+    else
+    {
+        SetHealthboxSpriteVisible(gHealthboxSpriteIds[player]);
+        SetHealthboxSpriteVisible(gHealthboxSpriteIds[opponent]);
+    }
+}
+
 static void ShowBattleStageboxes(void)
 {
     enum BattlerId player = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
@@ -341,17 +376,17 @@ static void ShowBattleStageboxes(void)
     sStageboxMainSpriteIds[0] = MAX_SPRITES;
     sStageboxMainSpriteIds[1] = MAX_SPRITES;
 
-    // Reclaim a little OBJ VRAM while the overlay is up.
     TryHideStageInfoSprite();
+    SetOverlayHealthboxesInvisible(TRUE);
 
-    LoadSpritePalette(&sStageboxSpritePal);
-    LoadSpriteSheet(&sStageboxSheet);
-    if (GetSpriteTileStartByTag(TAG_STAGEBOX_TILE) == 0xFFFF)
+    if (!PaintStageboxIntoHealthboxVram(TRUE) || !PaintStageboxIntoHealthboxVram(FALSE))
     {
-        FreeSpritePaletteByTag(TAG_STAGEBOX_PAL);
+        SetOverlayHealthboxesInvisible(FALSE);
         TryRestoreStageInfoSprite();
         return;
     }
+
+    LoadSpritePalette(&sStageboxSpritePal);
 
     sStageboxMainSpriteIds[0] = CreateStageboxPair(player, TRUE, TRUE);
     sStageboxMainSpriteIds[1] = CreateStageboxPair(opponent, FALSE, FALSE);
@@ -359,10 +394,12 @@ static void ShowBattleStageboxes(void)
     {
         DestroyStageboxPair(sStageboxMainSpriteIds[0]);
         DestroyStageboxPair(sStageboxMainSpriteIds[1]);
-        FreeSpritePaletteByTag(TAG_STAGEBOX_PAL);
-        FreeSpriteTilesByTag(TAG_STAGEBOX_TILE);
         sStageboxMainSpriteIds[0] = MAX_SPRITES;
         sStageboxMainSpriteIds[1] = MAX_SPRITES;
+        FreeSpritePaletteByTag(TAG_STAGEBOX_PAL);
+        RestoreHealthboxVram(player, TRUE);
+        RestoreHealthboxVram(opponent, FALSE);
+        SetOverlayHealthboxesInvisible(FALSE);
         TryRestoreStageInfoSprite();
         return;
     }
@@ -375,6 +412,9 @@ static void ShowBattleStageboxes(void)
 
 void HideBattleStageboxes(void)
 {
+    enum BattlerId player = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+    enum BattlerId opponent = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+
     if (!sStageboxesVisible)
         return;
 
@@ -384,7 +424,11 @@ void HideBattleStageboxes(void)
     sStageboxMainSpriteIds[0] = MAX_SPRITES;
     sStageboxMainSpriteIds[1] = MAX_SPRITES;
     FreeSpritePaletteByTag(TAG_STAGEBOX_PAL);
-    FreeSpriteTilesByTag(TAG_STAGEBOX_TILE);
+
+    RestoreHealthboxVram(player, TRUE);
+    RestoreHealthboxVram(opponent, FALSE);
+    SetOverlayHealthboxesInvisible(FALSE);
+
     sStageboxesVisible = FALSE;
     TryRestoreStageInfoSprite();
 }

@@ -5385,44 +5385,41 @@ $(BATINTGFXDIR)/healthbox_singles_player.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
 # Stagebox overlays are authored like healthbox_singles_player (128x64 = two 64x64 halves).
-$(BATINTGFXDIR)/stage_box/stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/stagebox_singles_opponent.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/+1_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+1_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/+2_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+2_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/+3_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+3_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/+4_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+4_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/+5_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+5_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/+6_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+6_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/-1_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-1_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/-2_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-2_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/-3_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-3_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/-4_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-4_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/-5_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-5_stagebox_singles_player.4bpp: %.4bpp: %.png
-	$(GFX) $< $@ -mwidth 8 -mheight 8
-
-$(BATINTGFXDIR)/stage_box/-6_stagebox_singles_player.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/-6_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8

@@ -5391,38 +5391,38 @@ $(BATINTGFXDIR)/stage_box/stagebox_singles.4bpp: %.4bpp: %.png
 $(BATINTGFXDIR)/stage_box/stagebox_singles_opponent.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+1_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/up1_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+2_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/up2_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+3_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/up3_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+4_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/up4_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+5_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/up5_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/+6_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/up6_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-1_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/down1_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-2_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/down2_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-3_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/down3_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-4_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/down4_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-5_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/down5_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
-$(BATINTGFXDIR)/stage_box/-6_stagebox_singles.4bpp: %.4bpp: %.png
+$(BATINTGFXDIR)/stage_box/down6_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8

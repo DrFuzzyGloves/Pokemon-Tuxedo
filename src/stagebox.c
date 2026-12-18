@@ -20,6 +20,7 @@
 #define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only
 #define STAGEBOX_RIGHT_TILE_OFF     64
 #define STAGE_COLUMN_STRIDE         17
+#define STAGE_MARKER_X_SHIFT        (-6) // markers only; box origin unchanged
 #define STAGE_PLAYER_X_SHIFT        8
 #define STAGE_PLAYER_Y_SHIFT        2
 #define STAGE_OPPONENT_X_SHIFT      0
@@ -37,25 +38,25 @@ static const u32 sStageboxPlayerGfx[] = INCBIN_U32("graphics/battle_interface/st
 static const u32 sStageboxOpponentGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles_opponent.4bpp");
 static const u16 sStageboxPal[] = INCBIN_U16("graphics/battle_interface/stage_box/stagebox_singles.gbapal");
 
-static const u32 sStagePlus1Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+1_stagebox_singles.4bpp");
-static const u32 sStagePlus2Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+2_stagebox_singles.4bpp");
-static const u32 sStagePlus3Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+3_stagebox_singles.4bpp");
-static const u32 sStagePlus4Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+4_stagebox_singles.4bpp");
-static const u32 sStagePlus5Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+5_stagebox_singles.4bpp");
-static const u32 sStagePlus6Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+6_stagebox_singles.4bpp");
-static const u32 sStageMinus1Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-1_stagebox_singles.4bpp");
-static const u32 sStageMinus2Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-2_stagebox_singles.4bpp");
-static const u32 sStageMinus3Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-3_stagebox_singles.4bpp");
-static const u32 sStageMinus4Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-4_stagebox_singles.4bpp");
-static const u32 sStageMinus5Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-5_stagebox_singles.4bpp");
-static const u32 sStageMinus6Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/-6_stagebox_singles.4bpp");
+static const u32 sStageUp1Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/up1_stagebox_singles.4bpp");
+static const u32 sStageUp2Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/up2_stagebox_singles.4bpp");
+static const u32 sStageUp3Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/up3_stagebox_singles.4bpp");
+static const u32 sStageUp4Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/up4_stagebox_singles.4bpp");
+static const u32 sStageUp5Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/up5_stagebox_singles.4bpp");
+static const u32 sStageUp6Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/up6_stagebox_singles.4bpp");
+static const u32 sStageDown1Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/down1_stagebox_singles.4bpp");
+static const u32 sStageDown2Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/down2_stagebox_singles.4bpp");
+static const u32 sStageDown3Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/down3_stagebox_singles.4bpp");
+static const u32 sStageDown4Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/down4_stagebox_singles.4bpp");
+static const u32 sStageDown5Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/down5_stagebox_singles.4bpp");
+static const u32 sStageDown6Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/down6_stagebox_singles.4bpp");
 
 static const u8 sStageboxStats[STAGE_STAT_COUNT] = { STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED };
 
 static const u32 *const sStageMarkerGfx[12] =
 {
-    sStageMinus6Gfx, sStageMinus5Gfx, sStageMinus4Gfx, sStageMinus3Gfx, sStageMinus2Gfx, sStageMinus1Gfx,
-    sStagePlus1Gfx,  sStagePlus2Gfx,  sStagePlus3Gfx,  sStagePlus4Gfx,  sStagePlus5Gfx,  sStagePlus6Gfx,
+    sStageDown6Gfx, sStageDown5Gfx, sStageDown4Gfx, sStageDown3Gfx, sStageDown2Gfx, sStageDown1Gfx,
+    sStageUp1Gfx,   sStageUp2Gfx,   sStageUp3Gfx,   sStageUp4Gfx,   sStageUp5Gfx,   sStageUp6Gfx,
 };
 
 static const struct OamData sOam_Stagebox =
@@ -299,7 +300,7 @@ static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, boo
 
         gSprites[spriteId].oam.priority = 0;
         gSprites[spriteId].sFollowBattler = battler;
-        gSprites[spriteId].sOffsetX = baseX + (s16)(col * STAGE_COLUMN_STRIDE);
+        gSprites[spriteId].sOffsetX = baseX + STAGE_MARKER_X_SHIFT + (s16)(col * STAGE_COLUMN_STRIDE);
         gSprites[spriteId].sOffsetY = baseY;
         gSprites[spriteId].sFollowHealthbox = followBounce;
         SyncToHealthbox(&gSprites[spriteId]);

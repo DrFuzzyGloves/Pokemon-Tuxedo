@@ -22,6 +22,7 @@
 #define STAGEBOX_RIGHT_TILE_OFF     64
 #define STAGE_COLUMN_STRIDE         14
 #define STAGE_MARKER_X_SHIFT        (-7) // markers only; box origin unchanged
+#define STAGE_PLAYER_MARKER_X_NUDGE 1    // player markers only; opponent stays at STAGE_MARKER_X_SHIFT
 #define STAGE_PLAYER_X_SHIFT        8
 #define STAGE_PLAYER_Y_SHIFT        2
 #define STAGE_OPPONENT_X_SHIFT      0
@@ -304,7 +305,9 @@ static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, boo
 
         gSprites[spriteId].oam.priority = 0;
         gSprites[spriteId].sFollowBattler = battler;
-        gSprites[spriteId].sOffsetX = baseX + STAGE_MARKER_X_SHIFT + (s16)(col * STAGE_COLUMN_STRIDE);
+        gSprites[spriteId].sOffsetX = baseX + STAGE_MARKER_X_SHIFT
+            + (isPlayer ? STAGE_PLAYER_MARKER_X_NUDGE : 0)
+            + (s16)(col * STAGE_COLUMN_STRIDE);
         gSprites[spriteId].sOffsetY = baseY;
         gSprites[spriteId].sFollowHealthbox = followBounce;
         SyncToHealthbox(&gSprites[spriteId]);

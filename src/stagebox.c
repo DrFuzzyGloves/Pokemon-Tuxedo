@@ -7,9 +7,9 @@
 
 // Singles Select overlay:
 // - Player/opponent stagebox art, anchored to each healthbox.
-// - up/down marker sheets (left 64x64) at +13px per ATT/DEF/SPA/SPD/SPE/ACC/EVA.
+// - up/down marker sheets (left 64x64) for ATT/DEF/SPA/SPD/SPE/ACC/EVA.
 // - Player box: +8x/+2y from healthbox; opponent: +0x.
-// - Markers: opponent -11x / player -9x from box origin (attack), then +13 per column.
+// - Markers: opponent -11x then +13/col; player -8x then +12/col.
 // - Player side copies healthbox bounce (y2).
 
 #define TAG_STAGEBOX_PLAYER_TILE    0xD7E0
@@ -20,9 +20,10 @@
 #define STAGEBOX_SHEET_SIZE         0x1000  // 128x64 @ 4bpp
 #define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only
 #define STAGEBOX_RIGHT_TILE_OFF     64
-#define STAGE_COLUMN_STRIDE         13
+#define STAGE_COLUMN_STRIDE         13      // opponent columns
+#define STAGE_PLAYER_COLUMN_STRIDE  12      // player columns (pending opponent confirm)
 #define STAGE_MARKER_X_SHIFT        (-11) // opponent markers; box origin unchanged
-#define STAGE_PLAYER_MARKER_X_NUDGE 2     // player = STAGE_MARKER_X_SHIFT + nudge (-9 total)
+#define STAGE_PLAYER_MARKER_X_NUDGE 3     // player = STAGE_MARKER_X_SHIFT + nudge (-8 total)
 #define STAGE_PLAYER_X_SHIFT        8
 #define STAGE_PLAYER_Y_SHIFT        2
 #define STAGE_OPPONENT_X_SHIFT      0
@@ -275,13 +276,14 @@ static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, boo
     u32 col;
     s16 baseX, baseY;
 
-    // Attack marker is STAGE_MARKER_X_SHIFT from box origin; each next stat +STAGE_COLUMN_STRIDE.
+    // Attack at marker X shift; later stats use per-side column stride.
     GetStageboxBaseOffsets(isPlayer, &baseX, &baseY);
 
     for (col = 0; col < STAGE_STAT_COUNT; col++)
     {
         s8 delta = GetStageDelta(battler, col);
         u32 slot = slotBase + col;
+        s16 stride = isPlayer ? STAGE_PLAYER_COLUMN_STRIDE : STAGE_COLUMN_STRIDE;
         struct SpriteTemplate tmpl;
         u16 tag;
         u8 spriteId;
@@ -307,7 +309,7 @@ static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, boo
         gSprites[spriteId].sFollowBattler = battler;
         gSprites[spriteId].sOffsetX = baseX + STAGE_MARKER_X_SHIFT
             + (isPlayer ? STAGE_PLAYER_MARKER_X_NUDGE : 0)
-            + (s16)(col * STAGE_COLUMN_STRIDE);
+            + (s16)(col * stride);
         gSprites[spriteId].sOffsetY = baseY;
         gSprites[spriteId].sFollowHealthbox = followBounce;
         SyncToHealthbox(&gSprites[spriteId]);

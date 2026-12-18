@@ -5388,6 +5388,9 @@ $(BATINTGFXDIR)/healthbox_singles_player.4bpp: %.4bpp: %.png
 $(BATINTGFXDIR)/stage_box/stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 
+$(BATINTGFXDIR)/stage_box/stagebox_singles_opponent.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 8 -mheight 8
+
 $(BATINTGFXDIR)/stage_box/+1_stagebox_singles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 8
 

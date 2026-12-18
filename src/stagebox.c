@@ -6,11 +6,13 @@
 #include "stagebox.h"
 
 // Singles Select overlay:
-// - Shared stagebox art for both sides, anchored to each healthbox.
+// - Player/opponent stagebox art, anchored to each healthbox.
 // - ±N marker sheets (left 64x64) at +17px per ATT/DEF/SPA/SPD/SPE column.
+// - Opponent box+markers sit 7px left of the healthbox anchor.
 // - Player side copies healthbox bounce (y2).
 
-#define TAG_STAGEBOX_TILE           0xD7E0
+#define TAG_STAGEBOX_PLAYER_TILE    0xD7E0
+#define TAG_STAGEBOX_OPPONENT_TILE  0xD7E1
 #define TAG_STAGEBOX_PAL            0xD7E2
 #define TAG_STAGE_MARKER_FIRST      0xD7E3  // through +11 for 12 ± sheets
 
@@ -18,6 +20,7 @@
 #define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only
 #define STAGEBOX_RIGHT_TILE_OFF     64
 #define STAGE_COLUMN_STRIDE         17
+#define STAGE_OPPONENT_X_SHIFT      (-7)
 #define STAGE_STAT_COUNT            5
 #define STAGE_MARKER_SLOT_COUNT     (STAGE_STAT_COUNT * 2)
 
@@ -27,7 +30,8 @@
 #define sOffsetY                    data[3]
 #define sFollowHealthbox            data[4] // TRUE = copy player healthbox bounce
 
-static const u32 sStageboxGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles.4bpp");
+static const u32 sStageboxPlayerGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles.4bpp");
+static const u32 sStageboxOpponentGfx[] = INCBIN_U32("graphics/battle_interface/stage_box/stagebox_singles_opponent.4bpp");
 static const u16 sStageboxPal[] = INCBIN_U16("graphics/battle_interface/stage_box/stagebox_singles.gbapal");
 
 static const u32 sStagePlus1Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/+1_stagebox_singles.4bpp");
@@ -68,9 +72,9 @@ static const struct OamData sOam_Stagebox =
     .affineParam = 0,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_Stagebox =
+static const struct SpriteTemplate sSpriteTemplate_StageboxPlayer =
 {
-    .tileTag = TAG_STAGEBOX_TILE,
+    .tileTag = TAG_STAGEBOX_PLAYER_TILE,
     .paletteTag = TAG_STAGEBOX_PAL,
     .oam = &sOam_Stagebox,
     .anims = gDummySpriteAnimTable,
@@ -79,11 +83,29 @@ static const struct SpriteTemplate sSpriteTemplate_Stagebox =
     .callback = SpriteCallbackDummy,
 };
 
-static const struct SpriteSheet sStageboxSheet =
+static const struct SpriteTemplate sSpriteTemplate_StageboxOpponent =
 {
-    .data = sStageboxGfx,
+    .tileTag = TAG_STAGEBOX_OPPONENT_TILE,
+    .paletteTag = TAG_STAGEBOX_PAL,
+    .oam = &sOam_Stagebox,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteSheet sStageboxPlayerSheet =
+{
+    .data = sStageboxPlayerGfx,
     .size = STAGEBOX_SHEET_SIZE,
-    .tag = TAG_STAGEBOX_TILE,
+    .tag = TAG_STAGEBOX_PLAYER_TILE,
+};
+
+static const struct SpriteSheet sStageboxOpponentSheet =
+{
+    .data = sStageboxOpponentGfx,
+    .size = STAGEBOX_SHEET_SIZE,
+    .tag = TAG_STAGEBOX_OPPONENT_TILE,
 };
 
 static const struct SpritePalette sStageboxSpritePal =
@@ -185,15 +207,17 @@ static u16 EnsureMarkerSheetLoaded(s8 delta)
     return tag;
 }
 
-static u8 CreateStageboxPair(enum BattlerId battler, bool32 followBounce)
+static u8 CreateStageboxPair(enum BattlerId battler, bool32 isPlayer, bool32 followBounce)
 {
     u8 leftId, rightId;
+    s16 baseX = isPlayer ? 0 : STAGE_OPPONENT_X_SHIFT;
+    const struct SpriteTemplate *tmpl = isPlayer ? &sSpriteTemplate_StageboxPlayer : &sSpriteTemplate_StageboxOpponent;
 
-    leftId = CreateSprite(&sSpriteTemplate_Stagebox, 0, 0, 1);
+    leftId = CreateSprite(tmpl, 0, 0, 1);
     if (leftId == MAX_SPRITES)
         return MAX_SPRITES;
 
-    rightId = CreateSpriteAtEnd(&sSpriteTemplate_Stagebox, 0, 0, 1);
+    rightId = CreateSpriteAtEnd(tmpl, 0, 0, 1);
     if (rightId == MAX_SPRITES)
     {
         DestroySprite(&gSprites[leftId]);
@@ -204,14 +228,14 @@ static u8 CreateStageboxPair(enum BattlerId battler, bool32 followBounce)
 
     gSprites[leftId].sFollowBattler = battler;
     gSprites[leftId].sLinkedSpriteId = rightId;
-    gSprites[leftId].sOffsetX = 0;
+    gSprites[leftId].sOffsetX = baseX;
     gSprites[leftId].sOffsetY = 0;
     gSprites[leftId].sFollowHealthbox = followBounce;
     gSprites[leftId].callback = SpriteCB_StageboxLeft;
 
     gSprites[rightId].sFollowBattler = battler;
     gSprites[rightId].sLinkedSpriteId = leftId;
-    gSprites[rightId].sOffsetX = 64;
+    gSprites[rightId].sOffsetX = baseX + 64;
     gSprites[rightId].sOffsetY = 0;
     gSprites[rightId].sFollowHealthbox = followBounce;
     gSprites[rightId].callback = SpriteCB_StageboxRight;
@@ -221,9 +245,10 @@ static u8 CreateStageboxPair(enum BattlerId battler, bool32 followBounce)
     return leftId;
 }
 
-static void CreateMarkersForBattler(enum BattlerId battler, bool32 followBounce, u32 slotBase)
+static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, bool32 followBounce, u32 slotBase)
 {
     u32 col;
+    s16 baseX = isPlayer ? 0 : STAGE_OPPONENT_X_SHIFT;
 
     for (col = 0; col < STAGE_STAT_COUNT; col++)
     {
@@ -252,7 +277,7 @@ static void CreateMarkersForBattler(enum BattlerId battler, bool32 followBounce,
 
         gSprites[spriteId].oam.priority = 0;
         gSprites[spriteId].sFollowBattler = battler;
-        gSprites[spriteId].sOffsetX = (s16)(col * STAGE_COLUMN_STRIDE);
+        gSprites[spriteId].sOffsetX = baseX + (s16)(col * STAGE_COLUMN_STRIDE);
         gSprites[spriteId].sOffsetY = 0;
         gSprites[spriteId].sFollowHealthbox = followBounce;
         SyncToHealthbox(&gSprites[spriteId]);
@@ -292,13 +317,14 @@ static void ShowBattleStageboxes(void)
     sLoadedMarkerCount = 0;
 
     LoadSpritePalette(&sStageboxSpritePal);
-    LoadSpriteSheet(&sStageboxSheet);
+    LoadSpriteSheet(&sStageboxPlayerSheet);
+    LoadSpriteSheet(&sStageboxOpponentSheet);
 
-    sStageboxMainSpriteIds[0] = CreateStageboxPair(player, TRUE);
-    sStageboxMainSpriteIds[1] = CreateStageboxPair(opponent, FALSE);
+    sStageboxMainSpriteIds[0] = CreateStageboxPair(player, TRUE, TRUE);
+    sStageboxMainSpriteIds[1] = CreateStageboxPair(opponent, FALSE, FALSE);
 
-    CreateMarkersForBattler(player, TRUE, 0);
-    CreateMarkersForBattler(opponent, FALSE, STAGE_STAT_COUNT);
+    CreateMarkersForBattler(player, TRUE, TRUE, 0);
+    CreateMarkersForBattler(opponent, FALSE, FALSE, STAGE_STAT_COUNT);
 
     sStageboxesVisible = TRUE;
 }
@@ -314,7 +340,8 @@ void HideBattleStageboxes(void)
     sStageboxMainSpriteIds[0] = MAX_SPRITES;
     sStageboxMainSpriteIds[1] = MAX_SPRITES;
     FreeSpritePaletteByTag(TAG_STAGEBOX_PAL);
-    FreeSpriteTilesByTag(TAG_STAGEBOX_TILE);
+    FreeSpriteTilesByTag(TAG_STAGEBOX_PLAYER_TILE);
+    FreeSpriteTilesByTag(TAG_STAGEBOX_OPPONENT_TILE);
     sStageboxesVisible = FALSE;
 }
 

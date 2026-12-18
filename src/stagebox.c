@@ -20,9 +20,9 @@
 #define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only
 #define STAGEBOX_RIGHT_TILE_OFF     64
 #define STAGE_COLUMN_STRIDE         17
-#define STAGE_PLAYER_X_SHIFT        9
+#define STAGE_PLAYER_X_SHIFT        8
 #define STAGE_PLAYER_Y_SHIFT        2
-#define STAGE_OPPONENT_X_SHIFT      1   // was -7; +8px → 1
+#define STAGE_OPPONENT_X_SHIFT      0
 #define STAGE_OPPONENT_Y_SHIFT      0
 #define STAGE_STAT_COUNT            5
 #define STAGE_MARKER_SLOT_COUNT     (STAGE_STAT_COUNT * 2)

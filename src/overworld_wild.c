@@ -7,6 +7,7 @@
 #include "fieldmap.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#include "palette.h"
 #include "pokemon.h"
 #include "random.h"
 #include "script.h"
@@ -22,15 +23,16 @@
 #define OW_WILD_MAX_REROLLS      16
 #define OW_WILD_CELL_COUNT       72
 #define OW_WILD_SPAWN_DELAY      30 // frames after spawn before first wander roll
-#define OW_WILD_MAX_SLOTS        OBJ_EVENT_ID_OW_WILD_COUNT // 10
+#define OW_WILD_MAX_SLOTS        OBJ_EVENT_ID_OW_WILD_COUNT // 8
 #define OW_WILD_SLOT_NONE        0xFF
 #define OW_WILD_OBJECT_SOFT_CAP  15 // leave one object-event slot free
-#define OW_WILD_MIN_FREE_TILES   64
-#define OW_WILD_MIN_FREE_PALS    1
-#define OW_WILD_SPRITE_RESERVE   4  // leave room for transient field FX / UI
+#define OW_WILD_MIN_FREE_TILES   80
+#define OW_WILD_MIN_FREE_PALS    2  // species pal; reflective needs another for the tint
+#define OW_WILD_SPRITE_RESERVE   6  // leave room for map FX / shadows during enter
 #define OW_WILD_IDLE_ARMED       180
 #define OW_WILD_POPULATE_COUNT   3
-#define OW_WILD_POPULATE_INTERVAL 30 // 0.5s between populate spawns
+#define OW_WILD_POPULATE_INTERVAL 45 // give palette/tile load breathing room between bursts
+#define OW_WILD_POPULATE_START_DELAY 60 // wait after map enter before first populate spawn
 
 enum
 {
@@ -635,9 +637,20 @@ static u8 OwWildSpritesNeededForTile(s16 x, s16 y)
     return TileCausesObjectReflection(x, y) ? 3 : 2;
 }
 
+static u8 OwWildPalsNeededForTile(s16 x, s16 y)
+{
+    // Species palette (+ filtered reflection palette on calm/pond water).
+    return TileCausesObjectReflection(x, y) ? 2 : 1;
+}
+
 static bool8 OwWildSpritePoolAllows(u8 spritesNeeded)
 {
     return CountFreeSprites() >= (u32)(spritesNeeded + OW_WILD_SPRITE_RESERVE);
+}
+
+static bool8 OwWildPalettePoolAllows(u8 palsNeeded)
+{
+    return CountFreeSpritePalettes() >= (u32)(palsNeeded + (OW_WILD_MIN_FREE_PALS - 1));
 }
 
 bool8 OverworldWild_CanSpawnNow(void)
@@ -653,7 +666,8 @@ bool8 OverworldWild_CanSpawnNow(void)
         return FALSE;
     if (CountFreeSpriteTiles() < OW_WILD_MIN_FREE_TILES)
         return FALSE;
-    if (CountFreeSpritePalettes() < OW_WILD_MIN_FREE_PALS)
+    // Worst-case: species pal + reflection tint pal, keep a spare free.
+    if (!OwWildPalettePoolAllows(2))
         return FALSE;
     return TRUE;
 }
@@ -837,20 +851,25 @@ static bool8 TrySpawnPendingAt(s16 x, s16 y, bool8 surfing, bool8 playCry)
     u8 slot;
     u8 cost = TileCausesObjectReflection(x, y) ? 2 : 1;
     u8 spritesNeeded = OwWildSpritesNeededForTile(x, y);
+    u8 palsNeeded = OwWildPalsNeededForTile(x, y);
+    struct ObjectEvent *objectEvent;
+    struct Sprite *sprite;
 
     if (!OverworldWild_IsEnabled())
+        return FALSE;
+    if (gPaletteFade.active)
         return FALSE;
     if (CountActiveObjectEvents() >= OW_WILD_OBJECT_SOFT_CAP)
         return FALSE;
     if (CountFreeSpriteTiles() < OW_WILD_MIN_FREE_TILES)
-        return FALSE;
-    if (CountFreeSpritePalettes() < OW_WILD_MIN_FREE_PALS)
         return FALSE;
     // Reflective calm/pond water draws a second sprite; budget it as 2 wild slots.
     if (!OwWildVisualBudgetAllows(cost))
         return FALSE;
     // Hard gate: keep enough free sprite slots so CreateSpriteAtEnd cannot assert.
     if (!OwWildSpritePoolAllows(spritesNeeded))
+        return FALSE;
+    if (!OwWildPalettePoolAllows(palsNeeded))
         return FALSE;
 
     slot = FindFreeOwWildSlot();
@@ -861,6 +880,21 @@ static bool8 TrySpawnPendingAt(s16 x, s16 y, bool8 surfing, bool8 playCry)
 
     if (!IsOwWildTileValid(x, y, surfing, TRUE)
      || !SpawnOwWildObjectAt(slot, x, y, surfing, MOVEMENT_TYPE_FACE_DOWN))
+    {
+        ClearOwWildSlot(slot);
+        return FALSE;
+    }
+
+    // Reject spawns that ended up without a real loaded palette (black/ghost look).
+    if (sOwWildSlots[slot].objectId >= OBJECT_EVENTS_COUNT)
+    {
+        ClearOwWildSlot(slot);
+        return FALSE;
+    }
+    objectEvent = &gObjectEvents[sOwWildSlots[slot].objectId];
+    sprite = &gSprites[objectEvent->spriteId];
+    if (!objectEvent->active || !sprite->inUse
+     || GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum) == TAG_NONE)
     {
         ClearOwWildSlot(slot);
         return FALSE;
@@ -1145,7 +1179,7 @@ static void UpdateMapEnterPopulate(void)
     if (OverworldWild_IsEnabled() && MapAllowsWildSpawns())
     {
         sOwPopulateRemaining = OW_WILD_POPULATE_COUNT;
-        sOwPopulateTimer = OW_WILD_POPULATE_INTERVAL;
+        sOwPopulateTimer = OW_WILD_POPULATE_START_DELAY;
     }
     else
     {
@@ -1168,6 +1202,10 @@ static void UpdatePopulateSpawns(void)
         sOwPopulateTimer = 0;
         return;
     }
+
+    // Wait out map-enter fades so NPC/palette load can finish first.
+    if (gPaletteFade.active)
+        return;
 
     if (sOwPopulateTimer > 0)
     {

@@ -7,25 +7,26 @@
 
 // Singles Select overlay:
 // - Player/opponent stagebox art, anchored to each healthbox.
-// - ±N marker sheets (left 64x64) at +17px per ATT/DEF/SPA/SPD/SPE column.
-// - Player box+markers: +9x/+2y from healthbox; opponent: +1x.
+// - up/down marker sheets (left 64x64) at +14px per ATT/DEF/SPA/SPD/SPE/ACC.
+// - Player box: +8x/+2y from healthbox; opponent: +0x.
+// - Markers: -7x from box origin (attack), then +14 per column.
 // - Player side copies healthbox bounce (y2).
 
 #define TAG_STAGEBOX_PLAYER_TILE    0xD7E0
 #define TAG_STAGEBOX_OPPONENT_TILE  0xD7E1
 #define TAG_STAGEBOX_PAL            0xD7E2
-#define TAG_STAGE_MARKER_FIRST      0xD7E3  // through +11 for 12 ± sheets
+#define TAG_STAGE_MARKER_FIRST      0xD7E3  // through +11 for 12 up/down sheets
 
 #define STAGEBOX_SHEET_SIZE         0x1000  // 128x64 @ 4bpp
 #define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only
 #define STAGEBOX_RIGHT_TILE_OFF     64
-#define STAGE_COLUMN_STRIDE         17
-#define STAGE_MARKER_X_SHIFT        (-6) // markers only; box origin unchanged
+#define STAGE_COLUMN_STRIDE         14
+#define STAGE_MARKER_X_SHIFT        (-7) // markers only; box origin unchanged
 #define STAGE_PLAYER_X_SHIFT        8
 #define STAGE_PLAYER_Y_SHIFT        2
 #define STAGE_OPPONENT_X_SHIFT      0
 #define STAGE_OPPONENT_Y_SHIFT      0
-#define STAGE_STAT_COUNT            5
+#define STAGE_STAT_COUNT            6
 #define STAGE_MARKER_SLOT_COUNT     (STAGE_STAT_COUNT * 2)
 
 #define sFollowBattler              data[0]
@@ -51,7 +52,10 @@ static const u32 sStageDown4Gfx[] = INCBIN_U32("graphics/battle_interface/stage_
 static const u32 sStageDown5Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/down5_stagebox_singles.4bpp");
 static const u32 sStageDown6Gfx[] = INCBIN_U32("graphics/battle_interface/stage_box/down6_stagebox_singles.4bpp");
 
-static const u8 sStageboxStats[STAGE_STAT_COUNT] = { STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED };
+static const u8 sStageboxStats[STAGE_STAT_COUNT] =
+{
+    STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC
+};
 
 static const u32 *const sStageMarkerGfx[12] =
 {

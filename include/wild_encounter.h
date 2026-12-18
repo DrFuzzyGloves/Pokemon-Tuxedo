@@ -78,7 +78,8 @@ const struct WildPokemonHeader *GetWildMonHeaders(void);
 bool8 WildEncounterUsesZones(void);
 bool8 WildEncounterIgnoresHabitat(void);
 bool8 WildEncounterWeightsOff(void);
-bool8 TryPrepareIdleOwWildEncounter(bool8 *outSurfing); // land/water generate for OW idle timer
+bool8 TryPrepareIdleOwWildEncounter(bool8 *outSurfing); // land/water generate from player tile
+bool8 TryPrepareOwWildEncounterArea(bool8 water, bool8 *outSurfing); // generate from map land/water table
 
 struct WildFamilyInfo;
 struct WildZoneRoll

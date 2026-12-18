@@ -1038,46 +1038,57 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     return FALSE;
 }
 
+// Generate from the map's land or water table (repel / keen eye), independent of player tile.
+bool8 TryPrepareOwWildEncounterArea(bool8 water, bool8 *outSurfing)
+{
+    u16 headerId;
+    enum TimeOfDay timeOfDay;
+
+    *outSurfing = water;
+    headerId = GetCurrentMapWildMonHeaderId();
+    if (headerId == HEADER_NONE)
+        return FALSE;
+
+    if (water)
+    {
+        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
+        if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo == NULL
+         && !WildEncounterUsesZones())
+            return FALSE;
+        return TryGenerateFieldWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo,
+                                       WILD_AREA_WATER,
+                                       WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
+    }
+
+    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
+    if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo == NULL
+     && !WildEncounterUsesZones())
+        return FALSE;
+    return TryGenerateFieldWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo,
+                                   WILD_AREA_LAND,
+                                   WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
+}
+
 // Idle OW-wild timer: generate a land/water mon using the same checks as step encounters.
 bool8 TryPrepareIdleOwWildEncounter(bool8 *outSurfing)
 {
-    u16 headerId;
     s16 x, y;
     u16 behavior;
-    enum TimeOfDay timeOfDay;
 
     *outSurfing = FALSE;
-    headerId = GetCurrentMapWildMonHeaderId();
-    if (headerId == HEADER_NONE)
+    if (GetCurrentMapWildMonHeaderId() == HEADER_NONE)
         return FALSE;
 
     PlayerGetDestCoords(&x, &y);
     behavior = MapGridGetMetatileBehaviorAt(x, y);
 
     if (MetatileBehavior_IsLandWildEncounter(behavior) == TRUE)
-    {
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-        if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo == NULL
-         && !WildEncounterUsesZones())
-            return FALSE;
-        return TryGenerateFieldWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo,
-                                       WILD_AREA_LAND,
-                                       WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
-    }
+        return TryPrepareOwWildEncounterArea(FALSE, outSurfing);
 
     if (MetatileBehavior_IsWaterWildEncounter(behavior) == TRUE
      || (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
       && MetatileBehavior_IsBridgeOverWater(behavior) == TRUE))
-    {
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
-        if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo == NULL
-         && !WildEncounterUsesZones())
-            return FALSE;
-        *outSurfing = TRUE;
-        return TryGenerateFieldWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo,
-                                       WILD_AREA_WATER,
-                                       WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
-    }
+        return TryPrepareOwWildEncounterArea(TRUE, outSurfing);
 
     return FALSE;
 }

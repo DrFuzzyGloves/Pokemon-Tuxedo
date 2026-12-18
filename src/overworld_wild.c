@@ -10,6 +10,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "script.h"
+#include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "wild_encounter.h"
@@ -27,6 +28,8 @@
 #define OW_WILD_MIN_FREE_TILES   64
 #define OW_WILD_MIN_FREE_PALS    1
 #define OW_WILD_IDLE_ARMED       180
+#define OW_WILD_POPULATE_COUNT   3
+#define OW_WILD_POPULATE_INTERVAL 30 // 0.5s between populate spawns
 
 enum
 {
@@ -59,6 +62,11 @@ static EWRAM_DATA u8 sOwWildQueuedSlot;
 static EWRAM_DATA u8 sOwIdlePhase;
 static EWRAM_DATA u16 sOwIdleTimer;
 static EWRAM_DATA u16 sOwIdleSecondary;
+static EWRAM_DATA u8 sOwPopulateRemaining;
+static EWRAM_DATA u8 sOwPopulateTimer;
+static EWRAM_DATA u8 sOwTrackedMapGroup;
+static EWRAM_DATA u8 sOwTrackedMapNum;
+static EWRAM_DATA bool8 sOwMapTrackValid;
 
 static u16 GetOwWildGraphicsId(struct Pokemon *mon, bool8 allowShinyGfx)
 {
@@ -254,6 +262,114 @@ static bool8 PickSpawnTile(s16 *outX, s16 *outY, bool8 surfing)
     return FALSE;
 }
 
+static void GetViewBounds(s16 *left, s16 *right, s16 *top, s16 *bottom)
+{
+    // Match IsOutsideView / RemoveObjectEventIfOutsideView coordinate space.
+    *left = gSaveBlock1Ptr->pos.x - 2;
+    *right = gSaveBlock1Ptr->pos.x + 17;
+    *top = gSaveBlock1Ptr->pos.y;
+    *bottom = gSaveBlock1Ptr->pos.y + 16;
+}
+
+static bool8 ClassifyWildTile(s16 x, s16 y, bool8 *outWater)
+{
+    u8 behavior;
+
+    *outWater = FALSE;
+    if (TileOccupied(x, y))
+        return FALSE;
+
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+    if (MetatileBehavior_IsLandWildEncounter(behavior))
+    {
+        if (MapGridGetCollisionAt(x, y))
+            return FALSE;
+        *outWater = FALSE;
+        return TRUE;
+    }
+    if (MetatileBehavior_IsWaterWildEncounter(behavior)
+     || MetatileBehavior_IsSurfableWaterOrUnderwater(behavior))
+    {
+        *outWater = TRUE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// Pick a random wild-capable tile currently inside the camera view (reservoir sample).
+static bool8 PickVisibleWildTile(s16 *outX, s16 *outY, bool8 *outWater)
+{
+    s16 left, right, top, bottom;
+    s16 x, y;
+    u16 count = 0;
+    bool8 water;
+    bool8 found = FALSE;
+
+    GetViewBounds(&left, &right, &top, &bottom);
+
+    for (y = top; y <= bottom; y++)
+    {
+        for (x = left; x <= right; x++)
+        {
+            if (!ClassifyWildTile(x, y, &water))
+                continue;
+            if (!IsOwWildTileValid(x, y, water, TRUE))
+                continue;
+            count++;
+            // Reservoir: keep this tile with probability 1/count.
+            if ((Random() % count) == 0)
+            {
+                *outX = x;
+                *outY = y;
+                *outWater = water;
+                found = TRUE;
+            }
+        }
+    }
+
+    return found;
+}
+
+static bool8 MapAllowsWildSpawns(void)
+{
+    u16 headerId = GetCurrentMapWildMonHeaderId();
+    enum TimeOfDay timeOfDay;
+
+    if (headerId == HEADER_NONE)
+        return FALSE;
+    if (WildEncounterUsesZones())
+        return TRUE;
+
+    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
+    if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo != NULL)
+        return TRUE;
+    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
+    if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo != NULL)
+        return TRUE;
+    return FALSE;
+}
+
+static bool8 PlayerIsOnWildEncounterTile(bool8 *outSurfing)
+{
+    s16 x, y;
+    u8 behavior;
+
+    *outSurfing = FALSE;
+    GetPlayerAbsCoords(&x, &y);
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (MetatileBehavior_IsLandWildEncounter(behavior))
+        return TRUE;
+    if (MetatileBehavior_IsWaterWildEncounter(behavior)
+     || (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
+      && MetatileBehavior_IsBridgeOverWater(behavior)))
+    {
+        *outSurfing = TRUE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static u8 CountActiveOwWildSlots(void)
 {
     u8 i, n = 0;
@@ -282,13 +398,6 @@ static u8 FindFreeOwWildSlot(void)
 static u8 OwWildLocalIdForSlot(u8 slot)
 {
     return OBJ_EVENT_ID_OW_WILD_FIRST + slot;
-}
-
-static u8 OwWildSlotForLocalId(u8 localId)
-{
-    if (!IsOwWildLocalId(localId))
-        return OW_WILD_SLOT_NONE;
-    return localId - OBJ_EVENT_ID_OW_WILD_FIRST;
 }
 
 static struct ObjectEvent *GetOwWildObject(u8 slot)
@@ -398,6 +507,9 @@ void OverworldWild_Clear(void)
     sOwWildPaused = FALSE;
     sOwWildEngagedSlot = OW_WILD_SLOT_NONE;
     sOwWildQueuedSlot = OW_WILD_SLOT_NONE;
+    sOwPopulateRemaining = 0;
+    sOwPopulateTimer = 0;
+    sOwMapTrackValid = FALSE;
     ResetIdleTimer();
 }
 
@@ -618,6 +730,14 @@ static bool8 SpawnOwWildObjectAt(u8 slot, s16 x, s16 y, bool8 surfing, u8 moveme
     return TRUE;
 }
 
+static void PlayOwWildSpawnCry(struct Pokemon *mon)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+
+    if (species != SPECIES_NONE)
+        PlayCry_Normal(species, 0);
+}
+
 // partnerSlot / queuedSlot use OW_WILD_SLOT_NONE when unused.
 static bool8 TryStartOwWildBattle(u8 slot, u8 partnerSlot, u8 queuedSlot)
 {
@@ -663,9 +783,8 @@ static bool8 TryStartOwWildBattle(u8 slot, u8 partnerSlot, u8 queuedSlot)
     return TRUE;
 }
 
-bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
+static bool8 TrySpawnPendingAt(s16 x, s16 y, bool8 surfing, bool8 playCry)
 {
-    s16 x, y;
     u8 slot;
 
     if (!OverworldWild_CanSpawnNow())
@@ -677,7 +796,7 @@ bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
 
     sOwWildSlots[slot].pending = gParties[B_TRAINER_1][0];
 
-    if (!PickSpawnTile(&x, &y, surfing)
+    if (!IsOwWildTileValid(x, y, surfing, TRUE)
      || !SpawnOwWildObjectAt(slot, x, y, surfing, MOVEMENT_TYPE_FACE_DOWN))
     {
         ClearOwWildSlot(slot);
@@ -687,8 +806,32 @@ bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
     sOwWildSlots[slot].wanderTimer = OW_WILD_SPAWN_DELAY;
     sOwWildSlots[slot].state = OW_WILD_STATE_ACTIVE;
     sOwWildPaused = FALSE;
+    if (playCry)
+        PlayOwWildSpawnCry(&sOwWildSlots[slot].pending);
     OverworldWild_NotifyEncounterOccurred();
     return TRUE;
+}
+
+bool8 OverworldWild_TrySpawnFromPending(bool8 surfing)
+{
+    s16 x, y;
+
+    if (!PickSpawnTile(&x, &y, surfing))
+        return FALSE;
+    return TrySpawnPendingAt(x, y, surfing, TRUE);
+}
+
+static bool8 TrySpawnPendingOnVisibleWildTile(void)
+{
+    s16 x, y;
+    bool8 water;
+    bool8 surfing;
+
+    if (!PickVisibleWildTile(&x, &y, &water))
+        return FALSE;
+    if (!TryPrepareOwWildEncounterArea(water, &surfing))
+        return FALSE;
+    return TrySpawnPendingAt(x, y, surfing, TRUE);
 }
 
 bool8 OverworldWild_TryRevealInFront(bool8 onWater)
@@ -722,6 +865,7 @@ bool8 OverworldWild_TryRevealInFront(bool8 onWater)
     sOwWildSlots[slot].wanderTimer = 0;
     sOwWildPaused = TRUE;
     sOwWildSlots[slot].state = OW_WILD_STATE_ACTIVE;
+    PlayOwWildSpawnCry(&sOwWildSlots[slot].pending);
     OverworldWild_NotifyEncounterOccurred();
     return TRUE;
 }
@@ -914,56 +1058,93 @@ static void UpdateOwWildSlot(u8 slot)
         TryStartOwWildBattle(slot, OW_WILD_SLOT_NONE, OW_WILD_SLOT_NONE);
 }
 
-static bool8 PlayerIsInWildCapableTerrain(bool8 *outSurfing)
+static void UpdateMapEnterPopulate(void)
 {
-    s16 x, y;
-    u8 behavior;
-    u16 headerId = GetCurrentMapWildMonHeaderId();
-    enum TimeOfDay timeOfDay;
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+    u8 num = gSaveBlock1Ptr->location.mapNum;
 
-    *outSurfing = FALSE;
-    if (headerId == HEADER_NONE)
-        return FALSE;
+    if (sOwMapTrackValid
+     && group == sOwTrackedMapGroup
+     && num == sOwTrackedMapNum)
+        return;
 
-    GetPlayerAbsCoords(&x, &y);
-    behavior = MapGridGetMetatileBehaviorAt(x, y);
+    sOwTrackedMapGroup = group;
+    sOwTrackedMapNum = num;
+    sOwMapTrackValid = TRUE;
 
-    if (MetatileBehavior_IsLandWildEncounter(behavior))
+    if (OverworldWild_IsEnabled() && MapAllowsWildSpawns())
     {
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-        if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo != NULL
-         || WildEncounterUsesZones())
-            return TRUE;
+        sOwPopulateRemaining = OW_WILD_POPULATE_COUNT;
+        sOwPopulateTimer = OW_WILD_POPULATE_INTERVAL;
+    }
+    else
+    {
+        sOwPopulateRemaining = 0;
+        sOwPopulateTimer = 0;
+    }
+}
+
+static void UpdatePopulateSpawns(void)
+{
+    if (sOwPopulateRemaining == 0)
+        return;
+
+    if (!OverworldWild_IsEnabled()
+     || ArePlayerFieldControlsLocked()
+     || sOwWildPaused
+     || !MapAllowsWildSpawns())
+    {
+        sOwPopulateRemaining = 0;
+        sOwPopulateTimer = 0;
+        return;
     }
 
-    if (MetatileBehavior_IsWaterWildEncounter(behavior)
-     || (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
-      && MetatileBehavior_IsBridgeOverWater(behavior)))
+    if (sOwPopulateTimer > 0)
     {
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
-        if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo != NULL
-         || WildEncounterUsesZones())
+        sOwPopulateTimer--;
+        return;
+    }
+
+    // Attempt one populate spawn; always consume the slot attempt.
+    if (OverworldWild_CanSpawnNow())
+    {
+        if (!TrySpawnPendingOnVisibleWildTile())
         {
-            *outSurfing = TRUE;
-            return TRUE;
+            // No visible wild tile (or generate failed): skip remaining populate.
+            sOwPopulateRemaining = 0;
+            sOwPopulateTimer = 0;
+            return;
         }
     }
+    // If gated, soft-retry next interval without consuming the burst count.
+    else
+    {
+        sOwPopulateTimer = OW_WILD_POPULATE_INTERVAL;
+        return;
+    }
 
-    return FALSE;
+    sOwPopulateRemaining--;
+    if (sOwPopulateRemaining > 0)
+        sOwPopulateTimer = OW_WILD_POPULATE_INTERVAL;
 }
 
 static void UpdateIdleSpawnTimer(void)
 {
     bool8 surfing;
+    bool8 onWildTile;
 
     if (!OverworldWild_IsEnabled()
      || ArePlayerFieldControlsLocked()
      || sOwWildPaused
-     || !PlayerIsInWildCapableTerrain(&surfing))
+     || !MapAllowsWildSpawns())
     {
         ResetIdleTimer();
         return;
     }
+
+    // Populate burst owns the spawn cadence while active.
+    if (sOwPopulateRemaining > 0)
+        return;
 
     if (sOwIdlePhase == OW_IDLE_PHASE_ARMED)
     {
@@ -985,23 +1166,28 @@ static void UpdateIdleSpawnTimer(void)
         return;
     }
 
-    // Fire idle encounter → spawn path.
     if (!OverworldWild_CanSpawnNow())
     {
-        // Soft retry: re-roll a short secondary wait without returning to 180.
         sOwIdleSecondary = RollIdleSecondaryDelay();
         sOwIdleTimer = 0;
         return;
     }
 
-    if (TryPrepareIdleOwWildEncounter(&surfing)
-     && OverworldWild_TrySpawnFromPending(surfing))
+    onWildTile = PlayerIsOnWildEncounterTile(&surfing);
+    if (onWildTile)
     {
-        // NotifyEncounterOccurred already called inside TrySpawnFromPending.
+        if (TryPrepareIdleOwWildEncounter(&surfing)
+         && OverworldWild_TrySpawnFromPending(surfing))
+            return;
+        ResetIdleTimer();
         return;
     }
 
-    // Failed generate/spawn: reset fully so we don't spam every frame.
+    // Off wild tile but on a wild-capable map: spawn onto a visible wild tile.
+    if (TrySpawnPendingOnVisibleWildTile())
+        return;
+
+    // No visible wild tiles (or generate failed): skip this fire, reset idle.
     ResetIdleTimer();
 }
 
@@ -1009,8 +1195,11 @@ void OverworldWild_Update(void)
 {
     u8 i;
 
+    UpdateMapEnterPopulate();
+
     for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
         UpdateOwWildSlot(i);
 
+    UpdatePopulateSpawns();
     UpdateIdleSpawnTimer();
 }

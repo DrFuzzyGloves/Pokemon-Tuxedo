@@ -2883,7 +2883,7 @@ static const struct SpriteTemplate sSpriteTemplate_StageInfo =
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
 #define LAST_USED_WIN_Y         (LAST_USED_BALL_Y - 8)
-#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 34) // +5 from prior (ball also +1)
+#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 36) // final singles nudge
 
 #define sHide  data[0]
 #define sTimer  data[1]

@@ -8,7 +8,7 @@
 // Singles Select overlay:
 // - Player/opponent stagebox art, anchored to each healthbox.
 // - ±N marker sheets (left 64x64) at +17px per ATT/DEF/SPA/SPD/SPE column.
-// - Opponent box+markers sit 7px left of the healthbox anchor.
+// - Player box+markers: +9x/+2y from healthbox; opponent: +1x.
 // - Player side copies healthbox bounce (y2).
 
 #define TAG_STAGEBOX_PLAYER_TILE    0xD7E0
@@ -20,7 +20,10 @@
 #define STAGE_MARKER_SHEET_SIZE     0x800   // left 64x64 only
 #define STAGEBOX_RIGHT_TILE_OFF     64
 #define STAGE_COLUMN_STRIDE         17
-#define STAGE_OPPONENT_X_SHIFT      (-7)
+#define STAGE_PLAYER_X_SHIFT        9
+#define STAGE_PLAYER_Y_SHIFT        2
+#define STAGE_OPPONENT_X_SHIFT      1   // was -7; +8px → 1
+#define STAGE_OPPONENT_Y_SHIFT      0
 #define STAGE_STAT_COUNT            5
 #define STAGE_MARKER_SLOT_COUNT     (STAGE_STAT_COUNT * 2)
 
@@ -207,11 +210,27 @@ static u16 EnsureMarkerSheetLoaded(s8 delta)
     return tag;
 }
 
+static void GetStageboxBaseOffsets(bool32 isPlayer, s16 *baseX, s16 *baseY)
+{
+    if (isPlayer)
+    {
+        *baseX = STAGE_PLAYER_X_SHIFT;
+        *baseY = STAGE_PLAYER_Y_SHIFT;
+    }
+    else
+    {
+        *baseX = STAGE_OPPONENT_X_SHIFT;
+        *baseY = STAGE_OPPONENT_Y_SHIFT;
+    }
+}
+
 static u8 CreateStageboxPair(enum BattlerId battler, bool32 isPlayer, bool32 followBounce)
 {
     u8 leftId, rightId;
-    s16 baseX = isPlayer ? 0 : STAGE_OPPONENT_X_SHIFT;
+    s16 baseX, baseY;
     const struct SpriteTemplate *tmpl = isPlayer ? &sSpriteTemplate_StageboxPlayer : &sSpriteTemplate_StageboxOpponent;
+
+    GetStageboxBaseOffsets(isPlayer, &baseX, &baseY);
 
     leftId = CreateSprite(tmpl, 0, 0, 1);
     if (leftId == MAX_SPRITES)
@@ -229,14 +248,14 @@ static u8 CreateStageboxPair(enum BattlerId battler, bool32 isPlayer, bool32 fol
     gSprites[leftId].sFollowBattler = battler;
     gSprites[leftId].sLinkedSpriteId = rightId;
     gSprites[leftId].sOffsetX = baseX;
-    gSprites[leftId].sOffsetY = 0;
+    gSprites[leftId].sOffsetY = baseY;
     gSprites[leftId].sFollowHealthbox = followBounce;
     gSprites[leftId].callback = SpriteCB_StageboxLeft;
 
     gSprites[rightId].sFollowBattler = battler;
     gSprites[rightId].sLinkedSpriteId = leftId;
     gSprites[rightId].sOffsetX = baseX + 64;
-    gSprites[rightId].sOffsetY = 0;
+    gSprites[rightId].sOffsetY = baseY;
     gSprites[rightId].sFollowHealthbox = followBounce;
     gSprites[rightId].callback = SpriteCB_StageboxRight;
 
@@ -248,7 +267,10 @@ static u8 CreateStageboxPair(enum BattlerId battler, bool32 isPlayer, bool32 fol
 static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, bool32 followBounce, u32 slotBase)
 {
     u32 col;
-    s16 baseX = isPlayer ? 0 : STAGE_OPPONENT_X_SHIFT;
+    s16 baseX, baseY;
+
+    // Attack marker shares the stagebox origin; each next stat is +17px.
+    GetStageboxBaseOffsets(isPlayer, &baseX, &baseY);
 
     for (col = 0; col < STAGE_STAT_COUNT; col++)
     {
@@ -278,7 +300,7 @@ static void CreateMarkersForBattler(enum BattlerId battler, bool32 isPlayer, boo
         gSprites[spriteId].oam.priority = 0;
         gSprites[spriteId].sFollowBattler = battler;
         gSprites[spriteId].sOffsetX = baseX + (s16)(col * STAGE_COLUMN_STRIDE);
-        gSprites[spriteId].sOffsetY = 0;
+        gSprites[spriteId].sOffsetY = baseY;
         gSprites[spriteId].sFollowHealthbox = followBounce;
         SyncToHealthbox(&gSprites[spriteId]);
         sMarkerSpriteIds[slot] = spriteId;

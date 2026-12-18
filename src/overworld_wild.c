@@ -50,6 +50,7 @@ struct OwWildSlot
     u8 objectId;
     u8 wanderTimer;
     bool8 surfing;
+    bool8 reflective; // calm/pond water (etc.) draws a reflection sprite → costs 2 toward visual budget
     s16 x;
     s16 y;
     struct Pokemon pending;
@@ -370,6 +371,19 @@ static bool8 PlayerIsOnWildEncounterTile(bool8 *outSurfing)
     return FALSE;
 }
 
+static bool8 TileCausesObjectReflection(s16 x, s16 y)
+{
+    // Same set the engine uses for water/ice reflections (pond/calm, puddle, sootopolis, ice, bridge).
+    return MetatileBehavior_IsReflective(MapGridGetMetatileBehaviorAt(x, y));
+}
+
+static u8 OwWildSlotVisualCost(const struct OwWildSlot *s)
+{
+    if (s->state != OW_WILD_STATE_ACTIVE && s->state != OW_WILD_STATE_STARTING_BATTLE)
+        return 0;
+    return s->reflective ? 2 : 1;
+}
+
 static u8 CountActiveOwWildSlots(void)
 {
     u8 i, n = 0;
@@ -381,6 +395,21 @@ static u8 CountActiveOwWildSlots(void)
             n++;
     }
     return n;
+}
+
+// Reflective-water OW wilds count as 2 toward the 10-slot visual budget.
+static u8 CountOwWildVisualWeight(void)
+{
+    u8 i, n = 0;
+
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+        n += OwWildSlotVisualCost(&sOwWildSlots[i]);
+    return n;
+}
+
+static bool8 OwWildVisualBudgetAllows(u8 additionalCost)
+{
+    return (CountOwWildVisualWeight() + additionalCost) <= OW_WILD_MAX_SLOTS;
 }
 
 static u8 FindFreeOwWildSlot(void)
@@ -521,8 +550,10 @@ static void RememberOwWildCoords(u8 slot, s16 x, s16 y)
 
 static void SyncOwWildCoordsFromObject(u8 slot, struct ObjectEvent *objectEvent)
 {
-    if (objectEvent != NULL)
-        RememberOwWildCoords(slot, objectEvent->currentCoords.x, objectEvent->currentCoords.y);
+    if (objectEvent == NULL)
+        return;
+    RememberOwWildCoords(slot, objectEvent->currentCoords.x, objectEvent->currentCoords.y);
+    sOwWildSlots[slot].reflective = TileCausesObjectReflection(objectEvent->currentCoords.x, objectEvent->currentCoords.y);
 }
 
 static bool8 TryRestoreOwWildObject(u8 slot)
@@ -592,7 +623,9 @@ bool8 OverworldWild_IsActive(void)
 
 bool8 OverworldWild_IsFull(void)
 {
-    return CountActiveOwWildSlots() >= OW_WILD_MAX_SLOTS;
+    // Full when no room for even a non-reflective (cost 1) spawn.
+    return CountOwWildVisualWeight() >= OW_WILD_MAX_SLOTS
+        || CountActiveOwWildSlots() >= OW_WILD_MAX_SLOTS;
 }
 
 bool8 OverworldWild_CanSpawnNow(void)
@@ -726,6 +759,7 @@ static bool8 SpawnOwWildObjectAt(u8 slot, s16 x, s16 y, bool8 surfing, u8 moveme
 
     s->objectId = objectId;
     s->surfing = surfing;
+    s->reflective = TileCausesObjectReflection(x, y);
     RememberOwWildCoords(slot, x, y);
     return TRUE;
 }
@@ -786,8 +820,12 @@ static bool8 TryStartOwWildBattle(u8 slot, u8 partnerSlot, u8 queuedSlot)
 static bool8 TrySpawnPendingAt(s16 x, s16 y, bool8 surfing, bool8 playCry)
 {
     u8 slot;
+    u8 cost = TileCausesObjectReflection(x, y) ? 2 : 1;
 
     if (!OverworldWild_CanSpawnNow())
+        return FALSE;
+    // Reflective calm/pond water draws a second sprite; budget it as 2 wild slots.
+    if (!OwWildVisualBudgetAllows(cost))
         return FALSE;
 
     slot = FindFreeOwWildSlot();
@@ -913,6 +951,7 @@ static bool8 TryWanderOneStep(u8 slot, struct ObjectEvent *objectEvent)
     u8 dirs[4] = { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST };
     u8 i;
     u8 start = Random() % 4;
+    u8 oldCost = OwWildSlotVisualCost(&sOwWildSlots[slot]);
 
     for (i = 0; i < 4; i++)
     {
@@ -920,8 +959,14 @@ static bool8 TryWanderOneStep(u8 slot, struct ObjectEvent *objectEvent)
         s16 x = objectEvent->currentCoords.x + gDirectionToVectors[dir].x;
         s16 y = objectEvent->currentCoords.y + gDirectionToVectors[dir].y;
         u8 action;
+        u8 newCost;
 
         if (!IsOwWildTileValid(x, y, sOwWildSlots[slot].surfing, FALSE))
+            continue;
+
+        // Don't walk onto calm/reflective water if that would blow the visual budget.
+        newCost = TileCausesObjectReflection(x, y) ? 2 : 1;
+        if (CountOwWildVisualWeight() - oldCost + newCost > OW_WILD_MAX_SLOTS)
             continue;
 
         switch (dir)

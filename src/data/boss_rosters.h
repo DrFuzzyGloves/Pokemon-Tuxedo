@@ -3180,12 +3180,30 @@ const struct BossRosterPool gWallaceBossPool =
 };
 
 
+
+// Fill with species, end with SPECIES_NONE. Region cap still applies.
+static const enum Species sRivalViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
+static const enum Species sWallyViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
+static const enum Species sRivalKantoViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 // - KKKK - Boss Roster - RIVAL: BRENDAN / MAY (3 starters)
 const struct BossRosterPool gRivalBossPool =
 {
     .normalLevel = 18,
     .aceLevel = 20,
     .viableTypes = F_GRASS | F_FIRE | F_WATER,
+    .viableFamilies = sRivalViableFamilies,
     .aces =
     {
         {
@@ -3430,6 +3448,7 @@ const struct BossRosterPool gWallyBossPool =
     .normalLevel = 43,
     .aceLevel = 45,
     .viableTypes = F_PSYCHIC | F_FIGHTING,
+    .viableFamilies = sWallyViableFamilies,
     .aces =
     {
         {
@@ -8066,6 +8085,7 @@ const struct BossRosterPool gRivalKantoBossPool =
     .normalLevel = 18,
     .aceLevel = 20,
     .viableTypes = F_GRASS | F_FIRE | F_WATER,
+    .viableFamilies = sRivalKantoViableFamilies,
     .aces =
     {
         {

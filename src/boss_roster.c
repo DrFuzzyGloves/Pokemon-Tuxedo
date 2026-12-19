@@ -33,12 +33,23 @@ struct BossRosterInfo {
 };
 
 #define BOSS_FILLER_POOL_MAX 96
-#define BOSS_WORKING_SIZE 6
-#define BOSS_ACE_SLOT 5
+#define BOSS_WORKING_SIZE 8
+#define BOSS_FILLER_COUNT 6
+#define BOSS_ACE_SLOT_A 6
+#define BOSS_ACE_SLOT_B 7
+
+enum BossDraftKind
+{
+    BOSS_DRAFT_NORMAL,
+    BOSS_DRAFT_SINGLE_ACE,
+    BOSS_DRAFT_ACE_PAIR,
+};
 
 static u32 sBossSeed;
 static const struct BossAceEntry *sWorkingAces[BOSS_WORKING_SIZE];
 static bool8 sWorkingIsAce[BOSS_WORKING_SIZE];
+static u8 sDraftKind;
+static u8 sDraftCount;
 
 static bool8 GetBossRosterInfo(u8 leaderId, struct BossRosterInfo *info);
 static inline u8 GetBestBossMonCounter(struct Pokemon *playerMon, struct Pokemon *tempBossPool, u8 availableMask, u8 mode);
@@ -989,58 +1000,98 @@ static void ApplyBossStageOrEvolution(struct Pokemon *mon, const struct BossAceE
     ApplyDynamicEvolution(mon, EVO_ZERO_LEVEL_BOSS);
 }
 
-// Collect T3 (and T2 if T3 pool < 8) families matching typeMask ∩ viableTypes.
-static u8 CollectFillerFamilyIndices(u32 viableTypes, u32 typeMask, u16 *outIndices)
+// Classic and Average share the same tier bands. Custom uses Average.
+static u8 RollFillerTier(u8 mode)
+{
+    u16 roll = GetBossRoll(mode, 1024);
+    u8 ai = gSaveBlock2Ptr->diffAI;
+
+    switch (ai)
+    {
+    case 1: // Rookie
+        if (roll <= 255)
+            return T_1;
+        if (roll <= 766)
+            return T_2;
+        if (roll <= 980)
+            return T_3;
+        return T_4;
+    case 2: // Novice
+        if (roll <= 127)
+            return T_1;
+        if (roll <= 666)
+            return T_2;
+        if (roll <= 920)
+            return T_3;
+        return T_4;
+    case 4: // Experienced
+        if (roll <= 255)
+            return T_2;
+        if (roll <= 800)
+            return T_3;
+        return T_4;
+    case 5: // Veteran
+        if (roll <= 700)
+            return T_3;
+        return T_4;
+    case 6: // Expert
+        if (roll <= 511)
+            return T_3;
+        return T_4;
+    case 0: // Classic
+    case 3: // Average
+    default:
+        if (roll <= 511)
+            return T_2;
+        if (roll <= 900)
+            return T_3;
+        return T_4;
+    }
+}
+
+// Collect families of one tier matching typeMask ∩ viableTypes.
+static u8 CollectFillerFamilyIndices(u32 viableTypes, u32 typeMask, u8 tier, u16 *outIndices)
 {
     u8 count = 0;
-    u8 t3Count = 0;
     u32 i;
     u32 need = viableTypes & typeMask;
 
     if (need == 0)
         need = viableTypes;
 
-    for (i = 0; i < gWildFamilyCount && t3Count < BOSS_FILLER_POOL_MAX; i++)
+    for (i = 0; i < gWildFamilyCount && count < BOSS_FILLER_POOL_MAX; i++)
     {
         const struct WildFamilyInfo *family = &gWildFamilies[i];
-        if (family->spawn == SPECIES_NONE || family->tier != T_3)
+        if (family->spawn == SPECIES_NONE || family->tier != tier)
             continue;
         if ((family->types & need) == 0)
             continue;
         if (!IsSpeciesAllowedByGenCap(family->spawn))
             continue;
-        outIndices[t3Count++] = i;
-    }
-    count = t3Count;
-
-    if (count < 8)
-    {
-        for (i = 0; i < gWildFamilyCount && count < BOSS_FILLER_POOL_MAX; i++)
-        {
-            const struct WildFamilyInfo *family = &gWildFamilies[i];
-            u8 j;
-            bool8 dup = FALSE;
-
-            if (family->spawn == SPECIES_NONE || family->tier != T_2)
-                continue;
-            if ((family->types & need) == 0)
-                continue;
-            if (!IsSpeciesAllowedByGenCap(family->spawn))
-                continue;
-            for (j = 0; j < t3Count; j++)
-            {
-                if (outIndices[j] == i)
-                {
-                    dup = TRUE;
-                    break;
-                }
-            }
-            if (dup)
-                continue;
-            outIndices[count++] = i;
-        }
+        outIndices[count++] = i;
     }
     return count;
+}
+
+static u8 CollectFillerFamilyIndicesWithFallback(u32 viableTypes, u32 typeMask, u8 mode, u16 *outIndices)
+{
+    static const u8 sTierOrder[] = {T_4, T_3, T_2, T_1};
+    u8 rolled = RollFillerTier(mode);
+    u8 count = CollectFillerFamilyIndices(viableTypes, typeMask, rolled, outIndices);
+    u8 i;
+
+    if (count != 0)
+        return count;
+
+    for (i = 0; i < ARRAY_COUNT(sTierOrder); i++)
+    {
+        if (sTierOrder[i] == rolled)
+            continue;
+        count = CollectFillerFamilyIndices(viableTypes, typeMask, sTierOrder[i], outIndices);
+        if (count != 0)
+            return count;
+    }
+    return 0;
 }
 
 static enum Species PickWeightedFamilySpawn(const u16 *indices, u8 count, u8 mode,
@@ -1140,11 +1191,11 @@ static enum Species PickBalancedFiller(u32 viableTypes, u8 mode,
     enum Species pick;
     const struct WildFamilyInfo *family;
 
-    count = CollectFillerFamilyIndices(viableTypes, prefer, indices);
+    count = CollectFillerFamilyIndicesWithFallback(viableTypes, prefer, mode, indices);
     pick = PickWeightedFamilySpawn(indices, count, mode, used, usedCount);
     if (pick == SPECIES_NONE && prefer != viableTypes)
     {
-        count = CollectFillerFamilyIndices(viableTypes, viableTypes, indices);
+        count = CollectFillerFamilyIndicesWithFallback(viableTypes, viableTypes, mode, indices);
         pick = PickWeightedFamilySpawn(indices, count, mode, used, usedCount);
     }
     if (pick == SPECIES_NONE)
@@ -1174,6 +1225,74 @@ static u8 CollectLegalAceIndices(const struct BossRosterPool *pool, u8 *out)
     return count;
 }
 
+static bool8 FamilyListHasEntries(const enum Species *list)
+{
+    return list != NULL && list[0] != SPECIES_NONE;
+}
+
+static enum Species PickListedFamily(const enum Species *list, u8 mode,
+                                     const enum Species *used, u8 usedCount)
+{
+    enum Species choices[BOSS_FILLER_POOL_MAX];
+    u8 count = 0;
+    u8 i;
+    u8 j;
+
+    if (list == NULL)
+        return SPECIES_NONE;
+
+    for (i = 0; list[i] != SPECIES_NONE && count < BOSS_FILLER_POOL_MAX; i++)
+    {
+        bool8 taken = FALSE;
+
+        if (!IsSpeciesAllowedByGenCap(list[i]))
+            continue;
+        for (j = 0; j < usedCount; j++)
+        {
+            if (used[j] == list[i])
+            {
+                taken = TRUE;
+                break;
+            }
+        }
+        if (!taken)
+            choices[count++] = list[i];
+    }
+
+    if (count == 0)
+        return SPECIES_NONE;
+    return choices[GetBossRoll(mode, count)];
+}
+
+static bool8 AceFamilyIsLegal(const struct BossRosterPool *pool, u8 aceIndex)
+{
+    if (aceIndex >= BOSS_ACE_COUNT)
+        return FALSE;
+    if (pool->aces[aceIndex].family == SPECIES_NONE)
+        return FALSE;
+    return IsSpeciesAllowedByGenCap(pool->aces[aceIndex].family);
+}
+
+static void WriteFillerSlot(enum Species pick, u8 level, u8 slot,
+                            enum Species *outSpecies, u8 *outLevels,
+                            const struct BossAceEntry **outAceRefs, bool8 *outIsAce)
+{
+    outSpecies[slot] = pick;
+    outLevels[slot] = level;
+    outAceRefs[slot] = NULL;
+    outIsAce[slot] = FALSE;
+}
+
+static void WriteAceSlot(const struct BossRosterPool *pool, u8 aceIndex, u8 slot,
+                         enum Species *outSpecies, u8 *outLevels,
+                         const struct BossAceEntry **outAceRefs, bool8 *outIsAce)
+{
+    outSpecies[slot] = pool->aces[aceIndex].family;
+    outLevels[slot] = pool->aceLevel;
+    outAceRefs[slot] = &pool->aces[aceIndex];
+    outIsAce[slot] = TRUE;
+}
+
 static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
                                   enum Species *outSpecies, u8 *outLevels,
                                   const struct BossAceEntry **outAceRefs, bool8 *outIsAce)
@@ -1186,7 +1305,13 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     u8 aceIndices[BOSS_ACE_COUNT];
     u8 aceCount;
     u8 acePick;
+    u8 pairStarts[4];
+    u8 pairCount = 0;
     u8 i;
+    bool8 useFamilyList;
+
+    sDraftKind = BOSS_DRAFT_NORMAL;
+    sDraftCount = 0;
 
     if (mode == 0)
         return FALSE;
@@ -1207,19 +1332,45 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         InitBossSeed(tId, leaderId, gSaveBlock3Ptr->bossResetCount);
     }
 
+    useFamilyList = FamilyListHasEntries(pool->viableFamilies);
+
     {
         u8 typeCounts[NUMBER_OF_MON_TYPES] = {0};
 
-        for (i = 0; i < 5; i++)
+        for (i = 0; i < BOSS_FILLER_COUNT; i++)
         {
-            enum Species pick = PickBalancedFiller(pool->viableTypes, mode, used, usedCount, typeCounts);
+            enum Species pick;
+
+            if (useFamilyList)
+                pick = PickListedFamily(pool->viableFamilies, mode, used, usedCount);
+            else
+                pick = SPECIES_NONE;
+            if (pick == SPECIES_NONE)
+                pick = PickBalancedFiller(pool->viableTypes, mode, used, usedCount, typeCounts);
             if (pick == SPECIES_NONE)
                 return FALSE;
-            outSpecies[i] = pick;
-            outLevels[i] = pool->normalLevel;
-            outAceRefs[i] = NULL;
-            outIsAce[i] = FALSE;
+            WriteFillerSlot(pick, pool->normalLevel, i, outSpecies, outLevels, outAceRefs, outIsAce);
             used[usedCount++] = pick;
+        }
+    }
+
+    if (leaderId == BOSS_ROSTER_TATE_AND_LIZA)
+    {
+        for (i = 0; i < 4; i++)
+        {
+            u8 first = i * 2;
+            if (AceFamilyIsLegal(pool, first) && AceFamilyIsLegal(pool, first + 1))
+                pairStarts[pairCount++] = first;
+        }
+
+        if (pairCount != 0)
+        {
+            u8 pair = pairStarts[GetBossRoll(mode, pairCount)];
+            WriteAceSlot(pool, pair, BOSS_ACE_SLOT_A, outSpecies, outLevels, outAceRefs, outIsAce);
+            WriteAceSlot(pool, pair + 1, BOSS_ACE_SLOT_B, outSpecies, outLevels, outAceRefs, outIsAce);
+            sDraftKind = BOSS_DRAFT_ACE_PAIR;
+            sDraftCount = BOSS_WORKING_SIZE;
+            return TRUE;
         }
     }
 
@@ -1227,20 +1378,28 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     {
         // Rival / champion: slots 0-2 are the three starters (type-advantage pick).
         acePick = RivalStarterAceSlot(trainerId);
-        if (acePick >= BOSS_RIVAL_ACE_COUNT || pool->aces[acePick].family == SPECIES_NONE
-         || !IsSpeciesAllowedByGenCap(pool->aces[acePick].family))
+        if (acePick >= BOSS_RIVAL_ACE_COUNT || !AceFamilyIsLegal(pool, acePick))
             acePick = aceIndices[0];
-    }
-    else
-    {
-        ShuffleIndices(aceIndices, aceCount, mode);
-        acePick = aceIndices[0];
+        WriteAceSlot(pool, acePick, BOSS_ACE_SLOT_A, outSpecies, outLevels, outAceRefs, outIsAce);
+        sDraftKind = BOSS_DRAFT_SINGLE_ACE;
+        sDraftCount = BOSS_ACE_SLOT_A + 1;
+        return TRUE;
     }
 
-    outSpecies[BOSS_ACE_SLOT] = pool->aces[acePick].family;
-    outLevels[BOSS_ACE_SLOT] = pool->aceLevel;
-    outAceRefs[BOSS_ACE_SLOT] = &pool->aces[acePick];
-    outIsAce[BOSS_ACE_SLOT] = TRUE;
+    if (leaderId == BOSS_ROSTER_WALLY || aceCount < 2)
+    {
+        ShuffleIndices(aceIndices, aceCount, mode);
+        WriteAceSlot(pool, aceIndices[0], BOSS_ACE_SLOT_A, outSpecies, outLevels, outAceRefs, outIsAce);
+        sDraftKind = BOSS_DRAFT_SINGLE_ACE;
+        sDraftCount = BOSS_ACE_SLOT_A + 1;
+        return TRUE;
+    }
+
+    ShuffleIndices(aceIndices, aceCount, mode);
+    WriteAceSlot(pool, aceIndices[0], BOSS_ACE_SLOT_A, outSpecies, outLevels, outAceRefs, outIsAce);
+    WriteAceSlot(pool, aceIndices[1], BOSS_ACE_SLOT_B, outSpecies, outLevels, outAceRefs, outIsAce);
+    sDraftKind = BOSS_DRAFT_NORMAL;
+    sDraftCount = BOSS_WORKING_SIZE;
     return TRUE;
 }
 
@@ -1440,15 +1599,16 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
     u8 i;
     u16 diffAI = gSaveBlock2Ptr->diffAI;
     u16 threshold = 250 + (75 * diffAI);
-    u8 availableMask = 0x3F;
-    bool8 aceChosen = FALSE;
+    u8 fillerMask = 0x3F;
+    u8 reserved;
+    u8 fillerSlots;
 
     if (!GetBossRosterInfo(leaderId, &info))
         return FALSE;
     if (!DraftBossWorkingPool(leaderId, trainerId, species, levels, aceRefs, isAce))
         return FALSE;
 
-    for (i = 0; i < BOSS_WORKING_SIZE; i++)
+    for (i = 0; i < sDraftCount; i++)
     {
         u8 nature = NatureBoostingHighestLoweringLowest(species[i]);
         u32 personality = RollBossPersonalityForNature(nature);
@@ -1460,11 +1620,11 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
         sWorkingIsAce[i] = isAce[i];
     }
 
-    ApplyDynamicBossScaling(tempBossPool, BOSS_WORKING_SIZE);
+    ApplyDynamicBossScaling(tempBossPool, sDraftCount);
     if (IsRoute103Rival(trainerId))
-        CapRoute103RivalLevels(tempBossPool, BOSS_WORKING_SIZE);
+        CapRoute103RivalLevels(tempBossPool, sDraftCount);
 
-    for (i = 0; i < BOSS_WORKING_SIZE; i++)
+    for (i = 0; i < sDraftCount; i++)
     {
         u8 scaledLevel = GetMonData(&tempBossPool[i], MON_DATA_LEVEL);
 
@@ -1486,30 +1646,44 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
     if (partySize > PARTY_SIZE)
         partySize = PARTY_SIZE;
 
-    for (i = 0; i < partySize; i++)
+    reserved = (sDraftKind == BOSS_DRAFT_ACE_PAIR && partySize >= 2) ? 2 : 1;
+    if (reserved > partySize)
+        reserved = partySize;
+    fillerSlots = partySize - reserved;
+
+    for (i = 0; i < fillerSlots; i++)
     {
         u8 selectedIdx;
+        u16 aiRoll = GetBossRoll(mode, 1024);
+        struct Pokemon *playerMon = &gParties[B_TRAINER_PLAYER][i];
 
-        if (i == partySize - 1 && !aceChosen)
-        {
-            selectedIdx = BOSS_ACE_SLOT;
-        }
+        if (fillerMask == 0)
+            break;
+        if (aiRoll > threshold)
+            selectedIdx = GetRandomAvailableMon(fillerMask, mode);
         else
-        {
-            u16 aiRoll = GetBossRoll(mode, 1024);
-            struct Pokemon *playerMon = &gParties[B_TRAINER_PLAYER][i];
-
-            if (aiRoll > threshold)
-                selectedIdx = GetRandomAvailableMon(availableMask, mode);
-            else
-                selectedIdx = GetBestBossMonCounter(playerMon, tempBossPool, availableMask, mode);
-        }
-
-        if (selectedIdx == BOSS_ACE_SLOT)
-            aceChosen = TRUE;
+            selectedIdx = GetBestBossMonCounter(playerMon, tempBossPool, fillerMask, mode);
 
         enemyParty[i] = tempBossPool[selectedIdx];
-        availableMask &= ~(1u << selectedIdx);
+        fillerMask &= ~(1u << selectedIdx);
+    }
+
+    if (sDraftKind == BOSS_DRAFT_ACE_PAIR && reserved == 2)
+    {
+        enemyParty[partySize - 2] = tempBossPool[BOSS_ACE_SLOT_A];
+        enemyParty[partySize - 1] = tempBossPool[BOSS_ACE_SLOT_B];
+    }
+    else if (sDraftKind == BOSS_DRAFT_NORMAL)
+    {
+        u8 aceMask = (1u << BOSS_ACE_SLOT_A) | (1u << BOSS_ACE_SLOT_B);
+        struct Pokemon *playerMon = &gParties[B_TRAINER_PLAYER][partySize - 1];
+        u8 selectedIdx = GetBestBossMonCounter(playerMon, tempBossPool, aceMask, mode);
+
+        enemyParty[partySize - 1] = tempBossPool[selectedIdx];
+    }
+    else
+    {
+        enemyParty[partySize - 1] = tempBossPool[BOSS_ACE_SLOT_A];
     }
 
     for (i = partySize; i < PARTY_SIZE; i++)

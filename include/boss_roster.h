@@ -13,7 +13,7 @@ u8 GetLeaderIdFromTrainerId(u16 trainerId);
   //================================================================//
  // - KKKK - Boss battles                                          //
 //================================================================//
-// Slim ace pools + runtime T3/T2 fillers from wild families.
+// Slim ace pools + runtime fillers from wild families or a species list.
 // Bands: 1-15 / 16-27 / 28-40 / 41-100.
 // Per band: moves, item, abilityNum (0/1/2), forcedSpecies (NONE = family + evo).
 
@@ -36,7 +36,8 @@ struct BossAceEntry {
 struct BossRosterPool {
     u8 normalLevel;
     u8 aceLevel;
-    u32 viableTypes;   // F_* mask for filler T3/T2 scan (boss only)
+    u32 viableTypes;   // F_* mask for filler scan when viableFamilies is NULL
+    const enum Species *viableFamilies; // SPECIES_NONE-terminated filler list, or NULL
     struct BossAceEntry aces[BOSS_ACE_COUNT];
 };
 

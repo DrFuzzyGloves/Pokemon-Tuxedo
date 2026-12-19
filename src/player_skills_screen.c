@@ -13,7 +13,6 @@
 #include "palette.h"
 #include "pokedex.h"
 #include "pokemon.h"
-#include "pokemon_summary_screen.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -26,10 +25,8 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-// - UUUU9 - Player Skills: summary Info frame (BG3) + Skills panel (BG1),
-// same wrap / yellow banners / tab dots as Pokémon Skills.
-
-#define PLAYER_SKILLS_PAGE_COUNT PSS_PAGE_COUNT
+// - UUUU9 - Player Skills: summary Info frame (BG3) + Skills panel (BG1).
+// One screen only; header page dots are cleared.
 
 enum
 {
@@ -57,7 +54,6 @@ static EWRAM_DATA struct {
     u16 *infoTilemap;   // BG3 — green portrait frame + purple header
     u8 trainerSpriteId;
     u8 taskId;
-    u8 currPageIndex;
 } *sPlayerSkills = NULL;
 
 static const struct BgTemplate sBgTemplates[] =
@@ -151,9 +147,8 @@ static void VBlankCB_PlayerSkills(void);
 static void Task_PlayerSkills(u8 taskId);
 static void ExitPlayerSkills(u8 taskId);
 static void DrawPlayerXpBar(void);
-static void DrawPagination(void);
+static void HideHeaderPageDots(void);
 static void PrintPlayerSkillsText(void);
-static void ClearPageContentWindows(void);
 static void PrintPage0Content(void);
 static void BlankBakedBannerLetters(void);
 static void PrintBannerLabel(u8 windowId, const u8 *text);
@@ -175,7 +170,6 @@ void ShowPlayerSkillsScreen(void (*callback)(void))
 
     sPlayerSkills->callback = callback;
     sPlayerSkills->trainerSpriteId = SPRITE_NONE;
-    sPlayerSkills->currPageIndex = 0;
     SetMainCallback2(CB2_InitPlayerSkills);
 }
 
@@ -195,63 +189,12 @@ static void CB2_PlayerSkills(void)
     UpdatePaletteFade();
 }
 
-static void DrawPagination(void)
+static void HideHeaderPageDots(void)
 {
-    u16 *tilemap = Alloc(8 * PLAYER_SKILLS_PAGE_COUNT);
-    u8 i;
-    u8 maxPage = PLAYER_SKILLS_PAGE_COUNT - 1;
-    u8 curr = sPlayerSkills->currPageIndex;
-
-    if (tilemap == NULL)
-        return;
-
-    for (i = 0; i < PLAYER_SKILLS_PAGE_COUNT; i++)
-    {
-        u8 j = i * 2;
-
-        if (i < curr)
-        {
-            tilemap[j + 0] = 0x46;
-            tilemap[j + 1] = 0x47;
-            tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT] = 0x56;
-            tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT + 1] = 0x57;
-        }
-        else if (i == curr)
-        {
-            if (i != maxPage)
-            {
-                tilemap[j + 0] = 0x41;
-                tilemap[j + 1] = 0x42;
-                tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT] = 0x51;
-                tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT + 1] = 0x52;
-            }
-            else
-            {
-                tilemap[j + 0] = 0x4B;
-                tilemap[j + 1] = 0x4C;
-                tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT] = 0x5B;
-                tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT + 1] = 0x5C;
-            }
-        }
-        else if (i != maxPage)
-        {
-            tilemap[j + 0] = 0x43;
-            tilemap[j + 1] = 0x44;
-            tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT] = 0x53;
-            tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT + 1] = 0x54;
-        }
-        else
-        {
-            tilemap[j + 0] = 0x48;
-            tilemap[j + 1] = 0x49;
-            tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT] = 0x58;
-            tilemap[j + 2 * PLAYER_SKILLS_PAGE_COUNT + 1] = 0x59;
-        }
-    }
-    // Same slot as summary — drawn on the Info/header BG.
-    CopyToBgTilemapBufferRect_ChangePalette(3, tilemap, 11, 0, PLAYER_SKILLS_PAGE_COUNT * 2, 2, 16);
-    ScheduleBgCopyTilemapToVram(3);
-    Free(tilemap);
+    // page_info bakes the summary page dots into the purple header.
+    // 0x40 / 0x50 are the plain header tiles on either side of that slot.
+    FillBgTilemapBufferRect(3, 0x40, 11, 0, 8, 1, 4);
+    FillBgTilemapBufferRect(3, 0x50, 11, 1, 8, 1, 4);
 }
 
 static void CB2_InitPlayerSkills(void)
@@ -288,6 +231,7 @@ static void CB2_InitPlayerSkills(void)
         // Info = purple header + green portrait frame; Skills = right panel only.
         DecompressDataWithHeaderWram(gSummaryPage_Info_Tilemap, sPlayerSkills->infoTilemap);
         DecompressDataWithHeaderWram(gSummaryPage_Skills_Tilemap, sPlayerSkills->skillsTilemap);
+        HideHeaderPageDots();
         BlankBakedBannerLetters();
         LoadPalette(gSummaryScreen_Pal, BG_PLTT_ID(0), 8 * PLTT_SIZE_4BPP);
         LoadPalette(gPlayerSkills_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
@@ -300,7 +244,6 @@ static void CB2_InitPlayerSkills(void)
     case 3:
         PrintPlayerSkillsText();
         DrawPlayerXpBar();
-        DrawPagination();
         CopyBgTilemapBufferToVram(1);
         CopyBgTilemapBufferToVram(3);
         gMain.state++;
@@ -370,18 +313,6 @@ static const u8 *GetXpRateName(void)
     }
 }
 
-static void ClearPageContentWindows(void)
-{
-    u8 i;
-
-    for (i = WIN_BANNER_POKEDEX; i <= WIN_EXP_VALUES; i++)
-    {
-        FillWindowPixelBuffer(i, PIXEL_FILL(0));
-        ClearWindowTilemap(i);
-        CopyWindowToVram(i, COPYWIN_FULL);
-    }
-}
-
 static void PrintCenteredValue(u8 windowId, const u8 *text, u8 fontId, u8 widthPx, u8 y)
 {
     int x = GetStringCenterAlignXOffset(fontId, text, widthPx);
@@ -420,18 +351,18 @@ static void PrintPage0Content(void)
     AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Income);
     x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_TmTier, 42);
     AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 17, sTextColors[1], TEXT_SKIP_DRAW, sText_TmTier);
-    x = 6 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Train, 42);
-    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_NORMAL, x, 33, sTextColors[1], TEXT_SKIP_DRAW, sText_Train);
+    x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Train, 42);
+    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 33, sTextColors[1], TEXT_SKIP_DRAW, sText_Train);
     PutWindowTilemap(WIN_STATS_LEFT);
     CopyWindowToVram(WIN_STATS_LEFT, COPYWIN_FULL);
 
     FillWindowPixelBuffer(WIN_STATS_RIGHT, PIXEL_FILL(0));
-    x = 2 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Luck, 36);
-    AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_NORMAL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Luck);
-    x = 2 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Catch, 36);
-    AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_NORMAL, x, 17, sTextColors[1], TEXT_SKIP_DRAW, sText_Catch);
-    x = 2 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Friend, 36);
-    AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_NORMAL, x, 33, sTextColors[1], TEXT_SKIP_DRAW, sText_Friend);
+    x = 2 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Luck, 36);
+    AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_SMALL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Luck);
+    x = 2 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Catch, 36);
+    AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_SMALL, x, 17, sTextColors[1], TEXT_SKIP_DRAW, sText_Catch);
+    x = 2 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Friend, 36);
+    AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_SMALL, x, 33, sTextColors[1], TEXT_SKIP_DRAW, sText_Friend);
     PutWindowTilemap(WIN_STATS_RIGHT);
     CopyWindowToVram(WIN_STATS_RIGHT, COPYWIN_FULL);
 
@@ -523,10 +454,7 @@ static void PrintPlayerSkillsText(void)
     PutWindowTilemap(WIN_SPECIES);
     CopyWindowToVram(WIN_SPECIES, COPYWIN_FULL);
 
-    if (sPlayerSkills->currPageIndex == 0)
-        PrintPage0Content();
-    else
-        ClearPageContentWindows();
+    PrintPage0Content();
 }
 
 static void DrawPlayerXpBar(void)
@@ -586,22 +514,6 @@ static void Task_PlayerSkillsFadeOut(u8 taskId)
         ExitPlayerSkills(taskId);
 }
 
-static void ChangePage(s8 delta)
-{
-    s8 next = (s8)sPlayerSkills->currPageIndex + delta;
-
-    if (next < 0 || next >= PLAYER_SKILLS_PAGE_COUNT)
-        return;
-
-    PlaySE(SE_SELECT);
-    sPlayerSkills->currPageIndex = next;
-    DrawPagination();
-    if (sPlayerSkills->currPageIndex == 0)
-        PrintPage0Content();
-    else
-        ClearPageContentWindows();
-}
-
 static void Task_PlayerSkills(u8 taskId)
 {
     if (gPaletteFade.active)
@@ -612,13 +524,5 @@ static void Task_PlayerSkills(u8 taskId)
         PlaySE(SE_SELECT);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_PlayerSkillsFadeOut;
-    }
-    else if (JOY_NEW(DPAD_LEFT) || JOY_NEW(L_BUTTON))
-    {
-        ChangePage(-1);
-    }
-    else if (JOY_NEW(DPAD_RIGHT) || JOY_NEW(R_BUTTON))
-    {
-        ChangePage(1);
     }
 }

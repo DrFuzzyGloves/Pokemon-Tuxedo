@@ -3,6 +3,10 @@
 
 #include "global.h"
 #include "pokemon.h"
+#include "constants/species.h"
+#include "constants/moves.h"
+#include "constants/items.h"
+#include "constants/wild_families.h"
 
 u8 GetLeaderIdFromTrainerId(u16 trainerId);
 

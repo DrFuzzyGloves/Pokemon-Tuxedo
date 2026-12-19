@@ -1,6 +1,11 @@
 /* Slim boss roster pools — included from boss_roster.c */
 /* Stub: fill ability/moves/items/families; stock ace family + levels kept. */
+/* Includes below help VS Code IntelliSense when editing this file alone. */
 
+#include "boss_roster.h"
+#include "constants/species.h"
+#include "constants/moves.h"
+#include "constants/items.h"
 #include "constants/wild_families.h"
 
 const struct BossRosterPool gRoxanneBossPool =
@@ -17,7 +22,7 @@ const struct BossRosterPool gRoxanneBossPool =
             .viableTypes = 0,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .moves = {MOVE_ROCK_TOMB, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
             },
             {

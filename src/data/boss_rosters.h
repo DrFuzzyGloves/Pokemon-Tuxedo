@@ -8,122 +8,14 @@
 #include "constants/items.h"
 #include "constants/wild_families.h"
 
-// Encounter levels. Edit these rows. A fight with no row uses the pool levels.
+// - KKKK - Boss Roster - GYM LEADER: ROXANNE
+
 // Hoenn gyms: badge battle, then rematch. Later rematch tiers share the rematch row.
 static const struct BossEncounterLevel sRoxanneEncounters[] = {
     {12, 15}, // badge battle
     {32, 37}, // rematch
 };
-static const struct BossEncounterLevel sBrawlyEncounters[] = {
-    {16, 19}, // badge battle
-    {33, 37}, // rematch
-};
-static const struct BossEncounterLevel sWattsonEncounters[] = {
-    {21, 24}, // badge battle
-    {36, 40}, // rematch
-};
-static const struct BossEncounterLevel sFlanneryEncounters[] = {
-    {25, 29}, // badge battle
-    {36, 40}, // rematch
-};
-static const struct BossEncounterLevel sNormanEncounters[] = {
-    {28, 31}, // badge battle
-    {42, 45}, // rematch
-};
-static const struct BossEncounterLevel sWinonaEncounters[] = {
-    {30, 33}, // badge battle
-    {38, 45}, // rematch
-};
-static const struct BossEncounterLevel sTateAndLizaEncounters[] = {
-    {41, 42}, // badge battle
-    {48, 50}, // rematch
-};
-static const struct BossEncounterLevel sJuanEncounters[] = {
-    {42, 46}, // badge battle
-    {46, 51}, // rematch
-};
-static const struct BossEncounterLevel sSidneyEncounters[] = {
-    {47, 49}, // first league
-    {47, 49}, // rematch
-};
-static const struct BossEncounterLevel sPhoebeEncounters[] = {
-    {49, 51}, // first league
-    {49, 51}, // rematch
-};
-static const struct BossEncounterLevel sGlaciaEncounters[] = {
-    {51, 53}, // first league
-    {51, 53}, // rematch
-};
-static const struct BossEncounterLevel sDrakeEncounters[] = {
-    {53, 53}, // first league
-    {53, 53}, // rematch
-};
-static const struct BossEncounterLevel sWallaceEncounters[] = {
-    {56, 58}, // first league
-    {56, 58}, // rematch
-};
-static const struct BossEncounterLevel sRivalEncounters[] = {
-    {4, 5},   // Route 103
-    {13, 15}, // Rustboro
-    {18, 20}, // Route 110
-    {29, 31}, // Route 119
-    {31, 34}, // Lilycove
-};
-static const struct BossEncounterLevel sWallyEncounters[] = {
-    {16, 16}, // Mauville
-    {43, 45}, // Victory Road
-    {44, 48}, // Victory Road rematch
-};
-static const struct BossEncounterLevel sMaxieEncounters[] = {
-    {24, 25}, // Mt. Chimney
-    {37, 39}, // Magma Hideout
-    {42, 44}, // Mossdeep
-};
-static const struct BossEncounterLevel sShellyEncounters[] = {
-    {28, 28}, // Weather Institute
-    {37, 37}, // Seafloor Cavern
-};
-static const struct BossEncounterLevel sTabithaEncounters[] = {
-    {20, 22}, // Mt. Chimney
-    {26, 33}, // Magma Hideout
-    {36, 40}, // Mossdeep
-};
-static const struct BossEncounterLevel sGiovanniEncounters[] = {
-    {24, 29}, // Rocket Hideout
-    {35, 41}, // Silph Co.
-    {42, 50}, // Viridian Gym
-};
-static const struct BossEncounterLevel sLoreleiEncounters[] = {
-    {48, 52}, // first league
-    {63, 66}, // rematch
-};
-static const struct BossEncounterLevel sBrunoKantoEncounters[] = {
-    {48, 52}, // first league
-    {65, 68}, // rematch
-};
-static const struct BossEncounterLevel sAgathaEncounters[] = {
-    {50, 54}, // first league
-    {65, 70}, // rematch
-};
-static const struct BossEncounterLevel sLanceKantoEncounters[] = {
-    {52, 56}, // first league
-    {66, 72}, // rematch
-};
-// Rival Blue and Champion Blue share this list and the rival ace pool.
-static const struct BossEncounterLevel sRivalKantoEncounters[] = {
-    {5, 5},   // Oak's Lab
-    {9, 9},   // Route 22
-    {15, 18}, // Cerulean
-    {16, 20}, // S.S. Anne
-    {20, 25}, // Pokemon Tower
-    {35, 40}, // Silph Co.
-    {45, 53}, // Route 22 late
-    {50, 55}, // Champion
-    {72, 75}, // Champion rematch
-};
 
-
-// - KKKK - Boss Roster - GYM LEADER: ROXANNE
 const struct BossRosterPool gRoxanneBossPool =
 {
     .normalLevel = 12,
@@ -370,6 +262,12 @@ const struct BossRosterPool gRoxanneBossPool =
 
 
 // - KKKK24 - Boss Roster - GYM LEADER: BRAWLY
+
+static const struct BossEncounterLevel sBrawlyEncounters[] = {
+    {16, 19}, // badge battle
+    {33, 37}, // rematch
+};
+
 const struct BossRosterPool gBrawlyBossPool =
 {
     .normalLevel = 16,
@@ -616,6 +514,12 @@ const struct BossRosterPool gBrawlyBossPool =
 
 
 // - KKKK25 - Boss Roster - GYM LEADER: WATTSON
+
+static const struct BossEncounterLevel sWattsonEncounters[] = {
+    {21, 24}, // badge battle
+    {36, 40}, // rematch
+};
+
 const struct BossRosterPool gWattsonBossPool =
 {
     .normalLevel = 21,
@@ -862,6 +766,12 @@ const struct BossRosterPool gWattsonBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: FLANNERY
+
+static const struct BossEncounterLevel sFlanneryEncounters[] = {
+    {25, 29}, // badge battle
+    {36, 40}, // rematch
+};
+
 const struct BossRosterPool gFlanneryBossPool =
 {
     .normalLevel = 25,
@@ -1108,6 +1018,12 @@ const struct BossRosterPool gFlanneryBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: NORMAN
+
+static const struct BossEncounterLevel sNormanEncounters[] = {
+    {28, 31}, // badge battle
+    {42, 45}, // rematch
+};
+
 const struct BossRosterPool gNormanBossPool =
 {
     .normalLevel = 28,
@@ -1354,6 +1270,12 @@ const struct BossRosterPool gNormanBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: WINONA
+
+static const struct BossEncounterLevel sWinonaEncounters[] = {
+    {30, 33}, // badge battle
+    {38, 45}, // rematch
+};
+
 const struct BossRosterPool gWinonaBossPool =
 {
     .normalLevel = 30,
@@ -1600,6 +1522,12 @@ const struct BossRosterPool gWinonaBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: TATE AND LIZA
+
+static const struct BossEncounterLevel sTateAndLizaEncounters[] = {
+    {41, 42}, // badge battle
+    {48, 50}, // rematch
+};
+
 const struct BossRosterPool gTateAndLizaBossPool =
 {
     .normalLevel = 41,
@@ -1846,6 +1774,12 @@ const struct BossRosterPool gTateAndLizaBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: JUAN
+
+static const struct BossEncounterLevel sJuanEncounters[] = {
+    {42, 46}, // badge battle
+    {46, 51}, // rematch
+};
+
 const struct BossRosterPool gJuanBossPool =
 {
     .normalLevel = 42,
@@ -2092,6 +2026,12 @@ const struct BossRosterPool gJuanBossPool =
 
 
 // - KKKK - Boss Roster - ELITE FOUR: SIDNEY
+
+static const struct BossEncounterLevel sSidneyEncounters[] = {
+    {47, 49}, // first league
+    {47, 49}, // rematch
+};
+
 const struct BossRosterPool gSidneyBossPool =
 {
     .normalLevel = 47,
@@ -2338,6 +2278,12 @@ const struct BossRosterPool gSidneyBossPool =
 
 
 // - KKKK - Boss Roster - ELITE FOUR: PHOEBE
+
+static const struct BossEncounterLevel sPhoebeEncounters[] = {
+    {49, 51}, // first league
+    {49, 51}, // rematch
+};
+
 const struct BossRosterPool gPhoebeBossPool =
 {
     .normalLevel = 49,
@@ -2584,6 +2530,12 @@ const struct BossRosterPool gPhoebeBossPool =
 
 
 // - KKKK - Boss Roster - ELITE FOUR: GLACIA
+
+static const struct BossEncounterLevel sGlaciaEncounters[] = {
+    {51, 53}, // first league
+    {51, 53}, // rematch
+};
+
 const struct BossRosterPool gGlaciaBossPool =
 {
     .normalLevel = 51,
@@ -2830,6 +2782,12 @@ const struct BossRosterPool gGlaciaBossPool =
 
 
 // - KKKK - Boss Roster - ELITE FOUR: DRAKE
+
+static const struct BossEncounterLevel sDrakeEncounters[] = {
+    {53, 53}, // first league
+    {53, 53}, // rematch
+};
+
 const struct BossRosterPool gDrakeBossPool =
 {
     .normalLevel = 53,
@@ -3076,6 +3034,12 @@ const struct BossRosterPool gDrakeBossPool =
 
 
 // - KKKK - Boss Roster - CHAMPION: WALLACE
+
+static const struct BossEncounterLevel sWallaceEncounters[] = {
+    {56, 58}, // first league
+    {56, 58}, // rematch
+};
+
 const struct BossRosterPool gWallaceBossPool =
 {
     .normalLevel = 56,
@@ -3322,6 +3286,15 @@ const struct BossRosterPool gWallaceBossPool =
 
 // - KKKK - Boss Roster - RIVAL: BRENDAN / MAY (3 starters)
 
+static const struct BossEncounterLevel sRivalEncounters[] = {
+    {4, 5},   // Route 103
+    {13, 15}, // Rustboro
+    {18, 20}, // Route 110
+    {29, 31}, // Route 119
+    {31, 34}, // Lilycove
+};
+
+
 static const enum Species sRivalViableFamilies[] =
 {
     SPECIES_NONE,
@@ -3429,6 +3402,13 @@ const struct BossRosterPool gRivalBossPool =
 
 
 // - KKKK - Boss Roster - RIVAL: WALLY
+
+static const struct BossEncounterLevel sWallyEncounters[] = {
+    {16, 16}, // Mauville
+    {43, 45}, // Victory Road
+    {44, 48}, // Victory Road rematch
+};
+
 
 static const enum Species sWallyViableFamilies[] =
 {
@@ -3723,6 +3703,13 @@ const struct BossRosterPool gArchieBossPool =
 
 
 // - KKKK - Boss Roster - TEAM MAGMA: MAXIE
+
+static const struct BossEncounterLevel sMaxieEncounters[] = {
+    {24, 25}, // Mt. Chimney
+    {37, 39}, // Magma Hideout
+    {42, 44}, // Mossdeep
+};
+
 const struct BossRosterPool gMaxieBossPool =
 {
     .normalLevel = 24,
@@ -4213,6 +4200,12 @@ const struct BossRosterPool gMattBossPool =
 
 
 // - KKKK - Boss Roster - TEAM AQUA: SHELLY
+
+static const struct BossEncounterLevel sShellyEncounters[] = {
+    {28, 28}, // Weather Institute
+    {37, 37}, // Seafloor Cavern
+};
+
 const struct BossRosterPool gShellyBossPool =
 {
     .normalLevel = 28,
@@ -4459,6 +4452,13 @@ const struct BossRosterPool gShellyBossPool =
 
 
 // - KKKK - Boss Roster - TEAM MAGMA: TABITHA
+
+static const struct BossEncounterLevel sTabithaEncounters[] = {
+    {20, 22}, // Mt. Chimney
+    {26, 33}, // Magma Hideout
+    {36, 40}, // Mossdeep
+};
+
 const struct BossRosterPool gTabithaBossPool =
 {
     .normalLevel = 20,
@@ -6657,6 +6657,13 @@ const struct BossRosterPool gBlaineBossPool =
 
 
 // - KKKK - Boss Roster - GIOVANNI
+
+static const struct BossEncounterLevel sGiovanniEncounters[] = {
+    {24, 29}, // Rocket Hideout
+    {35, 41}, // Silph Co.
+    {42, 50}, // Viridian Gym
+};
+
 const struct BossRosterPool gGiovanniBossPool =
 {
     .normalLevel = 30,
@@ -6903,6 +6910,12 @@ const struct BossRosterPool gGiovanniBossPool =
 
 
 // - KKKK - Boss Roster - ELITE FOUR: LORELEI
+
+static const struct BossEncounterLevel sLoreleiEncounters[] = {
+    {48, 52}, // first league
+    {63, 66}, // rematch
+};
+
 const struct BossRosterPool gLoreleiBossPool =
 {
     .normalLevel = 48,
@@ -7149,6 +7162,12 @@ const struct BossRosterPool gLoreleiBossPool =
 
 
 // - KKKK - Boss Roster - ELITE FOUR: BRUNO
+
+static const struct BossEncounterLevel sBrunoKantoEncounters[] = {
+    {48, 52}, // first league
+    {65, 68}, // rematch
+};
+
 const struct BossRosterPool gBrunoKantoBossPool =
 {
     .normalLevel = 48,
@@ -7395,6 +7414,12 @@ const struct BossRosterPool gBrunoKantoBossPool =
 
 
 // - KKKK - Boss Roster - ELITE FOUR: AGATHA
+
+static const struct BossEncounterLevel sAgathaEncounters[] = {
+    {50, 54}, // first league
+    {65, 70}, // rematch
+};
+
 const struct BossRosterPool gAgathaBossPool =
 {
     .normalLevel = 50,
@@ -7641,6 +7666,12 @@ const struct BossRosterPool gAgathaBossPool =
 
 
 // - KKKK - Boss Roster - ELITE FOUR: LANCE
+
+static const struct BossEncounterLevel sLanceKantoEncounters[] = {
+    {52, 56}, // first league
+    {66, 72}, // rematch
+};
+
 const struct BossRosterPool gLanceKantoBossPool =
 {
     .normalLevel = 52,
@@ -7887,6 +7918,20 @@ const struct BossRosterPool gLanceKantoBossPool =
 
 
 // - KKKK - Boss Roster - RIVAL: BLUE (3 starters)
+
+// Rival Blue and Champion Blue share this list and the rival ace pool.
+static const struct BossEncounterLevel sRivalKantoEncounters[] = {
+    {5, 5},   // Oak's Lab
+    {9, 9},   // Route 22
+    {15, 18}, // Cerulean
+    {16, 20}, // S.S. Anne
+    {20, 25}, // Pokemon Tower
+    {35, 40}, // Silph Co.
+    {45, 53}, // Route 22 late
+    {50, 55}, // Champion
+    {72, 75}, // Champion rematch
+};
+
 static const enum Species sRivalKantoViableFamilies[] =
 {
     SPECIES_NONE,

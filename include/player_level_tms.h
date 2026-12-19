@@ -4,9 +4,9 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 
-// Updated TM01-TM100 teach list used while Player Level is ON.
+// Gen 9 SV TM01-TM229 teach list used while Player Level is ON.
 // Classic FOREACH_TM stays for story gifts / Player Level Classic.
-#define PLAYER_LEVEL_TM_COUNT 100
+#define PLAYER_LEVEL_TM_COUNT 229
 
 bool32 IsPlayerLevelTmItem(enum Item item);
 enum Move GetPlayerLevelTmMove(enum Item item);

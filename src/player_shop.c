@@ -148,11 +148,12 @@ static const u8 sText_SubSpecific[] = _("SPECIFIC");
 static const u8 sText_SubMega[] = _("MEGA");
 static const u8 sText_SubBoost[] = _("BOOST");
 static const u8 sText_SubFriendship[] = _("FRIENDSHIP");
-static const u8 sText_SubTm01[] = _("TM 01-20");
-static const u8 sText_SubTm21[] = _("TM 21-40");
-static const u8 sText_SubTm41[] = _("TM 41-60");
-static const u8 sText_SubTm61[] = _("TM 61-80");
-static const u8 sText_SubTm81[] = _("TM 81-100");
+static const u8 sText_SubTm01[] = _("TM 01-39");
+static const u8 sText_SubTm40[] = _("TM 40-79");
+static const u8 sText_SubTm80[] = _("TM 80-119");
+static const u8 sText_SubTm120[] = _("TM 120-159");
+static const u8 sText_SubTm160[] = _("TM 160-199");
+static const u8 sText_SubTm200[] = _("TM 200-239");
 
 static const u8 sText_DescGeneral[] = _("Common balls for\neveryday catching.");
 static const u8 sText_DescSpecialty[] = _("Balls with special\ncatch conditions.");
@@ -174,11 +175,12 @@ static const u8 sText_DescSpecific[] = _("Held items for a\nspecific POKéMON.")
 static const u8 sText_DescMega[] = _("Mega Stones and\nrelated gear.");
 static const u8 sText_DescBoost[] = _("Berries that raise\nstats in a pinch.");
 static const u8 sText_DescFriendship[] = _("Berries that affect\nfriendship.");
-static const u8 sText_DescTm01[] = _("TMs numbered\n01 through 20.");
-static const u8 sText_DescTm21[] = _("TMs numbered\n21 through 40.");
-static const u8 sText_DescTm41[] = _("TMs numbered\n41 through 60.");
-static const u8 sText_DescTm61[] = _("TMs numbered\n61 through 80.");
-static const u8 sText_DescTm81[] = _("TMs numbered\n81 through 100.");
+static const u8 sText_DescTm01[] = _("TMs numbered\n01 through 39.");
+static const u8 sText_DescTm40[] = _("TMs numbered\n40 through 79.");
+static const u8 sText_DescTm80[] = _("TMs numbered\n80 through 119.");
+static const u8 sText_DescTm120[] = _("TMs numbered\n120 through 159.");
+static const u8 sText_DescTm160[] = _("TMs numbered\n160 through 199.");
+static const u8 sText_DescTm200[] = _("TMs numbered\n200 through 239.");
 static const u8 sText_DescBerryHealth[] = _("Berries that restore\nHP.");
 static const u8 sText_DescBerryStatus[] = _("Berries that cure\nstatus problems.");
 
@@ -206,11 +208,12 @@ static const u8 *const sSubDescs[PSHOP_SUB_COUNT] =
     [PSHOP_SUB_BERRY_STATUS] = sText_DescBerryStatus,
     [PSHOP_SUB_BERRY_BOOST] = sText_DescBoost,
     [PSHOP_SUB_BERRY_FRIENDSHIP] = sText_DescFriendship,
-    [PSHOP_SUB_TM_01_20] = sText_DescTm01,
-    [PSHOP_SUB_TM_21_40] = sText_DescTm21,
-    [PSHOP_SUB_TM_41_60] = sText_DescTm41,
-    [PSHOP_SUB_TM_61_80] = sText_DescTm61,
-    [PSHOP_SUB_TM_81_100] = sText_DescTm81,
+    [PSHOP_SUB_TM_01_39] = sText_DescTm01,
+    [PSHOP_SUB_TM_40_79] = sText_DescTm40,
+    [PSHOP_SUB_TM_80_119] = sText_DescTm80,
+    [PSHOP_SUB_TM_120_159] = sText_DescTm120,
+    [PSHOP_SUB_TM_160_199] = sText_DescTm160,
+    [PSHOP_SUB_TM_200_239] = sText_DescTm200,
 };
 
 static const u8 *PShop_SubName(u8 sub)
@@ -239,16 +242,17 @@ static const u8 *PShop_SubName(u8 sub)
     case PSHOP_SUB_BERRY_STATUS: return sText_SubStatus;
     case PSHOP_SUB_BERRY_BOOST: return sText_SubBoost;
     case PSHOP_SUB_BERRY_FRIENDSHIP: return sText_SubFriendship;
-    case PSHOP_SUB_TM_01_20: return sText_SubTm01;
-    case PSHOP_SUB_TM_21_40: return sText_SubTm21;
-    case PSHOP_SUB_TM_41_60: return sText_SubTm41;
-    case PSHOP_SUB_TM_61_80: return sText_SubTm61;
-    case PSHOP_SUB_TM_81_100: return sText_SubTm81;
+    case PSHOP_SUB_TM_01_39: return sText_SubTm01;
+    case PSHOP_SUB_TM_40_79: return sText_SubTm40;
+    case PSHOP_SUB_TM_80_119: return sText_SubTm80;
+    case PSHOP_SUB_TM_120_159: return sText_SubTm120;
+    case PSHOP_SUB_TM_160_199: return sText_SubTm160;
+    case PSHOP_SUB_TM_200_239: return sText_SubTm200;
     default: return gText_EmptyString6;
     }
 }
 
-static const u8 sCategorySubs[PSHOP_CAT_COUNT][6] =
+static const u8 sCategorySubs[PSHOP_CAT_COUNT][8] =
 {
     [PSHOP_CAT_POKEBALLS] = { PSHOP_SUB_BALLS_GENERAL, PSHOP_SUB_BALLS_SPECIALTY, 0 },
     [PSHOP_CAT_RESTORE]   = { PSHOP_SUB_RESTORE_HEALTH, PSHOP_SUB_RESTORE_STATUS, PSHOP_SUB_RESTORE_PP, 0 },
@@ -257,7 +261,7 @@ static const u8 sCategorySubs[PSHOP_CAT_COUNT][6] =
     [PSHOP_CAT_BATTLE]    = { PSHOP_SUB_BATTLE_1USE, PSHOP_SUB_BATTLE_GENERIC, PSHOP_SUB_BATTLE_TYPED, PSHOP_SUB_BATTLE_SPECIFIC, PSHOP_SUB_BATTLE_MEGA, 0 },
     [PSHOP_CAT_BERRIES]   = { PSHOP_SUB_BERRY_HEALTH, PSHOP_SUB_BERRY_STATUS, PSHOP_SUB_BERRY_BOOST, PSHOP_SUB_BERRY_FRIENDSHIP, 0 },
     [PSHOP_CAT_REPEL]     = { 0 },
-    [PSHOP_CAT_TMS]       = { PSHOP_SUB_TM_01_20, PSHOP_SUB_TM_21_40, PSHOP_SUB_TM_41_60, PSHOP_SUB_TM_61_80, PSHOP_SUB_TM_81_100, 0 },
+    [PSHOP_CAT_TMS]       = { PSHOP_SUB_TM_01_39, PSHOP_SUB_TM_40_79, PSHOP_SUB_TM_80_119, PSHOP_SUB_TM_120_159, PSHOP_SUB_TM_160_199, PSHOP_SUB_TM_200_239, 0 },
     [PSHOP_CAT_UPGRADES]  = { 0 },
 };
 

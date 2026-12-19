@@ -5833,8 +5833,8 @@ enum Move ItemIdToBattleMoveId(enum Item item)
     if (GetItemPocket(item) != POCKET_TM_HM)
         return MOVE_NONE;
 
-    // - UUUU11 - TM01–TM100 teach list forks when Player Level is ON
-    // Player Level uses the updated TM01-TM100 list; Classic keeps FOREACH_TM.
+    // - UUUU11 - TM01–TM229 teach list forks when Player Level is ON
+    // Player Level uses the Gen 9 SV TM list; Classic keeps FOREACH_TM.
     if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(item))
         return GetPlayerLevelTmMove(item);
 

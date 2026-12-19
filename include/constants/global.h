@@ -116,7 +116,7 @@ enum Language
 #define BAG_ITEMS_COUNT 120
 #define BAG_KEYITEMS_COUNT 50
 #define BAG_POKEBALLS_COUNT 48
-#define BAG_TMHM_COUNT 128
+#define BAG_TMHM_COUNT 240
 #define BAG_BERRIES_COUNT 68
 
 // Number of facilities for Ranking Hall.

@@ -55,32 +55,6 @@ struct UnlockLabel
 };
 
 static const u8 sText_Dashes[] = _("----");
-static const u8 sText_Poke[] = _("POKE");
-static const u8 sText_Repell[] = _("REPELL");
-static const u8 sText_Great[] = _("GREAT");
-static const u8 sText_SRepell[] = _("S REPELL");
-static const u8 sText_Ultra[] = _("ULTRA");
-static const u8 sText_MaxRpl[] = _("MAX RPL.");
-static const u8 sText_Spec1[] = _("SPEC 1");
-static const u8 sText_SpRpl[] = _("SP. RPL.");
-static const u8 sText_Spec2[] = _("SPEC 2");
-static const u8 sText_Master[] = _("MASTER");
-
-static const u8 sText_Potion[] = _("POTION");
-static const u8 sText_Status[] = _("STATUS");
-static const u8 sText_Berry[] = _("BERRY");
-static const u8 sText_Super[] = _("SUPER");
-static const u8 sText_FullHl[] = _("FULL HL.");
-static const u8 sText_Hyper[] = _("HYPER");
-static const u8 sText_Revive[] = _("REVIVE");
-static const u8 sText_Berry2[] = _("BERRY2");
-static const u8 sText_FullRst[] = _("FULL RST.");
-static const u8 sText_Ether[] = _("ETHER");
-static const u8 sText_AllBry[] = _("ALL BRY");
-static const u8 sText_MaxRev[] = _("MAX REV.");
-static const u8 sText_Elixer[] = _("ELIXER");
-static const u8 sText_Sacred[] = _("SACRED");
-
 static const u8 sText_Feather[] = _("FEATHER");
 static const u8 sText_XpShare[] = _("XP SHARE");
 static const u8 sText_EvBrace[] = _("EV BRACE");
@@ -95,18 +69,6 @@ static const u8 sText_Bottle[] = _("BOTTLE");
 static const u8 sText_RCandy[] = _("R CANDY");
 static const u8 sText_PpUp[] = _("PP UP");
 static const u8 sText_FreeMod[] = _("FREE MOD");
-
-static const u8 sText_Tm1[] = _("TM 1");
-static const u8 sText_Bt1[] = _("BT 1");
-static const u8 sText_Ev1[] = _("EV 1");
-static const u8 sText_Tm2[] = _("TM 2");
-static const u8 sText_Bt2[] = _("BT 2");
-static const u8 sText_Tm3[] = _("TM 3");
-static const u8 sText_Ev2[] = _("EV 2");
-static const u8 sText_Bt3[] = _("BT 3");
-static const u8 sText_Ev3[] = _("EV 3");
-static const u8 sText_Mega[] = _("MEGA");
-static const u8 sText_Pc[] = _("PC");
 
 static const u8 sText_Catch1[] = _("1%");
 static const u8 sText_Catch2[] = _("2%");
@@ -130,39 +92,6 @@ static const u8 sText_Friend8[] = _("+8");
 static const u8 sText_Friend9[] = _("+9");
 static const u8 sText_Friend10[] = _("+10");
 
-// Ball / repel shop track (CATCH column on skills UI).
-static const struct UnlockLabel sBallUnlocks[] =
-{
-    {1, sText_Poke},
-    {3, sText_Repell},
-    {5, sText_Great},
-    {6, sText_SRepell},
-    {8, sText_Ultra},
-    {9, sText_MaxRpl},
-    {11, sText_Spec1},
-    {12, sText_SpRpl},
-    {13, sText_Spec2},
-    {15, sText_Master},
-};
-
-static const struct UnlockLabel sRestoreUnlocks[] =
-{
-    {1, sText_Potion},
-    {2, sText_Status},
-    {3, sText_Berry},
-    {4, sText_Super},
-    {5, sText_FullHl},
-    {6, sText_Hyper},
-    {7, sText_Revive},
-    {8, sText_Berry2},
-    {9, sText_FullRst},
-    {10, sText_Ether},
-    {11, sText_AllBry},
-    {12, sText_MaxRev},
-    {13, sText_Elixer},
-    {15, sText_Sacred},
-};
-
 static const struct UnlockLabel sTrainUnlocks[] =
 {
     {2, sText_Feather},
@@ -179,21 +108,6 @@ static const struct UnlockLabel sTrainUnlocks[] =
     {13, sText_RCandy},
     {14, sText_PpUp},
     {15, sText_FreeMod},
-};
-
-static const struct UnlockLabel sSupportUnlocks[] =
-{
-    {5, sText_Tm1},
-    {6, sText_Bt1},
-    {7, sText_Ev1},
-    {8, sText_Tm2},
-    {9, sText_Bt2},
-    {10, sText_Tm3},
-    {11, sText_Ev2},
-    {12, sText_Bt3},
-    {13, sText_Ev3},
-    {14, sText_Mega},
-    {15, sText_Pc},
 };
 
 static const struct UnlockLabel sCatchPctUnlocks[] =
@@ -396,6 +310,44 @@ u8 GetPlayerCatchBoostRank(void)
     return sCatchBoostByLevel[GetEffectivePlayerLevel()];
 }
 
+// +5 per level from 6 through 15 (0 before that). Shared by income and luck.
+static u8 GetPlayerLevelPerkBonus(void)
+{
+    u8 level = GetEffectivePlayerLevel();
+
+    if (!IsPlayerLevelSystemActive() || level < 6)
+        return 0;
+    return (level - 5) * 5;
+}
+
+u8 GetPlayerIncomeBonusPct(void)
+{
+    return GetPlayerLevelPerkBonus();
+}
+
+u8 GetPlayerLuckBonus(void)
+{
+    return GetPlayerLevelPerkBonus();
+}
+
+u8 GetPlayerTmTier(void)
+{
+    u8 level = GetEffectivePlayerLevel();
+
+    if (!IsPlayerLevelSystemActive() || level < 6)
+        return 0;
+    return level - 5;
+}
+
+u32 ApplyPlayerIncomeBonus(u32 money)
+{
+    u8 pct = GetPlayerIncomeBonusPct();
+
+    if (pct == 0 || money == 0)
+        return money;
+    return money * (100 + pct) / 100;
+}
+
 // - UUUU6 - Friend boost rank from effective player level (0 until Lv 15)
 u8 GetPlayerFriendBoostRank(void)
 {
@@ -416,24 +368,9 @@ bool8 TryPlayerCatchBoostOverwrite(void)
     return (Random() % 1023) < (10 * rank);
 }
 
-const u8 *GetPlayerUnlockBallName(void)
-{
-    return GetLatestUnlockName(sBallUnlocks, ARRAY_COUNT(sBallUnlocks));
-}
-
-const u8 *GetPlayerUnlockRestoreName(void)
-{
-    return GetLatestUnlockName(sRestoreUnlocks, ARRAY_COUNT(sRestoreUnlocks));
-}
-
 const u8 *GetPlayerUnlockTrainName(void)
 {
     return GetLatestUnlockName(sTrainUnlocks, ARRAY_COUNT(sTrainUnlocks));
-}
-
-const u8 *GetPlayerUnlockSupportName(void)
-{
-    return GetLatestUnlockName(sSupportUnlocks, ARRAY_COUNT(sSupportUnlocks));
 }
 
 const u8 *GetPlayerUnlockCatchPctName(void)

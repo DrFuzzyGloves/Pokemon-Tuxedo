@@ -39,10 +39,11 @@ bool8 IsPlayerLevelSystemActive(void);
 u8 GetPlayerCatchBoostRank(void);   // 0..10 → ~0%..10% catch overwrite
 u8 GetPlayerFriendBoostRank(void);  // 0..10 flat friendship added to gains
 bool8 TryPlayerCatchBoostOverwrite(void);
-const u8 *GetPlayerUnlockBallName(void);
-const u8 *GetPlayerUnlockRestoreName(void);
+u8 GetPlayerIncomeBonusPct(void);   // 0..50, +5 per level from 6
+u8 GetPlayerLuckBonus(void);        // 0..50, lowers wild tier thresholds
+u8 GetPlayerTmTier(void);           // 0 until Lv 6, then 1..10
+u32 ApplyPlayerIncomeBonus(u32 money);
 const u8 *GetPlayerUnlockTrainName(void);
-const u8 *GetPlayerUnlockSupportName(void);
 const u8 *GetPlayerUnlockCatchPctName(void);
 const u8 *GetPlayerUnlockFriendName(void);
 

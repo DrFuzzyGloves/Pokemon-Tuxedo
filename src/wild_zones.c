@@ -5,6 +5,7 @@
 #include "gameplay_data.h"
 #include "wild_encounter.h"
 #include "wild_families.h"
+#include "player_level.h"
 #include "constants/wild_families.h"
 #include "constants/wild_zones.h"
 #include "constants/pokedex.h"
@@ -88,6 +89,15 @@ static u8 WildEncounterMaxTier(void)
     }
 }
 
+static u16 LuckAdjustedThreshold(u16 threshold)
+{
+    u8 luck = GetPlayerLuckBonus();
+
+    if (luck >= threshold)
+        return 0;
+    return threshold - luck;
+}
+
 // Second roll, only after the first roll landed on T4.
 static u8 RollLegendTier(u8 maxTier)
 {
@@ -95,18 +105,18 @@ static u8 RollLegendTier(u8 maxTier)
 
     if (maxTier <= T_6)
     {
-        if (roll <= WILD_LEGEND_T4_END)
+        if (roll <= LuckAdjustedThreshold(WILD_LEGEND_T4_END))
             return T_4;
-        if (roll <= WILD_LEGEND_T5_END)
+        if (roll <= LuckAdjustedThreshold(WILD_LEGEND_T5_END))
             return T_5;
         return T_6;
     }
 
-    if (roll <= WILD_ALL_T4_END)
+    if (roll <= LuckAdjustedThreshold(WILD_ALL_T4_END))
         return T_4;
-    if (roll <= WILD_ALL_T5_END)
+    if (roll <= LuckAdjustedThreshold(WILD_ALL_T5_END))
         return T_5;
-    if (roll <= WILD_ALL_T6_END)
+    if (roll <= LuckAdjustedThreshold(WILD_ALL_T6_END))
         return T_6;
     return T_7;
 }
@@ -116,11 +126,11 @@ static u8 RollWildTier(u8 maxTier)
 {
     u16 roll = Random() & WILD_FORM_LAST;
 
-    if (roll <= WILD_TIER_1_END)
+    if (roll <= LuckAdjustedThreshold(WILD_TIER_1_END))
         return T_1;
-    if (roll <= WILD_TIER_2_END)
+    if (roll <= LuckAdjustedThreshold(WILD_TIER_2_END))
         return T_2;
-    if (roll <= WILD_TIER_3_END)
+    if (roll <= LuckAdjustedThreshold(WILD_TIER_3_END))
         return T_3;
     if (maxTier <= T_4)
         return T_4;

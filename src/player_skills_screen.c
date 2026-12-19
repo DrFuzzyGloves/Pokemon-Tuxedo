@@ -132,11 +132,14 @@ static const u8 sText_Cancel[] = _("CANCEL");
 static const u8 sText_Pokedex[] = _("POKEDEX");
 static const u8 sText_XpRate[] = _("XP RATE");
 static const u8 sText_Unlocks[] = _("UNLOCKS");
-static const u8 sText_Catch[] = _("CATCH");
-static const u8 sText_Restore[] = _("RESTORE");
+static const u8 sText_Income[] = _("INCOME");
+static const u8 sText_TmTier[] = _("TM TIER");
 static const u8 sText_Train[] = _("TRAIN");
-static const u8 sText_Support[] = _("SUPP");
+static const u8 sText_Luck[] = _("LUCK");
+static const u8 sText_Catch[] = _("CATCH");
 static const u8 sText_Friend[] = _("FRIEND");
+static const u8 sText_Dashes[] = _("----");
+static const u8 sText_Percent[] = _("%");
 static const u8 sText_RateClassic[] = _("CLASSIC");
 static const u8 sText_RateFast[] = _("FAST");
 static const u8 sText_RateNormal[] = _("NORMAL");
@@ -276,7 +279,7 @@ static void CB2_InitPlayerSkills(void)
         SetBgTilemapBuffer(2, AllocZeroed(BG_SCREEN_SIZE));
         SetBgTilemapBuffer(3, sPlayerSkills->infoTilemap);
         ResetTempTileDataBuffers();
-        DecompressAndCopyTileDataToVram(1, &gSummaryScreen_Gfx, 0, 0, 0);
+        DecompressAndCopyTileDataToVram(1, &gPlayerSkills_Gfx, 0, 0, 0);
         gMain.state++;
         break;
     case 2:
@@ -287,6 +290,7 @@ static void CB2_InitPlayerSkills(void)
         DecompressDataWithHeaderWram(gSummaryPage_Skills_Tilemap, sPlayerSkills->skillsTilemap);
         BlankBakedBannerLetters();
         LoadPalette(gSummaryScreen_Pal, BG_PLTT_ID(0), 8 * PLTT_SIZE_4BPP);
+        LoadPalette(gPlayerSkills_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
         InitWindows(sWindowTemplates);
         DeactivateAllTextPrinters();
         for (i = 0; i < WIN_COUNT; i++)
@@ -412,18 +416,18 @@ static void PrintPage0Content(void)
     CopyWindowToVram(WIN_XPRATE_VALUE, COPYWIN_FULL);
 
     FillWindowPixelBuffer(WIN_STATS_LEFT, PIXEL_FILL(0));
-    x = 6 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Catch, 42);
-    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_NORMAL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Catch);
-    x = 6 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Restore, 42);
-    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_NORMAL, x, 17, sTextColors[1], TEXT_SKIP_DRAW, sText_Restore);
+    x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Income, 42);
+    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Income);
+    x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_TmTier, 42);
+    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 17, sTextColors[1], TEXT_SKIP_DRAW, sText_TmTier);
     x = 6 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Train, 42);
     AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_NORMAL, x, 33, sTextColors[1], TEXT_SKIP_DRAW, sText_Train);
     PutWindowTilemap(WIN_STATS_LEFT);
     CopyWindowToVram(WIN_STATS_LEFT, COPYWIN_FULL);
 
     FillWindowPixelBuffer(WIN_STATS_RIGHT, PIXEL_FILL(0));
-    x = 2 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Support, 36);
-    AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_NORMAL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Support);
+    x = 2 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Luck, 36);
+    AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_NORMAL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Luck);
     x = 2 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Catch, 36);
     AddTextPrinterParameterized3(WIN_STATS_RIGHT, FONT_NORMAL, x, 17, sTextColors[1], TEXT_SKIP_DRAW, sText_Catch);
     x = 2 + GetStringCenterAlignXOffset(FONT_NORMAL, sText_Friend, 36);
@@ -431,11 +435,19 @@ static void PrintPage0Content(void)
     PutWindowTilemap(WIN_STATS_RIGHT);
     CopyWindowToVram(WIN_STATS_RIGHT, COPYWIN_FULL);
 
-    // Latest unlock per track (---- if none yet). FONT_SMALL fits the value columns.
+    // Income / TM tier / train, then luck / catch / friend.
     FillWindowPixelBuffer(WIN_UNLOCK_VALS_LEFT, PIXEL_FILL(0));
-    unlockName = GetPlayerUnlockBallName();
-    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, unlockName, FONT_SMALL, 48, 1);
-    unlockName = GetPlayerUnlockRestoreName();
+    buffer[0] = CHAR_PLUS;
+    ConvertIntToDecimalStringN(buffer + 1, GetPlayerIncomeBonusPct(), STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringAppend(buffer, sText_Percent);
+    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, buffer, FONT_SMALL, 48, 1);
+    if (GetPlayerTmTier() == 0)
+        unlockName = sText_Dashes;
+    else
+    {
+        ConvertIntToDecimalStringN(buffer, GetPlayerTmTier(), STR_CONV_MODE_LEFT_ALIGN, 2);
+        unlockName = buffer;
+    }
     PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, unlockName, FONT_SMALL, 48, 17);
     unlockName = GetPlayerUnlockTrainName();
     PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, unlockName, FONT_SMALL, 48, 33);
@@ -443,8 +455,9 @@ static void PrintPage0Content(void)
     CopyWindowToVram(WIN_UNLOCK_VALS_LEFT, COPYWIN_FULL);
 
     FillWindowPixelBuffer(WIN_UNLOCK_VALS_RIGHT, PIXEL_FILL(0));
-    unlockName = GetPlayerUnlockSupportName();
-    PrintCenteredValue(WIN_UNLOCK_VALS_RIGHT, unlockName, FONT_SMALL, 24, 1);
+    buffer[0] = CHAR_PLUS;
+    ConvertIntToDecimalStringN(buffer + 1, GetPlayerLuckBonus(), STR_CONV_MODE_LEFT_ALIGN, 2);
+    PrintCenteredValue(WIN_UNLOCK_VALS_RIGHT, buffer, FONT_SMALL, 24, 1);
     unlockName = GetPlayerUnlockCatchPctName();
     PrintCenteredValue(WIN_UNLOCK_VALS_RIGHT, unlockName, FONT_SMALL, 24, 17);
     unlockName = GetPlayerUnlockFriendName();

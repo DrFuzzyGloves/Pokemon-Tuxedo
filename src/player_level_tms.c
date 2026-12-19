@@ -275,7 +275,7 @@ u32 GetPlayerLevelTmNumber(enum Item item)
     return index + 1;
 }
 
-const u8 *BuildPlayerLevelTmDescription(enum Item item)
+const u8 *BuildPlayerLevelTmDescriptionWrapped(enum Item item, u8 width, u8 lines)
 {
     static const u8 sText_TM[] = _("TM");
     static const u8 sText_ColonSpace[] = _(": ");
@@ -287,6 +287,11 @@ const u8 *BuildPlayerLevelTmDescription(enum Item item)
     StringAppend(sPlayerLevelTmDescBuffer, number);
     StringAppend(sPlayerLevelTmDescBuffer, sText_ColonSpace);
     StringAppend(sPlayerLevelTmDescBuffer, GetMoveDescription(move));
-    BreakStringAutomatic(sPlayerLevelTmDescBuffer, PLAYER_LEVEL_TM_DESC_WIDTH, PLAYER_LEVEL_TM_DESC_LINES, FONT_NARROW, HIDE_SCROLL_PROMPT);
+    BreakStringAutomatic(sPlayerLevelTmDescBuffer, width, lines, FONT_NARROW, HIDE_SCROLL_PROMPT);
     return sPlayerLevelTmDescBuffer;
+}
+
+const u8 *BuildPlayerLevelTmDescription(enum Item item)
+{
+    return BuildPlayerLevelTmDescriptionWrapped(item, PLAYER_LEVEL_TM_DESC_WIDTH, PLAYER_LEVEL_TM_DESC_LINES);
 }

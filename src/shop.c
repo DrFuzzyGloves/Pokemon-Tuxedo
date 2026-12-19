@@ -38,6 +38,7 @@
 #include "shop_criteria.h"
 #include "player_shop.h"
 #include "player_level.h"
+#include "player_level_tms.h"
 #include "constants/decorations.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
@@ -946,7 +947,22 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     }
 
     FillWindowPixelBuffer(WIN_ITEM_DESCRIPTION, PIXEL_FILL(0));
-    BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 3, 1, 0, COLORID_NORMAL);
+    // TM auto-wrap: left edge 20px left of the usual x=3 print origin, clamped
+    // to the description window, with wrap width widened by the same 20px.
+    if (item != LIST_CANCEL
+     && sMartInfo.martType == MART_TYPE_NORMAL
+     && IsPlayerLevelSystemActive()
+     && IsPlayerLevelTmItem(item))
+    {
+        // Window is 14 tiles (112px) and already starts at screen x=0, so the
+        // print origin can only move from 3 to 0. Wrap uses the full window.
+        description = BuildPlayerLevelTmDescriptionWrapped(item, 110, 5);
+        BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 0, 1, 0, COLORID_NORMAL);
+    }
+    else
+    {
+        BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 3, 1, 0, COLORID_NORMAL);
+    }
 }
 
 static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)

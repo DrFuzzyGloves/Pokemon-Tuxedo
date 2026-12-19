@@ -12,5 +12,6 @@ bool32 IsPlayerLevelTmItem(enum Item item);
 enum Move GetPlayerLevelTmMove(enum Item item);
 u32 GetPlayerLevelTmNumber(enum Item item);
 const u8 *BuildPlayerLevelTmDescription(enum Item item);
+const u8 *BuildPlayerLevelTmDescriptionWrapped(enum Item item, u8 width, u8 lines);
 
 #endif // GUARD_PLAYER_LEVEL_TMS_H

@@ -49,8 +49,8 @@ void ApplyDynamicBossScaling(struct Pokemon *pool, u8 poolSize)
 
     // - HHHH13 - Separate floor/ceiling % around the player average (was a single ± bound).
     // Same value for now; matches prior ±15.
-    u8 lowerPercents[7] = {0, 15, 15, 15, 15, 15, 15};
-    u8 upperPercents[7] = {0, 15, 15, 15, 15, 15, 15};
+    u8 lowerPercents[7] = {0, 12, 11, 10, 9, 8, 7};
+    u8 upperPercents[7] = {0, 7, 8, 9, 10, 11, 12};
     s8 levelShifts[7]   = {0, -2, -1, 0, 1, 2, 3};
     s8 percentShifts[7] = {0, -5, -3, 0, 3, 5, 8};
 
@@ -767,85 +767,70 @@ static u8 AceBandForLevel(u8 level)
     return 3;
 }
 
-static void ApplyAceBandMovesAndItem(struct Pokemon *mon, const struct BossAceEntry *ace, u8 level)
+static const struct BossAceBand *GetAceBand(const struct BossAceEntry *ace, u8 level)
 {
-    u8 band = AceBandForLevel(level);
+    return &ace->bands[AceBandForLevel(level)];
+}
+
+static void ApplyAceBandLoadout(struct Pokemon *mon, const struct BossAceEntry *ace, u8 level)
+{
+    const struct BossAceBand *band = GetAceBand(ace, level);
     u8 i;
     u16 item;
+    u8 abilityNum = band->abilityNum;
 
     for (i = 0; i < 4; i++)
-        SetMonMoveSlot(mon, ace->bands[band].moves[i], i);
+        SetMonMoveSlot(mon, band->moves[i], i);
 
-    item = ace->bands[band].heldItem;
+    item = band->heldItem;
     if (item != ITEM_NONE)
         SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
 }
 
-static enum Species SpeciesAtForcedStage(enum Species family, u8 forcedStage)
+// SPECIES_NONE = keep family and run normal (d)evolve. Anything else replaces the mon.
+static void ApplyBossStageOrEvolution(struct Pokemon *mon, const struct BossAceEntry *ace, bool8 isAce, u8 level)
 {
-    enum Species cur = family;
-    u8 steps;
-    u8 i;
-
-    if (forcedStage <= 1 || family == SPECIES_NONE)
-        return family;
-
-    steps = forcedStage - 1;
-    for (i = 0; i < steps; i++)
+    if (isAce && ace != NULL)
     {
-        const struct Evolution *evos = GetSpeciesEvolutions(cur);
-        enum Species next = SPECIES_NONE;
-        int e;
-
-        if (evos == NULL)
-            break;
-        for (e = 0; evos[e].method != EVOLUTIONS_END; e++)
-        {
-            if (evos[e].targetSpecies != SPECIES_NONE)
-            {
-                next = evos[e].targetSpecies;
-                break;
-            }
-        }
-        if (next == SPECIES_NONE || next == cur)
-            break;
-        cur = next;
-    }
-    return cur;
-}
-
-static void ApplyBossStageOrEvolution(struct Pokemon *mon, const struct BossAceEntry *ace, bool8 isAce)
-{
-    if (isAce && ace != NULL && ace->forcedStage > 0)
-    {
-        enum Species target = SpeciesAtForcedStage(ace->family, ace->forcedStage);
+        const struct BossAceBand *band = GetAceBand(ace, level);
+        enum Species forced = band->forcedSpecies;
         u16 maxHP;
 
-        if (target != SPECIES_NONE && target != GetMonData(mon, MON_DATA_SPECIES))
+        if (forced != SPECIES_NONE)
         {
-            SetMonData(mon, MON_DATA_SPECIES, &target);
-            SetMonData(mon, MON_DATA_NICKNAME, gSpeciesInfo[target].speciesName);
-            CalculateMonStats(mon);
-            maxHP = GetMonData(mon, MON_DATA_MAX_HP);
-            SetMonData(mon, MON_DATA_HP, &maxHP);
+            if (forced != GetMonData(mon, MON_DATA_SPECIES))
+            {
+                SetMonData(mon, MON_DATA_SPECIES, &forced);
+                SetMonData(mon, MON_DATA_NICKNAME, gSpeciesInfo[forced].speciesName);
+                CalculateMonStats(mon);
+                maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+                SetMonData(mon, MON_DATA_HP, &maxHP);
+            }
+            return;
         }
-        return;
     }
     ApplyDynamicEvolution(mon, EVO_ZERO_LEVEL_BOSS);
 }
 
-static u8 CollectFillerFamilyIndices(u32 viableTypes, u16 *outIndices)
+// Collect T3 (and T2 if T3 pool < 8) families matching typeMask ∩ viableTypes.
+static u8 CollectFillerFamilyIndices(u32 viableTypes, u32 typeMask, u16 *outIndices)
 {
     u8 count = 0;
     u8 t3Count = 0;
     u32 i;
+    u32 need = viableTypes & typeMask;
+
+    if (need == 0)
+        need = viableTypes;
 
     for (i = 0; i < gWildFamilyCount && t3Count < BOSS_FILLER_POOL_MAX; i++)
     {
         const struct WildFamilyInfo *family = &gWildFamilies[i];
         if (family->spawn == SPECIES_NONE || family->tier != T_3)
             continue;
-        if ((family->types & viableTypes) == 0)
+        if ((family->types & need) == 0)
             continue;
         if (!IsSpeciesAllowedByGenCap(family->spawn))
             continue;
@@ -863,7 +848,7 @@ static u8 CollectFillerFamilyIndices(u32 viableTypes, u16 *outIndices)
 
             if (family->spawn == SPECIES_NONE || family->tier != T_2)
                 continue;
-            if ((family->types & viableTypes) == 0)
+            if ((family->types & need) == 0)
                 continue;
             if (!IsSpeciesAllowedByGenCap(family->spawn))
                 continue;
@@ -918,7 +903,7 @@ static enum Species PickWeightedFamilySpawn(const u16 *indices, u8 count, u8 mod
     }
 
     if (total == 0)
-        return gWildFamilies[indices[0]].spawn;
+        return SPECIES_NONE;
 
     roll = GetBossRoll(mode, total);
     for (i = 0; i < count; i++)
@@ -930,6 +915,72 @@ static enum Species PickWeightedFamilySpawn(const u16 *indices, u8 count, u8 mod
             return gWildFamilies[indices[i]].spawn;
     }
     return gWildFamilies[indices[count - 1]].spawn;
+}
+
+// Prefer viable types that have been picked least so far (avoid 5× one type).
+static u32 BuildUnderrepresentedTypeMask(u32 viableTypes, const u8 *typeCounts)
+{
+    u8 minCount = 255;
+    u32 under = 0;
+    u8 t;
+
+    for (t = 0; t < NUMBER_OF_MON_TYPES; t++)
+    {
+        u32 bit = (1u << t);
+        if ((viableTypes & bit) == 0)
+            continue;
+        if (typeCounts[t] < minCount)
+            minCount = typeCounts[t];
+    }
+
+    for (t = 0; t < NUMBER_OF_MON_TYPES; t++)
+    {
+        u32 bit = (1u << t);
+        if ((viableTypes & bit) == 0)
+            continue;
+        if (typeCounts[t] == minCount)
+            under |= bit;
+    }
+    return under != 0 ? under : viableTypes;
+}
+
+static void CreditTypeTickets(u32 familyTypes, u32 viableTypes, u8 *typeCounts)
+{
+    u8 t;
+    for (t = 0; t < NUMBER_OF_MON_TYPES; t++)
+    {
+        u32 bit = (1u << t);
+        if ((viableTypes & bit) && (familyTypes & bit))
+            typeCounts[t]++;
+    }
+}
+
+static enum Species PickBalancedFiller(u32 viableTypes, u8 mode,
+                                       const enum Species *used, u8 usedCount,
+                                       u8 *typeCounts)
+{
+    u16 indices[BOSS_FILLER_POOL_MAX];
+    u8 count;
+    u32 prefer = BuildUnderrepresentedTypeMask(viableTypes, typeCounts);
+    enum Species pick;
+    const struct WildFamilyInfo *family;
+
+    count = CollectFillerFamilyIndices(viableTypes, prefer, indices);
+    pick = PickWeightedFamilySpawn(indices, count, mode, used, usedCount);
+    if (pick == SPECIES_NONE && prefer != viableTypes)
+    {
+        count = CollectFillerFamilyIndices(viableTypes, viableTypes, indices);
+        pick = PickWeightedFamilySpawn(indices, count, mode, used, usedCount);
+    }
+    if (pick == SPECIES_NONE)
+        return SPECIES_NONE;
+
+    family = GetWildFamilyBySpawn(pick);
+    if (family != NULL)
+        CreditTypeTickets(family->types, viableTypes, typeCounts);
+    else
+        CreditTypeTickets((1u << GetSpeciesType(pick, 0)), viableTypes, typeCounts);
+    return pick;
 }
 
 static u8 CollectLegalAceIndices(const struct BossRosterPool *pool, u8 *out)
@@ -955,8 +1006,6 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     struct BossRosterInfo info;
     const struct BossRosterPool *pool;
     u8 mode = gSaveBlock2Ptr->diffBossRosters;
-    u16 familyIndices[BOSS_FILLER_POOL_MAX];
-    u8 familyCount;
     enum Species used[BOSS_WORKING_SIZE];
     u8 usedCount = 0;
     u8 aceIndices[BOSS_ACE_COUNT];
@@ -983,23 +1032,27 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         InitBossSeed(tId, leaderId, gSaveBlock3Ptr->bossResetCount);
     }
 
-    familyCount = CollectFillerFamilyIndices(pool->viableTypes, familyIndices);
-    for (i = 0; i < 5; i++)
     {
-        enum Species pick = PickWeightedFamilySpawn(familyIndices, familyCount, mode, used, usedCount);
-        if (pick == SPECIES_NONE)
-            return FALSE;
-        outSpecies[i] = pick;
-        outLevels[i] = pool->normalLevel;
-        outAceRefs[i] = NULL;
-        outIsAce[i] = FALSE;
-        used[usedCount++] = pick;
+        u8 typeCounts[NUMBER_OF_MON_TYPES] = {0};
+
+        for (i = 0; i < 5; i++)
+        {
+            enum Species pick = PickBalancedFiller(pool->viableTypes, mode, used, usedCount, typeCounts);
+            if (pick == SPECIES_NONE)
+                return FALSE;
+            outSpecies[i] = pick;
+            outLevels[i] = pool->normalLevel;
+            outAceRefs[i] = NULL;
+            outIsAce[i] = FALSE;
+            used[usedCount++] = pick;
+        }
     }
 
     if (info.lockStarterAce)
     {
+        // Rival / champion: slots 0-2 are the three starters (type-advantage pick).
         acePick = RivalStarterAceSlot(trainerId);
-        if (acePick >= BOSS_ACE_COUNT || pool->aces[acePick].family == SPECIES_NONE
+        if (acePick >= BOSS_RIVAL_ACE_COUNT || pool->aces[acePick].family == SPECIES_NONE
          || !IsSpeciesAllowedByGenCap(pool->aces[acePick].family))
             acePick = aceIndices[0];
     }
@@ -1224,12 +1277,8 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
     {
         u8 nature = NatureBoostingHighestLoweringLowest(species[i]);
         u32 personality = RollBossPersonalityForNature(nature);
-        u8 abilityNum = 0;
 
         CreateMon(&tempBossPool[i], species[i], levels[i], personality, OTID_STRUCT_PLAYER_ID);
-        if (isAce[i] && aceRefs[i] != NULL)
-            abilityNum = aceRefs[i]->abilityNum;
-        SetMonData(&tempBossPool[i], MON_DATA_ABILITY_NUM, &abilityNum);
         ApplyBossAutoEVs(&tempBossPool[i]);
         ApplyBossIVs(&tempBossPool[i]);
         sWorkingAces[i] = aceRefs[i];
@@ -1242,12 +1291,11 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
 
     for (i = 0; i < BOSS_WORKING_SIZE; i++)
     {
-        u8 scaledLevel;
+        u8 scaledLevel = GetMonData(&tempBossPool[i], MON_DATA_LEVEL);
 
-        ApplyBossStageOrEvolution(&tempBossPool[i], aceRefs[i], isAce[i]);
-        scaledLevel = GetMonData(&tempBossPool[i], MON_DATA_LEVEL);
+        ApplyBossStageOrEvolution(&tempBossPool[i], aceRefs[i], isAce[i], scaledLevel);
         if (isAce[i] && aceRefs[i] != NULL)
-            ApplyAceBandMovesAndItem(&tempBossPool[i], aceRefs[i], scaledLevel);
+            ApplyAceBandLoadout(&tempBossPool[i], aceRefs[i], scaledLevel);
         else
             GiveMonInitialMoveset(&tempBossPool[i]);
         CalculateMonStats(&tempBossPool[i]);

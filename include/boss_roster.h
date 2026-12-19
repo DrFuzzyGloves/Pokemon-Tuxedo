@@ -13,29 +13,30 @@ u8 GetLeaderIdFromTrainerId(u16 trainerId);
   //================================================================//
  // - KKKK - Boss battles                                          //
 //================================================================//
-// Slim ace pools (8 aces) + runtime T3/T2 fillers from wild families.
-// Bands: 1-15 / 16-27 / 28-40 / 41-100. forcedStage 0 = normal (d)evolve.
+// Slim ace pools + runtime T3/T2 fillers from wild families.
+// Bands: 1-15 / 16-27 / 28-40 / 41-100.
+// Per band: moves, item, abilityNum (0/1/2), forcedSpecies (NONE = family + evo).
 
 #define BOSS_ACE_COUNT 8
+#define BOSS_RIVAL_ACE_COUNT 3
 #define BOSS_ACE_BAND_COUNT 4
 
 struct BossAceBand {
     u16 moves[4];
     u16 heldItem;
+    u8 abilityNum;
+    enum Species forcedSpecies; // SPECIES_NONE = defer to family + (d)evolve
 };
 
 struct BossAceEntry {
     enum Species family;
-    u8 abilityNum;     // 0/1/2 ability slots; ignored when family is NONE
-    u8 forcedStage;    // 0 = roll evo; 1 = root; 2 = mid; 3 = final
-    u32 viableTypes;   // F_* notes / optional filter
     struct BossAceBand bands[BOSS_ACE_BAND_COUNT];
 };
 
 struct BossRosterPool {
     u8 normalLevel;
     u8 aceLevel;
-    u32 viableTypes;   // F_* mask for filler T3/T2 scan
+    u32 viableTypes;   // F_* mask for filler T3/T2 scan (boss only)
     struct BossAceEntry aces[BOSS_ACE_COUNT];
 };
 

@@ -1,5 +1,5 @@
 /* Slim boss roster pools — included from boss_roster.c */
-/* Stub: fill ability/moves/items/families; stock ace family + levels kept. */
+/* Per-band: moves, item, abilityNum, forcedSpecies (NONE = family + evo). */
 /* Includes below help VS Code IntelliSense when editing this file alone. */
 
 #include "boss_roster.h"
@@ -8,6 +8,7 @@
 #include "constants/items.h"
 #include "constants/wild_families.h"
 
+// - KKKK - Boss Roster - GYM LEADER: ROXANNE
 const struct BossRosterPool gRoxanneBossPool =
 {
     .normalLevel = 12,
@@ -17,193 +18,233 @@ const struct BossRosterPool gRoxanneBossPool =
     {
         {
             .family = SPECIES_NOSEPASS,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
-                .moves = {MOVE_ROCK_TOMB, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -211,6 +252,7 @@ const struct BossRosterPool gRoxanneBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: BRAWLY
 const struct BossRosterPool gBrawlyBossPool =
 {
     .normalLevel = 16,
@@ -220,193 +262,233 @@ const struct BossRosterPool gBrawlyBossPool =
     {
         {
             .family = SPECIES_MAKUHITA,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -414,6 +496,7 @@ const struct BossRosterPool gBrawlyBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: WATTSON
 const struct BossRosterPool gWattsonBossPool =
 {
     .normalLevel = 21,
@@ -422,194 +505,234 @@ const struct BossRosterPool gWattsonBossPool =
     .aces =
     {
         {
-            .family = SPECIES_BLITZLE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_ELECTRIKE,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -617,6 +740,7 @@ const struct BossRosterPool gWattsonBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: FLANNERY
 const struct BossRosterPool gFlanneryBossPool =
 {
     .normalLevel = 25,
@@ -626,193 +750,233 @@ const struct BossRosterPool gFlanneryBossPool =
     {
         {
             .family = SPECIES_TORKOAL,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -820,6 +984,7 @@ const struct BossRosterPool gFlanneryBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: NORMAN
 const struct BossRosterPool gNormanBossPool =
 {
     .normalLevel = 28,
@@ -829,193 +994,233 @@ const struct BossRosterPool gNormanBossPool =
     {
         {
             .family = SPECIES_SLAKOTH,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -1023,6 +1228,7 @@ const struct BossRosterPool gNormanBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: WINONA
 const struct BossRosterPool gWinonaBossPool =
 {
     .normalLevel = 30,
@@ -1032,193 +1238,233 @@ const struct BossRosterPool gWinonaBossPool =
     {
         {
             .family = SPECIES_SWABLU,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -1226,6 +1472,7 @@ const struct BossRosterPool gWinonaBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: TATE AND LIZA
 const struct BossRosterPool gTateAndLizaBossPool =
 {
     .normalLevel = 41,
@@ -1235,193 +1482,233 @@ const struct BossRosterPool gTateAndLizaBossPool =
     {
         {
             .family = SPECIES_LUNATONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -1429,6 +1716,7 @@ const struct BossRosterPool gTateAndLizaBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: JUAN
 const struct BossRosterPool gJuanBossPool =
 {
     .normalLevel = 42,
@@ -1437,194 +1725,234 @@ const struct BossRosterPool gJuanBossPool =
     .aces =
     {
         {
-            .family = SPECIES_HORSEA,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_KINGDRA,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -1632,6 +1960,7 @@ const struct BossRosterPool gJuanBossPool =
 };
 
 
+// - KKKK - Boss Roster - ELITE FOUR: SIDNEY
 const struct BossRosterPool gSidneyBossPool =
 {
     .normalLevel = 47,
@@ -1641,193 +1970,233 @@ const struct BossRosterPool gSidneyBossPool =
     {
         {
             .family = SPECIES_ABSOL,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -1835,6 +2204,7 @@ const struct BossRosterPool gSidneyBossPool =
 };
 
 
+// - KKKK - Boss Roster - ELITE FOUR: PHOEBE
 const struct BossRosterPool gPhoebeBossPool =
 {
     .normalLevel = 49,
@@ -1844,193 +2214,233 @@ const struct BossRosterPool gPhoebeBossPool =
     {
         {
             .family = SPECIES_DUSKULL,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -2038,6 +2448,7 @@ const struct BossRosterPool gPhoebeBossPool =
 };
 
 
+// - KKKK - Boss Roster - ELITE FOUR: GLACIA
 const struct BossRosterPool gGlaciaBossPool =
 {
     .normalLevel = 51,
@@ -2047,193 +2458,233 @@ const struct BossRosterPool gGlaciaBossPool =
     {
         {
             .family = SPECIES_SPHEAL,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -2241,6 +2692,7 @@ const struct BossRosterPool gGlaciaBossPool =
 };
 
 
+// - KKKK - Boss Roster - ELITE FOUR: DRAKE
 const struct BossRosterPool gDrakeBossPool =
 {
     .normalLevel = 53,
@@ -2249,194 +2701,234 @@ const struct BossRosterPool gDrakeBossPool =
     .aces =
     {
         {
-            .family = SPECIES_DURALUDON,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_SHELGON,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -2444,6 +2936,7 @@ const struct BossRosterPool gDrakeBossPool =
 };
 
 
+// - KKKK - Boss Roster - CHAMPION: WALLACE
 const struct BossRosterPool gWallaceBossPool =
 {
     .normalLevel = 56,
@@ -2453,193 +2946,233 @@ const struct BossRosterPool gWallaceBossPool =
     {
         {
             .family = SPECIES_FEEBAS,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -2647,6 +3180,7 @@ const struct BossRosterPool gWallaceBossPool =
 };
 
 
+// - KKKK - Boss Roster - RIVAL: BRENDAN / MAY (3 starters)
 const struct BossRosterPool gRivalBossPool =
 {
     .normalLevel = 18,
@@ -2656,193 +3190,233 @@ const struct BossRosterPool gRivalBossPool =
     {
         {
             .family = SPECIES_TREECKO,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TORCHIC,
+            .bands = {
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_MUDKIP,
+            .bands = {
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -2850,6 +3424,7 @@ const struct BossRosterPool gRivalBossPool =
 };
 
 
+// - KKKK - Boss Roster - RIVAL: WALLY
 const struct BossRosterPool gWallyBossPool =
 {
     .normalLevel = 43,
@@ -2859,193 +3434,233 @@ const struct BossRosterPool gWallyBossPool =
     {
         {
             .family = SPECIES_RALTS,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -3053,202 +3668,243 @@ const struct BossRosterPool gWallyBossPool =
 };
 
 
+// - KKKK - Boss Roster - TEAM AQUA: ARCHIE
 const struct BossRosterPool gArchieBossPool =
 {
     .normalLevel = 41,
     .aceLevel = 43,
-    .viableTypes = F_WATER | F_DARK,
+    .viableTypes = F_WATER | F_DARK | F_FIGHTING,
     .aces =
     {
         {
-            .family = SPECIES_QWILFISH_HISUI,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_SHARPEDO,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -3256,6 +3912,7 @@ const struct BossRosterPool gArchieBossPool =
 };
 
 
+// - KKKK - Boss Roster - TEAM MAGMA: MAXIE
 const struct BossRosterPool gMaxieBossPool =
 {
     .normalLevel = 24,
@@ -3264,194 +3921,234 @@ const struct BossRosterPool gMaxieBossPool =
     .aces =
     {
         {
-            .family = SPECIES_NUMEL,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_CAMERUPT,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -3459,6 +4156,7 @@ const struct BossRosterPool gMaxieBossPool =
 };
 
 
+// - KKKK - Boss Roster - TEAM AQUA: MATT
 const struct BossRosterPool gMattBossPool =
 {
     .normalLevel = 34,
@@ -3467,194 +4165,234 @@ const struct BossRosterPool gMattBossPool =
     .aces =
     {
         {
-            .family = SPECIES_QWILFISH_HISUI,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_SHARPEDO,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -3662,6 +4400,7 @@ const struct BossRosterPool gMattBossPool =
 };
 
 
+// - KKKK - Boss Roster - TEAM AQUA: SHELLY
 const struct BossRosterPool gShellyBossPool =
 {
     .normalLevel = 28,
@@ -3670,194 +4409,234 @@ const struct BossRosterPool gShellyBossPool =
     .aces =
     {
         {
-            .family = SPECIES_QWILFISH_HISUI,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_SHARPEDO,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -3865,6 +4644,7 @@ const struct BossRosterPool gShellyBossPool =
 };
 
 
+// - KKKK - Boss Roster - TEAM MAGMA: TABITHA
 const struct BossRosterPool gTabithaBossPool =
 {
     .normalLevel = 20,
@@ -3873,194 +4653,234 @@ const struct BossRosterPool gTabithaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_NUMEL,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_CAMERUPT,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -4068,6 +4888,7 @@ const struct BossRosterPool gTabithaBossPool =
 };
 
 
+// - KKKK - Boss Roster - STEVEN
 const struct BossRosterPool gStevenBossPool =
 {
     .normalLevel = 76,
@@ -4076,194 +4897,234 @@ const struct BossRosterPool gStevenBossPool =
     .aces =
     {
         {
-            .family = SPECIES_BELDUM,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_METAGROSS,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -4271,6 +5132,7 @@ const struct BossRosterPool gStevenBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: BROCK
 const struct BossRosterPool gBrockBossPool =
 {
     .normalLevel = 12,
@@ -4280,193 +5142,233 @@ const struct BossRosterPool gBrockBossPool =
     {
         {
             .family = SPECIES_ONIX,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -4474,6 +5376,7 @@ const struct BossRosterPool gBrockBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: MISTY
 const struct BossRosterPool gMistyBossPool =
 {
     .normalLevel = 18,
@@ -4483,193 +5386,233 @@ const struct BossRosterPool gMistyBossPool =
     {
         {
             .family = SPECIES_STARYU,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -4677,6 +5620,7 @@ const struct BossRosterPool gMistyBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: LT. SURGE
 const struct BossRosterPool gLtSurgeBossPool =
 {
     .normalLevel = 21,
@@ -4686,193 +5630,233 @@ const struct BossRosterPool gLtSurgeBossPool =
     {
         {
             .family = SPECIES_PIKACHU,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -4880,6 +5864,7 @@ const struct BossRosterPool gLtSurgeBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: ERIKA
 const struct BossRosterPool gErikaBossPool =
 {
     .normalLevel = 24,
@@ -4888,194 +5873,234 @@ const struct BossRosterPool gErikaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_ODDISH,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_VILEPLUME,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -5083,6 +6108,7 @@ const struct BossRosterPool gErikaBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: KOGA
 const struct BossRosterPool gKogaBossPool =
 {
     .normalLevel = 30,
@@ -5091,194 +6117,234 @@ const struct BossRosterPool gKogaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_KOFFING,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_WEEZING,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -5286,6 +6352,7 @@ const struct BossRosterPool gKogaBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: SABRINA
 const struct BossRosterPool gSabrinaBossPool =
 {
     .normalLevel = 33,
@@ -5294,194 +6361,234 @@ const struct BossRosterPool gSabrinaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_ABRA,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_ALAKAZAM,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -5489,6 +6596,7 @@ const struct BossRosterPool gSabrinaBossPool =
 };
 
 
+// - KKKK - Boss Roster - GYM LEADER: BLAINE
 const struct BossRosterPool gBlaineBossPool =
 {
     .normalLevel = 36,
@@ -5497,194 +6605,234 @@ const struct BossRosterPool gBlaineBossPool =
     .aces =
     {
         {
-            .family = SPECIES_GROWLITHE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_ARCANINE,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -5692,6 +6840,7 @@ const struct BossRosterPool gBlaineBossPool =
 };
 
 
+// - KKKK - Boss Roster - GIOVANNI
 const struct BossRosterPool gGiovanniBossPool =
 {
     .normalLevel = 30,
@@ -5701,193 +6850,233 @@ const struct BossRosterPool gGiovanniBossPool =
     {
         {
             .family = SPECIES_RHYHORN,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -5895,6 +7084,7 @@ const struct BossRosterPool gGiovanniBossPool =
 };
 
 
+// - KKKK - Boss Roster - ELITE FOUR: LORELEI
 const struct BossRosterPool gLoreleiBossPool =
 {
     .normalLevel = 48,
@@ -5903,194 +7093,234 @@ const struct BossRosterPool gLoreleiBossPool =
     .aces =
     {
         {
-            .family = SPECIES_SHELLDER,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_LAPRAS,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -6098,6 +7328,7 @@ const struct BossRosterPool gLoreleiBossPool =
 };
 
 
+// - KKKK - Boss Roster - ELITE FOUR: BRUNO
 const struct BossRosterPool gBrunoKantoBossPool =
 {
     .normalLevel = 48,
@@ -6106,194 +7337,234 @@ const struct BossRosterPool gBrunoKantoBossPool =
     .aces =
     {
         {
-            .family = SPECIES_MACHOP,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_MACHAMP,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -6301,6 +7572,7 @@ const struct BossRosterPool gBrunoKantoBossPool =
 };
 
 
+// - KKKK - Boss Roster - ELITE FOUR: AGATHA
 const struct BossRosterPool gAgathaBossPool =
 {
     .normalLevel = 50,
@@ -6309,194 +7581,234 @@ const struct BossRosterPool gAgathaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_GASTLY,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_GENGAR,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -6504,6 +7816,7 @@ const struct BossRosterPool gAgathaBossPool =
 };
 
 
+// - KKKK - Boss Roster - ELITE FOUR: LANCE
 const struct BossRosterPool gLanceKantoBossPool =
 {
     .normalLevel = 52,
@@ -6512,194 +7825,234 @@ const struct BossRosterPool gLanceKantoBossPool =
     .aces =
     {
         {
-            .family = SPECIES_DRATINI,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
+            .family = SPECIES_DRAGONITE,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -6707,6 +8060,7 @@ const struct BossRosterPool gLanceKantoBossPool =
 };
 
 
+// - KKKK - Boss Roster - RIVAL: BLUE (3 starters)
 const struct BossRosterPool gRivalKantoBossPool =
 {
     .normalLevel = 18,
@@ -6716,193 +8070,233 @@ const struct BossRosterPool gRivalKantoBossPool =
     {
         {
             .family = SPECIES_BULBASAUR,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_CHARMANDER,
+            .bands = {
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_SQUIRTLE,
+            .bands = {
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }
@@ -6910,6 +8304,7 @@ const struct BossRosterPool gRivalKantoBossPool =
 };
 
 
+// - KKKK - Boss Roster - CHAMPION: BLUE (3 starters)
 const struct BossRosterPool gChampionKantoBossPool =
 {
     .normalLevel = 50,
@@ -6919,193 +8314,233 @@ const struct BossRosterPool gChampionKantoBossPool =
     {
         {
             .family = SPECIES_BULBASAUR,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_CHARMANDER,
+            .bands = {
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_SQUIRTLE,
+            .bands = {
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
             .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
             .bands = {
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             },
             {
                 .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
                 .heldItem = ITEM_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .abilityNum = 0,
-            .forcedStage = 0,
-            .viableTypes = 0,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
             }
             },
         }

@@ -1198,14 +1198,10 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     if (aceCount == 0)
         return FALSE;
 
+    // Seeded (mode 1): deterministic rolls from this fight's trainer id + RESET count.
+    // Dynamic (mode 2): GetBossRoll uses Random() instead.
     if (mode == 1)
-    {
-        u32 tId = (gSaveBlock2Ptr->playerTrainerId[0])
-                | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
-                | (gSaveBlock2Ptr->playerTrainerId[2] << 16)
-                | (gSaveBlock2Ptr->playerTrainerId[3] << 24);
-        InitBossSeed(tId, leaderId, gSaveBlock3Ptr->bossResetCount);
-    }
+        InitBossSeed(trainerId, leaderId, gSaveBlock3Ptr->bossResetCount);
 
     {
         u8 typeCounts[NUMBER_OF_MON_TYPES] = {0};
@@ -1476,15 +1472,17 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
         CalculateMonStats(&tempBossPool[i]);
     }
 
-    partySize = CalculatePlayerPartyCount();
-    if (gSpecialVar_0x8005 >= 1 && gSpecialVar_0x8005 < partySize)
-        partySize = gSpecialVar_0x8005;
-    if (bossType == BOSS_TYPE_CHAMPION)
-        partySize = 6;
+    // Keep the stock trainer party size. 0x8005 only trims the player's team for
+    // the fight — it must not shrink the boss. Working draft is always 6 (5+ace).
+    {
+        const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
+
+        partySize = (trainer != NULL) ? trainer->partySize : BOSS_WORKING_SIZE;
+    }
     if (partySize < 1)
         partySize = 1;
-    if (partySize > PARTY_SIZE)
-        partySize = PARTY_SIZE;
+    if (partySize > BOSS_WORKING_SIZE)
+        partySize = BOSS_WORKING_SIZE;
 
     for (i = 0; i < partySize; i++)
     {

@@ -515,11 +515,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
 
     if (mode == 1)
     {
-        u32 tId = (gSaveBlock2Ptr->playerTrainerId[0])
-                | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
-                | (gSaveBlock2Ptr->playerTrainerId[2] << 16)
-                | (gSaveBlock2Ptr->playerTrainerId[3] << 24);
-        InitBossSeed(tId, leaderId, gSaveBlock3Ptr->bossResetCount);
+        InitBossSeed(trainerId, leaderId, gSaveBlock3Ptr->bossResetCount);
     }
 
     familyCount = CollectFillerFamilyIndices(pool->viableTypes, familyIndices);
@@ -656,15 +652,16 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
         CalculateMonStats(&tempBossPool[i]);
     }
 
-    partySize = CalculatePlayerPartyCount();
-    if (gSpecialVar_0x8005 >= 1 && gSpecialVar_0x8005 < partySize)
-        partySize = gSpecialVar_0x8005;
-    if (bossType == BOSS_TYPE_CHAMPION)
-        partySize = 6;
+    // Keep the stock trainer party size. 0x8005 only trims the player's team.
+    {
+        const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
+
+        partySize = (trainer != NULL) ? trainer->partySize : BOSS_WORKING_SIZE;
+    }
     if (partySize < 1)
         partySize = 1;
-    if (partySize > PARTY_SIZE)
-        partySize = PARTY_SIZE;
+    if (partySize > BOSS_WORKING_SIZE)
+        partySize = BOSS_WORKING_SIZE;
 
     for (i = 0; i < partySize; i++)
     {

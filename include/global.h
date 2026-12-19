@@ -306,6 +306,7 @@ struct SaveBlock3
     u8 optionsVolume:2;    // OPTIONS_VOLUME_[100/75/50/25]
     u8 followersMigrated:1; // one-time copy from SaveBlock2 legacy bit
     u8 optionsVolumePad:3;
+    u8 bossResetCount;      // KKKK seeded boss draft; wraps 0-15 on R.E.S.E.T.
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

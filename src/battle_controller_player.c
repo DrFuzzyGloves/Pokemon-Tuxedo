@@ -2250,6 +2250,7 @@ void PlayerHandleChooseMove(enum BattlerId battler)
 
         InitMoveSelectionsVarsAndStrings(battler);
         gBattleStruct->gimmick.playerSelect = FALSE;
+        TryHideStageInfoSprite();
         TryToAddMoveInfoWindow();
 
         AssignUsableZMoves(battler, moveInfo->moves);

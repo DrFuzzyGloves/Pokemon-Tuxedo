@@ -261,6 +261,7 @@ void NewGameInitData(void)
     gSaveBlock3Ptr->optionsFollowers = OPTIONS_FOLLOWERS_SMART;
     gSaveBlock3Ptr->optionsVolume = OPTIONS_VOLUME_100;
     gSaveBlock3Ptr->followersMigrated = TRUE;
+    gSaveBlock3Ptr->bossResetCount = 0;
     gSaveBlock2Ptr->overworldWild = OPTIONS_OW_WILD_ON;
     gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
     gSaveBlock2Ptr->playerLevel = 1;

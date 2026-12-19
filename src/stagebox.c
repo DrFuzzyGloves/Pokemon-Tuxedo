@@ -433,7 +433,9 @@ void HideBattleStageboxes(void)
     SetOverlayHealthboxesInvisible(FALSE);
 
     sStageboxesVisible = FALSE;
-    TryRestoreStageInfoSprite();
+    // Callers that return to the action menu restore stage info / last-ball themselves.
+    // Do not restore here — Fight/Bag/etc. hide stageboxes then leave the action menu,
+    // and restoring would flash the SEL STAGE INFO prompt over move select.
 }
 
 void ToggleBattleStageboxes(void)

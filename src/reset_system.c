@@ -6,6 +6,7 @@
 #include "money.h"
 #include "player_pc.h"
 #include "constants/items.h"
+#include "boss_roster.h"
 
 #define RESET_ARCHIVE_MAGIC 0x52534554u // 'RSET'
 #define RESET_ARCHIVE_VERSION 1
@@ -204,6 +205,7 @@ void Special_ArchiveResetPlusInventory(void)
     SetMoney(&gSaveBlock1Ptr->money, 0);
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     sDifficultySnapshot.active = FALSE;
+    BossRoster_OnReset();
 }
 
 static void PourStoredItem(bool8 toPc, enum Item itemId, u16 quantity)

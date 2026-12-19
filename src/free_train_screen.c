@@ -77,6 +77,7 @@ static EWRAM_DATA struct {
     u8 mode;       // FT_MODE_*
     u8 field;      // FT_FIELD_*
     bool8 editing;
+    u8 savedNature; // committed nature while previewing a nature change
     u16 *skillsTilemap;
     u16 *infoTilemap;
 } *sFreeTrain = NULL;
@@ -140,7 +141,8 @@ static const u8 sTextColors[][3] =
 {
     {0, 1, 2}, // data
     {0, 3, 4}, // labels
-    {0, 5, 6}, // selected / edit highlight
+    {0, 5, 6}, // selected / nature up (red) — matches summary COLOR 05
+    {0, 8, 9}, // nature down (blue) — matches summary COLOR 08
 };
 
 static const u8 sText_Nature[] = _("NATURE");
@@ -380,25 +382,32 @@ static void PrintPrompt(void)
     CopyWindowToVram(WIN_PROMPT, COPYWIN_FULL);
 }
 
-static void AppendEditArrows(u8 *dst, const u8 *value)
-{
-    u8 *ptr = dst;
-
-    *ptr++ = CHAR_LEFT_ARROW;
-    *ptr++ = CHAR_SPACE;
-    ptr = StringCopy(ptr, value);
-    *ptr++ = CHAR_SPACE;
-    *ptr++ = CHAR_RIGHT_ARROW;
-    *ptr = EOS;
-}
-
 static const u8 *ColorForField(u8 field)
 {
-    if (sFreeTrain->editing && sFreeTrain->field == field)
-        return sTextColors[2];
-    if (!sFreeTrain->editing && sFreeTrain->field == field)
+    if (sFreeTrain->field == field)
         return sTextColors[2];
     return sTextColors[0];
+}
+
+// Summary-style red/blue for nature-affected calculated stats.
+static const u8 *ColorForStatValue(u8 field)
+{
+    u8 nature;
+    enum Stat stat;
+
+    if (sFreeTrain->mode != FT_MODE_STATS || field == FT_FIELD_HP)
+        return ColorForField(field);
+
+    nature = GetMonData(GetMon(), MON_DATA_HIDDEN_NATURE);
+    if (gNaturesInfo[nature].statUp == gNaturesInfo[nature].statDown)
+        return ColorForField(field);
+
+    stat = StatIndexFromField(field);
+    if (stat == gNaturesInfo[nature].statUp)
+        return sTextColors[2]; // red
+    if (stat == gNaturesInfo[nature].statDown)
+        return sTextColors[3]; // blue
+    return ColorForField(field);
 }
 
 static void PrintNatureAbilityValues(void)
@@ -408,7 +417,6 @@ static void PrintNatureAbilityValues(void)
     u8 abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     enum Ability ability = GetSpeciesAbility(species, abilityNum);
-    u8 buffer[32];
     const u8 *color;
     int x;
 
@@ -417,33 +425,15 @@ static void PrintNatureAbilityValues(void)
 
     FillWindowPixelBuffer(WIN_NATURE_VALUE, PIXEL_FILL(0));
     color = ColorForField(FT_FIELD_NATURE);
-    if (sFreeTrain->editing && sFreeTrain->field == FT_FIELD_NATURE)
-    {
-        AppendEditArrows(buffer, gNaturesInfo[nature].name);
-        x = GetStringCenterAlignXOffset(FONT_NORMAL, buffer, 80);
-        AddTextPrinterParameterized3(WIN_NATURE_VALUE, FONT_NORMAL, x, 1, color, TEXT_SKIP_DRAW, buffer);
-    }
-    else
-    {
-        x = GetStringCenterAlignXOffset(FONT_NORMAL, gNaturesInfo[nature].name, 80);
-        AddTextPrinterParameterized3(WIN_NATURE_VALUE, FONT_NORMAL, x, 1, color, TEXT_SKIP_DRAW, gNaturesInfo[nature].name);
-    }
+    x = GetStringCenterAlignXOffset(FONT_NORMAL, gNaturesInfo[nature].name, 80);
+    AddTextPrinterParameterized3(WIN_NATURE_VALUE, FONT_NORMAL, x, 1, color, TEXT_SKIP_DRAW, gNaturesInfo[nature].name);
     PutWindowTilemap(WIN_NATURE_VALUE);
     CopyWindowToVram(WIN_NATURE_VALUE, COPYWIN_FULL);
 
     FillWindowPixelBuffer(WIN_ABILITY_VALUE, PIXEL_FILL(0));
     color = ColorForField(FT_FIELD_ABILITY);
-    if (sFreeTrain->editing && sFreeTrain->field == FT_FIELD_ABILITY)
-    {
-        AppendEditArrows(buffer, gAbilitiesInfo[ability].name);
-        x = GetStringCenterAlignXOffset(FONT_SMALL, buffer, 80);
-        AddTextPrinterParameterized3(WIN_ABILITY_VALUE, FONT_SMALL, x, 1, color, TEXT_SKIP_DRAW, buffer);
-    }
-    else
-    {
-        x = GetStringCenterAlignXOffset(FONT_SMALL, gAbilitiesInfo[ability].name, 80);
-        AddTextPrinterParameterized3(WIN_ABILITY_VALUE, FONT_SMALL, x, 1, color, TEXT_SKIP_DRAW, gAbilitiesInfo[ability].name);
-    }
+    x = GetStringCenterAlignXOffset(FONT_SMALL, gAbilitiesInfo[ability].name, 80);
+    AddTextPrinterParameterized3(WIN_ABILITY_VALUE, FONT_SMALL, x, 1, color, TEXT_SKIP_DRAW, gAbilitiesInfo[ability].name);
     PutWindowTilemap(WIN_ABILITY_VALUE);
     CopyWindowToVram(WIN_ABILITY_VALUE, COPYWIN_FULL);
 }
@@ -491,7 +481,6 @@ static void FormatStatValue(u8 *dst, u8 field)
 static void PrintStatColumns(void)
 {
     int x;
-    u8 buffer[32];
     u8 valueBuf[24];
     const u8 *color;
     u8 rowY[3] = {1, 17, 33};
@@ -523,13 +512,9 @@ static void PrintStatColumns(void)
     for (i = 0; i < 3; i++)
     {
         FormatStatValue(valueBuf, leftFields[i]);
-        color = ColorForField(leftFields[i]);
-        if (sFreeTrain->editing && sFreeTrain->field == leftFields[i])
-            AppendEditArrows(buffer, valueBuf);
-        else
-            StringCopy(buffer, valueBuf);
-        x = GetStringCenterAlignXOffset(FONT_NORMAL, buffer, 48);
-        AddTextPrinterParameterized3(WIN_STAT_VALS_LEFT, FONT_NORMAL, x, rowY[i], color, TEXT_SKIP_DRAW, buffer);
+        color = ColorForStatValue(leftFields[i]);
+        x = GetStringCenterAlignXOffset(FONT_NORMAL, valueBuf, 48);
+        AddTextPrinterParameterized3(WIN_STAT_VALS_LEFT, FONT_NORMAL, x, rowY[i], color, TEXT_SKIP_DRAW, valueBuf);
     }
     PutWindowTilemap(WIN_STAT_VALS_LEFT);
     CopyWindowToVram(WIN_STAT_VALS_LEFT, COPYWIN_FULL);
@@ -538,17 +523,9 @@ static void PrintStatColumns(void)
     for (i = 0; i < 3; i++)
     {
         FormatStatValue(valueBuf, rightFields[i]);
-        color = ColorForField(rightFields[i]);
-        if (sFreeTrain->editing && sFreeTrain->field == rightFields[i])
-            AppendEditArrows(buffer, valueBuf);
-        else
-            StringCopy(buffer, valueBuf);
-        x = GetStringCenterAlignXOffset(FONT_NORMAL, buffer, 24);
-        // Right column is narrow; when editing arrows may overflow — use SMALL if needed.
-        if (sFreeTrain->editing && sFreeTrain->field == rightFields[i])
-            AddTextPrinterParameterized3(WIN_STAT_VALS_RIGHT, FONT_SMALL, 0, rowY[i], color, TEXT_SKIP_DRAW, buffer);
-        else
-            AddTextPrinterParameterized3(WIN_STAT_VALS_RIGHT, FONT_NORMAL, x, rowY[i], color, TEXT_SKIP_DRAW, buffer);
+        color = ColorForStatValue(rightFields[i]);
+        x = GetStringCenterAlignXOffset(FONT_NORMAL, valueBuf, 24);
+        AddTextPrinterParameterized3(WIN_STAT_VALS_RIGHT, FONT_NORMAL, x, rowY[i], color, TEXT_SKIP_DRAW, valueBuf);
     }
     PutWindowTilemap(WIN_STAT_VALS_RIGHT);
     CopyWindowToVram(WIN_STAT_VALS_RIGHT, COPYWIN_FULL);
@@ -768,6 +745,12 @@ static void TryEnterEdit(void)
         PlaySE(SE_FAILURE);
         return;
     }
+    if (sFreeTrain->field == FT_FIELD_NATURE)
+    {
+        // Nature preview needs calculated stats + red/blue, not IV/EV columns.
+        sFreeTrain->savedNature = GetMonData(GetMon(), MON_DATA_HIDDEN_NATURE);
+        sFreeTrain->mode = FT_MODE_STATS;
+    }
     sFreeTrain->editing = TRUE;
     PlaySE(SE_SELECT);
     PrintNatureAbilityValues();
@@ -780,6 +763,26 @@ static void ExitEdit(void)
     PlaySE(SE_SELECT);
     PrintNatureAbilityValues();
     PrintStatColumns();
+}
+
+// Nature changes are previewed (stats + red/blue) until A confirms; B restores.
+static void ConfirmEdit(void)
+{
+    ExitEdit();
+}
+
+static void CancelEdit(void)
+{
+    if (sFreeTrain->field == FT_FIELD_NATURE)
+    {
+        struct Pokemon *mon = GetMon();
+        SetMonData(mon, MON_DATA_HIDDEN_NATURE, &sFreeTrain->savedNature);
+        sFreeTrain->editing = FALSE;
+        PlaySE(SE_SELECT);
+        RefreshAfterEdit();
+        return;
+    }
+    ExitEdit();
 }
 
 static void CB2_InitFreeTrain(void)
@@ -891,22 +894,30 @@ static void Task_FreeTrain(u8 taskId)
     if (gPaletteFade.active)
         return;
 
-    if (JOY_NEW(L_BUTTON))
+    // Nature preview stays on STATS; other edits still allow sticky L/R.
+    if (!(sFreeTrain->editing && sFreeTrain->field == FT_FIELD_NATURE))
     {
-        HandleLButton();
-        return;
-    }
-    if (JOY_NEW(R_BUTTON))
-    {
-        HandleRButton();
-        return;
+        if (JOY_NEW(L_BUTTON))
+        {
+            HandleLButton();
+            return;
+        }
+        if (JOY_NEW(R_BUTTON))
+        {
+            HandleRButton();
+            return;
+        }
     }
 
     if (sFreeTrain->editing)
     {
-        if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
+        if (JOY_NEW(A_BUTTON))
         {
-            ExitEdit();
+            ConfirmEdit();
+        }
+        else if (JOY_NEW(B_BUTTON))
+        {
+            CancelEdit();
         }
         else if (JOY_REPEAT(DPAD_LEFT))
         {

@@ -110,12 +110,12 @@ enum Language
 #define ROAMER_COUNT 1 // Number of maximum concurrent active roamers
 
 // Bag constants (unique item stacks per pocket).
-// Items 4x (main bottleneck). Key modest headroom over vanilla 30. Berries =
-// unique count (LAST_BERRY_INDEX - FIRST_BERRY_INDEX + 1 = 68). TM/HM 128.
+// Items stay at 120. Keys 40. Balls = 28 kinds + 2. Berries = unique count
+// (LAST_BERRY_INDEX - FIRST_BERRY_INDEX + 1 = 68). TM/HM 240 covers 229 TMs + 8 HMs.
 // Hard limit: ResetArchive must fit in one PC box (see src/reset_system.c).
 #define BAG_ITEMS_COUNT 120
-#define BAG_KEYITEMS_COUNT 50
-#define BAG_POKEBALLS_COUNT 48
+#define BAG_KEYITEMS_COUNT 40
+#define BAG_POKEBALLS_COUNT 30
 #define BAG_TMHM_COUNT 240
 #define BAG_BERRIES_COUNT 68
 

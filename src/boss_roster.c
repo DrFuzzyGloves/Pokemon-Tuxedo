@@ -1283,14 +1283,196 @@ static void WriteFillerSlot(enum Species pick, u8 level, u8 slot,
     outIsAce[slot] = FALSE;
 }
 
-static void WriteAceSlot(const struct BossRosterPool *pool, u8 aceIndex, u8 slot,
+static void WriteAceSlot(const struct BossRosterPool *pool, u8 aceIndex, u8 slot, u8 aceLevel,
                          enum Species *outSpecies, u8 *outLevels,
                          const struct BossAceEntry **outAceRefs, bool8 *outIsAce)
 {
     outSpecies[slot] = pool->aces[aceIndex].family;
-    outLevels[slot] = pool->aceLevel;
+    outLevels[slot] = aceLevel;
     outAceRefs[slot] = &pool->aces[aceIndex];
     outIsAce[slot] = TRUE;
+}
+
+// 0xFF means this fight has no encounter row, so the pool levels stay in use.
+static u8 GetBossEncounterIndex(u8 leaderId, u16 trainerId)
+{
+    switch (leaderId)
+    {
+    case BOSS_ROSTER_ROXANNE:
+        if (trainerId == TRAINER_ROXANNE_1)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_BRAWLY:
+        if (trainerId == TRAINER_BRAWLY_1)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_WATTSON:
+        if (trainerId == TRAINER_WATTSON_1)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_FLANNERY:
+        if (trainerId == TRAINER_FLANNERY_1)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_NORMAN:
+        if (trainerId == TRAINER_NORMAN_1)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_WINONA:
+        if (trainerId == TRAINER_WINONA_1)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_TATE_AND_LIZA:
+        if (trainerId == TRAINER_TATE_AND_LIZA_1)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_JUAN:
+        if (trainerId == TRAINER_JUAN_1)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_SIDNEY:
+    case BOSS_ROSTER_PHOEBE:
+    case BOSS_ROSTER_GLACIA:
+    case BOSS_ROSTER_DRAKE:
+    case BOSS_ROSTER_WALLACE:
+        return FlagGet(FLAG_SYS_GAME_CLEAR) ? 1 : 0;
+    case BOSS_ROSTER_RIVAL:
+        switch (trainerId)
+        {
+        case TRAINER_BRENDAN_ROUTE_103_TREECKO:
+        case TRAINER_BRENDAN_ROUTE_103_TORCHIC:
+        case TRAINER_BRENDAN_ROUTE_103_MUDKIP:
+        case TRAINER_MAY_ROUTE_103_TREECKO:
+        case TRAINER_MAY_ROUTE_103_TORCHIC:
+        case TRAINER_MAY_ROUTE_103_MUDKIP:
+            return 0;
+        case TRAINER_BRENDAN_RUSTBORO_TREECKO:
+        case TRAINER_BRENDAN_RUSTBORO_TORCHIC:
+        case TRAINER_BRENDAN_RUSTBORO_MUDKIP:
+        case TRAINER_MAY_RUSTBORO_TREECKO:
+        case TRAINER_MAY_RUSTBORO_TORCHIC:
+        case TRAINER_MAY_RUSTBORO_MUDKIP:
+            return 1;
+        case TRAINER_BRENDAN_ROUTE_110_TREECKO:
+        case TRAINER_BRENDAN_ROUTE_110_TORCHIC:
+        case TRAINER_BRENDAN_ROUTE_110_MUDKIP:
+        case TRAINER_MAY_ROUTE_110_TREECKO:
+        case TRAINER_MAY_ROUTE_110_TORCHIC:
+        case TRAINER_MAY_ROUTE_110_MUDKIP:
+            return 2;
+        case TRAINER_BRENDAN_ROUTE_119_TREECKO:
+        case TRAINER_BRENDAN_ROUTE_119_TORCHIC:
+        case TRAINER_BRENDAN_ROUTE_119_MUDKIP:
+        case TRAINER_MAY_ROUTE_119_TREECKO:
+        case TRAINER_MAY_ROUTE_119_TORCHIC:
+        case TRAINER_MAY_ROUTE_119_MUDKIP:
+            return 3;
+        case TRAINER_BRENDAN_LILYCOVE_TREECKO:
+        case TRAINER_BRENDAN_LILYCOVE_TORCHIC:
+        case TRAINER_BRENDAN_LILYCOVE_MUDKIP:
+        case TRAINER_MAY_LILYCOVE_TREECKO:
+        case TRAINER_MAY_LILYCOVE_TORCHIC:
+        case TRAINER_MAY_LILYCOVE_MUDKIP:
+            return 4;
+        default:
+            return 0xFF;
+        }
+    case BOSS_ROSTER_WALLY:
+        if (trainerId == TRAINER_WALLY_MAUVILLE)
+            return 0;
+        if (trainerId == TRAINER_WALLY_VR_1)
+            return 1;
+        return 2;
+    case BOSS_ROSTER_MAXIE:
+        if (trainerId == TRAINER_MAXIE_MT_CHIMNEY)
+            return 0;
+        if (trainerId == TRAINER_MAXIE_MAGMA_HIDEOUT)
+            return 1;
+        return 2;
+    case BOSS_ROSTER_SHELLY:
+        if (trainerId == TRAINER_SHELLY_WEATHER_INSTITUTE)
+            return 0;
+        return 1;
+    case BOSS_ROSTER_TABITHA:
+        if (trainerId == TRAINER_TABITHA_MT_CHIMNEY)
+            return 0;
+        if (trainerId == TRAINER_TABITHA_MAGMA_HIDEOUT)
+            return 1;
+        return 2;
+    case BOSS_ROSTER_GIOVANNI:
+        if (trainerId == TRAINER_BOSS_GIOVANNI)
+            return 0;
+        if (trainerId == TRAINER_BOSS_GIOVANNI_2)
+            return 1;
+        return 2;
+    case BOSS_ROSTER_LORELEI:
+        return trainerId == TRAINER_ELITE_FOUR_LORELEI_2 ? 1 : 0;
+    case BOSS_ROSTER_BRUNO_KANTO:
+        return trainerId == TRAINER_ELITE_FOUR_BRUNO_2 ? 1 : 0;
+    case BOSS_ROSTER_AGATHA:
+        return trainerId == TRAINER_ELITE_FOUR_AGATHA_2 ? 1 : 0;
+    case BOSS_ROSTER_LANCE_KANTO:
+        return trainerId == TRAINER_ELITE_FOUR_LANCE_2 ? 1 : 0;
+    case BOSS_ROSTER_RIVAL_KANTO:
+    case BOSS_ROSTER_CHAMPION_KANTO:
+        switch (trainerId)
+        {
+        case TRAINER_RIVAL_OAKS_LAB_SQUIRTLE:
+        case TRAINER_RIVAL_OAKS_LAB_BULBASAUR:
+        case TRAINER_RIVAL_OAKS_LAB_CHARMANDER:
+            return 0;
+        case TRAINER_RIVAL_ROUTE22_EARLY_SQUIRTLE:
+        case TRAINER_RIVAL_ROUTE22_EARLY_BULBASAUR:
+        case TRAINER_RIVAL_ROUTE22_EARLY_CHARMANDER:
+            return 1;
+        case TRAINER_RIVAL_CERULEAN_SQUIRTLE:
+        case TRAINER_RIVAL_CERULEAN_BULBASAUR:
+        case TRAINER_RIVAL_CERULEAN_CHARMANDER:
+            return 2;
+        case TRAINER_RIVAL_SS_ANNE_SQUIRTLE:
+        case TRAINER_RIVAL_SS_ANNE_BULBASAUR:
+        case TRAINER_RIVAL_SS_ANNE_CHARMANDER:
+            return 3;
+        case TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE:
+        case TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR:
+        case TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER:
+            return 4;
+        case TRAINER_RIVAL_SILPH_SQUIRTLE:
+        case TRAINER_RIVAL_SILPH_BULBASAUR:
+        case TRAINER_RIVAL_SILPH_CHARMANDER:
+            return 5;
+        case TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE:
+        case TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR:
+        case TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER:
+            return 6;
+        case TRAINER_CHAMPION_FIRST_SQUIRTLE:
+        case TRAINER_CHAMPION_FIRST_BULBASAUR:
+        case TRAINER_CHAMPION_FIRST_CHARMANDER:
+            return 7;
+        case TRAINER_CHAMPION_REMATCH_SQUIRTLE:
+        case TRAINER_CHAMPION_REMATCH_BULBASAUR:
+        case TRAINER_CHAMPION_REMATCH_CHARMANDER:
+            return 8;
+        default:
+            return 0xFF;
+        }
+    default:
+        return 0xFF;
+    }
+}
+
+static void GetBossEncounterLevels(u8 leaderId, u16 trainerId, const struct BossRosterPool *pool,
+                                   u8 *normalLevel, u8 *aceLevel)
+{
+    u8 index = GetBossEncounterIndex(leaderId, trainerId);
+
+    *normalLevel = pool->normalLevel;
+    *aceLevel = pool->aceLevel;
+    if (pool->encounters != NULL && index < pool->encounterCount)
+    {
+        *normalLevel = pool->encounters[index].normalLevel;
+        *aceLevel = pool->encounters[index].aceLevel;
+    }
 }
 
 static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
@@ -1308,6 +1490,8 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     u8 pairStarts[4];
     u8 pairCount = 0;
     u8 i;
+    u8 normalLevel;
+    u8 aceLevel;
     bool8 useFamilyList;
 
     sDraftKind = BOSS_DRAFT_NORMAL;
@@ -1322,6 +1506,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     aceCount = CollectLegalAceIndices(pool, aceIndices);
     if (aceCount == 0)
         return FALSE;
+    GetBossEncounterLevels(leaderId, trainerId, pool, &normalLevel, &aceLevel);
 
     if (mode == 1)
     {
@@ -1349,7 +1534,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
                 pick = PickBalancedFiller(pool->viableTypes, mode, used, usedCount, typeCounts);
             if (pick == SPECIES_NONE)
                 return FALSE;
-            WriteFillerSlot(pick, pool->normalLevel, i, outSpecies, outLevels, outAceRefs, outIsAce);
+            WriteFillerSlot(pick, normalLevel, i, outSpecies, outLevels, outAceRefs, outIsAce);
             used[usedCount++] = pick;
         }
     }
@@ -1366,8 +1551,8 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         if (pairCount != 0)
         {
             u8 pair = pairStarts[GetBossRoll(mode, pairCount)];
-            WriteAceSlot(pool, pair, BOSS_ACE_SLOT_A, outSpecies, outLevels, outAceRefs, outIsAce);
-            WriteAceSlot(pool, pair + 1, BOSS_ACE_SLOT_B, outSpecies, outLevels, outAceRefs, outIsAce);
+            WriteAceSlot(pool, pair, BOSS_ACE_SLOT_A, aceLevel, outSpecies, outLevels, outAceRefs, outIsAce);
+            WriteAceSlot(pool, pair + 1, BOSS_ACE_SLOT_B, aceLevel, outSpecies, outLevels, outAceRefs, outIsAce);
             sDraftKind = BOSS_DRAFT_ACE_PAIR;
             sDraftCount = BOSS_WORKING_SIZE;
             return TRUE;
@@ -1380,7 +1565,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         acePick = RivalStarterAceSlot(trainerId);
         if (acePick >= BOSS_RIVAL_ACE_COUNT || !AceFamilyIsLegal(pool, acePick))
             acePick = aceIndices[0];
-        WriteAceSlot(pool, acePick, BOSS_ACE_SLOT_A, outSpecies, outLevels, outAceRefs, outIsAce);
+        WriteAceSlot(pool, acePick, BOSS_ACE_SLOT_A, aceLevel, outSpecies, outLevels, outAceRefs, outIsAce);
         sDraftKind = BOSS_DRAFT_SINGLE_ACE;
         sDraftCount = BOSS_ACE_SLOT_A + 1;
         return TRUE;
@@ -1389,15 +1574,15 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     if (leaderId == BOSS_ROSTER_WALLY || aceCount < 2)
     {
         ShuffleIndices(aceIndices, aceCount, mode);
-        WriteAceSlot(pool, aceIndices[0], BOSS_ACE_SLOT_A, outSpecies, outLevels, outAceRefs, outIsAce);
+        WriteAceSlot(pool, aceIndices[0], BOSS_ACE_SLOT_A, aceLevel, outSpecies, outLevels, outAceRefs, outIsAce);
         sDraftKind = BOSS_DRAFT_SINGLE_ACE;
         sDraftCount = BOSS_ACE_SLOT_A + 1;
         return TRUE;
     }
 
     ShuffleIndices(aceIndices, aceCount, mode);
-    WriteAceSlot(pool, aceIndices[0], BOSS_ACE_SLOT_A, outSpecies, outLevels, outAceRefs, outIsAce);
-    WriteAceSlot(pool, aceIndices[1], BOSS_ACE_SLOT_B, outSpecies, outLevels, outAceRefs, outIsAce);
+    WriteAceSlot(pool, aceIndices[0], BOSS_ACE_SLOT_A, aceLevel, outSpecies, outLevels, outAceRefs, outIsAce);
+    WriteAceSlot(pool, aceIndices[1], BOSS_ACE_SLOT_B, aceLevel, outSpecies, outLevels, outAceRefs, outIsAce);
     sDraftKind = BOSS_DRAFT_NORMAL;
     sDraftCount = BOSS_WORKING_SIZE;
     return TRUE;
@@ -1445,7 +1630,7 @@ static bool8 GetBossRosterInfo(u8 leaderId, struct BossRosterInfo *info)
     case BOSS_ROSTER_AGATHA: leader.pool = &gAgathaBossPool; *info = leader; return TRUE;
     case BOSS_ROSTER_LANCE_KANTO: leader.pool = &gLanceKantoBossPool; *info = leader; return TRUE;
     case BOSS_ROSTER_RIVAL_KANTO: rivalStarter.pool = &gRivalKantoBossPool; *info = rivalStarter; return TRUE;
-    case BOSS_ROSTER_CHAMPION_KANTO: rivalStarter.pool = &gChampionKantoBossPool; *info = rivalStarter; return TRUE;
+    case BOSS_ROSTER_CHAMPION_KANTO: rivalStarter.pool = &gRivalKantoBossPool; *info = rivalStarter; return TRUE;
     default: return FALSE;
     }
 }

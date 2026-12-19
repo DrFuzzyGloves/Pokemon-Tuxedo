@@ -33,9 +33,16 @@ struct BossAceEntry {
     struct BossAceBand bands[BOSS_ACE_BAND_COUNT];
 };
 
-struct BossRosterPool {
+struct BossEncounterLevel {
     u8 normalLevel;
     u8 aceLevel;
+};
+
+struct BossRosterPool {
+    u8 normalLevel;    // fallback when this fight has no encounter row
+    u8 aceLevel;
+    const struct BossEncounterLevel *encounters; // NULL = always use the fallback levels
+    u8 encounterCount;
     u32 viableTypes;   // F_* mask for filler scan when viableFamilies is NULL
     const enum Species *viableFamilies; // SPECIES_NONE-terminated filler list, or NULL
     struct BossAceEntry aces[BOSS_ACE_COUNT];
@@ -129,7 +136,6 @@ extern const struct BossRosterPool gBrunoKantoBossPool;
 extern const struct BossRosterPool gAgathaBossPool;
 extern const struct BossRosterPool gLanceKantoBossPool;
 extern const struct BossRosterPool gRivalKantoBossPool;
-extern const struct BossRosterPool gChampionKantoBossPool;
 
 bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Pokemon *enemyParty);
 void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel);

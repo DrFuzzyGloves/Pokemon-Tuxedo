@@ -6,7 +6,6 @@
 #include "constants/species.h"
 #include "constants/moves.h"
 #include "constants/items.h"
-#include "constants/wild_families.h"
 
 // - KKKK - Boss Roster - GYM LEADER: ROXANNE
 
@@ -16,13 +15,16 @@ static const struct BossEncounterLevel sRoxanneEncounters[] = {
     {32, 37}, // rematch
 };
 
+static const enum Species sRoxanneViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gRoxanneBossPool =
 {
-    .normalLevel = 12,
-    .aceLevel = 15,
     .encounters = sRoxanneEncounters,
     .encounterCount = 2,
-    .viableTypes = F_ROCK,
+    .viableFamilies = sRoxanneViableFamilies,
     .aces =
     {
         {
@@ -268,13 +270,16 @@ static const struct BossEncounterLevel sBrawlyEncounters[] = {
     {33, 37}, // rematch
 };
 
+static const enum Species sBrawlyViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gBrawlyBossPool =
 {
-    .normalLevel = 16,
-    .aceLevel = 19,
     .encounters = sBrawlyEncounters,
     .encounterCount = 2,
-    .viableTypes = F_FIGHTING,
+    .viableFamilies = sBrawlyViableFamilies,
     .aces =
     {
         {
@@ -520,13 +525,16 @@ static const struct BossEncounterLevel sWattsonEncounters[] = {
     {36, 40}, // rematch
 };
 
+static const enum Species sWattsonViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gWattsonBossPool =
 {
-    .normalLevel = 21,
-    .aceLevel = 24,
     .encounters = sWattsonEncounters,
     .encounterCount = 2,
-    .viableTypes = F_ELECTRIC,
+    .viableFamilies = sWattsonViableFamilies,
     .aces =
     {
         {
@@ -772,13 +780,16 @@ static const struct BossEncounterLevel sFlanneryEncounters[] = {
     {36, 40}, // rematch
 };
 
+static const enum Species sFlanneryViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gFlanneryBossPool =
 {
-    .normalLevel = 25,
-    .aceLevel = 29,
     .encounters = sFlanneryEncounters,
     .encounterCount = 2,
-    .viableTypes = F_FIRE,
+    .viableFamilies = sFlanneryViableFamilies,
     .aces =
     {
         {
@@ -1024,13 +1035,16 @@ static const struct BossEncounterLevel sNormanEncounters[] = {
     {42, 45}, // rematch
 };
 
+static const enum Species sNormanViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gNormanBossPool =
 {
-    .normalLevel = 28,
-    .aceLevel = 31,
     .encounters = sNormanEncounters,
     .encounterCount = 2,
-    .viableTypes = F_NORMAL,
+    .viableFamilies = sNormanViableFamilies,
     .aces =
     {
         {
@@ -1276,13 +1290,16 @@ static const struct BossEncounterLevel sWinonaEncounters[] = {
     {38, 45}, // rematch
 };
 
+static const enum Species sWinonaViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gWinonaBossPool =
 {
-    .normalLevel = 30,
-    .aceLevel = 33,
     .encounters = sWinonaEncounters,
     .encounterCount = 2,
-    .viableTypes = F_FLYING,
+    .viableFamilies = sWinonaViableFamilies,
     .aces =
     {
         {
@@ -1528,13 +1545,16 @@ static const struct BossEncounterLevel sTateAndLizaEncounters[] = {
     {48, 50}, // rematch
 };
 
+static const enum Species sTateAndLizaViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gTateAndLizaBossPool =
 {
-    .normalLevel = 41,
-    .aceLevel = 42,
     .encounters = sTateAndLizaEncounters,
     .encounterCount = 2,
-    .viableTypes = F_PSYCHIC,
+    .viableFamilies = sTateAndLizaViableFamilies,
     .aces =
     {
         {
@@ -1780,13 +1800,16 @@ static const struct BossEncounterLevel sJuanEncounters[] = {
     {46, 51}, // rematch
 };
 
+static const enum Species sJuanViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gJuanBossPool =
 {
-    .normalLevel = 42,
-    .aceLevel = 46,
     .encounters = sJuanEncounters,
     .encounterCount = 2,
-    .viableTypes = F_WATER,
+    .viableFamilies = sJuanViableFamilies,
     .aces =
     {
         {
@@ -2032,13 +2055,16 @@ static const struct BossEncounterLevel sSidneyEncounters[] = {
     {47, 49}, // rematch
 };
 
+static const enum Species sSidneyViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gSidneyBossPool =
 {
-    .normalLevel = 47,
-    .aceLevel = 49,
     .encounters = sSidneyEncounters,
     .encounterCount = 2,
-    .viableTypes = F_DARK,
+    .viableFamilies = sSidneyViableFamilies,
     .aces =
     {
         {
@@ -2284,13 +2310,16 @@ static const struct BossEncounterLevel sPhoebeEncounters[] = {
     {49, 51}, // rematch
 };
 
+static const enum Species sPhoebeViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gPhoebeBossPool =
 {
-    .normalLevel = 49,
-    .aceLevel = 51,
     .encounters = sPhoebeEncounters,
     .encounterCount = 2,
-    .viableTypes = F_GHOST,
+    .viableFamilies = sPhoebeViableFamilies,
     .aces =
     {
         {
@@ -2536,13 +2565,16 @@ static const struct BossEncounterLevel sGlaciaEncounters[] = {
     {51, 53}, // rematch
 };
 
+static const enum Species sGlaciaViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gGlaciaBossPool =
 {
-    .normalLevel = 51,
-    .aceLevel = 53,
     .encounters = sGlaciaEncounters,
     .encounterCount = 2,
-    .viableTypes = F_ICE,
+    .viableFamilies = sGlaciaViableFamilies,
     .aces =
     {
         {
@@ -2788,13 +2820,16 @@ static const struct BossEncounterLevel sDrakeEncounters[] = {
     {53, 53}, // rematch
 };
 
+static const enum Species sDrakeViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gDrakeBossPool =
 {
-    .normalLevel = 53,
-    .aceLevel = 53,
     .encounters = sDrakeEncounters,
     .encounterCount = 2,
-    .viableTypes = F_DRAGON,
+    .viableFamilies = sDrakeViableFamilies,
     .aces =
     {
         {
@@ -3040,13 +3075,16 @@ static const struct BossEncounterLevel sWallaceEncounters[] = {
     {56, 58}, // rematch
 };
 
+static const enum Species sWallaceViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gWallaceBossPool =
 {
-    .normalLevel = 56,
-    .aceLevel = 58,
     .encounters = sWallaceEncounters,
     .encounterCount = 2,
-    .viableTypes = F_WATER,
+    .viableFamilies = sWallaceViableFamilies,
     .aces =
     {
         {
@@ -3294,7 +3332,6 @@ static const struct BossEncounterLevel sRivalEncounters[] = {
     {31, 34}, // Lilycove
 };
 
-
 static const enum Species sRivalViableFamilies[] =
 {
     SPECIES_NONE,
@@ -3302,11 +3339,8 @@ static const enum Species sRivalViableFamilies[] =
 
 const struct BossRosterPool gRivalBossPool =
 {
-    .normalLevel = 18,
-    .aceLevel = 20,
     .encounters = sRivalEncounters,
     .encounterCount = 5,
-    .viableTypes = F_GRASS | F_FIRE | F_WATER,
     .viableFamilies = sRivalViableFamilies,
     .aces =
     {
@@ -3409,7 +3443,6 @@ static const struct BossEncounterLevel sWallyEncounters[] = {
     {44, 48}, // Victory Road rematch
 };
 
-
 static const enum Species sWallyViableFamilies[] =
 {
     SPECIES_NONE,
@@ -3417,11 +3450,8 @@ static const enum Species sWallyViableFamilies[] =
 
 const struct BossRosterPool gWallyBossPool =
 {
-    .normalLevel = 43,
-    .aceLevel = 45,
     .encounters = sWallyEncounters,
     .encounterCount = 3,
-    .viableTypes = F_PSYCHIC | F_FIGHTING | F_FAIRY,
     .viableFamilies = sWallyViableFamilies,
     .aces =
     {
@@ -3459,11 +3489,21 @@ const struct BossRosterPool gWallyBossPool =
 
 
 // - KKKK - Boss Roster - TEAM AQUA: ARCHIE
+
+static const struct BossEncounterLevel sArchieEncounters[] = {
+    {41, 43}, // Archie
+};
+
+static const enum Species sArchieViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gArchieBossPool =
 {
-    .normalLevel = 41,
-    .aceLevel = 43,
-    .viableTypes = F_WATER | F_DARK | F_FIGHTING,
+    .encounters = sArchieEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sArchieViableFamilies,
     .aces =
     {
         {
@@ -3710,13 +3750,16 @@ static const struct BossEncounterLevel sMaxieEncounters[] = {
     {42, 44}, // Mossdeep
 };
 
+static const enum Species sMaxieViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gMaxieBossPool =
 {
-    .normalLevel = 24,
-    .aceLevel = 25,
     .encounters = sMaxieEncounters,
     .encounterCount = 3,
-    .viableTypes = F_FIRE | F_GROUND,
+    .viableFamilies = sMaxieViableFamilies,
     .aces =
     {
         {
@@ -3956,11 +3999,21 @@ const struct BossRosterPool gMaxieBossPool =
 
 
 // - KKKK - Boss Roster - TEAM AQUA: MATT
+
+static const struct BossEncounterLevel sMattEncounters[] = {
+    {34, 34}, // Matt
+};
+
+static const enum Species sMattViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gMattBossPool =
 {
-    .normalLevel = 34,
-    .aceLevel = 34,
-    .viableTypes = F_WATER | F_DARK,
+    .encounters = sMattEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sMattViableFamilies,
     .aces =
     {
         {
@@ -4206,13 +4259,16 @@ static const struct BossEncounterLevel sShellyEncounters[] = {
     {37, 37}, // Seafloor Cavern
 };
 
+static const enum Species sShellyViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gShellyBossPool =
 {
-    .normalLevel = 28,
-    .aceLevel = 28,
     .encounters = sShellyEncounters,
     .encounterCount = 2,
-    .viableTypes = F_WATER | F_DARK,
+    .viableFamilies = sShellyViableFamilies,
     .aces =
     {
         {
@@ -4459,13 +4515,16 @@ static const struct BossEncounterLevel sTabithaEncounters[] = {
     {36, 40}, // Mossdeep
 };
 
+static const enum Species sTabithaViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gTabithaBossPool =
 {
-    .normalLevel = 20,
-    .aceLevel = 22,
     .encounters = sTabithaEncounters,
     .encounterCount = 3,
-    .viableTypes = F_FIRE | F_GROUND,
+    .viableFamilies = sTabithaViableFamilies,
     .aces =
     {
         {
@@ -4705,11 +4764,21 @@ const struct BossRosterPool gTabithaBossPool =
 
 
 // - KKKK - Boss Roster - STEVEN
+
+static const struct BossEncounterLevel sStevenEncounters[] = {
+    {76, 78}, // Steven
+};
+
+static const enum Species sStevenViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gStevenBossPool =
 {
-    .normalLevel = 76,
-    .aceLevel = 78,
-    .viableTypes = F_STEEL | F_ROCK,
+    .encounters = sStevenEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sStevenViableFamilies,
     .aces =
     {
         {
@@ -4949,11 +5018,21 @@ const struct BossRosterPool gStevenBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: BROCK
+
+static const struct BossEncounterLevel sBrockEncounters[] = {
+    {12, 15}, // badge battle
+};
+
+static const enum Species sBrockViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gBrockBossPool =
 {
-    .normalLevel = 12,
-    .aceLevel = 15,
-    .viableTypes = F_ROCK,
+    .encounters = sBrockEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sBrockViableFamilies,
     .aces =
     {
         {
@@ -5193,11 +5272,21 @@ const struct BossRosterPool gBrockBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: MISTY
+
+static const struct BossEncounterLevel sMistyEncounters[] = {
+    {18, 21}, // badge battle
+};
+
+static const enum Species sMistyViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gMistyBossPool =
 {
-    .normalLevel = 18,
-    .aceLevel = 21,
-    .viableTypes = F_WATER,
+    .encounters = sMistyEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sMistyViableFamilies,
     .aces =
     {
         {
@@ -5437,11 +5526,21 @@ const struct BossRosterPool gMistyBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: LT. SURGE
+
+static const struct BossEncounterLevel sLtSurgeEncounters[] = {
+    {21, 24}, // badge battle
+};
+
+static const enum Species sLtSurgeViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gLtSurgeBossPool =
 {
-    .normalLevel = 21,
-    .aceLevel = 24,
-    .viableTypes = F_ELECTRIC,
+    .encounters = sLtSurgeEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sLtSurgeViableFamilies,
     .aces =
     {
         {
@@ -5681,11 +5780,21 @@ const struct BossRosterPool gLtSurgeBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: ERIKA
+
+static const struct BossEncounterLevel sErikaEncounters[] = {
+    {24, 27}, // badge battle
+};
+
+static const enum Species sErikaViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gErikaBossPool =
 {
-    .normalLevel = 24,
-    .aceLevel = 27,
-    .viableTypes = F_GRASS,
+    .encounters = sErikaEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sErikaViableFamilies,
     .aces =
     {
         {
@@ -5925,11 +6034,21 @@ const struct BossRosterPool gErikaBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: KOGA
+
+static const struct BossEncounterLevel sKogaEncounters[] = {
+    {30, 33}, // badge battle
+};
+
+static const enum Species sKogaViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gKogaBossPool =
 {
-    .normalLevel = 30,
-    .aceLevel = 33,
-    .viableTypes = F_POISON,
+    .encounters = sKogaEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sKogaViableFamilies,
     .aces =
     {
         {
@@ -6169,11 +6288,21 @@ const struct BossRosterPool gKogaBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: SABRINA
+
+static const struct BossEncounterLevel sSabrinaEncounters[] = {
+    {33, 36}, // badge battle
+};
+
+static const enum Species sSabrinaViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gSabrinaBossPool =
 {
-    .normalLevel = 33,
-    .aceLevel = 36,
-    .viableTypes = F_PSYCHIC,
+    .encounters = sSabrinaEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sSabrinaViableFamilies,
     .aces =
     {
         {
@@ -6413,11 +6542,21 @@ const struct BossRosterPool gSabrinaBossPool =
 
 
 // - KKKK - Boss Roster - GYM LEADER: BLAINE
+
+static const struct BossEncounterLevel sBlaineEncounters[] = {
+    {36, 39}, // badge battle
+};
+
+static const enum Species sBlaineViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gBlaineBossPool =
 {
-    .normalLevel = 36,
-    .aceLevel = 39,
-    .viableTypes = F_FIRE,
+    .encounters = sBlaineEncounters,
+    .encounterCount = 1,
+    .viableFamilies = sBlaineViableFamilies,
     .aces =
     {
         {
@@ -6664,13 +6803,16 @@ static const struct BossEncounterLevel sGiovanniEncounters[] = {
     {42, 50}, // Viridian Gym
 };
 
+static const enum Species sGiovanniViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gGiovanniBossPool =
 {
-    .normalLevel = 30,
-    .aceLevel = 35,
     .encounters = sGiovanniEncounters,
     .encounterCount = 3,
-    .viableTypes = F_GROUND,
+    .viableFamilies = sGiovanniViableFamilies,
     .aces =
     {
         {
@@ -6916,13 +7058,16 @@ static const struct BossEncounterLevel sLoreleiEncounters[] = {
     {63, 66}, // rematch
 };
 
+static const enum Species sLoreleiViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gLoreleiBossPool =
 {
-    .normalLevel = 48,
-    .aceLevel = 52,
     .encounters = sLoreleiEncounters,
     .encounterCount = 2,
-    .viableTypes = F_ICE,
+    .viableFamilies = sLoreleiViableFamilies,
     .aces =
     {
         {
@@ -7168,13 +7313,16 @@ static const struct BossEncounterLevel sBrunoKantoEncounters[] = {
     {65, 68}, // rematch
 };
 
+static const enum Species sBrunoKantoViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gBrunoKantoBossPool =
 {
-    .normalLevel = 48,
-    .aceLevel = 52,
     .encounters = sBrunoKantoEncounters,
     .encounterCount = 2,
-    .viableTypes = F_FIGHTING,
+    .viableFamilies = sBrunoKantoViableFamilies,
     .aces =
     {
         {
@@ -7420,13 +7568,16 @@ static const struct BossEncounterLevel sAgathaEncounters[] = {
     {65, 70}, // rematch
 };
 
+static const enum Species sAgathaViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gAgathaBossPool =
 {
-    .normalLevel = 50,
-    .aceLevel = 54,
     .encounters = sAgathaEncounters,
     .encounterCount = 2,
-    .viableTypes = F_GHOST,
+    .viableFamilies = sAgathaViableFamilies,
     .aces =
     {
         {
@@ -7672,13 +7823,16 @@ static const struct BossEncounterLevel sLanceKantoEncounters[] = {
     {66, 72}, // rematch
 };
 
+static const enum Species sLanceKantoViableFamilies[] =
+{
+    SPECIES_NONE,
+};
+
 const struct BossRosterPool gLanceKantoBossPool =
 {
-    .normalLevel = 52,
-    .aceLevel = 56,
     .encounters = sLanceKantoEncounters,
     .encounterCount = 2,
-    .viableTypes = F_DRAGON,
+    .viableFamilies = sLanceKantoViableFamilies,
     .aces =
     {
         {
@@ -7939,11 +8093,8 @@ static const enum Species sRivalKantoViableFamilies[] =
 
 const struct BossRosterPool gRivalKantoBossPool =
 {
-    .normalLevel = 18,
-    .aceLevel = 20,
     .encounters = sRivalKantoEncounters,
     .encounterCount = 9,
-    .viableTypes = F_GRASS | F_FIRE | F_WATER,
     .viableFamilies = sRivalKantoViableFamilies,
     .aces =
     {

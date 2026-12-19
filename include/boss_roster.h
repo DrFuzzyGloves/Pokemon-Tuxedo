@@ -6,14 +6,13 @@
 #include "constants/species.h"
 #include "constants/moves.h"
 #include "constants/items.h"
-#include "constants/wild_families.h"
 
 u8 GetLeaderIdFromTrainerId(u16 trainerId);
 
   //================================================================//
  // - KKKK - Boss battles                                          //
 //================================================================//
-// Slim ace pools + runtime fillers from wild families or a species list.
+// Slim ace pools + runtime fillers from each boss's species list.
 // Bands: 1-15 / 16-27 / 28-40 / 41-100.
 // Per band: moves, item, abilityNum (0/1/2), forcedSpecies (NONE = family + evo).
 
@@ -39,12 +38,9 @@ struct BossEncounterLevel {
 };
 
 struct BossRosterPool {
-    u8 normalLevel;    // fallback when this fight has no encounter row
-    u8 aceLevel;
-    const struct BossEncounterLevel *encounters; // NULL = always use the fallback levels
+    const struct BossEncounterLevel *encounters;
     u8 encounterCount;
-    u32 viableTypes;   // F_* mask for filler scan when viableFamilies is NULL
-    const enum Species *viableFamilies; // SPECIES_NONE-terminated filler list, or NULL
+    const enum Species *viableFamilies; // SPECIES_NONE-terminated filler list
     struct BossAceEntry aces[BOSS_ACE_COUNT];
 };
 

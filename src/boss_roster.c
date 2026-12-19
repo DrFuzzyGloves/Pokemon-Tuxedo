@@ -6,7 +6,6 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/abilities.h"
-#include "constants/wild_families.h"
 #include "battle_main.h"
 #include "battle_setup.h"
 #include "battle.h"
@@ -15,7 +14,6 @@
 #include "boss_roster.h"
 #include "event_data.h"
 #include "gameplay_data.h"
-#include "wild_families.h"
 #include "string_util.h"
 #include "battle_gimmick.h"
 #include "item.h"
@@ -1000,215 +998,6 @@ static void ApplyBossStageOrEvolution(struct Pokemon *mon, const struct BossAceE
     ApplyDynamicEvolution(mon, EVO_ZERO_LEVEL_BOSS);
 }
 
-// Classic and Average share the same tier bands. Custom uses Average.
-static u8 RollFillerTier(u8 mode)
-{
-    u16 roll = GetBossRoll(mode, 1024);
-    u8 ai = gSaveBlock2Ptr->diffAI;
-
-    switch (ai)
-    {
-    case 1: // Rookie
-        if (roll <= 255)
-            return T_1;
-        if (roll <= 766)
-            return T_2;
-        if (roll <= 980)
-            return T_3;
-        return T_4;
-    case 2: // Novice
-        if (roll <= 127)
-            return T_1;
-        if (roll <= 666)
-            return T_2;
-        if (roll <= 920)
-            return T_3;
-        return T_4;
-    case 4: // Experienced
-        if (roll <= 255)
-            return T_2;
-        if (roll <= 800)
-            return T_3;
-        return T_4;
-    case 5: // Veteran
-        if (roll <= 700)
-            return T_3;
-        return T_4;
-    case 6: // Expert
-        if (roll <= 511)
-            return T_3;
-        return T_4;
-    case 0: // Classic
-    case 3: // Average
-    default:
-        if (roll <= 511)
-            return T_2;
-        if (roll <= 900)
-            return T_3;
-        return T_4;
-    }
-}
-
-// Collect families of one tier matching typeMask ∩ viableTypes.
-static u8 CollectFillerFamilyIndices(u32 viableTypes, u32 typeMask, u8 tier, u16 *outIndices)
-{
-    u8 count = 0;
-    u32 i;
-    u32 need = viableTypes & typeMask;
-
-    if (need == 0)
-        need = viableTypes;
-
-    for (i = 0; i < gWildFamilyCount && count < BOSS_FILLER_POOL_MAX; i++)
-    {
-        const struct WildFamilyInfo *family = &gWildFamilies[i];
-        if (family->spawn == SPECIES_NONE || family->tier != tier)
-            continue;
-        if ((family->types & need) == 0)
-            continue;
-        if (!IsSpeciesAllowedByGenCap(family->spawn))
-            continue;
-        outIndices[count++] = i;
-    }
-    return count;
-}
-
-static u8 CollectFillerFamilyIndicesWithFallback(u32 viableTypes, u32 typeMask, u8 mode, u16 *outIndices)
-{
-    static const u8 sTierOrder[] = {T_4, T_3, T_2, T_1};
-    u8 rolled = RollFillerTier(mode);
-    u8 count = CollectFillerFamilyIndices(viableTypes, typeMask, rolled, outIndices);
-    u8 i;
-
-    if (count != 0)
-        return count;
-
-    for (i = 0; i < ARRAY_COUNT(sTierOrder); i++)
-    {
-        if (sTierOrder[i] == rolled)
-            continue;
-        count = CollectFillerFamilyIndices(viableTypes, typeMask, sTierOrder[i], outIndices);
-        if (count != 0)
-            return count;
-    }
-    return 0;
-}
-
-static enum Species PickWeightedFamilySpawn(const u16 *indices, u8 count, u8 mode,
-                                           const enum Species *used, u8 usedCount)
-{
-    u16 weights[BOSS_FILLER_POOL_MAX];
-    u16 total = 0;
-    u16 roll, cursor = 0;
-    u8 i, j;
-
-    if (count == 0)
-        return SPECIES_NONE;
-
-    for (i = 0; i < count; i++)
-    {
-        enum Species pick = gWildFamilies[indices[i]].spawn;
-        bool8 taken = FALSE;
-        u8 weight = GetRegionHomeTicketMult(pick);
-
-        for (j = 0; j < usedCount; j++)
-        {
-            if (used[j] == pick)
-            {
-                taken = TRUE;
-                break;
-            }
-        }
-        if (taken || pick == SPECIES_NONE)
-        {
-            weights[i] = 0;
-            continue;
-        }
-        weights[i] = weight;
-        total += weight;
-    }
-
-    if (total == 0)
-        return SPECIES_NONE;
-
-    roll = GetBossRoll(mode, total);
-    for (i = 0; i < count; i++)
-    {
-        if (weights[i] == 0)
-            continue;
-        cursor += weights[i];
-        if (roll < cursor)
-            return gWildFamilies[indices[i]].spawn;
-    }
-    return gWildFamilies[indices[count - 1]].spawn;
-}
-
-// Prefer viable types that have been picked least so far (avoid 5× one type).
-static u32 BuildUnderrepresentedTypeMask(u32 viableTypes, const u8 *typeCounts)
-{
-    u8 minCount = 255;
-    u32 under = 0;
-    u8 t;
-
-    for (t = 0; t < NUMBER_OF_MON_TYPES; t++)
-    {
-        u32 bit = (1u << t);
-        if ((viableTypes & bit) == 0)
-            continue;
-        if (typeCounts[t] < minCount)
-            minCount = typeCounts[t];
-    }
-
-    for (t = 0; t < NUMBER_OF_MON_TYPES; t++)
-    {
-        u32 bit = (1u << t);
-        if ((viableTypes & bit) == 0)
-            continue;
-        if (typeCounts[t] == minCount)
-            under |= bit;
-    }
-    return under != 0 ? under : viableTypes;
-}
-
-static void CreditTypeTickets(u32 familyTypes, u32 viableTypes, u8 *typeCounts)
-{
-    u8 t;
-    for (t = 0; t < NUMBER_OF_MON_TYPES; t++)
-    {
-        u32 bit = (1u << t);
-        if ((viableTypes & bit) && (familyTypes & bit))
-            typeCounts[t]++;
-    }
-}
-
-static enum Species PickBalancedFiller(u32 viableTypes, u8 mode,
-                                       const enum Species *used, u8 usedCount,
-                                       u8 *typeCounts)
-{
-    u16 indices[BOSS_FILLER_POOL_MAX];
-    u8 count;
-    u32 prefer = BuildUnderrepresentedTypeMask(viableTypes, typeCounts);
-    enum Species pick;
-    const struct WildFamilyInfo *family;
-
-    count = CollectFillerFamilyIndicesWithFallback(viableTypes, prefer, mode, indices);
-    pick = PickWeightedFamilySpawn(indices, count, mode, used, usedCount);
-    if (pick == SPECIES_NONE && prefer != viableTypes)
-    {
-        count = CollectFillerFamilyIndicesWithFallback(viableTypes, viableTypes, mode, indices);
-        pick = PickWeightedFamilySpawn(indices, count, mode, used, usedCount);
-    }
-    if (pick == SPECIES_NONE)
-        return SPECIES_NONE;
-
-    family = GetWildFamilyBySpawn(pick);
-    if (family != NULL)
-        CreditTypeTickets(family->types, viableTypes, typeCounts);
-    else
-        CreditTypeTickets((1u << GetSpeciesType(pick, 0)), viableTypes, typeCounts);
-    return pick;
-}
-
 static u8 CollectLegalAceIndices(const struct BossRosterPool *pool, u8 *out)
 {
     u8 count = 0;
@@ -1293,7 +1082,7 @@ static void WriteAceSlot(const struct BossRosterPool *pool, u8 aceIndex, u8 slot
     outIsAce[slot] = TRUE;
 }
 
-// 0xFF means this fight has no encounter row, so the pool levels stay in use.
+// 0xFF means this fight has no encounter row.
 static u8 GetBossEncounterIndex(u8 leaderId, u16 trainerId)
 {
     switch (leaderId)
@@ -1375,7 +1164,7 @@ static u8 GetBossEncounterIndex(u8 leaderId, u16 trainerId)
         case TRAINER_MAY_LILYCOVE_MUDKIP:
             return 4;
         default:
-            return 0xFF;
+            return 0;
         }
     case BOSS_ROSTER_WALLY:
         if (trainerId == TRAINER_WALLY_MAUVILLE)
@@ -1454,25 +1243,35 @@ static u8 GetBossEncounterIndex(u8 leaderId, u16 trainerId)
         case TRAINER_CHAMPION_REMATCH_CHARMANDER:
             return 8;
         default:
-            return 0xFF;
+            return 0;
         }
+    case BOSS_ROSTER_ARCHIE:
+    case BOSS_ROSTER_MATT:
+    case BOSS_ROSTER_STEVEN:
+    case BOSS_ROSTER_BROCK:
+    case BOSS_ROSTER_MISTY:
+    case BOSS_ROSTER_LT_SURGE:
+    case BOSS_ROSTER_ERIKA:
+    case BOSS_ROSTER_KOGA:
+    case BOSS_ROSTER_SABRINA:
+    case BOSS_ROSTER_BLAINE:
+        return 0;
     default:
         return 0xFF;
     }
 }
 
-static void GetBossEncounterLevels(u8 leaderId, u16 trainerId, const struct BossRosterPool *pool,
-                                   u8 *normalLevel, u8 *aceLevel)
+static bool8 GetBossEncounterLevels(u8 leaderId, u16 trainerId, const struct BossRosterPool *pool,
+                                    u8 *normalLevel, u8 *aceLevel)
 {
     u8 index = GetBossEncounterIndex(leaderId, trainerId);
 
-    *normalLevel = pool->normalLevel;
-    *aceLevel = pool->aceLevel;
-    if (pool->encounters != NULL && index < pool->encounterCount)
-    {
-        *normalLevel = pool->encounters[index].normalLevel;
-        *aceLevel = pool->encounters[index].aceLevel;
-    }
+    if (pool->encounters == NULL || index >= pool->encounterCount)
+        return FALSE;
+
+    *normalLevel = pool->encounters[index].normalLevel;
+    *aceLevel = pool->encounters[index].aceLevel;
+    return TRUE;
 }
 
 static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
@@ -1492,7 +1291,6 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     u8 i;
     u8 normalLevel;
     u8 aceLevel;
-    bool8 useFamilyList;
 
     sDraftKind = BOSS_DRAFT_NORMAL;
     sDraftCount = 0;
@@ -1506,7 +1304,10 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     aceCount = CollectLegalAceIndices(pool, aceIndices);
     if (aceCount == 0)
         return FALSE;
-    GetBossEncounterLevels(leaderId, trainerId, pool, &normalLevel, &aceLevel);
+    if (!GetBossEncounterLevels(leaderId, trainerId, pool, &normalLevel, &aceLevel))
+        return FALSE;
+    if (!FamilyListHasEntries(pool->viableFamilies))
+        return FALSE;
 
     if (mode == 1)
     {
@@ -1517,26 +1318,14 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         InitBossSeed(tId, leaderId, gSaveBlock3Ptr->bossResetCount);
     }
 
-    useFamilyList = FamilyListHasEntries(pool->viableFamilies);
-
+    for (i = 0; i < BOSS_FILLER_COUNT; i++)
     {
-        u8 typeCounts[NUMBER_OF_MON_TYPES] = {0};
+        enum Species pick = PickListedFamily(pool->viableFamilies, mode, used, usedCount);
 
-        for (i = 0; i < BOSS_FILLER_COUNT; i++)
-        {
-            enum Species pick;
-
-            if (useFamilyList)
-                pick = PickListedFamily(pool->viableFamilies, mode, used, usedCount);
-            else
-                pick = SPECIES_NONE;
-            if (pick == SPECIES_NONE)
-                pick = PickBalancedFiller(pool->viableTypes, mode, used, usedCount, typeCounts);
-            if (pick == SPECIES_NONE)
-                return FALSE;
-            WriteFillerSlot(pick, normalLevel, i, outSpecies, outLevels, outAceRefs, outIsAce);
-            used[usedCount++] = pick;
-        }
+        if (pick == SPECIES_NONE)
+            return FALSE;
+        WriteFillerSlot(pick, normalLevel, i, outSpecies, outLevels, outAceRefs, outIsAce);
+        used[usedCount++] = pick;
     }
 
     if (leaderId == BOSS_ROSTER_TATE_AND_LIZA)

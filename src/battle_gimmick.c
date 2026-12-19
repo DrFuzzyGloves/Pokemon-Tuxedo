@@ -7,14 +7,105 @@
 #include "battle_z_move.h"
 #include "battle_setup.h"
 #include "battle_util.h"
+#include "event_data.h"
 #include "item.h"
 #include "palette.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "sprite.h"
 #include "util.h"
 #include "test_runner.h"
+#include "constants/form_change_types.h"
 
 #include "data/gimmicks.h"
+
+bool32 IsGimmickOptionEnabled(enum Gimmick gimmick)
+{
+#if TESTING
+    return TRUE;
+#else
+    switch (gimmick)
+    {
+    case GIMMICK_MEGA:
+        return gSaveBlock2Ptr->gimmickMega;
+    case GIMMICK_ULTRA_BURST:
+    case GIMMICK_Z_MOVE:
+        return gSaveBlock2Ptr->gimmickZMoves;
+    case GIMMICK_DYNAMAX:
+        return gSaveBlock2Ptr->gimmickDynamax;
+    case GIMMICK_TERA:
+        return gSaveBlock2Ptr->gimmickTera;
+    default:
+        return TRUE;
+    }
+#endif
+}
+
+bool32 IsMegaEvolutionPermanent(void)
+{
+#if TESTING
+    return FALSE;
+#else
+    return gSaveBlock2Ptr->gimmickMega && gSaveBlock3Ptr->gimmickMegaPermanent;
+#endif
+}
+
+bool32 IsTeraRefreshEnabled(void)
+{
+#if TESTING
+    return FALSE;
+#else
+    return gSaveBlock2Ptr->gimmickTera && gSaveBlock3Ptr->gimmickTeraRefresh;
+#endif
+}
+
+void RevertMegaFormsInPartyAndBoxes(void)
+{
+    u32 i;
+    u32 boxId;
+    u32 slot;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            continue;
+        if (gSpeciesInfo[GetMonData(&gPlayerParty[i], MON_DATA_SPECIES)].isMegaEvolution)
+            TryFormChange(&gPlayerParty[i], FORM_CHANGE_END_BATTLE, B_TRAINER_0);
+    }
+
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    {
+        for (slot = 0; slot < IN_BOX_COUNT; slot++)
+        {
+            struct BoxPokemon *boxMon = GetBoxedMonPtr(boxId, slot);
+            enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES_OR_EGG, NULL);
+            if (species == SPECIES_NONE || species == SPECIES_EGG)
+                continue;
+            if (gSpeciesInfo[GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL)].isMegaEvolution)
+                TryBoxMonFormChange(boxMon, FORM_CHANGE_END_BATTLE);
+        }
+    }
+}
+
+void TryRechargeTeraOrbAfterBattle(void)
+{
+    if (IsTeraRefreshEnabled() && B_FLAG_TERA_ORB_CHARGED != 0)
+        FlagSet(B_FLAG_TERA_ORB_CHARGED);
+}
+
+void SyncPermanentMegaGimmickState(void)
+{
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (gBattleMons[battler].species != SPECIES_NONE
+         && gSpeciesInfo[gBattleMons[battler].species].isMegaEvolution)
+        {
+            SetActiveGimmick(battler, GIMMICK_MEGA);
+            SetGimmickAsActivated(battler, GIMMICK_MEGA);
+        }
+    }
+}
 
 // Populates gBattleStruct->gimmick.usableGimmick for each battler.
 void AssignUsableGimmicks(void)
@@ -37,6 +128,8 @@ void AssignUsableGimmicks(void)
 // - JJJJ14 - CanActivate gate (per-gimmick CanActivate + options)
 bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
+    if (!IsGimmickOptionEnabled(gimmick))
+        return FALSE;
     return gGimmicksInfo[gimmick].CanActivate != NULL && gGimmicksInfo[gimmick].CanActivate(battler);
 }
 

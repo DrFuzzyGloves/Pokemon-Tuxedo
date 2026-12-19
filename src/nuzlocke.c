@@ -747,8 +747,10 @@ void Nuzlocke_ResetToSchoolDesk(void)
     u8 battleItems = gSaveBlock2Ptr->battleItems;
     u8 gimmickZ = gSaveBlock2Ptr->gimmickZMoves;
     u8 gimmickM = gSaveBlock2Ptr->gimmickMega;
+    u8 gimmickMPerm = gSaveBlock3Ptr->gimmickMegaPermanent;
     u8 gimmickD = gSaveBlock2Ptr->gimmickDynamax;
     u8 gimmickT = gSaveBlock2Ptr->gimmickTera;
+    u8 gimmickTRef = gSaveBlock3Ptr->gimmickTeraRefresh;
     u8 wildWeightsOff = gSaveBlock2Ptr->wildWeightsOff;
     u8 physSpecSplit = gSaveBlock3Ptr->physSpecSplit;
     u8 gen1To = gSaveBlock3Ptr->gen1To;
@@ -779,8 +781,10 @@ void Nuzlocke_ResetToSchoolDesk(void)
     gSaveBlock2Ptr->battleItems = battleItems;
     gSaveBlock2Ptr->gimmickZMoves = gimmickZ;
     gSaveBlock2Ptr->gimmickMega = gimmickM;
+    gSaveBlock3Ptr->gimmickMegaPermanent = gimmickMPerm;
     gSaveBlock2Ptr->gimmickDynamax = gimmickD;
     gSaveBlock2Ptr->gimmickTera = gimmickT;
+    gSaveBlock3Ptr->gimmickTeraRefresh = gimmickTRef;
     gSaveBlock2Ptr->wildWeightsOff = wildWeightsOff;
     gSaveBlock2Ptr->preserveOptions = TRUE;
     gSaveBlock3Ptr->nuzlocke = nuz;

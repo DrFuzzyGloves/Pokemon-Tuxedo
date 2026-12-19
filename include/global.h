@@ -305,7 +305,9 @@ struct SaveBlock3
     u8 optionsFollowers:2; // OPTIONS_FOLLOWERS_[ON/OFF/SMART]
     u8 optionsVolume:2;    // OPTIONS_VOLUME_[100/75/50/25]
     u8 followersMigrated:1; // one-time copy from SaveBlock2 legacy bit
-    u8 optionsVolumePad:3;
+    u8 gimmickMegaPermanent:1; // JJJJ14 Mega Off/On/Permanent (with gimmickMega)
+    u8 gimmickTeraRefresh:1;   // JJJJ14 Tera Off/On/Refresh (with gimmickTera)
+    u8 optionsVolumePad:1;
     u8 bossResetCount;      // KKKK seeded boss draft; wraps 0-15 on R.E.S.E.T.
 }; /* max size 1624 bytes */
 

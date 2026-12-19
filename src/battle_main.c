@@ -3394,6 +3394,13 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
     }
     #endif // TESTING
 
+    // Mega Permanent: already-mega party mons keep the mega indicator / one-mega lock.
+    if (gSpeciesInfo[gBattleMons[battler].species].isMegaEvolution)
+    {
+        SetActiveGimmick(battler, GIMMICK_MEGA);
+        SetGimmickAsActivated(battler, GIMMICK_MEGA);
+    }
+
     Ai_UpdateSwitchInData(battler);
 }
 
@@ -3947,6 +3954,7 @@ static void TryDoEventsBeforeFirstTurn(void)
         TurnValuesCleanUp(FALSE);
         memset(&gSpecialStatuses, 0, sizeof(gSpecialStatuses));
         BattlePutTextOnWindow(gText_EmptyString3, B_WIN_MSG);
+        SyncPermanentMegaGimmickState();
         AssignUsableGimmicks();
         SetShellSideArmCategory();
         SetAiLogicDataForTurn(gAiLogicData); // get assumed abilities, hold effects, etc of all battlers
@@ -4062,6 +4070,7 @@ bool32 EndTurnEvents(void) // Called from Battle Script
     gFieldStatuses &= ~STATUS_FIELD_ION_DELUGE;
 
     BattlePutTextOnWindow(gText_EmptyString3, B_WIN_MSG);
+    SyncPermanentMegaGimmickState();
     AssignUsableGimmicks();
     SetShellSideArmCategory();
     SetAiLogicDataForTurn(gAiLogicData); // get assumed abilities, hold effects, etc of all battlers
@@ -5709,6 +5718,7 @@ static void HandleEndTurn_FinishBattle(void)
             if (!changedForm && B_RECALCULATE_STATS >= GEN_5)
                 CalculateMonStats(&gParties[B_TRAINER_0][i]);
         }
+        TryRechargeTeraOrbAfterBattle();
         RecordedBattle_SetPlaybackFinished();
         if (gTestRunnerEnabled)
             TestRunner_Battle_AfterLastTurn();

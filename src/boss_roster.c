@@ -17,6 +17,12 @@
 #include "gameplay_data.h"
 #include "wild_families.h"
 #include "string_util.h"
+#include "battle_gimmick.h"
+#include "item.h"
+#include "move.h"
+#include "constants/form_change_types.h"
+#include "constants/hold_effects.h"
+#include "constants/pokemon.h"
 
 extern u8 GetPlayerEffectiveAverage(void);
 
@@ -789,6 +795,175 @@ static void ApplyAceBandLoadout(struct Pokemon *mon, const struct BossAceEntry *
     SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
 }
 
+// First mega stone listed for the species, or ITEM_NONE.
+static enum Item GetMegaStoneForSpecies(enum Species species)
+{
+    const struct FormChange *formChanges = GetSpeciesFormChanges(species);
+    u32 i;
+
+    if (formChanges == NULL)
+        return ITEM_NONE;
+
+    for (i = 0; formChanges[i].method != FORM_CHANGE_TERMINATOR; i++)
+    {
+        if (formChanges[i].method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM)
+            return formChanges[i].param1;
+    }
+    return ITEM_NONE;
+}
+
+static bool8 SpeciesCanMegaEvolve(enum Species species)
+{
+    if (GetMegaStoneForSpecies(species) != ITEM_NONE)
+        return TRUE;
+    return DoesSpeciesHaveFormChangeMethod(species, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE);
+}
+
+static enum Item GetTypeZCrystal(enum Type type)
+{
+    static const u16 sTypeZCrystals[NUMBER_OF_MON_TYPES] =
+    {
+        [TYPE_NORMAL] = ITEM_NORMALIUM_Z,
+        [TYPE_FIGHTING] = ITEM_FIGHTINIUM_Z,
+        [TYPE_FLYING] = ITEM_FLYINIUM_Z,
+        [TYPE_POISON] = ITEM_POISONIUM_Z,
+        [TYPE_GROUND] = ITEM_GROUNDIUM_Z,
+        [TYPE_ROCK] = ITEM_ROCKIUM_Z,
+        [TYPE_BUG] = ITEM_BUGINIUM_Z,
+        [TYPE_GHOST] = ITEM_GHOSTIUM_Z,
+        [TYPE_STEEL] = ITEM_STEELIUM_Z,
+        [TYPE_FIRE] = ITEM_FIRIUM_Z,
+        [TYPE_WATER] = ITEM_WATERIUM_Z,
+        [TYPE_GRASS] = ITEM_GRASSIUM_Z,
+        [TYPE_ELECTRIC] = ITEM_ELECTRIUM_Z,
+        [TYPE_PSYCHIC] = ITEM_PSYCHIUM_Z,
+        [TYPE_ICE] = ITEM_ICIUM_Z,
+        [TYPE_DRAGON] = ITEM_DRAGONIUM_Z,
+        [TYPE_DARK] = ITEM_DARKINIUM_Z,
+        [TYPE_FAIRY] = ITEM_FAIRIUM_Z,
+    };
+
+    if (type <= TYPE_NONE || type >= NUMBER_OF_MON_TYPES)
+        return ITEM_NONE;
+    return sTypeZCrystals[type];
+}
+
+static enum Item GetZCrystalForMon(struct Pokemon *mon)
+{
+    u8 i;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        enum Item crystal;
+        if (move == MOVE_NONE)
+            continue;
+        if (GetMovePower(move) == 0)
+            continue;
+        crystal = GetTypeZCrystal(GetMoveType(move));
+        if (crystal != ITEM_NONE)
+            return crystal;
+    }
+    return GetTypeZCrystal(gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].types[0]);
+}
+
+// Give bosses access to whatever gimmicks the player enabled, when a viable mon exists.
+static void ApplyBossPartyGimmicks(struct Pokemon *party, u8 partySize)
+{
+    u8 aceIndex = partySize - 1;
+    u8 i;
+    u8 usedSlots = 0; // bit per party index already assigned a gimmick item/role
+
+    if (partySize == 0)
+        return;
+
+    if (gSaveBlock2Ptr->gimmickMega)
+    {
+        enum Species aceSpecies = GetMonData(&party[aceIndex], MON_DATA_SPECIES);
+        enum Item megaStone = GetMegaStoneForSpecies(aceSpecies);
+
+        if (megaStone != ITEM_NONE)
+        {
+            SetMonData(&party[aceIndex], MON_DATA_HELD_ITEM, &megaStone);
+            usedSlots |= (1u << aceIndex);
+        }
+        else if (SpeciesCanMegaEvolve(aceSpecies))
+        {
+            // Wish mega / move mega — no stone override needed.
+            usedSlots |= (1u << aceIndex);
+        }
+    }
+
+    if (gSaveBlock2Ptr->gimmickTera && gBattleStruct != NULL)
+    {
+        for (i = 0; i < partySize; i++)
+        {
+            u8 slot = (aceIndex + i) % partySize;
+            enum Species species;
+            enum Type teraType;
+            enum Item held;
+
+            if (usedSlots & (1u << slot))
+                continue;
+            held = GetMonData(&party[slot], MON_DATA_HELD_ITEM);
+            if (held != ITEM_NONE && GetItemHoldEffect(held) == HOLD_EFFECT_MEGA_STONE)
+                continue;
+
+            species = GetMonData(&party[slot], MON_DATA_SPECIES);
+            teraType = gSpeciesInfo[species].types[0];
+            if (teraType == TYPE_NONE)
+                teraType = TYPE_NORMAL;
+            SetMonData(&party[slot], MON_DATA_TERA_TYPE, &teraType);
+            gBattleStruct->opponentMonCanTera |= (1u << slot);
+            usedSlots |= (1u << slot);
+            break;
+        }
+    }
+
+    if (gSaveBlock2Ptr->gimmickDynamax && gBattleStruct != NULL)
+    {
+        for (i = 0; i < partySize; i++)
+        {
+            u8 slot = (aceIndex + i) % partySize;
+            u32 dynamaxLevel = 10;
+            enum Item held;
+
+            if (usedSlots & (1u << slot))
+                continue;
+            held = GetMonData(&party[slot], MON_DATA_HELD_ITEM);
+            if (held != ITEM_NONE && GetItemHoldEffect(held) == HOLD_EFFECT_MEGA_STONE)
+                continue;
+
+            SetMonData(&party[slot], MON_DATA_DYNAMAX_LEVEL, &dynamaxLevel);
+            gBattleStruct->opponentMonCanDynamax |= (1u << slot);
+            usedSlots |= (1u << slot);
+            break;
+        }
+    }
+
+    if (gSaveBlock2Ptr->gimmickZMoves)
+    {
+        for (i = 0; i < partySize; i++)
+        {
+            u8 slot = (aceIndex + i) % partySize;
+            enum Item crystal;
+            enum Item held;
+
+            if (usedSlots & (1u << slot))
+                continue;
+            held = GetMonData(&party[slot], MON_DATA_HELD_ITEM);
+            if (held != ITEM_NONE && GetItemHoldEffect(held) == HOLD_EFFECT_MEGA_STONE)
+                continue;
+
+            crystal = GetZCrystalForMon(&party[slot]);
+            if (crystal == ITEM_NONE)
+                continue;
+            SetMonData(&party[slot], MON_DATA_HELD_ITEM, &crystal);
+            usedSlots |= (1u << slot);
+            break;
+        }
+    }
+}
+
 // SPECIES_NONE = keep family and run normal (d)evolve. Anything else replaces the mon.
 static void ApplyBossStageOrEvolution(struct Pokemon *mon, const struct BossAceEntry *ace, bool8 isAce, u8 level)
 {
@@ -1340,6 +1515,7 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
     for (i = partySize; i < PARTY_SIZE; i++)
         ZeroMonData(&enemyParty[i]);
 
+    ApplyBossPartyGimmicks(enemyParty, partySize);
     return TRUE;
 }
 

@@ -32,6 +32,14 @@ bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmi
 bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick);
 void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick);
 
+// - JJJJ14 - Options gimmick gates / Mega Permanent / Tera Refresh
+bool32 IsGimmickOptionEnabled(enum Gimmick gimmick);
+bool32 IsMegaEvolutionPermanent(void);
+bool32 IsTeraRefreshEnabled(void);
+void RevertMegaFormsInPartyAndBoxes(void);
+void TryRechargeTeraOrbAfterBattle(void);
+void SyncPermanentMegaGimmickState(void);
+
 void ChangeGimmickTriggerSprite(u32 spriteId, u32 animId);
 void CreateGimmickTriggerSprite(enum BattlerId battler);
 bool32 IsGimmickTriggerSpriteActive(void);

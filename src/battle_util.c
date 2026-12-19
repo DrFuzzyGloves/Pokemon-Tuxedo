@@ -8611,7 +8611,11 @@ static bool32 CanBattlerFormChange(enum BattlerId battler, enum FormChanges meth
             return TRUE;
         // Fallthrough
     case FORM_CHANGE_FAINT:
-        if (IsBattlerMegaEvolved(battler) || IsBattlerUltraBursted(battler) || IsBattlerInTeraForm(battler) || IsGigantamaxed(battler))
+        // Mega Permanent: keep mega forms after battle / faint.
+        if ((IsBattlerMegaEvolved(battler) && !IsMegaEvolutionPermanent())
+         || IsBattlerUltraBursted(battler)
+         || IsBattlerInTeraForm(battler)
+         || IsGigantamaxed(battler))
             return TRUE;
         break;
     case FORM_CHANGE_BATTLE_SWITCH_OUT:
@@ -8632,14 +8636,17 @@ static bool32 CanBattlerFormChange(enum BattlerId battler, enum FormChanges meth
 
 bool32 TryRevertPartyMonFormChange(u32 partyIndex)
 {
-     bool32 changedForm = FALSE;
+    bool32 changedForm = FALSE;
+    struct Pokemon *mon = &gParties[B_TRAINER_0][partyIndex];
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    bool32 keepMega = IsMegaEvolutionPermanent() && gSpeciesInfo[species].isMegaEvolution;
 
     // Appeared in battle and didn't faint
-    if (gBattleStruct->partyState[B_SIDE_PLAYER][partyIndex].sentOut && GetMonData(&gParties[B_TRAINER_0][partyIndex], MON_DATA_HP) != 0)
-        changedForm = TryFormChange(&gParties[B_TRAINER_0][partyIndex], FORM_CHANGE_END_BATTLE_ENVIRONMENT, B_TRAINER_0);
+    if (gBattleStruct->partyState[B_SIDE_PLAYER][partyIndex].sentOut && GetMonData(mon, MON_DATA_HP) != 0)
+        changedForm = TryFormChange(mon, FORM_CHANGE_END_BATTLE_ENVIRONMENT, B_TRAINER_0);
 
-    if (!changedForm)
-        changedForm = TryFormChange(&gParties[B_TRAINER_0][partyIndex], FORM_CHANGE_END_BATTLE, B_TRAINER_0);
+    if (!changedForm && !keepMega)
+        changedForm = TryFormChange(mon, FORM_CHANGE_END_BATTLE, B_TRAINER_0);
 
     // Clear original species field
     gBattleStruct->partyState[B_SIDE_PLAYER][partyIndex].changedSpecies = SPECIES_NONE;

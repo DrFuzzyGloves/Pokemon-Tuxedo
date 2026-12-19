@@ -26,6 +26,8 @@
 #include "nuzlocke.h"
 #include "gameplay_data.h"
 #include "line_break.h"
+#include "battle_gimmick.h"
+#include "constants/flags.h"
 
   //================================================================//
  // - JJJJ - Difficulty / Options tree                             //
@@ -311,6 +313,8 @@ static u8 ShinyOdds_ProcessInput(u8 selection);
 static void OwWild_DrawChoices(u8 selection);
 static u8 OwWild_ProcessInput(u8 selection);
 static void GimmickToggle_DrawChoices(u8 selection, u8 yRow);
+static void GimmickTriple_DrawChoices(u8 selection, u8 yRow, const u8 *const *labels);
+static u8 GimmickTriple_ProcessInput(u8 selection);
 static u8 OnOff_ProcessInput(u8 selection);
 static bool8 TryOptionExitShortcut(u8 taskId);
 static void UpdateHeaderExitHintMode(u8 buttonMode);
@@ -788,17 +792,31 @@ static const u8 sDesc_GimmickZOn[] = _("Z-Moves can be used in battle.");
 static const u8 sDesc_GimmickZOff[] = _("Z-Moves cannot be used.");
 static const u8 *const sGimmickZDescs[] = { sDesc_GimmickZOff, sDesc_GimmickZOn };
 
-static const u8 sDesc_GimmickMOn[] = _("Mega Evolution can be used in battle.");
 static const u8 sDesc_GimmickMOff[] = _("Mega Evolution cannot be used.");
-static const u8 *const sGimmickMDescs[] = { sDesc_GimmickMOff, sDesc_GimmickMOn };
+static const u8 sDesc_GimmickMOn[] = _("Mega Evolution can be used in battle.");
+static const u8 sDesc_GimmickMPermanent[] = _("Mega forms stay after battle until this setting is changed.");
+static const u8 *const sGimmickMDescs[] = { sDesc_GimmickMOff, sDesc_GimmickMOn, sDesc_GimmickMPermanent };
+static const u8 sText_GimmickPermanent[] = _("PERMANENT");
+static const u8 *const sGimmickMLabels[] = { gText_MuteOff, gText_MuteOn, sText_GimmickPermanent };
 
 static const u8 sDesc_GimmickDOn[] = _("Dynamax and Gigantamax can be used in battle.");
 static const u8 sDesc_GimmickDOff[] = _("Dynamax and Gigantamax cannot be used.");
 static const u8 *const sGimmickDDescs[] = { sDesc_GimmickDOff, sDesc_GimmickDOn };
 
-static const u8 sDesc_GimmickTOn[] = _("Terastallization can be used in battle.");
 static const u8 sDesc_GimmickTOff[] = _("Terastallization cannot be used.");
-static const u8 *const sGimmickTDescs[] = { sDesc_GimmickTOff, sDesc_GimmickTOn };
+static const u8 sDesc_GimmickTOn[] = _("Terastallization can be used in battle.");
+static const u8 sDesc_GimmickTRefresh[] = _("Recharges Terastallize after each battle.");
+static const u8 *const sGimmickTDescs[] = { sDesc_GimmickTOff, sDesc_GimmickTOn, sDesc_GimmickTRefresh };
+static const u8 sText_GimmickRefresh[] = _("REFRESH");
+static const u8 *const sGimmickTLabels[] = { gText_MuteOff, gText_MuteOn, sText_GimmickRefresh };
+
+enum
+{
+    GIMMICK_OPT_OFF = 0,
+    GIMMICK_OPT_ON = 1,
+    GIMMICK_OPT_MEGA_PERMANENT = 2,
+    GIMMICK_OPT_TERA_REFRESH = 2,
+};
 
 static const u8 sDesc_FaintNormal[] = _("Fainted Pokemon can be healed as usual.");
 static const u8 sDesc_FaintGrave[] = _("Fainted Pokemon are sent to the PC and locked there.");
@@ -1403,9 +1421,15 @@ static const u8 *GetSelectedOptionLevelName(u8 taskId)
         switch (selection)
         {
         case MENUITEM_GIM_ZMOVES: return sGimmickZMoves ? sText_DescOn : sText_DescOff;
-        case MENUITEM_GIM_MEGA: return sGimmickMega ? sText_DescOn : sText_DescOff;
+        case MENUITEM_GIM_MEGA:
+            if (sGimmickMega == GIMMICK_OPT_MEGA_PERMANENT)
+                return sText_GimmickPermanent;
+            return sGimmickMega ? sText_DescOn : sText_DescOff;
         case MENUITEM_GIM_DYNAMAX: return sGimmickDynamax ? sText_DescOn : sText_DescOff;
-        case MENUITEM_GIM_TERA: return sGimmickTera ? sText_DescOn : sText_DescOff;
+        case MENUITEM_GIM_TERA:
+            if (sGimmickTera == GIMMICK_OPT_TERA_REFRESH)
+                return sText_GimmickRefresh;
+            return sGimmickTera ? sText_DescOn : sText_DescOff;
         }
         break;
     }
@@ -1705,8 +1729,12 @@ void CB2_InitOptionMenu(void)
         sOwWild = gSaveBlock2Ptr->overworldWild;
         sGimmickZMoves = gSaveBlock2Ptr->gimmickZMoves;
         sGimmickMega = gSaveBlock2Ptr->gimmickMega;
+        if (sGimmickMega && gSaveBlock3Ptr->gimmickMegaPermanent)
+            sGimmickMega = GIMMICK_OPT_MEGA_PERMANENT;
         sGimmickDynamax = gSaveBlock2Ptr->gimmickDynamax;
         sGimmickTera = gSaveBlock2Ptr->gimmickTera;
+        if (sGimmickTera && gSaveBlock3Ptr->gimmickTeraRefresh)
+            sGimmickTera = GIMMICK_OPT_TERA_REFRESH;
         UpdateHeaderExitHintMode(gTasks[taskId].tButtonMode);
         gTasks[taskId].tDiffShop = gSaveBlock2Ptr->diffShop;
         gTasks[taskId].tDiffAI = gSaveBlock2Ptr->diffAI;
@@ -1920,9 +1948,9 @@ static void Task_ShowGimmicksMenu(u8 taskId)
     SetOptionDescriptionMenu(DESC_MENU_GIMMICKS, sGimmickMenuNames, 0xFF);
     DrawMenuItemLabels(sGimmickMenuNames, MENUITEM_GIM_COUNT);
     GimmickToggle_DrawChoices(sGimmickZMoves, MENUITEM_GIM_ZMOVES);
-    GimmickToggle_DrawChoices(sGimmickMega, MENUITEM_GIM_MEGA);
+    GimmickTriple_DrawChoices(sGimmickMega, MENUITEM_GIM_MEGA, sGimmickMLabels);
     GimmickToggle_DrawChoices(sGimmickDynamax, MENUITEM_GIM_DYNAMAX);
-    GimmickToggle_DrawChoices(sGimmickTera, MENUITEM_GIM_TERA);
+    GimmickTriple_DrawChoices(sGimmickTera, MENUITEM_GIM_TERA, sGimmickTLabels);
     gTasks[taskId].tMenuSelection = 0;
     HighlightOptionMenuItem(0);
     DrawOptionDescription(taskId);
@@ -2626,6 +2654,7 @@ static void Task_GimmicksMenuProcessInput(u8 taskId)
     u8 selection = gTasks[taskId].tMenuSelection;
     u8 previousOption;
     u8 *value;
+    bool8 isTriple = FALSE;
 
     if (TryOptionExitShortcut(taskId))
         return;
@@ -2649,22 +2678,29 @@ static void Task_GimmicksMenuProcessInput(u8 taskId)
         break;
     case MENUITEM_GIM_MEGA:
         value = &sGimmickMega;
+        isTriple = TRUE;
         break;
     case MENUITEM_GIM_DYNAMAX:
         value = &sGimmickDynamax;
         break;
     case MENUITEM_GIM_TERA:
         value = &sGimmickTera;
+        isTriple = TRUE;
         break;
     default:
         return;
     }
 
     previousOption = *value;
-    *value = OnOff_ProcessInput(*value);
+    *value = isTriple ? GimmickTriple_ProcessInput(*value) : OnOff_ProcessInput(*value);
     if (previousOption != *value)
     {
-        GimmickToggle_DrawChoices(*value, selection);
+        if (selection == MENUITEM_GIM_MEGA)
+            GimmickTriple_DrawChoices(*value, selection, sGimmickMLabels);
+        else if (selection == MENUITEM_GIM_TERA)
+            GimmickTriple_DrawChoices(*value, selection, sGimmickTLabels);
+        else
+            GimmickToggle_DrawChoices(*value, selection);
         sArrowPressed = FALSE;
         PlaySE(SE_SELECT);
         RefreshOptionDescription(taskId);
@@ -2898,9 +2934,18 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->xpCap = sXpCap;
     gSaveBlock3Ptr->grindMode = sGrindMode;
     gSaveBlock2Ptr->gimmickZMoves = sGimmickZMoves;
-    gSaveBlock2Ptr->gimmickMega = sGimmickMega;
+    {
+        u8 wasMegaPermanent = gSaveBlock3Ptr->gimmickMegaPermanent;
+        gSaveBlock2Ptr->gimmickMega = (sGimmickMega != GIMMICK_OPT_OFF);
+        gSaveBlock3Ptr->gimmickMegaPermanent = (sGimmickMega == GIMMICK_OPT_MEGA_PERMANENT);
+        if (wasMegaPermanent && sGimmickMega != GIMMICK_OPT_MEGA_PERMANENT)
+            RevertMegaFormsInPartyAndBoxes();
+    }
     gSaveBlock2Ptr->gimmickDynamax = sGimmickDynamax;
-    gSaveBlock2Ptr->gimmickTera = sGimmickTera;
+    gSaveBlock2Ptr->gimmickTera = (sGimmickTera != GIMMICK_OPT_OFF);
+    gSaveBlock3Ptr->gimmickTeraRefresh = (sGimmickTera == GIMMICK_OPT_TERA_REFRESH);
+    if (gSaveBlock2Ptr->gimmickTera)
+        FlagSet(FLAG_TERA_ORB_CHARGED);
     gSaveBlock2Ptr->battleItems = sBattleItems;
     gSaveBlock2Ptr->wildWeightsOff = sWildWeightsOff;
     gSaveBlock3Ptr->gen1To = sGen1To;
@@ -3387,6 +3432,34 @@ static void GimmickToggle_DrawChoices(u8 selection, u8 yRow)
     styles[selection] = 1;
     DrawOptionMenuChoice(gText_MuteOff, 104, y, styles[0]);
     DrawOptionMenuChoice(gText_MuteOn, GetStringRightAlignXOffset(FONT_NORMAL, gText_MuteOn, 198), y, styles[1]);
+}
+
+static void GimmickTriple_DrawChoices(u8 selection, u8 yRow, const u8 *const *labels)
+{
+    if (selection > GIMMICK_OPT_MEGA_PERMANENT)
+        selection = GIMMICK_OPT_OFF;
+    DrawDifficultyChoice(labels[selection], (yRow * 16) + 1);
+}
+
+static u8 GimmickTriple_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        if (selection < GIMMICK_OPT_MEGA_PERMANENT)
+            selection++;
+        else
+            selection = GIMMICK_OPT_OFF;
+        sArrowPressed = TRUE;
+    }
+    else if (JOY_NEW(DPAD_LEFT))
+    {
+        if (selection > GIMMICK_OPT_OFF)
+            selection--;
+        else
+            selection = GIMMICK_OPT_MEGA_PERMANENT;
+        sArrowPressed = TRUE;
+    }
+    return selection;
 }
 
 static void UpdateHeaderExitHintMode(u8 buttonMode)

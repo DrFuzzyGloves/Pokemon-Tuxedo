@@ -1,6 +1,7 @@
 #include "global.h"
 #include <string.h>
 #include "new_game_survey.h"
+#include "new_game.h"
   //================================================================//
  // - MMMM - Intro                                                  //
 //================================================================//
@@ -745,6 +746,7 @@ void ApplyStagedNewGameSurvey(void)
 
     gSaveBlock2Ptr->diffAI = sSurveyStaging.diffAI;
     gSaveBlock2Ptr->diffLevel = sSurveyStaging.diffLevel;
+    ApplyBattleStyleFromAiDifficulty();
     gSaveBlock3Ptr->grindMode = sSurveyStaging.grindMode;
     gSaveBlock3Ptr->gen1To = sSurveyStaging.gen1To;
     SetWildEncounterMode(sSurveyStaging.wildMode);

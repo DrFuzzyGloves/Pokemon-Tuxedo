@@ -397,6 +397,11 @@ static bool8 HeaderExcludedFromLegendHunt(const struct WildPokemonHeader *header
     case MAPSEC_MIRAGE_TOWER:
     case MAPSEC_MIRAGE_ISLAND:
     case MAPSEC_CAVE_OF_ORIGIN:
+    case MAPSEC_ALTERING_CAVE:
+    case MAPSEC_ALTERING_CAVE_FRLG:
+    case MAPSEC_DESERT_UNDERPASS:
+    case MAPSEC_MARINE_CAVE:
+    case MAPSEC_SOUTHERN_ISLAND:
         return TRUE;
     default:
         return FALSE;

@@ -17,6 +17,7 @@ ViridianCity_Mart_OnFrame::
 	.2byte 0
 
 ViridianCity_Mart_EventScript_ParcelScene::
+	goto_if_set FLAG_SYS_POKEDEX_GET, ViridianCity_Mart_EventScript_SkipParcel
 	lockall
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_VIRIDIAN_MART_CLERK, Common_Movement_WalkInPlaceFasterDown
@@ -31,6 +32,10 @@ ViridianCity_Mart_EventScript_ParcelScene::
 	giveitem_msg ViridianCity_Mart_Text_ReceivedOaksParcelFromClerk, ITEM_OAKS_PARCEL, 1, MUS_RG_OBTAIN_KEY_ITEM
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 5
 	releaseall
+	end
+
+ViridianCity_Mart_EventScript_SkipParcel::
+	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2
 	end
 
 ViridianCity_Mart_Movement_ApproachCounter::

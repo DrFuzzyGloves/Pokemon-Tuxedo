@@ -7,6 +7,7 @@ PalletTown_Frlg_MapScripts::
 	.byte 0
 
 PalletTown_OnTransition::
+	call RegionHooks_EventScript_PrepareKantoLaterVisit
 	setworldmapflag FLAG_WORLD_MAP_PALLET_TOWN
 	call_if_set FLAG_PALLET_LADY_NOT_BLOCKING_SIGN, PalletTown_EventScript_TryReadySignLady
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_SIGN_LADY, 0, PalletTown_EventScript_SetSignLadyPos

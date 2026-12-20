@@ -22,6 +22,7 @@
 #include "dewford_trend.h"
 #include "berry.h"
 #include "rtc.h"
+#include "siirtc.h"
 #include "easy_chat.h"
 #include "event_data.h"
 #include "money.h"
@@ -276,12 +277,44 @@ void NewGameInitData(void)
     FlagSet(FLAG_SYS_B_DASH);
     FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
     FlagSet(FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY);
+    FlagSet(FLAG_SYS_POKENAV_GET);
+    FlagSet(FLAG_RECEIVED_POKENAV);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL1_SP);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL2_SP);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL3_SP);
+    FlagSet(FLAG_SET_WALL_CLOCK);
+    SyncClockToSystemTime();
+    ApplyBattleStyleFromAiDifficulty();
 
     // Survey answers staged during intro; apply after defaults so they stick.
     ApplyStagedNewGameSurvey();
+    ApplyBattleStyleFromAiDifficulty();
 
     // National Dex from the start (receipt scripts also enable; keeps SpeciesToPokedexNum national).
     EnableNationalPokedex();
+}
+
+void ApplyBattleStyleFromAiDifficulty(void)
+{
+    // Rookie and Novice keep Shift. Average through Expert use Set. Classic stays Shift.
+    if (gSaveBlock2Ptr->diffAI >= 3)
+        gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
+    else
+        gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
+}
+
+void SyncClockToSystemTime(void)
+{
+    struct SiiRtcInfo rtc;
+
+    RtcGetDateTime(&rtc);
+    RtcInitLocalTimeOffset(ConvertBcdToBinary(rtc.hour), ConvertBcdToBinary(rtc.minute));
+    FlagSet(FLAG_SYS_CLOCK_SET);
+}
+
+void GetPlayerStartRegion(void)
+{
+    gSpecialVar_Result = gSaveBlock2Ptr->playerRegion;
 }
 
 static void ResetMiniGamesRecords(void)
@@ -323,6 +356,7 @@ void SyncDifficultyToSaveBlock(void)
     // AI / Levels stay on the named difficulty scale (0 Classic .. 6 Expert).
     gSaveBlock2Ptr->diffAI = difficultyChoice;
     gSaveBlock2Ptr->diffLevel = difficultyChoice;
+    ApplyBattleStyleFromAiDifficulty();
 
     // Shop prices use their own 0-7 scale. Named diffs map as:
     // Rookie -75%, Novice -50%, Average NORMAL, Experienced +50%,
@@ -369,8 +403,6 @@ void ResetPlusInitData(void)
 {
     // --- 1. THE SNAPSHOT ---
     bool8 keepPokemonGet = FlagGet(FLAG_SYS_POKEMON_GET);
-    bool8 keepPokenav = FlagGet(FLAG_SYS_POKENAV_GET);
-    bool8 keepBMenu = FlagGet(FLAG_SYS_B_DASH);
 
 
     // --- 2. THE SAFE NUKE & CLEANUP ---
@@ -403,39 +435,47 @@ void ResetPlusInitData(void)
     FlagSet(FLAG_SYS_POKEDEX_GET);
     EnableNationalPokedex();
     if (keepPokemonGet)  FlagSet(FLAG_SYS_POKEMON_GET);
-    if (keepPokenav)     FlagSet(FLAG_SYS_POKENAV_GET);
-    if (keepBMenu)       FlagSet(FLAG_SYS_B_DASH);
+    FlagSet(FLAG_SYS_POKENAV_GET);
+    FlagSet(FLAG_RECEIVED_POKENAV);
+    FlagSet(FLAG_SYS_B_DASH);
+    FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
+    FlagSet(FLAG_SET_WALL_CLOCK);
+    SyncClockToSystemTime();
+    ApplyBattleStyleFromAiDifficulty();
 
-
-    // --- 4. THE SAFE INTRO BYPASS ---
+    // Second pass drops into Hoenn. Skip the truck, clock, and Birch rescue.
+    FlagSet(FLAG_HOENN_SECOND_PASS);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL1_SP);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL2_SP);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL3_SP);
+    FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH);
+    FlagSet(FLAG_HIDE_ROUTE_101_BIRCH);
+    FlagSet(FLAG_HIDE_ROUTE_101_ZIGZAGOON);
+    FlagSet(FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG);
+    FlagSet(FLAG_RESCUED_BIRCH);
+    VarSet(VAR_LITTLEROOT_INTRO_STATE, 7);
+    VarSet(VAR_LITTLEROOT_TOWN_STATE, 0);
+    VarSet(VAR_ROUTE101_STATE, 3);
+    VarSet(VAR_LITTLEROOT_HOUSES_STATE_MAY, 2);
+    VarSet(VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2);
     if (gSaveBlock2Ptr->playerGender == MALE)
     {
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
         FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL);
-        VarSet(VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 1);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
     }
     else
     {
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
         FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING);
-        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL);
-        VarSet(VAR_LITTLEROOT_HOUSES_STATE_MAY, 1);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM);
     }
 
-
-    // Drop them securely at State 3 just like the Trainer School does
-    VarSet(VAR_LITTLEROOT_TOWN_STATE, 1);
-    VarSet(VAR_LITTLEROOT_INTRO_STATE, 5);
     LegendHunt_OnStoryReset();
 }

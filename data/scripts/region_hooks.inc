@@ -1,0 +1,55 @@
+@ Later visits skip the first-region errands and open the other region's start.
+
+RegionHooks_EventScript_PrepareKantoLaterVisit::
+	special GetPlayerStartRegion
+	goto_if_ne VAR_RESULT, REGION_HOENN, Common_EventScript_NopReturn
+	setflag FLAG_KANTO_LATER_VISIT
+	goto_if_ne VAR_MAP_SCENE_PALLET_TOWN_OAK, 0, Common_EventScript_NopReturn
+	setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 1
+	setflag FLAG_HIDE_OAK_IN_PALLET_TOWN
+	return
+
+RegionHooks_EventScript_PrepareHoennLaterVisit::
+	goto_if_set FLAG_HOENN_SECOND_PASS, RegionHooks_EventScript_ApplyHoennLaterVisit
+	special GetPlayerStartRegion
+	goto_if_ne VAR_RESULT, REGION_KANTO, Common_EventScript_NopReturn
+	setflag FLAG_HOENN_SECOND_PASS
+RegionHooks_EventScript_ApplyHoennLaterVisit::
+	goto_if_set FLAG_HOENN_SECOND_STARTER_CHOSEN, RegionHooks_EventScript_HoennLaterVisitAfterStarter
+	setflag FLAG_HIDE_ROUTE_101_BIRCH
+	setflag FLAG_HIDE_ROUTE_101_ZIGZAGOON
+	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
+	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
+	setflag FLAG_RESCUED_BIRCH
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	setvar VAR_ROUTE101_STATE, 3
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
+	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 2
+	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2
+	return
+
+RegionHooks_EventScript_HoennLaterVisitAfterStarter::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL1_SP
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL2_SP
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL3_SP
+	setflag FLAG_HIDE_ROUTE_101_BIRCH
+	setflag FLAG_HIDE_ROUTE_101_ZIGZAGOON
+	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
+	setvar VAR_ROUTE101_STATE, 3
+	return
+
+RegionHooks_EventScript_StrangerDialog::
+	special GetPlayerStartRegion
+	goto_if_eq VAR_RESULT, REGION_KANTO, RegionHooks_EventScript_StrangerFromKanto
+	msgbox RegionHooks_Text_NeedToWriteDialog, MSGBOX_DEFAULT
+	return
+
+RegionHooks_EventScript_StrangerFromKanto::
+	msgbox RegionHooks_Text_NeedToWriteDialog, MSGBOX_DEFAULT
+	return
+
+RegionHooks_Text_NeedToWriteDialog:
+	.string "you need to write this dialog$"
+
+RegionHooks_Text_AlreadyChosen:
+	.string "you've already chosen$"

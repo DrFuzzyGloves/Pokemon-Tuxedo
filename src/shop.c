@@ -947,17 +947,15 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     }
 
     FillWindowPixelBuffer(WIN_ITEM_DESCRIPTION, PIXEL_FILL(0));
-    // TM auto-wrap: left edge 20px left of the usual x=3 print origin, clamped
-    // to the description window, with wrap width widened by the same 20px.
+    // TM auto-wrap: start 3px right of the previous TM origin, and wrap 15px
+    // sooner on the right so the longer move text stays inside the panel.
     if (item != LIST_CANCEL
      && sMartInfo.martType == MART_TYPE_NORMAL
      && IsPlayerLevelSystemActive()
      && IsPlayerLevelTmItem(item))
     {
-        // Window is 14 tiles (112px) and already starts at screen x=0, so the
-        // print origin can only move from 3 to 0. Wrap uses the full window.
-        description = BuildPlayerLevelTmDescriptionWrapped(item, 110, 5);
-        BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 0, 1, 0, COLORID_NORMAL);
+        description = BuildPlayerLevelTmDescriptionWrapped(item, 92, 5);
+        BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 3, 1, 0, COLORID_NORMAL);
     }
     else
     {

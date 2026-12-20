@@ -15,5 +15,8 @@ void Sav2_ClearSetDefault(void);
 
 void SyncDifficultyToSaveBlock(void);
 void ResetPlusInitData(void);
+void ApplyBattleStyleFromAiDifficulty(void);
+void SyncClockToSystemTime(void);
+void GetPlayerStartRegion(void);
 
 #endif // GUARD_NEW_GAME_H

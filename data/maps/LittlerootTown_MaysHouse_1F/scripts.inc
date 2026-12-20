@@ -47,7 +47,6 @@ LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor::
 @ Many of the below scripts have no gender check because they assume youre in the correct house
 LittlerootTown_MaysHouse_1F_OnFrame:
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 3, LittlerootTown_MaysHouse_1F_EventScript_EnterHouseMovingIn
-	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_MaysHouse_1F_EventScript_GoUpstairsToSetClock
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_MaysHouse_1F_EventScript_PetalburgGymReport
 	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 1, LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor
 	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 3, PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV
@@ -84,6 +83,7 @@ LittlerootTown_MaysHouse_1F_EventScript_PetalburgGymReport::
 	end
 
 LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor::
+	goto_if_set FLAG_HOENN_SECOND_PASS, LittlerootTown_MaysHouse_1F_EventScript_StrangerNeighbor
 	lockall
 	playse SE_PIN
 	applymovement LOCALID_RIVALS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
@@ -100,6 +100,13 @@ LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor::
 	releaseall
 	end
 
+LittlerootTown_MaysHouse_1F_EventScript_StrangerNeighbor::
+	lockall
+	call RegionHooks_EventScript_StrangerDialog
+	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2
+	releaseall
+	end
+
 LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:
 	walk_down
 	walk_left
@@ -112,6 +119,7 @@ LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:
 RivalsHouse_1F_EventScript_RivalMom::
 	lock
 	faceplayer
+	goto_if_set FLAG_HOENN_SECOND_PASS, RivalsHouse_1F_EventScript_StrangerTalk
 	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE103, RivalsHouse_1F_EventScript_GoHomeEverySoOften
 	goto_if_set FLAG_SYS_POKEMON_GET, RivalsHouse_1F_EventScript_RivalIsOnRoute103
 	goto_if_eq VAR_LITTLEROOT_RIVAL_STATE, 3, RivalsHouse_1F_EventScript_RivalTooBusy
@@ -138,8 +146,14 @@ RivalsHouse_1F_EventScript_GoHomeEverySoOften::
 RivalsHouse_1F_EventScript_RivalSibling::
 	lock
 	faceplayer
+	goto_if_set FLAG_HOENN_SECOND_PASS, RivalsHouse_1F_EventScript_StrangerTalk
 	special GetPlayerBigGuyGirlString
 	msgbox RivalsHouse_1F_Text_DoYouHavePokemon, MSGBOX_DEFAULT
+	release
+	end
+
+RivalsHouse_1F_EventScript_StrangerTalk::
+	call RegionHooks_EventScript_StrangerDialog
 	release
 	end
 

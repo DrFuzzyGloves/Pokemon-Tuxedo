@@ -28,6 +28,7 @@
 #include "line_break.h"
 #include "battle_gimmick.h"
 #include "constants/flags.h"
+#include "new_game.h"
 
   //================================================================//
  // - JJJJ - Difficulty / Options tree                             //
@@ -2953,6 +2954,7 @@ static void Task_OptionMenuSave(u8 taskId)
     ApplyOptionsSoundLive();
     gSaveBlock2Ptr->diffShop = gTasks[taskId].tDiffShop;
     gSaveBlock2Ptr->diffAI = gTasks[taskId].tDiffAI;
+    ApplyBattleStyleFromAiDifficulty();
     gSaveBlock2Ptr->diffLevel = gTasks[taskId].tDiffLevel;
     gSaveBlock2Ptr->diffBossRosters = gTasks[taskId].tDiffBossRosters;
     SetWildEncounterMode(gTasks[taskId].tWildEncounter);
@@ -3550,6 +3552,7 @@ void SetInitialDifficulty(void)
 
     gSaveBlock2Ptr->diffShop = shopVal;
     gSaveBlock2Ptr->diffAI = diffVal;
+    ApplyBattleStyleFromAiDifficulty();
     gSaveBlock2Ptr->diffLevel = diffVal;
     gSaveBlock2Ptr->diffBossRosters = rosterVal;
     gSaveBlock2Ptr->isDifficultyLocked = FALSE;

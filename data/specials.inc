@@ -642,3 +642,4 @@ gSpecials::
 	def_special Special_FlightCallHoenn
 	def_special IsNuzlockeNicknamingActive
 	def_special IsNuzlockeCatchClauseActive
+	def_special GetPlayerStartRegion

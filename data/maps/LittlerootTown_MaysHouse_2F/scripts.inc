@@ -234,6 +234,7 @@ LittlerootTown_MaysHouse_2F_Movement_PlayerWatchMayEast:
 	step_end
 
 RivalsHouse_2F_EventScript_Rival::
+	goto_if_set FLAG_HOENN_SECOND_PASS, RivalsHouse_2F_EventScript_StrangerTalk
 	lockall
 	goto_if_set FLAG_MET_RIVAL_LILYCOVE, RivalsHouse_2F_EventScript_RivalPostLilycove
 	checkplayergender
@@ -248,6 +249,12 @@ RivalsHouse_2F_EventScript_May::
 
 RivalsHouse_2F_EventScript_Brendan::
 	msgbox RivalsHouse_2F_Text_BrendanGettingReady, MSGBOX_DEFAULT
+	releaseall
+	end
+
+RivalsHouse_2F_EventScript_StrangerTalk::
+	lockall
+	call RegionHooks_EventScript_StrangerDialog
 	releaseall
 	end
 

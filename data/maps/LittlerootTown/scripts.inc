@@ -35,6 +35,8 @@ LittlerootTown_MapScripts::
 
 
 LittlerootTown_OnTransition:
+	call RegionHooks_EventScript_PrepareHoennLaterVisit
+	call_if_unset FLAG_HOENN_SECOND_STARTER_CHOSEN, LittlerootTown_EventScript_HideLaterVisitBalls
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
 	call Common_EventScript_SetupRivalGfxId
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_MoveMomToMaysDoor
@@ -47,6 +49,14 @@ LittlerootTown_OnTransition:
 	call_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_HideMapNamePopup
 	call_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_EventScript_LeftLabAfterDexUpgrade
 	end
+
+LittlerootTown_EventScript_HideLaterVisitBalls::
+	goto_if_unset FLAG_HOENN_SECOND_PASS, Common_EventScript_NopReturn
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL1_SP
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL2_SP
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL3_SP
+	clearflag FLAG_BIRCHS_LAB_SP_BALLS_OFFERED
+	return
 
 LittlerootTown_EventScript_LeftLabAfterDexUpgrade::
 	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3

@@ -20,6 +20,7 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 5: Received pokedex
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	call RegionHooks_EventScript_PrepareHoennLaterVisit
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
@@ -464,6 +465,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
 	lock
 	faceplayer
+	goto_if_set FLAG_HOENN_SECOND_PASS, LittlerootTown_ProfessorBirchsLab_EventScript_BirchLaterVisit
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting
 	goto_if_unset FLAG_HAS_MATCH_CALL, LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister
@@ -994,3 +996,119 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "we meet. I'll be waiting!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchLaterVisit::
+	goto_if_set FLAG_HOENN_SECOND_STARTER_CHOSEN, LittlerootTown_ProfessorBirchsLab_EventScript_BirchLaterVisitDone
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_NewcomerChooseStarter, MSGBOX_DEFAULT
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL1_SP
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL2_SP
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BALL3_SP
+	addobject LOCALID_BIRCHS_LAB_BALL1_SP
+	addobject LOCALID_BIRCHS_LAB_BALL2_SP
+	addobject LOCALID_BIRCHS_LAB_BALL3_SP
+	setflag FLAG_BIRCHS_LAB_SP_BALLS_OFFERED
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchLaterVisitDone::
+	msgbox RegionHooks_Text_AlreadyChosen, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_TreekoBallSP::
+	goto_if_set FLAG_HOENN_SECOND_STARTER_CHOSEN, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseHoennStarter
+	lock
+	faceplayer
+	showmonpic SPECIES_TREECKO, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TakeTreeko, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineHoennStarter
+	hidemonpic
+	setvar VAR_STARTER_MON, 0
+	givemon SPECIES_TREECKO, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceiveHoennStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_TorchicBallSP::
+	goto_if_set FLAG_HOENN_SECOND_STARTER_CHOSEN, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseHoennStarter
+	lock
+	faceplayer
+	showmonpic SPECIES_TORCHIC, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TakeTorchic, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineHoennStarter
+	hidemonpic
+	setvar VAR_STARTER_MON, 1
+	givemon SPECIES_TORCHIC, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceiveHoennStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_MudkipBallSP::
+	goto_if_set FLAG_HOENN_SECOND_STARTER_CHOSEN, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseHoennStarter
+	lock
+	faceplayer
+	showmonpic SPECIES_MUDKIP, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TakeMudkip, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineHoennStarter
+	hidemonpic
+	setvar VAR_STARTER_MON, 2
+	givemon SPECIES_MUDKIP, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceiveHoennStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_DeclineHoennStarter::
+	hidemonpic
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseHoennStarter::
+	lock
+	faceplayer
+	msgbox RegionHooks_Text_AlreadyChosen, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceiveHoennStarter::
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LittlerootTown_ProfessorBirchsLab_EventScript_HoennStarterToParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LittlerootTown_ProfessorBirchsLab_EventScript_HoennStarterToPC
+	goto Common_EventScript_NoMoreRoomForPokemon
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_HoennStarterToParty::
+	call LittlerootTown_ProfessorBirchsLab_EventScript_FinishHoennStarter
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_HoennStarterDone
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_HoennStarterDone
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_HoennStarterToPC::
+	call LittlerootTown_ProfessorBirchsLab_EventScript_FinishHoennStarter
+	call Common_EventScript_TransferredToPC
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_HoennStarterDone
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_FinishHoennStarter::
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_HOENN_SECOND_STARTER_CHOSEN
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_ADVENTURE_STARTED
+	setvar VAR_LITTLEROOT_TOWN_STATE, 4
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_HoennStarterDone::
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_Text_NewcomerChooseStarter:
+	.string "BIRCH: You're new here, so you can\n"
+	.string "choose one of these three POKéMON.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_TakeTreeko:
+	.string "Take TREECKO?$"
+
+LittlerootTown_ProfessorBirchsLab_Text_TakeTorchic:
+	.string "Take TORCHIC?$"
+
+LittlerootTown_ProfessorBirchsLab_Text_TakeMudkip:
+	.string "Take MUDKIP?$"
+

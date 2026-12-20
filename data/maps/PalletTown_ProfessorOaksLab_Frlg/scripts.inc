@@ -12,6 +12,8 @@ PalletTown_ProfessorOaksLab_Frlg_MapScripts::
 	.byte 0
 
 PalletTown_ProfessorOaksLab_OnTransition::
+	call RegionHooks_EventScript_PrepareKantoLaterVisit
+	call_if_set FLAG_KANTO_LATER_VISIT, PalletTown_ProfessorOaksLab_EventScript_ReadyLaterVisitLab
 	setflag FLAG_VISITED_OAKS_LAB
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForStarterScene
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForNationalDexScene
@@ -49,7 +51,27 @@ PalletTown_ProfessorOaksLab_EventScript_ReadyPlayerForStarterScene::
 PalletTown_ProfessorOaksLab_OnFrame::
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_ChooseStarterScene
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_EnterForNationalDexScene
+	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 10, PalletTown_ProfessorOaksLab_EventScript_LaterVisitStarterScene
 	.2byte 0
+
+PalletTown_ProfessorOaksLab_EventScript_ReadyLaterVisitLab::
+	goto_if_set FLAG_KANTO_LATER_STARTER_CHOSEN, Common_EventScript_NopReturn
+	goto_if_ne VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 0, Common_EventScript_NopReturn
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 10
+	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
+	clearflag FLAG_HIDE_RIVAL_IN_LAB
+	clearflag FLAG_HIDE_BULBASAUR_BALL
+	clearflag FLAG_HIDE_SQUIRTLE_BALL
+	clearflag FLAG_HIDE_CHARMANDER_BALL
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_LaterVisitStarterScene::
+	lockall
+	msgbox PalletTown_ProfessorOaksLab_Text_LaterVisitOakIntro
+	msgbox PalletTown_ProfessorOaksLab_Text_LaterVisitOakNeedDialog
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2
+	releaseall
+	end
 
 PalletTown_ProfessorOaksLab_EventScript_EnterForNationalDexScene:: @ 8169002 
 	lockall
@@ -477,6 +499,14 @@ PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle::
 	fadedefaultbgm
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4
 	setflag FLAG_BEAT_RIVAL_IN_OAKS_LAB
+	setflag FLAG_SYS_POKEDEX_GET
+	special SetUnlockedPokedexFlags
+	special EnableNationalPokedex
+	setflag FLAG_KANTO_LATER_STARTER_CHOSEN
+	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 2
+	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2
+	setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2
+	setflag FLAG_HIDE_TOWN_MAP
 	releaseall
 	end
 
@@ -573,6 +603,7 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	goto_if_set FLAG_SYS_GAME_CLEAR, PalletTown_ProfessorOaksLab_EventScript_TryStartNationalDexScene
 	goto_if_eq VAR_MAP_SCENE_CERULEAN_CITY_RIVAL, 1, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6, PalletTown_ProfessorOaksLab_EventScript_RatePokedexOrTryGiveBalls
+	goto_if_set FLAG_SYS_POKEDEX_GET, PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow
 	goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_OakCanReachNextTownWithMon
@@ -1627,6 +1658,13 @@ PalletTown_ProfessorOaksLab_Text_OakNeedYourHelpTooNeedToSeePokedexes::
 PalletTown_ProfessorOaksLab_Text_OakTookBothPokedexUnits::
 	.string "PROF. OAK took both POKéDEX\n"
 	.string "units.$"
+
+PalletTown_ProfessorOaksLab_Text_LaterVisitOakIntro::
+	.string "OAK: This is my grandson Gary.\n"
+	.string "He's also taking off on his journey.$"
+
+PalletTown_ProfessorOaksLab_Text_LaterVisitOakNeedDialog::
+	.string "you need to write this dialog$"
 
 PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData::
 	.string "… … …  … … …\p"

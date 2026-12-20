@@ -1072,7 +1072,7 @@ static bool32 ShouldSkipAccuracyCalcPastFirstHit(enum BattlerId battlerAtk, enum
 
 static bool32 ShouldSkipFRLGAccuracyCheck(void)
 {
-    if (!isFrlg)
+    if (!isFrlg && !(BattleWantsRookieTutorial() && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)))
         return FALSE;
 
     if ((gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE

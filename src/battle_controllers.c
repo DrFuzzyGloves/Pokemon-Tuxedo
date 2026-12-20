@@ -64,7 +64,8 @@ bool32 IsAiVsAiBattle(void)
 bool32 BattlerIsPlayer(enum BattlerId battlerId)
 {
     return (gBattlerBattleController[battlerId] == BATTLE_CONTROLLER_PLAYER
-         || gBattlerBattleController[battlerId] == BATTLE_CONTROLLER_RECORDED_PLAYER);
+         || gBattlerBattleController[battlerId] == BATTLE_CONTROLLER_RECORDED_PLAYER
+         || gBattlerBattleController[battlerId] == BATTLE_CONTROLLER_OAK_OLD_MAN);
 }
 
 bool32 BattlerIsPartner(enum BattlerId battlerId)
@@ -275,7 +276,7 @@ static void InitBtlControllersInternal(void)
             else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)
                 gBattlerControllerFuncs[GetBattlerPosition(B_BATTLER_0)] = isFrlg ? SetControllerToOakOrOldMan : SetControllerToWally;
             else if (BattleWantsRookieTutorial() && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE))
-                gBattlerControllerFuncs[gBattlerPositions[B_BATTLER_0]] = SetControllerToOakOrOldMan;
+                gBattlerControllerFuncs[GetBattlerPosition(B_BATTLER_0)] = SetControllerToOakOrOldMan;
             else if (isAIvsAI)
                 gBattlerControllerFuncs[GetBattlerPosition(B_BATTLER_0)] = SetControllerToPlayerPartner;
             else

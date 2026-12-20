@@ -1299,6 +1299,18 @@ u8 GetTrainerBattleMode(void)
     return TRAINER_BATTLE_PARAM.mode;
 }
 
+// Boss roster scripts start a chosen double battle with trainerbattle_double.
+// The trainer data can still say singles, so the script mode decides the format.
+static bool8 TrainerBattleModeIsDouble(void)
+{
+    u8 mode = GetTrainerBattleMode();
+
+    return mode == TRAINER_BATTLE_DOUBLE
+        || mode == TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE
+        || mode == TRAINER_BATTLE_REMATCH_DOUBLE
+        || mode == TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC;
+}
+
 u8 GetRivalBattleFlags(void)
 {
     return TRAINER_BATTLE_PARAM.rivalBattleFlags;
@@ -1399,7 +1411,8 @@ void BattleSetup_StartTrainerBattle(void)
 
         SetHillTrainerFlag();
     }
-    else if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
+    else if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES
+          || TrainerBattleModeIsDouble())
     {
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     }
@@ -1576,6 +1589,9 @@ static void CB2_EndRematchBattle(void)
 void BattleSetup_StartRematchBattle(void)
 {
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    // Roster rematches follow the script mode, including a chosen double rematch.
+    if (TrainerBattleModeIsDouble())
+        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     TryTrimPlayerPartyForBossRoster();
     gMain.savedCallback = CB2_EndRematchBattle;
     DoTrainerBattle();

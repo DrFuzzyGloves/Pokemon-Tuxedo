@@ -51,16 +51,16 @@ static void PrintOakTextWithMainBgDarkened(enum BattlerId battler, const u8 *tex
 static void HandleInputChooseAction(enum BattlerId battler);
 
 static const u8 sText_ForPetesSake[] = _("OAK: Oh, for Pete's sake…\nSo pushy, as always.\p{B_PLAYER_NAME}.\pYou've never had a POKéMON battle\nbefore, have you?\pA POKéMON battle is when TRAINERS\npit their POKéMON against each\lother.\p");
-static const u8 sText_BirchNeverBattled[] = _("PROF. BIRCH: {B_PLAYER_NAME}!\pYou've never been in a battle\nbefore, have you?\p");
+static const u8 sText_BirchNeverBattled[] = _("PROF. BIRCH:\n{B_PLAYER_NAME}!\pYou've never been in a battle\nbefore, have you?\p");
 static const u8 sText_BattleIsWhenTrainers[] = _("A POKéMON battle is when TRAINERS\npit their POKéMON against each\lother.\p");
 static const u8 sText_HowDissapointing[] = _("OAK: Hm…\nHow disappointing…\pIf you win, you earn prize money,\nand your POKéMON grow.\pBut if you lose, {B_PLAYER_NAME}, you end\nup paying prize money…\pHowever, since you had no warning\nthis time, I'll pay for you.\pBut things won't be this way once\nyou step outside these doors.\pThat's why you must strengthen your\nPOKéMON by battling wild POKéMON.\p");
 static const u8 sText_BirchHowDisappointing[] = _("PROF. BIRCH: Hm…\nThat didn't go well…\pIf you win, you earn prize money,\nand your POKéMON grow.\pBut if you lose, {B_PLAYER_NAME}, you end\nup paying prize money…\pSince you had no warning this time,\nI'll cover it.\pYou'll need to strengthen your\nPOKéMON by battling wild POKéMON.\p");
 static const u8 sText_InflictingDamageIsKey[] = _("OAK: Inflicting damage on the foe\nis the key to any battle.\p");
-static const u8 sText_BirchInflictingDamageIsKey[] = _("PROF. BIRCH: Inflicting damage on the foe\nis the key to any battle.\p");
+static const u8 sText_BirchInflictingDamageIsKey[] = _("PROF. BIRCH: Inflicting damage\non the foe is the key to any battle.\p");
 static const u8 sText_KeepAnEyeOnHP[] = _("OAK: Keep your eyes on your\nPOKéMON's HP.\pIt will faint if the HP drops to\n“0.”\p");
-static const u8 sText_BirchKeepAnEyeOnHP[] = _("PROF. BIRCH: Keep your eyes on your\nPOKéMON's HP.\pIt will faint if the HP drops to\n“0.”\p");
+static const u8 sText_BirchKeepAnEyeOnHP[] = _("PROF. BIRCH: Keep your eyes\non your POKéMON's HP.\pIt will faint if the HP drops to\n“0.”\p");
 static const u8 sText_LoweringStats[] = _("OAK: Lowering the foe's stats\nwill put you at an advantage.\p");
-static const u8 sText_BirchLoweringStats[] = _("PROF. BIRCH: Lowering the foe's stats\nwill put you at an advantage.\p");
+static const u8 sText_BirchLoweringStats[] = _("PROF. BIRCH: Lowering the foe's\nstats will put you at an advantage.\p");
 static const u8 sText_OakNoRunningFromATrainer[] = _("OAK: No! There's no running away\nfrom a TRAINER POKéMON battle!\p");
 static const u8 sText_BirchNoRunning[] = _("PROF. BIRCH: Don't run!\nI need you to finish this battle!\p");
 static const u8 sText_TheTrainerThat[] = _("The TRAINER that makes the other\nTRAINER's POKéMON faint by lowering\ltheir HP to “0,” wins.\p");

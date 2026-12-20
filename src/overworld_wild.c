@@ -634,8 +634,17 @@ void OverworldWild_OnReturnToField(void)
         sOwWildPaused = FALSE;
 }
 
+static bool8 BirchRescueBlocksOwWild(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE101)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE101)
+        && !FlagGet(FLAG_RESCUED_BIRCH);
+}
+
 bool8 OverworldWild_IsEnabled(void)
 {
+    if (BirchRescueBlocksOwWild())
+        return FALSE;
     return gSaveBlock2Ptr->overworldWild == OPTIONS_OW_WILD_ON;
 }
 
@@ -1083,6 +1092,12 @@ bool8 OverworldWild_OnPlayerStep(void)
     u8 adjacent[OW_WILD_MAX_SLOTS];
     u8 adjCount = 0;
 
+    if (BirchRescueBlocksOwWild())
+    {
+        OverworldWild_Clear();
+        return FALSE;
+    }
+
     for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
     {
         struct ObjectEvent *objectEvent;
@@ -1322,6 +1337,13 @@ static void UpdateIdleSpawnTimer(void)
 void OverworldWild_Update(void)
 {
     u8 i;
+
+    if (BirchRescueBlocksOwWild())
+    {
+        if (CountActiveOwWildSlots() != 0)
+            OverworldWild_Clear();
+        return;
+    }
 
     UpdateMapEnterPopulate();
 

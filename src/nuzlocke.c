@@ -756,6 +756,7 @@ void Nuzlocke_ResetToSchoolDesk(void)
     u8 gen1To = gSaveBlock3Ptr->gen1To;
     u8 grindMode = gSaveBlock3Ptr->grindMode;
     u8 shinyOdds = gSaveBlock3Ptr->shinyOdds;
+    u8 xpShare = gSaveBlock3Ptr->xpShare;
     u8 overworldWild = gSaveBlock2Ptr->overworldWild;
 
     nuz = gSaveBlock3Ptr->nuzlocke;
@@ -792,6 +793,7 @@ void Nuzlocke_ResetToSchoolDesk(void)
     gSaveBlock3Ptr->gen1To = gen1To;
     gSaveBlock3Ptr->grindMode = grindMode;
     gSaveBlock3Ptr->shinyOdds = shinyOdds;
+    gSaveBlock3Ptr->xpShare = xpShare;
     gSaveBlock2Ptr->overworldWild = overworldWild;
 
     SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_2F), WARP_ID_NONE, 6, 4);

@@ -259,6 +259,7 @@ void NewGameInitData(void)
     gSaveBlock3Ptr->gen1To = GEN1_TO_9;
     gSaveBlock3Ptr->grindMode = OPTIONS_GRIND_CLASSIC;
     gSaveBlock3Ptr->shinyOdds = OPTIONS_SHINY_CLASSIC;
+    gSaveBlock3Ptr->xpShare = OPTIONS_XP_SHARE_OFF;
     gSaveBlock3Ptr->optionsFollowers = OPTIONS_FOLLOWERS_SMART;
     gSaveBlock3Ptr->optionsVolume = OPTIONS_VOLUME_100;
     gSaveBlock3Ptr->followersMigrated = TRUE;

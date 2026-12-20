@@ -300,7 +300,7 @@ struct SaveBlock3
     // - XXXX - Gameplay Data (Options > Gameplay > Data)
     u8 physSpecSplit:1; // - XXXX1 - PHYS_SPEC_OFF / PHYS_SPEC_ON
     u8 gen1To:3;        // - XXXX2 - GEN1_TO_3 .. GEN1_TO_9
-    u8 grindMode:2;     // OPTIONS_GRIND_* (Experience > Grind)
+    u8 grindMode:2;     // OPTIONS_GRIND_* (Leveling > Grind)
     u8 shinyOdds:2;     // OPTIONS_SHINY_* (Appearance > Shiny Odds)
     u8 optionsFollowers:2; // OPTIONS_FOLLOWERS_[ON/OFF/SMART]
     u8 optionsVolume:2;    // OPTIONS_VOLUME_[100/75/50/25]
@@ -309,6 +309,7 @@ struct SaveBlock3
     u8 gimmickTeraRefresh:1;   // JJJJ14 Tera Off/On/Refresh (with gimmickTera)
     u8 optionsVolumePad:1;
     u8 bossResetCount;      // KKKK seeded boss draft; wraps 0-15 on R.E.S.E.T.
+    u8 xpShare;             // OPTIONS_XP_SHARE_* (Gameplay > Experience)
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

@@ -30,6 +30,12 @@
 #define OPTIONS_SHINY_32X      2 // 32x
 #define OPTIONS_SHINY_128X     3 // 128x
 
+// Gameplay > Experience > XP Share
+#define OPTIONS_XP_SHARE_OFF      0
+#define OPTIONS_XP_SHARE_ON       1
+#define OPTIONS_XP_SHARE_WEIGHTED 2
+#define OPTIONS_XP_SHARE_LOWEST   3
+
 // Appearance > Overworld Wild
 #define OPTIONS_OW_WILD_OFF  0
 #define OPTIONS_OW_WILD_ON   1

@@ -4151,6 +4151,129 @@ static u32 GetMonHoldEffect(struct Pokemon *mon)
     return holdEffect;
 }
 
+static u8 GetXpShareMode(void)
+{
+    u8 mode = gSaveBlock3Ptr->xpShare;
+
+    if (mode > OPTIONS_XP_SHARE_LOWEST)
+        return OPTIONS_XP_SHARE_OFF;
+    return mode;
+}
+
+static bool32 IsPlayerXpShareSlot(u8 monId)
+{
+    if (monId >= PARTY_SIZE)
+        return FALSE;
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && monId >= PARTY_SIZE / 2)
+        return FALSE;
+    return IsValidForBattle(&gParties[B_TRAINER_0][monId]);
+}
+
+static u8 CountLivingXpShareMembers(void)
+{
+    u8 i;
+    u8 count = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (IsPlayerXpShareSlot(i))
+            count++;
+    }
+    return count;
+}
+
+static bool32 IsActiveXpShareMember(u8 monId)
+{
+    if (!IsPlayerXpShareSlot(monId))
+        return FALSE;
+    if (gBattlerPartyIndexes[B_BATTLER_0] == monId)
+        return TRUE;
+    if (IsDoubleBattle() && gBattlerPartyIndexes[B_BATTLER_2] == monId)
+        return TRUE;
+    return FALSE;
+}
+
+static u32 GetXpRemainingToNextLevel(u8 monId)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_0][monId];
+    u8 level = GetMonData(mon, MON_DATA_LEVEL);
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 exp;
+
+    if (level >= MAX_LEVEL)
+        return 0;
+
+    exp = GetMonData(mon, MON_DATA_EXP);
+    return gExperienceTables[gSpeciesInfo[species].growthRate][level + 1] - exp;
+}
+
+static u8 FindLowestXpShareMember(void)
+{
+    u8 i;
+    u8 best = PARTY_SIZE;
+    u8 bestLevel = MAX_LEVEL;
+    u32 bestRemain = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u8 level;
+        u32 remain;
+
+        if (!IsPlayerXpShareSlot(i))
+            continue;
+
+        level = GetMonData(&gParties[B_TRAINER_0][i], MON_DATA_LEVEL);
+        remain = GetXpRemainingToNextLevel(i);
+        if (best == PARTY_SIZE
+         || level < bestLevel
+         || (level == bestLevel && remain > bestRemain))
+        {
+            best = i;
+            bestLevel = level;
+            bestRemain = remain;
+        }
+    }
+    return best;
+}
+
+static u8 GetXpSharePercent(u8 monId, u32 sentInBits)
+{
+    u8 mode = GetXpShareMode();
+    u8 living = CountLivingXpShareMembers();
+    u8 lowest;
+    bool32 active;
+
+    if (mode == OPTIONS_XP_SHARE_OFF || !IsPlayerXpShareSlot(monId))
+        return 0;
+    if (living <= 1)
+        return 100;
+
+    if (mode == OPTIONS_XP_SHARE_ON)
+        return 50 - (5 * (living - 2));
+
+    active = IsActiveXpShareMember(monId);
+    if (mode == OPTIONS_XP_SHARE_WEIGHTED)
+    {
+        if (active || ((1u << monId) & sentInBits))
+            return 50;
+        switch (living)
+        {
+        case 2: return 50;
+        case 3: return 30;
+        case 4: return 20;
+        case 5: return 15;
+        default: return 10;
+        }
+    }
+
+    lowest = FindLowestXpShareMember();
+    if (active && monId == lowest)
+        return 100;
+    if (active || monId == lowest)
+        return 50;
+    return 0;
+}
+
 static void Cmd_getexp(void)
 {
     CMD_ARGS(u8 battler);
@@ -4239,7 +4362,24 @@ static void Cmd_getexp(void)
                 }
             }
 
-            if (B_SPLIT_EXP < GEN_6)
+            if (GetXpShareMode() != OPTIONS_XP_SHARE_OFF)
+            {
+                // Each living recipient is treated as if it beat the foe.
+                // The share percent is applied to that base gain before the XP formula.
+                orderId = 0;
+                *exp = calculatedExp;
+                gBattleStruct->expShareExpValue = calculatedExp;
+                for (i = 0; i < PARTY_SIZE; i++)
+                {
+                    if (GetXpSharePercent(i, sentInBits) > 0)
+                        gBattleStruct->expGettersOrder[orderId++] = i;
+                }
+                if (orderId == 0)
+                    gBattleStruct->expGettersOrder[0] = PARTY_SIZE;
+                else if (orderId < PARTY_SIZE)
+                    gBattleStruct->expGettersOrder[orderId] = PARTY_SIZE;
+            }
+            else if (B_SPLIT_EXP < GEN_6)
             {
                 if (viaExpShare) // at least one mon is getting exp via exp share
                 {
@@ -4276,10 +4416,24 @@ static void Cmd_getexp(void)
     case 2: // set exp value to the poke in expgetter_id and print message
         if (gBattleControllerExecFlags == 0)
         {
-            bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
-            holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_0][*expMonId]);
+            bool32 shareOn = GetXpShareMode() != OPTIONS_XP_SHARE_OFF;
+            u8 sharePercent = 0;
+            bool32 wasSentOut;
 
-            if ((holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
+            if (*expMonId >= PARTY_SIZE)
+            {
+                gBattleScripting.getexpState = 6;
+                gBattleStruct->battlerExpReward = 0;
+                break;
+            }
+
+            wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
+            holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_0][*expMonId]);
+            if (shareOn)
+                sharePercent = GetXpSharePercent(*expMonId, gBattleStruct->expSentInMons);
+
+            if ((shareOn && sharePercent == 0)
+             || (!shareOn && (holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled()))
              || GetMonData(&gParties[B_TRAINER_0][*expMonId], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
             {
                 gBattleScripting.getexpState = 5;
@@ -4309,15 +4463,26 @@ static void Cmd_getexp(void)
 
                 if (IsValidForBattle(&gParties[B_TRAINER_0][*expMonId]))
                 {
-                    if (wasSentOut)
-                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gParties[B_TRAINER_0][*expMonId].level, gBattleStruct->expValue);
-                    else
-                        gBattleStruct->battlerExpReward = 0;
-
-                    if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
-                        && (B_SPLIT_EXP < GEN_6 || gBattleStruct->battlerExpReward == 0)) // only give exp share bonus in later gens if the mon wasn't sent out
+                    if (shareOn)
                     {
-                        gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gParties[B_TRAINER_0][*expMonId].level, gBattleStruct->expShareExpValue);
+                        u32 sharedBase = (gBattleStruct->expValue * sharePercent) / 100;
+
+                        if (sharedBase == 0)
+                            sharedBase = 1;
+                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gParties[B_TRAINER_0][*expMonId].level, sharedBase);
+                    }
+                    else
+                    {
+                        if (wasSentOut)
+                            gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gParties[B_TRAINER_0][*expMonId].level, gBattleStruct->expValue);
+                        else
+                            gBattleStruct->battlerExpReward = 0;
+
+                        if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
+                            && (B_SPLIT_EXP < GEN_6 || gBattleStruct->battlerExpReward == 0)) // only give exp share bonus in later gens if the mon wasn't sent out
+                        {
+                            gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gParties[B_TRAINER_0][*expMonId].level, gBattleStruct->expShareExpValue);
+                        }
                     }
 
                     ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
@@ -4358,11 +4523,11 @@ static void Cmd_getexp(void)
                     PREPARE_STRING_BUFFER(gBattleTextBuff2, i);
                     PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
 
-                    if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
+                    if (wasSentOut || (!shareOn && holdEffect == HOLD_EFFECT_EXP_SHARE) || (shareOn && IsActiveXpShareMember(*expMonId)))
                     {
                         PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
                     }
-                    else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
+                    else if ((shareOn || IsGen6ExpShareEnabled()) && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
                     {
                         gLastUsedItem = ITEM_EXP_SHARE;
                         PrepareStringBattle(STRINGID_TEAMGAINEDEXP, gBattleStruct->expGetterBattlerId);

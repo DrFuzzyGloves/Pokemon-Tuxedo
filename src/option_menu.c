@@ -107,6 +107,7 @@ enum
 {
     MENUITEM_GP_DIFFICULTY,
     MENUITEM_GP_EXPERIENCE,
+    MENUITEM_GP_LEVELING,
     MENUITEM_GP_ENCOUNTERS,
     MENUITEM_GP_DATA,
     MENUITEM_GP_GIMMICKS,
@@ -137,7 +138,14 @@ enum
 // --- Experience ---
 enum
 {
-    MENUITEM_EXP_RATE,
+    MENUITEM_XPRATE_RATE,
+    MENUITEM_XPRATE_SHARE,
+    MENUITEM_XPRATE_COUNT,
+};
+
+// --- Leveling ---
+enum
+{
     MENUITEM_EXP_CAP,
     MENUITEM_EXP_PLAYERLEVEL,
     MENUITEM_EXP_GRIND,
@@ -212,6 +220,7 @@ enum
     DESC_MENU_APPEARANCE,
     DESC_MENU_DIFFICULTY,
     DESC_MENU_EXPERIENCE,
+    DESC_MENU_LEVELING,
     DESC_MENU_ENCOUNTERS,
     DESC_MENU_DATA,
     DESC_MENU_GIMMICKS,
@@ -250,6 +259,7 @@ static void Task_ShowAppearanceMenu(u8 taskId);
 static void Task_ShowGameplayMenu(u8 taskId);
 static void Task_ShowDifficultyMenu(u8 taskId);
 static void Task_ShowExperienceMenu(u8 taskId);
+static void Task_ShowLevelingMenu(u8 taskId);
 static void Task_ShowEncountersMenu(u8 taskId);
 static void Task_ShowDataMenu(u8 taskId);
 static void Task_ShowGimmicksMenu(u8 taskId);
@@ -266,6 +276,7 @@ static void Task_AppearanceMenuProcessInput(u8 taskId);
 static void Task_GameplayMenuProcessInput(u8 taskId);
 static void Task_DifficultyMenuProcessInput(u8 taskId);
 static void Task_ExperienceMenuProcessInput(u8 taskId);
+static void Task_LevelingMenuProcessInput(u8 taskId);
 static void Task_EncountersMenuProcessInput(u8 taskId);
 static void Task_DataMenuProcessInput(u8 taskId);
 static void Task_GimmicksMenuProcessInput(u8 taskId);
@@ -292,6 +303,8 @@ static void Grind_DrawChoices(u8 selection);
 static u8 Grind_ProcessInput(u8 selection);
 static void XpRate_DrawChoices(u8 selection);
 static u8 XpRate_ProcessInput(u8 selection);
+static void XpShare_DrawChoices(u8 selection);
+static u8 XpShare_ProcessInput(u8 selection);
 static void XpCap_DrawChoices(u8 selection);
 static u8 XpCap_ProcessInput(u8 selection);
 static void DiffShop_DrawChoices(u8 selection);
@@ -326,7 +339,8 @@ EWRAM_DATA static u8 sGameplaySelection = 0;
 EWRAM_DATA static u8 sPrevStatEvolve = 0;
 EWRAM_DATA static u8 sXpRate = 0; // task data is full; menu working copy for GGGG5
 EWRAM_DATA static u8 sXpCap = 0;  // - GGGG7 -
-EWRAM_DATA static u8 sGrindMode = 0; // Experience > Grind (SaveBlock3)
+EWRAM_DATA static u8 sGrindMode = 0; // Leveling > Grind (SaveBlock3)
+EWRAM_DATA static u8 sXpShare = 0;   // Experience > XP Share (SaveBlock3)
 EWRAM_DATA static u8 sMute = 0;   // - JJJJ13 -
 EWRAM_DATA static u8 sVolume = 0; // OPTIONS_VOLUME_*
 EWRAM_DATA static u8 sFollowers = 0; // Appearance: overworld party lead (ON/OFF/SMART)
@@ -402,9 +416,12 @@ static const u8 sText_Flat[]        = _("FLAT");
 static const u8 sText_Candy[]       = _("CANDY");
 static const u8 sText_CandyEv[]     = _("CANDY + EV");
 static const u8 sText_FreeTrain[]   = _("FREE TRAIN");
-static const u8 sText_Shiny8x[]     = _("8x");
-static const u8 sText_Shiny32x[]    = _("32x");
-static const u8 sText_Shiny128x[]   = _("128x");
+static const u8 sText_ShinyOff[]    = _("OFF (1/8192)");
+static const u8 sText_Shiny8x[]     = _("8x (1/1024)");
+static const u8 sText_Shiny32x[]    = _("32x (1/256)");
+static const u8 sText_Shiny128x[]   = _("128x (1/64)");
+static const u8 sText_Weighted[]    = _("WEIGHTED");
+static const u8 sText_Lowest[]      = _("LOWEST");
 static const u8 sText_Rebalanced[]  = _("REBALANCED");
 static const u8 sText_Expanded[]    = _("EXPANDED");
 static const u8 sText_Habitat[]     = _("HABITAT");
@@ -428,6 +445,7 @@ static const u8 sText_HdrSound[]      = _("SOUND");
 static const u8 sText_HdrGameplay[]   = _("GAMEPLAY");
 static const u8 sText_HdrDifficulty[] = _("DIFFICULTY");
 static const u8 sText_HdrExperience[] = _("EXPERIENCE");
+static const u8 sText_HdrLeveling[]   = _("LEVELING");
 static const u8 sText_HdrEncounters[] = _("ENCOUNTERS");
 static const u8 sText_HdrData[]       = _("DATA");
 static const u8 sText_HdrNuzlocke[]   = _("NUZLOCKE");
@@ -481,6 +499,7 @@ static const u8 *const sGameplayNames[MENUITEM_GP_COUNT] =
 {
     [MENUITEM_GP_DIFFICULTY]  = COMPOUND_STRING("DIFFICULTY"),
     [MENUITEM_GP_EXPERIENCE]  = COMPOUND_STRING("EXPERIENCE"),
+    [MENUITEM_GP_LEVELING]    = COMPOUND_STRING("LEVELING"),
     [MENUITEM_GP_ENCOUNTERS]  = COMPOUND_STRING("ENCOUNTERS"),
     [MENUITEM_GP_DATA]        = COMPOUND_STRING("DATA"),
     [MENUITEM_GP_GIMMICKS]    = COMPOUND_STRING("GIMMICKS"),
@@ -504,9 +523,14 @@ static const u8 *const sDiffMenuNames[MENUITEM_DIFF_COUNT] =
     [MENUITEM_DIFF_ITEMS] = COMPOUND_STRING("BATTLE ITEMS"),
 };
 
+static const u8 *const sXpShareMenuNames[MENUITEM_XPRATE_COUNT] =
+{
+    [MENUITEM_XPRATE_RATE]  = COMPOUND_STRING("XP RATE"),
+    [MENUITEM_XPRATE_SHARE] = COMPOUND_STRING("XP SHARE"),
+};
+
 static const u8 *const sExpMenuNames[MENUITEM_EXP_COUNT] =
 {
-    [MENUITEM_EXP_RATE]        = COMPOUND_STRING("XP RATE"),
     [MENUITEM_EXP_CAP]         = COMPOUND_STRING("XP CAP"),
     [MENUITEM_EXP_PLAYERLEVEL] = COMPOUND_STRING("PLAYER LEVEL"),
     [MENUITEM_EXP_GRIND]       = COMPOUND_STRING("GRIND"),
@@ -736,6 +760,12 @@ static const u8 sDesc_ItemsOne[] = _("One bag item per battle. Poke Balls are no
 static const u8 sDesc_ItemsHeld[] = _("No bag items. Held items still work. Poke Balls still work.");
 static const u8 sDesc_ItemsOff[] = _("Held items do nothing and cannot be given. Bag items blocked.");
 static const u8 *const sBattleItemDescs[] = { sDesc_ItemsClassic, sDesc_ItemsOne, sDesc_ItemsHeld, sDesc_ItemsOff };
+
+static const u8 sDesc_XpShareOff[] = _("Only battlers and Exp. Share holders gain XP.");
+static const u8 sDesc_XpShareOn[] = _("Living party members split battle XP, from 50% down to 30%.");
+static const u8 sDesc_XpShareWeighted[] = _("Active and battling {PKMN} get 50%. Others share a smaller cut.");
+static const u8 sDesc_XpShareLowest[] = _("Active {PKMN} and the lowest-level member each get 50%.");
+static const u8 *const sXpShareDescs[] = { sDesc_XpShareOff, sDesc_XpShareOn, sDesc_XpShareWeighted, sDesc_XpShareLowest };
 
 static const u8 sDesc_XpSmooth[] = _("XP scales with level gap. Mild drop-off when you outlevel foes.");
 static const u8 sDesc_XpSteep[] = _("XP scales hard with level gap. Overleveling earns almost nothing.");
@@ -1022,10 +1052,18 @@ static const u8 *const sGrindStrings[] =
 
 static const u8 *const sShinyOddsStrings[] =
 {
-    sText_Classic,
+    sText_ShinyOff,
     sText_Shiny8x,
     sText_Shiny32x,
     sText_Shiny128x,
+};
+
+static const u8 *const sXpShareStrings[] =
+{
+    sText_DescOff,
+    sText_DescOn,
+    sText_Weighted,
+    sText_Lowest,
 };
 
 static const u8 sText_FollowerOn[] = _("ON");
@@ -1146,7 +1184,7 @@ static void VBlankCB(void)
 // - JJJJ5 - Difficulty menu drawing
 static void DrawDifficultyChoice(const u8 *text, u8 y)
 {
-    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), 104, y, 100, 16);
+    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), 104, y, 104, 16);
     AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, text, 104, y, TEXT_SKIP_DRAW, NULL);
 }
 
@@ -1218,7 +1256,13 @@ static const u8 *TryGetOptionDescription(u8 menu, u8 item, u8 level)
     case DESC_MENU_EXPERIENCE:
         switch (item)
         {
-        case MENUITEM_EXP_RATE: return DescFrom(sXpRateDescs, ARRAY_COUNT(sXpRateDescs), level);
+        case MENUITEM_XPRATE_RATE: return DescFrom(sXpRateDescs, ARRAY_COUNT(sXpRateDescs), level);
+        case MENUITEM_XPRATE_SHARE: return DescFrom(sXpShareDescs, ARRAY_COUNT(sXpShareDescs), level);
+        }
+        break;
+    case DESC_MENU_LEVELING:
+        switch (item)
+        {
         case MENUITEM_EXP_CAP: return DescFrom(sXpCapDescs, ARRAY_COUNT(sXpCapDescs), level);
         case MENUITEM_EXP_PLAYERLEVEL: return DescFrom(sPlayerLevelDescs, ARRAY_COUNT(sPlayerLevelDescs), level);
         case MENUITEM_EXP_GRIND: return DescFrom(sGrindDescs, ARRAY_COUNT(sGrindDescs), level);
@@ -1380,8 +1424,15 @@ static const u8 *GetSelectedOptionLevelName(u8 taskId)
     case DESC_MENU_EXPERIENCE:
         switch (selection)
         {
-        case MENUITEM_EXP_RATE:
+        case MENUITEM_XPRATE_RATE:
             return sXpRateStrings[sXpRate];
+        case MENUITEM_XPRATE_SHARE:
+            return sXpShareStrings[sXpShare];
+        }
+        break;
+    case DESC_MENU_LEVELING:
+        switch (selection)
+        {
         case MENUITEM_EXP_CAP:
             return sDifficultyStrings[sXpCap];
         case MENUITEM_EXP_PLAYERLEVEL:
@@ -1515,7 +1566,13 @@ static u8 GetSelectedOptionLevelIndex(u8 taskId)
     case DESC_MENU_EXPERIENCE:
         switch (selection)
         {
-        case MENUITEM_EXP_RATE: return sXpRate;
+        case MENUITEM_XPRATE_RATE: return sXpRate;
+        case MENUITEM_XPRATE_SHARE: return sXpShare;
+        }
+        break;
+    case DESC_MENU_LEVELING:
+        switch (selection)
+        {
         case MENUITEM_EXP_CAP: return sXpCap;
         case MENUITEM_EXP_PLAYERLEVEL: return gTasks[taskId].tPlayerLevelMode;
         case MENUITEM_EXP_GRIND: return sGrindMode;
@@ -1757,6 +1814,9 @@ void CB2_InitOptionMenu(void)
         sXpRate = gSaveBlock2Ptr->xpRate;
         sXpCap = gSaveBlock2Ptr->xpCap;
         sGrindMode = gSaveBlock3Ptr->grindMode;
+        sXpShare = gSaveBlock3Ptr->xpShare;
+        if (sXpShare > OPTIONS_XP_SHARE_LOWEST)
+            sXpShare = OPTIONS_XP_SHARE_OFF;
         if (sGrindMode > OPTIONS_GRIND_FREE_TRAIN)
             sGrindMode = OPTIONS_GRIND_CLASSIC;
         sRootSelection = 0;
@@ -1893,9 +1953,23 @@ static void Task_ShowExperienceMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
     DrawHeaderText(sText_HdrExperience);
-    SetOptionDescriptionMenu(DESC_MENU_EXPERIENCE, sExpMenuNames, 0xFF);
-    DrawMenuItemLabels(sExpMenuNames, MENUITEM_EXP_COUNT);
+    SetOptionDescriptionMenu(DESC_MENU_EXPERIENCE, sXpShareMenuNames, 0xFF);
+    DrawMenuItemLabels(sXpShareMenuNames, MENUITEM_XPRATE_COUNT);
     XpRate_DrawChoices(sXpRate);
+    XpShare_DrawChoices(sXpShare);
+    gTasks[taskId].tMenuSelection = 0;
+    HighlightOptionMenuItem(0);
+    DrawOptionDescription(taskId);
+    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+    gTasks[taskId].func = Task_ExperienceMenuProcessInput;
+}
+
+static void Task_ShowLevelingMenu(u8 taskId)
+{
+    FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
+    DrawHeaderText(sText_HdrLeveling);
+    SetOptionDescriptionMenu(DESC_MENU_LEVELING, sExpMenuNames, 0xFF);
+    DrawMenuItemLabels(sExpMenuNames, MENUITEM_EXP_COUNT);
     XpCap_DrawChoices(sXpCap);
     PlayerLevel_DrawChoices(gTasks[taskId].tPlayerLevelMode);
     Grind_DrawChoices(sGrindMode);
@@ -1903,7 +1977,7 @@ static void Task_ShowExperienceMenu(u8 taskId)
     HighlightOptionMenuItem(0);
     DrawOptionDescription(taskId);
     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
-    gTasks[taskId].func = Task_ExperienceMenuProcessInput;
+    gTasks[taskId].func = Task_LevelingMenuProcessInput;
 }
 
 // - VVVV4 - Options Encounters menu (wild / enemy rosters / boss / weights)
@@ -2352,6 +2426,9 @@ static void Task_GameplayMenuProcessInput(u8 taskId)
         case MENUITEM_GP_EXPERIENCE:
             Task_ShowExperienceMenu(taskId);
             break;
+        case MENUITEM_GP_LEVELING:
+            Task_ShowLevelingMenu(taskId);
+            break;
         case MENUITEM_GP_ENCOUNTERS:
             Task_ShowEncountersMenu(taskId);
             break;
@@ -2463,13 +2540,13 @@ static void Task_ExperienceMenuProcessInput(u8 taskId)
         Task_ShowGameplayMenu(taskId);
         return;
     }
-    if (ProcessVerticalCursor(taskId, MENUITEM_EXP_COUNT - 1))
+    if (ProcessVerticalCursor(taskId, MENUITEM_XPRATE_COUNT - 1))
         return;
 
     if (!(JOY_NEW(DPAD_LEFT) || JOY_NEW(DPAD_RIGHT)))
         return;
 
-    if (selection == MENUITEM_EXP_RATE)
+    if (selection == MENUITEM_XPRATE_RATE)
     {
         previousOption = sXpRate;
         sXpRate = XpRate_ProcessInput(sXpRate);
@@ -2481,7 +2558,41 @@ static void Task_ExperienceMenuProcessInput(u8 taskId)
             RefreshOptionDescription(taskId);
         }
     }
-    else if (selection == MENUITEM_EXP_CAP)
+    else if (selection == MENUITEM_XPRATE_SHARE)
+    {
+        previousOption = sXpShare;
+        sXpShare = XpShare_ProcessInput(sXpShare);
+        if (previousOption != sXpShare)
+        {
+            XpShare_DrawChoices(sXpShare);
+            sArrowPressed = FALSE;
+            PlaySE(SE_SELECT);
+            RefreshOptionDescription(taskId);
+        }
+    }
+}
+
+static void Task_LevelingMenuProcessInput(u8 taskId)
+{
+    u8 selection = gTasks[taskId].tMenuSelection;
+    u8 previousOption;
+
+    if (TryOptionExitShortcut(taskId))
+        return;
+
+    if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        Task_ShowGameplayMenu(taskId);
+        return;
+    }
+    if (ProcessVerticalCursor(taskId, MENUITEM_EXP_COUNT - 1))
+        return;
+
+    if (!(JOY_NEW(DPAD_LEFT) || JOY_NEW(DPAD_RIGHT)))
+        return;
+
+    if (selection == MENUITEM_EXP_CAP)
     {
         previousOption = sXpCap;
         sXpCap = XpCap_ProcessInput(sXpCap);
@@ -2934,6 +3045,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->xpRate = sXpRate;
     gSaveBlock2Ptr->xpCap = sXpCap;
     gSaveBlock3Ptr->grindMode = sGrindMode;
+    gSaveBlock3Ptr->xpShare = sXpShare;
     gSaveBlock2Ptr->gimmickZMoves = sGimmickZMoves;
     {
         u8 wasMegaPermanent = gSaveBlock3Ptr->gimmickMegaPermanent;
@@ -3021,7 +3133,8 @@ static void BattleSpeed_DrawChoices(u8 selection) { DrawDifficultyChoice(sBattle
 static void RunShoes_DrawChoices(u8 selection) { DrawDifficultyChoice(sRunShoesStrings[selection], (MENUITEM_CTRL_RUN * 16) + 1); }
 static void PlayerLevel_DrawChoices(u8 selection) { DrawDifficultyChoice(sPlayerLevelStrings[selection], (MENUITEM_EXP_PLAYERLEVEL * 16) + 1); }
 static void Grind_DrawChoices(u8 selection) { DrawDifficultyChoice(sGrindStrings[selection], (MENUITEM_EXP_GRIND * 16) + 1); }
-static void XpRate_DrawChoices(u8 selection) { DrawDifficultyChoice(sXpRateStrings[selection], (MENUITEM_EXP_RATE * 16) + 1); }
+static void XpRate_DrawChoices(u8 selection) { DrawDifficultyChoice(sXpRateStrings[selection], (MENUITEM_XPRATE_RATE * 16) + 1); }
+static void XpShare_DrawChoices(u8 selection) { DrawDifficultyChoice(sXpShareStrings[selection], (MENUITEM_XPRATE_SHARE * 16) + 1); }
 static void XpCap_DrawChoices(u8 selection) { DrawDifficultyChoice(sDifficultyStrings[selection], (MENUITEM_EXP_CAP * 16) + 1); }
 
 static const u8 sTextSpeedValues[] =
@@ -3136,6 +3249,27 @@ static u8 Grind_ProcessInput(u8 selection)
             selection--;
         else
             selection = OPTIONS_GRIND_FREE_TRAIN;
+        sArrowPressed = TRUE;
+    }
+    return selection;
+}
+
+static u8 XpShare_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        if (selection < OPTIONS_XP_SHARE_LOWEST)
+            selection++;
+        else
+            selection = OPTIONS_XP_SHARE_OFF;
+        sArrowPressed = TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT))
+    {
+        if (selection > OPTIONS_XP_SHARE_OFF)
+            selection--;
+        else
+            selection = OPTIONS_XP_SHARE_LOWEST;
         sArrowPressed = TRUE;
     }
     return selection;

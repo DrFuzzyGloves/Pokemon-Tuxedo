@@ -9345,7 +9345,8 @@
       "primary_tileset": "gTileset_BuildingFrlg",
       "secondary_tileset": "gTileset_Lab_Frlg",
       "border_filepath": "data/layouts/PalletTown_ProfessorOaksLab_2f_frlg/border.bin",
-      "blockdata_filepath": "data/layouts/PalletTown_ProfessorOaksLab_2f_frlg/map.bin"
+      "blockdata_filepath": "data/layouts/PalletTown_ProfessorOaksLab_2f_frlg/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

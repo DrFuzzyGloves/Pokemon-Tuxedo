@@ -88,7 +88,7 @@ RockTunnel_B1F_Text_SteveDefeat::
 RockTunnel_B1F_Text_StevePostBattle::
 	.string "POKéMON cosplay is dressing up as\n"
 	.string "POKéMON for fun.\p"
-	.string "CLEFAIRY is a favorite.$"
+	.string "Clefairy is a favorite.$"
 
 RockTunnel_B1F_Text_AllenIntro::
 	.string "My POKéMON techniques will leave\n"
@@ -100,7 +100,7 @@ RockTunnel_B1F_Text_AllenDefeat::
 
 RockTunnel_B1F_Text_AllenPostBattle::
 	.string "In mountains, you'll often find\n"
-	.string "ROCK-type POKéMON.$"
+	.string "Rock-type POKéMON.$"
 
 RockTunnel_B1F_Text_MarthaIntro::
 	.string "I don't often come here, but I will\n"

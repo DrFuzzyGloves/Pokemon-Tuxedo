@@ -105,7 +105,7 @@ SixIsland_PatternBush_Text_AllisonPostBattle::
 	.string "POKéMON responsibly.$"
 
 SixIsland_PatternBush_Text_GarretIntro::
-	.string "I caught a BUG POKéMON that lives\n"
+	.string "I caught a Bug POKéMON that lives\n"
 	.string "only around here!$"
 
 SixIsland_PatternBush_Text_GarretDefeat::
@@ -113,12 +113,12 @@ SixIsland_PatternBush_Text_GarretDefeat::
 	.string "Isn't my POKéMON awesome?$"
 
 SixIsland_PatternBush_Text_GarretPostBattle::
-	.string "There's a girl near the BUSH who\n"
-	.string "measures HERACROSS for TRAINERS.$"
+	.string "There's a girl near the Bush who\n"
+	.string "measures Heracross for Trainers.$"
 
 SixIsland_PatternBush_Text_JonahIntro::
 	.string "You know, it just doesn't feel right\n"
-	.string "if I don't use BUG POKéMON.$"
+	.string "if I don't use Bug POKéMON.$"
 
 SixIsland_PatternBush_Text_JonahDefeat::
 	.string "It's okay, losing is a fun part of\n"
@@ -132,7 +132,7 @@ SixIsland_PatternBush_Text_JonahPostBattle::
 
 SixIsland_PatternBush_Text_VanceIntro::
 	.string "Yeah, yeah, yeah!\n"
-	.string "Look at all the BUG POKéMON!$"
+	.string "Look at all the Bug POKéMON!$"
 
 SixIsland_PatternBush_Text_VanceDefeat::
 	.string "I got beat while I was still busy\n"
@@ -183,7 +183,7 @@ SixIsland_PatternBush_Text_DaliaPostBattle::
 	.string "Isn't it refreshing?$"
 
 SixIsland_PatternBush_Text_JoanaIntro::
-	.string "I love BUG POKéMON.\n"
+	.string "I love Bug POKéMON.\n"
 	.string "That's why I'm here all the time.\p"
 	.string "Am I the only girl like that?$"
 
@@ -193,7 +193,7 @@ SixIsland_PatternBush_Text_JoanaDefeat::
 
 SixIsland_PatternBush_Text_JoanaPostBattle::
 	.string "I'm going to keep on collecting\n"
-	.string "BUG POKéMON.\p"
+	.string "Bug POKéMON.\p"
 	.string "Am I the only girl like that?$"
 
 SixIsland_PatternBush_Text_RileyIntro::
@@ -228,8 +228,8 @@ SixIsland_PatternBush_Text_LaytonDefeat::
 	.string "your feet?$"
 
 SixIsland_PatternBush_Text_LaytonPostBattle::
-	.string "There are places here in PATTERN\n"
-	.string "BUSH where grass won't grow.\p"
+	.string "There are places here in Pattern\n"
+	.string "Bush where grass won't grow.\p"
 	.string "What could be the cause of such\n"
 	.string "a phenomenon?$"
 

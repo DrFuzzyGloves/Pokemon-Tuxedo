@@ -310,6 +310,7 @@ struct SaveBlock3
     u8 optionsVolumePad:1;
     u8 bossResetCount;      // KKKK seeded boss draft; wraps 0-15 on R.E.S.E.T.
     u8 xpShare;             // OPTIONS_XP_SHARE_* (Gameplay > Experience)
+    u16 bankedPlayerXp;     // Trainer XP stored across RESET until the next clear
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

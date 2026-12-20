@@ -6,9 +6,9 @@ Text_BookShelf:
 
 Text_PokemonCenterBookShelf:
 	.string "POKéMON magazines!\n"
-	.string "POKéMON PAL…\p"
-	.string "POKéMON HANDBOOK…\n"
-	.string "ADORABLE POKéMON…$"
+	.string "POKéMON Pal…\p"
+	.string "POKéMON Handbook…\n"
+	.string "Adorable POKéMON…$"
 
 Text_Vase:
 	.string "This vase looks expensive…\n"

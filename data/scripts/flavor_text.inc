@@ -123,7 +123,7 @@ Text_NothingButPokemonBooks::
 	.string "ポケモンの　ほん　ばかりだ$"
 
 Text_ATownMap::
-	.string "A TOWN MAP.$"
+	.string "A Town Map.$"
 
 Text_PokeMartShelf::
 	.string "Wow!\n"
@@ -146,21 +146,21 @@ Text_Snacks::
 
 Text_PokemartSign::
 	.string "All your item needs fulfilled!\n"
-	.string "POKéMON MART$"
+	.string "POKéMON Mart$"
 
 Text_PokecenterSign::
 	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"
+	.string "POKéMON Center$"
 
 Text_Indigo_UltimateGoal::
-	.string "INDIGO PLATEAU\p"
-	.string "The ultimate goal of TRAINERS!\n"
-	.string "POKéMON LEAGUE HQ$"
+	.string "Indigo Plateau\p"
+	.string "The ultimate goal of Trainers!\n"
+	.string "POKéMON League HQ$"
 
 Text_Indigo_HighestAuthority::
-	.string "INDIGO PLATEAU\p"
+	.string "Indigo Plateau\p"
 	.string "The highest POKéMON authority!\n"
-	.string "POKéMON LEAGUE HQ$"
+	.string "POKéMON League HQ$"
 
 Text_Food::
 	.string "It should be packed with all kinds\n"

@@ -10,6 +10,7 @@ bool8 LegendHunt_BlocksBall(void);
 bool8 LegendHunt_FoeShouldRunOff(u32 battler);
 
 void Special_LegendHunt_HasActive(void);
+void Special_LegendHunt_CurrentRegionReady(void);
 void Special_LegendHunt_BufferActive(void);
 void Special_LegendHunt_Abandon(void);
 void Special_LegendHunt_RollOptions(void);

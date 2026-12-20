@@ -28,6 +28,8 @@
 #include "constants/heal_locations.h"
 #include "constants/rgb.h"
 #include "constants/weather.h"
+#include "constants/flags.h"
+#include "constants/region_map_sections.h"
 #include "item_menu.h"
 
 extern bool8 gFlightCallFromBag;
@@ -2553,10 +2555,44 @@ static void CB_FadeInFlyMap(void)
     }
 }
 
+static bool8 CanToggleFlyRegion(void)
+{
+    if (!FlagGet(FLAG_HOENN_SECOND_PASS) && !FlagGet(FLAG_KANTO_LATER_VISIT))
+        return FALSE;
+    if (FlagGet(FLAG_RESET_PLUS_RUN) && !FlagGet(FLAG_SYS_GAME_CLEAR))
+        return FALSE;
+    return TRUE;
+}
+
+static void ReloadFlyMapForRegion(u8 regionMapType)
+{
+    SetForcedFlightRegion(regionMapType);
+    FreeRegionMapIconResources();
+    TRY_FREE_AND_SET_NULL(sFlyMap);
+    FreeAllWindowBuffers();
+    gMain.state = 0;
+    SetMainCallback2(CB2_OpenFlyMap);
+}
+
 static void CB_HandleFlyMapInput(void)
 {
     if (sFlyMap->state == 0)
     {
+        if (CanToggleFlyRegion() && (JOY_NEW(L_BUTTON) || JOY_NEW(R_BUTTON)))
+        {
+            u8 nextRegion = REGION_MAP_KANTO;
+
+            if (GetActiveRegionMapType() == REGION_MAP_KANTO
+             || GetActiveRegionMapType() == REGION_MAP_SEVII123
+             || GetActiveRegionMapType() == REGION_MAP_SEVII45
+             || GetActiveRegionMapType() == REGION_MAP_SEVII67)
+                nextRegion = REGION_MAP_HOENN;
+
+            m4aSongNumStart(SE_SELECT);
+            ReloadFlyMapForRegion(nextRegion);
+            return;
+        }
+
         switch (DoRegionMapInputCallback())
         {
         case MAP_INPUT_NONE:

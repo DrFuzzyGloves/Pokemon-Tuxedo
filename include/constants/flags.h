@@ -1293,9 +1293,9 @@
 #define FLAG_HOENN_SECOND_STARTER_CHOSEN                            0x4DD
 #define FLAG_KANTO_LATER_STARTER_CHOSEN                             0x4DE
 #define FLAG_BIRCHS_LAB_SP_BALLS_OFFERED                            0x4DF
-#define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
-#define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
-#define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag
+#define FLAG_HOENN_CHAMPION                                         0x4E0
+#define FLAG_KANTO_CHAMPION                                         0x4E1
+#define FLAG_RESET_PLUS_RUN                                         0x4E2
 #define FLAG_UNUSED_0x4E3                                           0x4E3 // Unused Flag
 #define FLAG_UNUSED_0x4E4                                           0x4E4 // Unused Flag
 #define FLAG_UNUSED_0x4E5                                           0x4E5 // Unused Flag

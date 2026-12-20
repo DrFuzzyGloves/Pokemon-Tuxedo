@@ -10,6 +10,9 @@
 #include "script_pokemon_util.h"
 #include "tv.h"
 #include "constants/heal_locations.h"
+#include "constants/flags.h"
+#include "player_level.h"
+#include "reset_system.h"
 
 // - JJJJ8 - Hall of Fame unlocks (Hoenn GameClear path)
 int GameClear(void)
@@ -34,6 +37,10 @@ int GameClear(void)
         gHasHallOfFameRecordsFrlg = FALSE;
         FlagSet(FLAG_SYS_GAME_CLEAR);
     }
+    FlagSet(FLAG_HOENN_CHAMPION);
+    FlagClear(FLAG_RESET_PLUS_RUN);
+    RestoreBankedPlayerXp();
+    ReleaseResetArchive();
 
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);
@@ -115,6 +122,10 @@ bool8 EnterHallOfFame(void)
         gHasHallOfFameRecordsFrlg = FALSE;
         FlagSet(FLAG_SYS_GAME_CLEAR);
     }
+    FlagSet(FLAG_KANTO_CHAMPION);
+    FlagClear(FLAG_RESET_PLUS_RUN);
+    RestoreBankedPlayerXp();
+    ReleaseResetArchive();
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
     {
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);

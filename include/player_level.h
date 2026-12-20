@@ -32,6 +32,8 @@ bool8 DidPlayerLevelUpFromLastXp(void);
 u8 GetPlayerLevel(void);
 u8 GetEffectivePlayerLevel(void);
 u16 GetPlayerXp(void);
+void BankPlayerXpForReset(void);
+void RestoreBankedPlayerXp(void);
 u16 GetPlayerXpIntoLevel(void);
 u16 GetPlayerXpToNextLevel(void);
 u16 GetPlayerXpRemainingToNextLevel(void);

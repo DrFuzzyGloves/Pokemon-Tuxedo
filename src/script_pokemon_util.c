@@ -24,6 +24,7 @@
 #include "script.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "event_data.h"
 #include "tv.h"
 #include "wild_encounter.h"
 #include "constants/abilities.h"
@@ -615,6 +616,26 @@ void ScrCmd_createmon(struct ScriptContext *ctx)
 }
 
 #undef PARSE_FLAG
+
+void Special_PrepareGiftNickname(void)
+{
+    enum Species species = gSpecialVar_0x8005;
+    s32 slot;
+    s32 found = -1;
+
+    StringCopy(gStringVar1, GetSpeciesName(species));
+
+    for (slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_0][slot], MON_DATA_SPECIES) == species)
+            found = slot;
+    }
+
+    if (found < 0)
+        found = CalculatePlayerPartyCount() > 0 ? CalculatePlayerPartyCount() - 1 : 0;
+
+    gSpecialVar_0x8004 = found;
+}
 
 void Script_GetChosenMonOffensiveEVs(void)
 {

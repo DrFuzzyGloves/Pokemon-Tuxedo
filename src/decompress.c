@@ -207,8 +207,23 @@ static inline u32 DoLoadCompressedSpriteSheet(const struct CompressedSpriteSheet
 
 u32 LoadCompressedSpriteSheet(const struct CompressedSpriteSheet *src)
 {
-    void *buffer = malloc_and_decompress(src->data, NULL);
-    u32 ret = DoLoadCompressedSpriteSheet(src, buffer);
+    u32 decompressedSize = GetDecompressedDataSize(src->data);
+    u32 bufferSize = decompressedSize;
+    void *buffer;
+    u32 ret;
+
+    // Some sheets, notably the opponent healthbox, reserve more VRAM than the
+    // compressed art fills. Copying src->size from a shorter buffer reads past
+    // the allocation and paints garbage into the extra tiles.
+    if (bufferSize < src->size)
+        bufferSize = src->size;
+
+    buffer = AllocZeroed(bufferSize);
+    if (buffer == NULL)
+        return 0;
+
+    DecompressDataWithHeaderWram(src->data, buffer);
+    ret = DoLoadCompressedSpriteSheet(src, buffer);
     Free(buffer);
 
     return ret;
@@ -1376,7 +1391,14 @@ bool8 LoadCompressedSpriteSheetUsingHeap(const struct CompressedSpriteSheet *src
     struct SpriteSheet dest;
     void *buffer;
 
-    buffer = AllocZeroed(GetDecompressedDataSize(&src->data[0]));
+    {
+        u32 decompressedSize = GetDecompressedDataSize(&src->data[0]);
+        u32 bufferSize = decompressedSize < src->size ? src->size : decompressedSize;
+
+        buffer = AllocZeroed(bufferSize);
+    }
+    if (buffer == NULL)
+        return FALSE;
     DecompressDataWithHeaderWram(src->data, buffer);
 
     dest.data = buffer;

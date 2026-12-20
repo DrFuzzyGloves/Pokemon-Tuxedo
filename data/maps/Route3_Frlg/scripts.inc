@@ -12,12 +12,12 @@ Route3_EventScript_RouteSign::
 Route3_Text_TunnelFromCeruleanTiring::
 	.string "Whew… I better take a rest…\n"
 	.string "Groan…\p"
-	.string "That tunnel from CERULEAN takes a\n"
+	.string "That tunnel from Cerulean takes a\n"
 	.string "lot out of you!$"
 
 Route3_Text_ColtonIntro::
 	.string "Hey!\n"
-	.string "I saw you in VIRIDIAN FOREST!$"
+	.string "I saw you in Viridian Forest!$"
 
 Route3_Text_ColtonDefeat::
 	.string "You beat me again!$"
@@ -36,9 +36,9 @@ Route3_Text_BenDefeat::
 	.string "I don't believe it!$"
 
 Route3_Text_BenPostBattle::
-	.string "Are you using a POKéMON CENTER's\n"
+	.string "Are you using a POKéMON Center's\n"
 	.string "PC for storing your POKéMON?\p"
-	.string "Each BOX can hold up to\n"
+	.string "Each Box can hold up to\n"
 	.string "30 POKéMON.$"
 
 Route3_Text_JaniceIntro::
@@ -53,7 +53,7 @@ Route3_Text_JanicePostBattle::
 	.string "don't want to battle!$"
 
 Route3_Text_GregIntro::
-	.string "Are you a TRAINER?\n"
+	.string "Are you a Trainer?\n"
 	.string "Let's get with it right away!$"
 
 Route3_Text_GregDefeat::
@@ -61,8 +61,8 @@ Route3_Text_GregDefeat::
 	.string "won!$"
 
 Route3_Text_GregPostBattle::
-	.string "If a POKéMON BOX on the PC gets\n"
-	.string "full, just switch to another BOX.$"
+	.string "If a POKéMON Box on the PC gets\n"
+	.string "full, just switch to another Box.$"
 
 Route3_Text_SallyIntro::
 	.string "That look you gave me…\n"
@@ -73,7 +73,7 @@ Route3_Text_SallyDefeat::
 
 Route3_Text_SallyPostBattle::
 	.string "You can avoid battles by not\n"
-	.string "letting TRAINERS see you.$"
+	.string "letting Trainers see you.$"
 
 Route3_Text_CalvinIntro::
 	.string "Hey! You're not wearing shorts!\n"
@@ -106,10 +106,10 @@ Route3_Text_RobinDefeat::
 	.string "That's it?$"
 
 Route3_Text_RobinPostBattle::
-	.string "ROUTE 4 is at the foot of\n"
-	.string "MT. MOON.$"
+	.string "Route 4 is at the foot of\n"
+	.string "MT. Moon.$"
 
 Route3_Text_RouteSign::
-	.string "ROUTE 3\n"
-	.string "MT. MOON AHEAD$"
+	.string "Route 3\n"
+	.string "MT. Moon Ahead$"
 

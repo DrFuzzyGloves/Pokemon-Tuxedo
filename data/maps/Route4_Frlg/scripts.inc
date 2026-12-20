@@ -18,10 +18,10 @@ Route4_EventScript_RouteSign::
 
 Route4_Text_TrippedOverGeodude::
 	.string "Ouch! I tripped over a rocky\n"
-	.string "POKéMON, GEODUDE!$"
+	.string "POKéMON, Geodude!$"
 
 Route4_Text_CrissyIntro::
-	.string "I came to MT. MOON in search of\n"
+	.string "I came to MT. Moon in search of\n"
 	.string "mushroom POKéMON.$"
 
 Route4_Text_CrissyDefeat::
@@ -33,25 +33,25 @@ Route4_Text_CrissyPostBattle::
 	.string "I think I got them all.$"
 
 Route4_Text_MtMoonEntrance::
-	.string "MT. MOON\n"
+	.string "MT. Moon\n"
 	.string "Tunnel Entrance$"
 
 Route4_Text_RouteSign::
-	.string "ROUTE 4\n"
-	.string "MT. MOON - CERULEAN CITY$"
+	.string "Route 4\n"
+	.string "MT. Moon - Cerulean City$"
 
 Text_MegaPunchTeach::
 	.string "A punch of roaring ferocity!\p"
 	.string "Packed with destructive power!\p"
 	.string "When the chips are down,\n"
-	.string "MEGA PUNCH is the ultimate attack!\l"
+	.string "Mega Punch is the ultimate attack!\l"
 	.string "You agree, yes?\p"
 	.string "Now!\n"
 	.string "Let me teach it to your POKéMON!$"
 
 Text_MegaPunchDeclined::
 	.string "You'll be back when you understand\n"
-	.string "the worth of MEGA PUNCH.$"
+	.string "the worth of Mega Punch.$"
 
 Text_MegaPunchWhichMon::
 	.string "Fine!\n"
@@ -68,14 +68,14 @@ Text_MegaKickTeach::
 	.string "A kick of brutal ferocity!\p"
 	.string "Packed with destructive power!\p"
 	.string "When you get right down to it,\n"
-	.string "MEGA KICK is the ultimate attack!\l"
+	.string "Mega Kick is the ultimate attack!\l"
 	.string "Don't you agree?\p"
 	.string "Okay!\n"
 	.string "I'll teach it to your POKéMON!$"
 
 Text_MegaKickDeclined::
 	.string "You'll come crawling back when you\n"
-	.string "realize the value of MEGA KICK.$"
+	.string "realize the value of Mega Kick.$"
 
 Text_MegaKickWhichMon::
 	.string "All right!\n"
@@ -89,9 +89,9 @@ Text_MegaKickTaught::
 	.string "only simple punching over there.$"
 
 Route4_Text_PeopleLikeAndRespectBrock::
-	.string "Oh, wow, that's the BOULDERBADGE!\n"
-	.string "You got it from BROCK, didn't you?\p"
-	.string "BROCK is cool. He's not just tough.\n"
+	.string "Oh, wow, that's the Boulderbadge!\n"
+	.string "You got it from Brock, didn't you?\p"
+	.string "Brock is cool. He's not just tough.\n"
 	.string "People like and respect him.\p"
-	.string "I want to become a GYM LEADER\n"
+	.string "I want to become a Gym Leader\n"
 	.string "like him.$"

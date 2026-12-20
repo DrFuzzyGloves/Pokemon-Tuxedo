@@ -15,6 +15,12 @@ void Sav2_ClearSetDefault(void);
 
 void SyncDifficultyToSaveBlock(void);
 void ResetPlusInitData(void);
+void Special_SetResetStartHoenn(void);
+void Special_SetResetStartKanto(void);
+void Special_MarkResetPlusRun(void);
+void Special_MarkResetStandardRun(void);
+void Special_GetResetStartRegion(void);
+void Special_BufferRivalName(void);
 void ApplyBattleStyleFromAiDifficulty(void);
 void SyncClockToSystemTime(void);
 void GetPlayerStartRegion(void);

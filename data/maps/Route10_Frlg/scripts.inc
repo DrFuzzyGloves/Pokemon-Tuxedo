@@ -54,7 +54,7 @@ Route10_Text_HermanPostBattle::
 	.string "I don't like anyone better than me!$"
 
 Route10_Text_HeidiIntro::
-	.string "I've been out at a POKéMON GYM\n"
+	.string "I've been out at a POKéMON Gym\n"
 	.string "a few times.\p"
 	.string "…But I always lose.$"
 
@@ -93,12 +93,12 @@ Route10_Text_CarolPostBattle::
 	.string "with a floral pattern!$"
 
 Route10_Text_RockTunnelDetourToLavender::
-	.string "ROCK TUNNEL\n"
-	.string "Detour to LAVENDER TOWN$"
+	.string "Rock Tunnel\n"
+	.string "Detour to Lavender Town$"
 
 Route10_Text_RockTunnel::
-	.string "ROCK TUNNEL$"
+	.string "Rock Tunnel$"
 
 Route10_Text_PowerPlant::
-	.string "POWER PLANT$"
+	.string "Power Plant$"
 

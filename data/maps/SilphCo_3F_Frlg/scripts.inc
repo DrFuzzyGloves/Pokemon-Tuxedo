@@ -35,7 +35,7 @@ SilphCo_3F_EventScript_Grunt::
 	end
 
 SilphCo_3F_Text_WhatAmIToDo::
-	.string "I work for SILPH CO.\n"
+	.string "I work for Silph CO.\n"
 	.string "What am I to do?$"
 
 SilphCo_3F_Text_YouAndYourMonsSavedUs::
@@ -50,21 +50,21 @@ SilphCo_3F_Text_GruntDefeat::
 
 SilphCo_3F_Text_GruntPostBattle::
 	.string "A hint? You can open doors with\n"
-	.string "a CARD KEY!$"
+	.string "a Card Key!$"
 
 SilphCo_3F_Text_JoseIntro::
-	.string "I support TEAM ROCKET more than\n"
-	.string "I support SILPH CO.!$"
+	.string "I support Team Rocket more than\n"
+	.string "I support Silph CO.!$"
 
 SilphCo_3F_Text_JoseDefeat::
 	.string "You really got me!$"
 
 SilphCo_3F_Text_JosePostBattle::
 	.string "Humph…\p"
-	.string "TEAM ROCKET said that if I helped\n"
+	.string "Team Rocket said that if I helped\n"
 	.string "them, they'd let me study POKéMON.$"
 
 SilphCo_3F_Text_FloorSign::
-	.string "SILPH CO. HEAD OFFICE\n"
+	.string "Silph CO. Head Office\n"
 	.string "3F$"
 

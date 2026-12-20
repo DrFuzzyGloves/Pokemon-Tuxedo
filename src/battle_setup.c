@@ -1311,6 +1311,11 @@ static bool8 TrainerBattleModeIsDouble(void)
         || mode == TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC;
 }
 
+bool8 BattleWantsRookieTutorial(void)
+{
+    return gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->diffAI == 1;
+}
+
 u8 GetRivalBattleFlags(void)
 {
     return TRAINER_BATTLE_PARAM.rivalBattleFlags;
@@ -1375,7 +1380,8 @@ void BattleSetup_StartTrainerBattle(void)
         }
     }
 
-    if (GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL && GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL)
+    if (GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL && GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL
+     && BattleWantsRookieTutorial())
         gBattleTypeFlags |= BATTLE_TYPE_FIRST_BATTLE;
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)

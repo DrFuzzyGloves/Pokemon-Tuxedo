@@ -31,7 +31,7 @@ SevenIsland_TrainerTower_Text_RodetteIntro::
 	.string "POKéMON are sleeping.$"
 
 SevenIsland_TrainerTower_Text_RodetteDefeat::
-	.string "What an amazing TRAINER!$"
+	.string "What an amazing Trainer!$"
 
 SevenIsland_TrainerTower_Text_RodettePostBattle::
 	.string "Somewhere on this island, peculiar\n"
@@ -40,9 +40,9 @@ SevenIsland_TrainerTower_Text_RodettePostBattle::
 	.string "for you?$"
 
 SevenIsland_TrainerTower_Text_TrainerTowerSign::
-	.string "TRAINER TOWER ENTRANCE\n"
-	.string "Rise to the Challenge, TRAINERS!$"
+	.string "Trainer Tower Entrance\n"
+	.string "Rise to the Challenge, Trainers!$"
 
 SevenIsland_TrainerTower_Text_TrainerTowerAhead::
-	.string "TRAINER TOWER AHEAD$"
+	.string "Trainer Tower Ahead$"
 

@@ -10,7 +10,8 @@ LittlerootTown_ProfessorBirchsLab_2F_EventScript_PC::
 LittlerootTown_ProfessorBirchsLab_2F_EventScript_LegendResearcher::
     lockall
     faceplayer
-    goto_if_unset FLAG_SYS_GAME_CLEAR, LittlerootTown_ProfessorBirchsLab_2F_EventScript_LegendHunt_NotChampion
+    callnative Special_LegendHunt_CurrentRegionReady
+    goto_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_2F_EventScript_LegendHunt_NotChampion
     callnative Special_LegendHunt_HasActive
     goto_if_eq VAR_RESULT, TRUE, LittlerootTown_ProfessorBirchsLab_2F_EventScript_LegendHunt_Already
     msgbox Text_LegendHunt_Offer, MSGBOX_YESNO
@@ -83,6 +84,7 @@ LittlerootTown_ProfessorBirchsLab_2F_EventScript_LegendHunt_Release::
 @ - RRRR5 - Birch Lab 2F ResetMachine script
 LittlerootTown_ProfessorBirchsLab_2F_EventScript_ResetMachine::
     lockall
+    callnative Special_SetResetStartHoenn
     goto_if_unset FLAG_SYS_GAME_CLEAR, LittlerootTown_ProfessorBirchsLab_2F_EventScript_ResetMachineOffline
     msgbox Text_Terminal_Init, MSGBOX_DEFAULT
     dynmultipush Text_Menu_Reset, 0
@@ -116,6 +118,7 @@ EventScript_ResetStandard_CheckDaycare::
     goto EventScript_Reset_HandleDaycare
 
 EventScript_ResetStandard_Warp::
+    callnative Special_MarkResetStandardRun
     setvar VAR_TEMP_4, 0
     goto EventScript_ExecuteWarp
 
@@ -312,10 +315,19 @@ EventScript_ExecuteWarp::
     compare VAR_TEMP_4, 1
     call_if_eq EventScript_ResetPlus_StoreInventory
     callnative ResetPlusInitData
+    callnative Special_GetResetStartRegion
+    compare VAR_RESULT, REGION_KANTO
+    goto_if_eq EventScript_ResetWarp_Kanto
     callnative Special_GetPlayerGender
     compare VAR_RESULT, 0
     goto_if_eq EventScript_ResetWarp_Male
     warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F, 7, 1
+    waitstate
+    releaseall
+    end
+
+EventScript_ResetWarp_Kanto::
+    warp MAP_PALLET_TOWN_PLAYERS_HOUSE_2F, 6, 6
     waitstate
     releaseall
     end
@@ -335,40 +347,40 @@ EventScript_ResetWarp_Male::
 
 
 Text_Terminal_Init:
-    .string "The RESET Terminal lets you\n"
+    .string "The Reset Terminal lets you\n"
     .string "replay your journey.\p"
-    .string "RESET keeps your Pokémon and items.\n"
-    .string "RESET+ clones a few Pokémon.\p"
+    .string "Reset keeps your Pokémon and items.\n"
+    .string "Reset+ clones a few Pokémon.\p"
     .string "Items, money, and boxed Pokémon\n"
     .string "return after you become Champion.$"
 
 Text_Terminal_Offline:
-    .string "The RESET Terminal is offline.\n"
+    .string "The Reset Terminal is offline.\n"
     .string "Become Champion to use it.$"
 
 
 Text_Menu_Reset:
-    .string "RESET (Pokémon and items)$"
+    .string "Reset (Pokémon and items)$"
 
 
 Text_Menu_ResetPlus:
-    .string "RESET+ (A few Pokémon only)$"
+    .string "Reset+ (A few Pokémon only)$"
 
 
 Text_Terminal_ResetStandardDesc:
-    .string "RESET Protocol will simulate the\n"
+    .string "Reset Protocol will simulate the\n"
     .string "journey over again.\p"
     .string "You will retain your current party,\n"
     .string "items, and funds.\p"
-    .string "Proceed with RESET?$"
+    .string "Proceed with Reset?$"
 
 
 Text_Terminal_ResetPlusDesc:
-    .string "RESET+ Protocol will strip your items,\n"
+    .string "Reset+ Protocol will strip your items,\n"
     .string "funds, and lock PC access.\p"
     .string "You will simulate the journey with a\n"
     .string "limited team.\p"
-    .string "Proceed with RESET+?$"
+    .string "Proceed with Reset+?$"
 
 
 Text_Terminal_SelectDifficulty:
@@ -425,7 +437,7 @@ Text_Terminal_DaycareMoved:
     .string "The Pokémon were sent to the PC.$"
 
 Text_Terminal_DaycareDeclined:
-    .string "RESET cancelled.\n"
+    .string "Reset cancelled.\n"
     .string "The Day Care was left as it is.$"
 
 Text_Terminal_DaycareNoRoom:
@@ -434,7 +446,7 @@ Text_Terminal_DaycareNoRoom:
     .string "Make space, then try again.$"
 
 Text_Terminal_ResetCancelled:
-    .string "RESET+ cancelled.\n"
+    .string "Reset+ cancelled.\n"
     .string "No changes were made.$"
 
 Text_Terminal_NeedBoxSpace:
@@ -445,7 +457,7 @@ Text_Terminal_NeedBoxSpace:
 
 Text_Terminal_ArchivePending:
     .string "Stored items from a previous\n"
-    .string "RESET+ are still waiting.\p"
+    .string "Reset+ are still waiting.\p"
     .string "Clear the Pokémon League to\n"
     .string "recover them first.$"
 
@@ -493,6 +505,6 @@ Text_LegendHunt_OfferCall:
     .string "in your POKéNAV?$"
 
 Text_LegendHunt_CallRegistered:
-    .string "Registered RESEARCHER IAN.\n"
+    .string "Registered Researcher Ian.\n"
     .string "Call if you lose the trail.$"
 

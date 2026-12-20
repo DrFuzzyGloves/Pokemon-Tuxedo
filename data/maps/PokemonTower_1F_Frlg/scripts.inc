@@ -37,7 +37,7 @@ PokemonTower_1F_EventScript_WorkerF::
 	end
 
 PokemonTower_1F_Text_ErectedInMemoryOfDeadMons::
-	.string "POKéMON TOWER was erected in the\n"
+	.string "POKéMON Tower was erected in the\n"
 	.string "memory of POKéMON that died.$"
 
 PokemonTower_1F_Text_ComeToPayRespectsSon::
@@ -52,16 +52,16 @@ PokemonTower_1F_Text_ComeToPayRespectsGirl::
 
 PokemonTower_1F_Text_CameToPrayForDepartedClefairy::
 	.string "I came to pray for my dearly\n"
-	.string "departed CLEFAIRY.\p"
+	.string "departed Clefairy.\p"
 	.string "Sniff!\n"
 	.string "I'm awash in tears…$"
 
 PokemonTower_1F_Text_GrowlitheWhyDidYouDie::
-	.string "My GROWLITHE…\n"
+	.string "My Growlithe…\n"
 	.string "Why did you die?$"
 
 PokemonTower_1F_Text_SenseSpiritsUpToMischief::
-	.string "I am a CHANNELER.\p"
+	.string "I am a Channeler.\p"
 	.string "There are spirits up to mischief.\n"
-	.string "I sense them high in the TOWER.$"
+	.string "I sense them high in the Tower.$"
 

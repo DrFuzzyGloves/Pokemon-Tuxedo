@@ -52,11 +52,11 @@ Route15_WestEntrance_2F_EventScript_GetAideRequestInfo::
 
 Route15_WestEntrance_2F_Text_GiveItemIfCaughtEnough::
 	.string "Hi! Remember me?\n"
-	.string "I'm one of PROF. OAK's AIDES.\p"
+	.string "I'm one of Prof. Oak's Aides.\p"
 	.string "If your POKéDEX has complete data\n"
 	.string "on {STR_VAR_1} species, I'm supposed to\l"
 	.string "give you a reward.\p"
-	.string "PROF. OAK entrusted me with the\n"
+	.string "Prof. Oak entrusted me with the\n"
 	.string "{STR_VAR_2} for you.\p"
 	.string "So, {PLAYER}, let me ask you.\p"
 	.string "Have you gathered data on at least\n"
@@ -70,10 +70,10 @@ Route15_WestEntrance_2F_Text_GreatHereYouGo::
 
 Route15_WestEntrance_2F_Text_ReceivedItemFromAide::
 	.string "{PLAYER} received the {STR_VAR_2}\n"
-	.string "from the AIDE.$"
+	.string "from the Aide.$"
 
 Route15_WestEntrance_2F_Text_ExplainExpShare::
-	.string "EXP. SHARE is an item to be held\n"
+	.string "EXP. Share is an item to be held\n"
 	.string "by a POKéMON.\p"
 	.string "The POKéMON will receive a share\n"
 	.string "of the EXP. Points without having\l"

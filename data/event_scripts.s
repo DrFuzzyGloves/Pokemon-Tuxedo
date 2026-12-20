@@ -1768,3 +1768,6 @@ EventScript_FlightCall_Hoenn::
 EventScript_FlightCall_Cancel::
     releaseall
     end
+
+	.include "data/maps/PalletTown_ProfessorOaksLab_2f_frlg/scripts.inc"
+	.include "data/maps/PalletTown_ProfessorOaksLab_2f_frlg/text.inc"

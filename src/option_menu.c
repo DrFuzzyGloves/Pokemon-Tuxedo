@@ -360,29 +360,29 @@ EWRAM_DATA static u8 sDescMenu = DESC_MENU_NONE;
 EWRAM_DATA static u8 sDescExitIndex = 0;
 EWRAM_DATA static const u8 *const *sDescItemNames = NULL;
 
-static const u8 gText_Option[]             = _("OPTION");
-static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW");
-static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FAST");
-static const u8 gText_TextSpeedInstant[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}INSTANT");
+static const u8 gText_Option[]             = _("Option");
+static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Slow");
+static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Fast");
+static const u8 gText_TextSpeedInstant[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Instant");
 static const u8 gText_BattleSceneOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
-static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
-static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
-static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}STEREO");
-static const u8 gText_FrameType[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}TYPE");
+static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Off");
+static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Mono");
+static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Stereo");
+static const u8 gText_FrameType[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Type");
 static const u8 gText_FrameTypeNumber[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}");
-static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
+static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Normal");
 static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
 static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
 static const u8 sText_Placeholder[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}----");
-static const u8 sText_Locked[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}(LOCKED)");
+static const u8 sText_Locked[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}(Locked)");
 static const u8 sText_DescOn[]             = _("ON");
-static const u8 sText_DescOff[]            = _("OFF");
-static const u8 sText_DescMono[]           = _("MONO");
-static const u8 sText_DescStereo[]         = _("STEREO");
-static const u8 sText_DescSlow[]           = _("SLOW");
-static const u8 sText_DescFast[]           = _("FAST");
-static const u8 sText_DescInstant[]        = _("INSTANT");
-static const u8 sText_DescNormal[]         = _("NORMAL");
+static const u8 sText_DescOff[]            = _("Off");
+static const u8 sText_DescMono[]           = _("Mono");
+static const u8 sText_DescStereo[]         = _("Stereo");
+static const u8 sText_DescSlow[]           = _("Slow");
+static const u8 sText_DescFast[]           = _("Fast");
+static const u8 sText_DescInstant[]        = _("Instant");
+static const u8 sText_DescNormal[]         = _("Normal");
 static const u8 sText_DescLR[]             = _("LR");
 static const u8 sText_DescLA[]             = _("L=A");
 static const u8 sText_DescDash[]           = _("----");
@@ -395,218 +395,218 @@ static const u8 sOptionDescColors[]        = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR
 static const u16 sOptionMenuText_Pal[] = INCBIN_U16("graphics/interface/option_menu_text.gbapal");
 static const u8 sEqualSignGfx[] = INCBIN_U8("graphics/interface/option_menu_equals_sign.4bpp");
 
-static const u8 sText_Rookie[]      = _("ROOKIE");
-static const u8 sText_Novice[]      = _("NOVICE");
-static const u8 sText_Average[]     = _("AVERAGE");
-static const u8 sText_Experienced[] = _("EXPERIENCED");
-static const u8 sText_Veteran[]     = _("VETERAN");
-static const u8 sText_Expert[]      = _("EXPERT");
-static const u8 sText_Custom[]      = _("CUSTOM");
-static const u8 sText_Seeded[]      = _("SEEDED");
-static const u8 sText_Dynamic[]     = _("DYNAMIC");
-static const u8 sText_RunBToRun[]   = _("B TO RUN");
-static const u8 sText_RunBToWalk[]  = _("B TO WALK");
-static const u8 sText_Classic[]     = _("CLASSIC");
-static const u8 sText_Fast[]        = _("FAST");
-static const u8 sText_Normal[]      = _("NORMAL");
-static const u8 sText_Complete[]    = _("COMPLETE");
-static const u8 sText_Smooth[]      = _("SMOOTH");
-static const u8 sText_Steep[]       = _("STEEP");
-static const u8 sText_Flat[]        = _("FLAT");
-static const u8 sText_Candy[]       = _("CANDY");
-static const u8 sText_CandyEv[]     = _("CANDY + EV");
-static const u8 sText_FreeTrain[]   = _("FREE TRAIN");
-static const u8 sText_ShinyOff[]    = _("OFF (1/8192)");
+static const u8 sText_Rookie[]      = _("Rookie");
+static const u8 sText_Novice[]      = _("Novice");
+static const u8 sText_Average[]     = _("Average");
+static const u8 sText_Experienced[] = _("Experienced");
+static const u8 sText_Veteran[]     = _("Veteran");
+static const u8 sText_Expert[]      = _("Expert");
+static const u8 sText_Custom[]      = _("Custom");
+static const u8 sText_Seeded[]      = _("Seeded");
+static const u8 sText_Dynamic[]     = _("Dynamic");
+static const u8 sText_RunBToRun[]   = _("B TO Run");
+static const u8 sText_RunBToWalk[]  = _("B TO Walk");
+static const u8 sText_Classic[]     = _("Classic");
+static const u8 sText_Fast[]        = _("Fast");
+static const u8 sText_Normal[]      = _("Normal");
+static const u8 sText_Complete[]    = _("Complete");
+static const u8 sText_Smooth[]      = _("Smooth");
+static const u8 sText_Steep[]       = _("Steep");
+static const u8 sText_Flat[]        = _("Flat");
+static const u8 sText_Candy[]       = _("Candy");
+static const u8 sText_CandyEv[]     = _("Candy + EV");
+static const u8 sText_FreeTrain[]   = _("Free Train");
+static const u8 sText_ShinyOff[]    = _("Off (1/8192)");
 static const u8 sText_Shiny8x[]     = _("8x (1/1024)");
 static const u8 sText_Shiny32x[]    = _("32x (1/256)");
 static const u8 sText_Shiny128x[]   = _("128x (1/64)");
-static const u8 sText_Weighted[]    = _("WEIGHTED");
-static const u8 sText_Lowest[]      = _("LOWEST");
-static const u8 sText_Rebalanced[]  = _("REBALANCED");
-static const u8 sText_Expanded[]    = _("EXPANDED");
-static const u8 sText_Habitat[]     = _("HABITAT");
-static const u8 sText_HabLegend[]   = _("HAB + LEGEND");
-static const u8 sText_HabAll[]      = _("HABITAT ALL");
-static const u8 sText_RandomWild[]  = _("RANDOM");
-static const u8 sText_RndLegend[]   = _("RND + LEGEND");
-static const u8 sText_RndAll[]      = _("RANDOM ALL");
+static const u8 sText_Weighted[]    = _("Weighted");
+static const u8 sText_Lowest[]      = _("Lowest");
+static const u8 sText_Rebalanced[]  = _("Rebalanced");
+static const u8 sText_Expanded[]    = _("Expanded");
+static const u8 sText_Habitat[]     = _("Habitat");
+static const u8 sText_HabLegend[]   = _("Hab + Legend");
+static const u8 sText_HabAll[]      = _("Habitat All");
+static const u8 sText_RandomWild[]  = _("Random");
+static const u8 sText_RndLegend[]   = _("Rnd + Legend");
+static const u8 sText_RndAll[]      = _("Random All");
 static const u8 sText_ShopMinus75[] = _("-75%");
 static const u8 sText_ShopMinus50[] = _("-50%");
 static const u8 sText_ShopPlus50[]  = _("+50%");
 static const u8 sText_ShopPlus100[] = _("+100%");
 static const u8 sText_ShopPlus150[] = _("+150%");
 static const u8 sText_ShopPlus200[] = _("+200%");
-static const u8 sText_ShopFree[]    = _("FREE");
+static const u8 sText_ShopFree[]    = _("Free");
 
-static const u8 sText_HdrAppearance[] = _("APPEARANCE");
-static const u8 sText_HdrGameSpeed[]  = _("GAME SPEED");
-static const u8 sText_HdrControls[]   = _("CONTROLS");
-static const u8 sText_HdrSound[]      = _("SOUND");
-static const u8 sText_HdrGameplay[]   = _("GAMEPLAY");
-static const u8 sText_HdrDifficulty[] = _("DIFFICULTY");
-static const u8 sText_HdrExperience[] = _("EXPERIENCE");
-static const u8 sText_HdrLeveling[]   = _("LEVELING");
-static const u8 sText_HdrEncounters[] = _("ENCOUNTERS");
-static const u8 sText_HdrData[]       = _("DATA");
-static const u8 sText_HdrNuzlocke[]   = _("NUZLOCKE");
-static const u8 sText_HdrNuzLosses[]  = _("LOSSES");
-static const u8 sText_HdrNuzFlow[]    = _("RUN FLOW");
-static const u8 sText_HdrGimmicks[]   = _("GIMMICKS");
-static const u8 sText_HdrExitL[]      = _("L EXIT");
-static const u8 sText_HdrExitSelect[] = _("SELECT EXIT");
+static const u8 sText_HdrAppearance[] = _("Appearance");
+static const u8 sText_HdrGameSpeed[]  = _("Game Speed");
+static const u8 sText_HdrControls[]   = _("Controls");
+static const u8 sText_HdrSound[]      = _("Sound");
+static const u8 sText_HdrGameplay[]   = _("Gameplay");
+static const u8 sText_HdrDifficulty[] = _("Difficulty");
+static const u8 sText_HdrExperience[] = _("Experience");
+static const u8 sText_HdrLeveling[]   = _("Leveling");
+static const u8 sText_HdrEncounters[] = _("Encounters");
+static const u8 sText_HdrData[]       = _("Data");
+static const u8 sText_HdrNuzlocke[]   = _("Nuzlocke");
+static const u8 sText_HdrNuzLosses[]  = _("Losses");
+static const u8 sText_HdrNuzFlow[]    = _("Run Flow");
+static const u8 sText_HdrGimmicks[]   = _("Gimmicks");
+static const u8 sText_HdrExitL[]      = _("L Exit");
+static const u8 sText_HdrExitSelect[] = _("Select Exit");
 static const u8 gText_MuteOn[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
-static const u8 gText_MuteOff[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
+static const u8 gText_MuteOff[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Off");
 
 static const u8 *const sRootMenuNames[MENUITEM_ROOT_COUNT] =
 {
-    [MENUITEM_ROOT_GAMESPEED]   = COMPOUND_STRING("GAME SPEED"),
-    [MENUITEM_ROOT_CONTROLS]    = COMPOUND_STRING("CONTROLS"),
-    [MENUITEM_ROOT_SOUND]       = COMPOUND_STRING("SOUND"),
-    [MENUITEM_ROOT_APPEARANCE]  = COMPOUND_STRING("APPEARANCE"),
-    [MENUITEM_ROOT_EXPERIENCE]  = COMPOUND_STRING("EXPERIENCE"),
-    [MENUITEM_ROOT_GAMEPLAY]    = COMPOUND_STRING("GAMEPLAY"),
-    [MENUITEM_ROOT_EXIT]        = COMPOUND_STRING("EXIT"),
+    [MENUITEM_ROOT_GAMESPEED]   = COMPOUND_STRING("Game Speed"),
+    [MENUITEM_ROOT_CONTROLS]    = COMPOUND_STRING("Controls"),
+    [MENUITEM_ROOT_SOUND]       = COMPOUND_STRING("Sound"),
+    [MENUITEM_ROOT_APPEARANCE]  = COMPOUND_STRING("Appearance"),
+    [MENUITEM_ROOT_EXPERIENCE]  = COMPOUND_STRING("Experience"),
+    [MENUITEM_ROOT_GAMEPLAY]    = COMPOUND_STRING("Gameplay"),
+    [MENUITEM_ROOT_EXIT]        = COMPOUND_STRING("Exit"),
 };
 
 static const u8 *const sAppearanceNames[MENUITEM_APP_COUNT] =
 {
-    [MENUITEM_APP_FRAME]      = COMPOUND_STRING("FRAME"),
-    [MENUITEM_APP_FOLLOWER]   = COMPOUND_STRING("{PKMN} FOLLOWER"),
-    [MENUITEM_APP_SHINY_ODDS] = COMPOUND_STRING("SHINY ODDS"),
-    [MENUITEM_APP_OW_WILD]    = COMPOUND_STRING("OVERWORLD WILD"),
+    [MENUITEM_APP_FRAME]      = COMPOUND_STRING("Frame"),
+    [MENUITEM_APP_FOLLOWER]   = COMPOUND_STRING("{PKMN} Follower"),
+    [MENUITEM_APP_SHINY_ODDS] = COMPOUND_STRING("Shiny Odds"),
+    [MENUITEM_APP_OW_WILD]    = COMPOUND_STRING("Overworld Wild"),
 };
 
 static const u8 *const sGameSpeedNames[MENUITEM_GS_COUNT] =
 {
-    [MENUITEM_GS_SCENE]  = COMPOUND_STRING("BATTLE SCENE"),
-    [MENUITEM_GS_BATTLE] = COMPOUND_STRING("BATTLE SPEED"),
-    [MENUITEM_GS_TEXT]   = COMPOUND_STRING("TEXT SPEED"),
+    [MENUITEM_GS_SCENE]  = COMPOUND_STRING("Battle Scene"),
+    [MENUITEM_GS_BATTLE] = COMPOUND_STRING("Battle Speed"),
+    [MENUITEM_GS_TEXT]   = COMPOUND_STRING("Text Speed"),
 };
 
 static const u8 *const sControlsNames[MENUITEM_CTRL_COUNT] =
 {
-    [MENUITEM_CTRL_BUTTON] = COMPOUND_STRING("BUTTON MODE"),
-    [MENUITEM_CTRL_RUN]    = COMPOUND_STRING("RUN"),
+    [MENUITEM_CTRL_BUTTON] = COMPOUND_STRING("Button Mode"),
+    [MENUITEM_CTRL_RUN]    = COMPOUND_STRING("Run"),
 };
 
 static const u8 *const sSoundMenuNames[MENUITEM_SND_COUNT] =
 {
-    [MENUITEM_SND_SOUND]  = COMPOUND_STRING("SOUND"),
-    [MENUITEM_SND_MUTE]   = COMPOUND_STRING("MUTE"),
-    [MENUITEM_SND_VOLUME] = COMPOUND_STRING("VOLUME"),
+    [MENUITEM_SND_SOUND]  = COMPOUND_STRING("Sound"),
+    [MENUITEM_SND_MUTE]   = COMPOUND_STRING("Mute"),
+    [MENUITEM_SND_VOLUME] = COMPOUND_STRING("Volume"),
 };
 
 static const u8 *const sGameplayNames[MENUITEM_GP_COUNT] =
 {
-    [MENUITEM_GP_DIFFICULTY]  = COMPOUND_STRING("DIFFICULTY"),
-    [MENUITEM_GP_LEVELING]    = COMPOUND_STRING("LEVELING"),
-    [MENUITEM_GP_ENCOUNTERS]  = COMPOUND_STRING("ENCOUNTERS"),
-    [MENUITEM_GP_DATA]        = COMPOUND_STRING("DATA"),
-    [MENUITEM_GP_GIMMICKS]    = COMPOUND_STRING("GIMMICKS"),
-    [MENUITEM_GP_NUZLOCKE]    = COMPOUND_STRING("NUZLOCKE"),
+    [MENUITEM_GP_DIFFICULTY]  = COMPOUND_STRING("Difficulty"),
+    [MENUITEM_GP_LEVELING]    = COMPOUND_STRING("Leveling"),
+    [MENUITEM_GP_ENCOUNTERS]  = COMPOUND_STRING("Encounters"),
+    [MENUITEM_GP_DATA]        = COMPOUND_STRING("Data"),
+    [MENUITEM_GP_GIMMICKS]    = COMPOUND_STRING("Gimmicks"),
+    [MENUITEM_GP_NUZLOCKE]    = COMPOUND_STRING("Nuzlocke"),
 };
 
 static const u8 *const sGimmickMenuNames[MENUITEM_GIM_COUNT] =
 {
-    [MENUITEM_GIM_ZMOVES]   = COMPOUND_STRING("Z MOVES"),
-    [MENUITEM_GIM_MEGA]     = COMPOUND_STRING("MEGA EVOLVE"),
-    [MENUITEM_GIM_DYNAMAX]  = COMPOUND_STRING("D/G MAX"),
-    [MENUITEM_GIM_TERA]     = COMPOUND_STRING("TERASTALIZE"),
+    [MENUITEM_GIM_ZMOVES]   = COMPOUND_STRING("Z Moves"),
+    [MENUITEM_GIM_MEGA]     = COMPOUND_STRING("Mega Evolve"),
+    [MENUITEM_GIM_DYNAMAX]  = COMPOUND_STRING("D/G Max"),
+    [MENUITEM_GIM_TERA]     = COMPOUND_STRING("Terastalize"),
 };
 
 // - JJJJ4 - Difficulty menu text
 static const u8 *const sDiffMenuNames[MENUITEM_DIFF_COUNT] =
 {
-    [MENUITEM_DIFF_SHOP]  = COMPOUND_STRING("SHOP PRICE"),
-    [MENUITEM_DIFF_AI]    = COMPOUND_STRING("TRAINER AI"),
-    [MENUITEM_DIFF_LEVEL] = COMPOUND_STRING("TRAINER LEVEL"),
-    [MENUITEM_DIFF_ITEMS] = COMPOUND_STRING("BATTLE ITEMS"),
+    [MENUITEM_DIFF_SHOP]  = COMPOUND_STRING("Shop Price"),
+    [MENUITEM_DIFF_AI]    = COMPOUND_STRING("Trainer AI"),
+    [MENUITEM_DIFF_LEVEL] = COMPOUND_STRING("Trainer Level"),
+    [MENUITEM_DIFF_ITEMS] = COMPOUND_STRING("Battle Items"),
 };
 
 static const u8 *const sXpShareMenuNames[MENUITEM_XPRATE_COUNT] =
 {
-    [MENUITEM_XPRATE_RATE]  = COMPOUND_STRING("XP RATE"),
-    [MENUITEM_XPRATE_SHARE] = COMPOUND_STRING("XP SHARE"),
+    [MENUITEM_XPRATE_RATE]  = COMPOUND_STRING("XP Rate"),
+    [MENUITEM_XPRATE_SHARE] = COMPOUND_STRING("XP Share"),
 };
 
 static const u8 *const sExpMenuNames[MENUITEM_EXP_COUNT] =
 {
-    [MENUITEM_EXP_CAP]         = COMPOUND_STRING("XP CAP"),
-    [MENUITEM_EXP_PLAYERLEVEL] = COMPOUND_STRING("PLAYER LEVEL"),
-    [MENUITEM_EXP_GRIND]       = COMPOUND_STRING("GRIND"),
+    [MENUITEM_EXP_CAP]         = COMPOUND_STRING("XP Cap"),
+    [MENUITEM_EXP_PLAYERLEVEL] = COMPOUND_STRING("Player Level"),
+    [MENUITEM_EXP_GRIND]       = COMPOUND_STRING("Grind"),
 };
 
 static const u8 *const sEncMenuNames[MENUITEM_ENC_COUNT] =
 {
-    [MENUITEM_ENC_WILD]    = COMPOUND_STRING("WILD ENCOUNTERS"),
-    [MENUITEM_ENC_ENEMY]   = COMPOUND_STRING("ENEMY ROSTERS"),
-    [MENUITEM_ENC_BOSS]    = COMPOUND_STRING("BOSS ROSTERS"),
-    [MENUITEM_ENC_WEIGHTS] = COMPOUND_STRING("WILD WEIGHTS"),
+    [MENUITEM_ENC_WILD]    = COMPOUND_STRING("Wild Encounters"),
+    [MENUITEM_ENC_ENEMY]   = COMPOUND_STRING("Enemy Rosters"),
+    [MENUITEM_ENC_BOSS]    = COMPOUND_STRING("Boss Rosters"),
+    [MENUITEM_ENC_WEIGHTS] = COMPOUND_STRING("Wild Weights"),
 };
 
 static const u8 *const sDataMenuNames[MENUITEM_DATA_COUNT] =
 {
-    [MENUITEM_DATA_STAT_EVOLVE] = COMPOUND_STRING("STAT & EVOLVE"),
-    [MENUITEM_DATA_GEN1TO]      = COMPOUND_STRING("GEN 1 TO"),
-    [MENUITEM_DATA_PHYSPEC]     = COMPOUND_STRING("PHYS/SPEC SPLIT"),
+    [MENUITEM_DATA_STAT_EVOLVE] = COMPOUND_STRING("Stat & Evolve"),
+    [MENUITEM_DATA_GEN1TO]      = COMPOUND_STRING("Gen 1 TO"),
+    [MENUITEM_DATA_PHYSPEC]     = COMPOUND_STRING("Phys/Spec Split"),
 };
 
 static const u8 *const sNuzMenuNames[MENUITEM_NUZ_COUNT] =
 {
-    [MENUITEM_NUZ_LOSSES]     = COMPOUND_STRING("LOSSES"),
-    [MENUITEM_NUZ_ENCOUNTERS] = COMPOUND_STRING("ENCOUNTERS"),
-    [MENUITEM_NUZ_FLOW]       = COMPOUND_STRING("RUN FLOW"),
+    [MENUITEM_NUZ_LOSSES]     = COMPOUND_STRING("Losses"),
+    [MENUITEM_NUZ_ENCOUNTERS] = COMPOUND_STRING("Encounters"),
+    [MENUITEM_NUZ_FLOW]       = COMPOUND_STRING("Run Flow"),
 };
 
 static const u8 *const sNuzLossNames[] =
 {
-    [MENUITEM_NUZ_FAINT] = COMPOUND_STRING("FAINT"),
-    [MENUITEM_NUZ_WIPE]  = COMPOUND_STRING("WIPE RULE"),
+    [MENUITEM_NUZ_FAINT] = COMPOUND_STRING("Faint"),
+    [MENUITEM_NUZ_WIPE]  = COMPOUND_STRING("Wipe Rule"),
 };
 
 static const u8 *const sNuzEncNames[] =
 {
-    [MENUITEM_NUZ_CATCH]  = COMPOUND_STRING("CATCH"),
-    [MENUITEM_NUZ_DUPE]   = COMPOUND_STRING("DUPE"),
-    [MENUITEM_NUZ_STATIC] = COMPOUND_STRING("STATIC"),
-    [MENUITEM_NUZ_SHINY]  = COMPOUND_STRING("SHINY"),
+    [MENUITEM_NUZ_CATCH]  = COMPOUND_STRING("Catch"),
+    [MENUITEM_NUZ_DUPE]   = COMPOUND_STRING("Dupe"),
+    [MENUITEM_NUZ_STATIC] = COMPOUND_STRING("Static"),
+    [MENUITEM_NUZ_SHINY]  = COMPOUND_STRING("Shiny"),
 };
 
 static const u8 *const sNuzFlowNames[] =
 {
-    [MENUITEM_NUZ_GRACE] = COMPOUND_STRING("GRACE"),
-    [MENUITEM_NUZ_NICK]  = COMPOUND_STRING("NICKNAME"),
-    [MENUITEM_NUZ_RESET] = COMPOUND_STRING("RESETS"),
+    [MENUITEM_NUZ_GRACE] = COMPOUND_STRING("Grace"),
+    [MENUITEM_NUZ_NICK]  = COMPOUND_STRING("Nickname"),
+    [MENUITEM_NUZ_RESET] = COMPOUND_STRING("Resets"),
 };
 
-static const u8 sText_Off[] = _("OFF");
-static const u8 sText_None[] = _("NONE");
-static const u8 sText_Random[] = _("RANDOM");
-static const u8 sText_OnePerBattle[] = _("1/BATTLE");
-static const u8 sText_HeldOnly[] = _("HELD ONLY");
-static const u8 sText_Graveyard[] = _("GRAVEYARD");
-static const u8 sText_LockSlot[] = _("LOCK SLOT");
-static const u8 sText_Release[] = _("RELEASE");
-static const u8 sText_Continue[] = _("CONTINUE");
-static const u8 sText_RunOver[] = _("RUN OVER");
-static const u8 sText_Mapsec[] = _("MAPSEC");
-static const u8 sText_Badge[] = _("BADGE");
-static const u8 sText_Exact[] = _("EXACT");
-static const u8 sText_Family[] = _("FAMILY");
-static const u8 sText_FamSkip[] = _("FAM. SKIP");
-static const u8 sText_Bonus[] = _("BONUS");
-static const u8 sText_Zone[] = _("ZONE");
-static const u8 sText_GiftOnly[] = _("GIFT ONLY");
-static const u8 sText_Banned[] = _("BANNED");
-static const u8 sText_CatchOnly[] = _("CATCH ONLY");
-static const u8 sText_CatchUse[] = _("CATCH+USE");
-static const u8 sText_Immortal[] = _("IMMORTAL");
-static const u8 sText_PokeBall[] = _("POKE BALL");
-static const u8 sText_Rival[] = _("RIVAL");
-static const u8 sText_FirstGym[] = _("1ST GYM");
-static const u8 sText_Forced[] = _("FORCED");
-static const u8 sText_Prompt[] = _("PROMPT");
-static const u8 sText_Auto[] = _("AUTO");
+static const u8 sText_Off[] = _("Off");
+static const u8 sText_None[] = _("None");
+static const u8 sText_Random[] = _("Random");
+static const u8 sText_OnePerBattle[] = _("1/Battle");
+static const u8 sText_HeldOnly[] = _("Held Only");
+static const u8 sText_Graveyard[] = _("Graveyard");
+static const u8 sText_LockSlot[] = _("Lock Slot");
+static const u8 sText_Release[] = _("Release");
+static const u8 sText_Continue[] = _("Continue");
+static const u8 sText_RunOver[] = _("Run Over");
+static const u8 sText_Mapsec[] = _("Mapsec");
+static const u8 sText_Badge[] = _("Badge");
+static const u8 sText_Exact[] = _("Exact");
+static const u8 sText_Family[] = _("Family");
+static const u8 sText_FamSkip[] = _("Fam. Skip");
+static const u8 sText_Bonus[] = _("Bonus");
+static const u8 sText_Zone[] = _("Zone");
+static const u8 sText_GiftOnly[] = _("Gift Only");
+static const u8 sText_Banned[] = _("Banned");
+static const u8 sText_CatchOnly[] = _("Catch Only");
+static const u8 sText_CatchUse[] = _("Catch+Use");
+static const u8 sText_Immortal[] = _("Immortal");
+static const u8 sText_PokeBall[] = _("Poke Ball");
+static const u8 sText_Rival[] = _("Rival");
+static const u8 sText_FirstGym[] = _("1ST Gym");
+static const u8 sText_Forced[] = _("Forced");
+static const u8 sText_Prompt[] = _("Prompt");
+static const u8 sText_Auto[] = _("Auto");
 
 static const u8 *const sBattleItemChoices[] =
 {
@@ -827,7 +827,7 @@ static const u8 sDesc_GimmickMOff[] = _("Mega Evolution cannot be used.");
 static const u8 sDesc_GimmickMOn[] = _("Mega Evolution can be used in battle.");
 static const u8 sDesc_GimmickMPermanent[] = _("Mega forms stay after battle until this setting is changed.");
 static const u8 *const sGimmickMDescs[] = { sDesc_GimmickMOff, sDesc_GimmickMOn, sDesc_GimmickMPermanent };
-static const u8 sText_GimmickPermanent[] = _("PERMANENT");
+static const u8 sText_GimmickPermanent[] = _("Permanent");
 static const u8 *const sGimmickMLabels[] = { gText_MuteOff, gText_MuteOn, sText_GimmickPermanent };
 
 static const u8 sDesc_GimmickDOn[] = _("Dynamax and Gigantamax can be used in battle.");
@@ -838,7 +838,7 @@ static const u8 sDesc_GimmickTOff[] = _("Terastallization cannot be used.");
 static const u8 sDesc_GimmickTOn[] = _("Terastallization can be used in battle.");
 static const u8 sDesc_GimmickTRefresh[] = _("Recharges Terastallize after each battle.");
 static const u8 *const sGimmickTDescs[] = { sDesc_GimmickTOff, sDesc_GimmickTOn, sDesc_GimmickTRefresh };
-static const u8 sText_GimmickRefresh[] = _("REFRESH");
+static const u8 sText_GimmickRefresh[] = _("Refresh");
 static const u8 *const sGimmickTLabels[] = { gText_MuteOff, gText_MuteOn, sText_GimmickRefresh };
 
 enum
@@ -1067,7 +1067,7 @@ static const u8 *const sXpShareStrings[] =
 };
 
 static const u8 sText_FollowerOn[] = _("ON");
-static const u8 sText_FollowerSmart[] = _("SMART");
+static const u8 sText_FollowerSmart[] = _("Smart");
 static const u8 *const sFollowerStrings[] =
 {
     sText_FollowerOn,

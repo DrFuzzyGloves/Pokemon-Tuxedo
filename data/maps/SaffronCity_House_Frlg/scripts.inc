@@ -30,11 +30,11 @@ SaffronCity_House_Text_DontLookAtMyLetter::
 	.string "Don't look at my letter!$"
 
 SaffronCity_House_Text_Pidgey::
-	.string "PIDGEY: Kurukkoo!$"
+	.string "Pidgey: Kurukkoo!$"
 
 SaffronCity_House_Text_GettingCopycatPokeDoll::
-	.string "The COPYCAT is cute!\n"
-	.string "I'm getting her a POKé DOLL.$"
+	.string "The Copycat is cute!\n"
+	.string "I'm getting her a POKé Doll.$"
 
 SaffronCity_House_Text_ExplainPPUp::
 	.string "I was given a PP UP as a gift.\p"

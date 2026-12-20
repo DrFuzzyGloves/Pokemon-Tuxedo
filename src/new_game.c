@@ -59,6 +59,41 @@
 #include "difficulty.h"
 #include "wild_encounter.h"
 #include "follower_npc.h"
+#include "player_level.h"
+#include "constants/regions.h"
+
+static EWRAM_DATA u8 sResetStartRegion;
+static EWRAM_DATA bool8 sResetPlusRun;
+
+void Special_SetResetStartHoenn(void)
+{
+    sResetStartRegion = REGION_HOENN;
+}
+
+void Special_SetResetStartKanto(void)
+{
+    sResetStartRegion = REGION_KANTO;
+}
+
+void Special_MarkResetPlusRun(void)
+{
+    sResetPlusRun = TRUE;
+}
+
+void Special_MarkResetStandardRun(void)
+{
+    sResetPlusRun = FALSE;
+}
+
+void Special_GetResetStartRegion(void)
+{
+    gSpecialVar_Result = sResetStartRegion == REGION_KANTO ? REGION_KANTO : REGION_HOENN;
+}
+
+void Special_BufferRivalName(void)
+{
+    StringCopy(gStringVar1, gSaveBlock2Ptr->rivalName);
+}
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -444,6 +479,21 @@ void ResetPlusInitData(void)
     SyncClockToSystemTime();
     ApplyBattleStyleFromAiDifficulty();
 
+    BankPlayerXpForReset();
+    if (sResetPlusRun)
+        FlagSet(FLAG_RESET_PLUS_RUN);
+
+    if (sResetStartRegion == REGION_KANTO)
+    {
+        FlagSet(FLAG_KANTO_LATER_VISIT);
+        FlagSet(FLAG_HIDE_OAK_IN_PALLET_TOWN);
+        VarSet(VAR_MAP_SCENE_PALLET_TOWN_OAK, 1);
+        VarSet(VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 0);
+        LegendHunt_OnStoryReset();
+        sResetPlusRun = FALSE;
+        return;
+    }
+
     // Second pass drops into Hoenn. Skip the truck, clock, and Birch rescue.
     FlagSet(FLAG_HOENN_SECOND_PASS);
     FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
@@ -479,4 +529,5 @@ void ResetPlusInitData(void)
     }
 
     LegendHunt_OnStoryReset();
+    sResetPlusRun = FALSE;
 }

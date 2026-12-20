@@ -236,17 +236,17 @@ ViridianCity_EventScript_DoTutorialBattle::
 	return
 
 ViridianCity_Text_CanCarryMonsAnywhere::
-	.string "Those POKé BALLS at your waist!\n"
+	.string "Those POKé Balls at your waist!\n"
 	.string "You have POKéMON, don't you?\p"
 	.string "It's great that you can carry and\n"
 	.string "use POKéMON anytime, anywhere.$"
 
 ViridianCity_Text_GymClosedWonderWhoLeaderIs::
-	.string "This POKéMON GYM is always closed.\p"
-	.string "I wonder who the LEADER is?$"
+	.string "This POKéMON Gym is always closed.\p"
+	.string "I wonder who the Leader is?$"
 
 ViridianCity_Text_ViridiansGymLeaderReturned::
-	.string "VIRIDIAN GYM's LEADER returned!$"
+	.string "Viridian Gym's Leader returned!$"
 
 ViridianCity_Text_WantToKnowAboutCaterpillarMons::
 	.string "You want to know about the two\n"
@@ -256,10 +256,10 @@ ViridianCity_Text_OhOkayThen::
 	.string "Oh, okay then!$"
 
 ViridianCity_Text_ExplainCaterpieWeedle::
-	.string "CATERPIE has no poison,\n"
-	.string "but WEEDLE does.\p"
+	.string "Caterpie has no poison,\n"
+	.string "but Weedle does.\p"
 	.string "Watch that your POKéMON aren't\n"
-	.string "stabbed by WEEDLE's POISON STING.$"
+	.string "stabbed by Weedle's Poison Sting.$"
 
 ViridianCity_Text_GrandpaHasntHadCoffeeYet::
 	.string "Oh, Grandpa!\n"
@@ -268,10 +268,10 @@ ViridianCity_Text_GrandpaHasntHadCoffeeYet::
 	.string "He hasn't had his coffee yet.$"
 
 ViridianCity_Text_GoShoppingInPewterOccasionally::
-	.string "I go shopping in PEWTER CITY\n"
+	.string "I go shopping in Pewter City\n"
 	.string "occasionally.\p"
 	.string "I have to take the winding trail in\n"
-	.string "VIRIDIAN FOREST when I go.$"
+	.string "Viridian Forest when I go.$"
 
 ViridianCity_Text_ThisIsPrivateProperty::
 	.string "I absolutely forbid you from\n"
@@ -304,7 +304,7 @@ ViridianCity_Text_WatchThatToLearnBasics::
 	.string "If there's something you don't\n"
 	.string "understand, watch that.\p"
 	.string "It will teach you about the basics\n"
-	.string "of being a POKéMON TRAINER.$"
+	.string "of being a POKéMON Trainer.$"
 
 ViridianCity_Text_WeakenMonsFirstToCatch::
 	.string "Well, now, I've had my coffee, and\n"
@@ -321,7 +321,7 @@ ViridianCity_Text_HowsTeachyTVHelping::
 	.string "that's what I need to get going!\p"
 	.string "But I made it too strong.\n"
 	.string "It gave me a headache…\p"
-	.string "Incidentally, is my old TEACHY TV\n"
+	.string "Incidentally, is my old Teachy TV\n"
 	.string "helping you?$"
 
 ViridianCity_Text_MyGrandsonOnTheShow::
@@ -332,31 +332,31 @@ ViridianCity_Text_MyGrandsonOnTheShow::
 
 ViridianCity_Text_TooBusyForTeachyTV::
 	.string "Hm… You're too busy to not even\n"
-	.string "have the time for TEACHY TV…\p"
+	.string "have the time for Teachy TV…\p"
 	.string "Time is money, and neither should\n"
 	.string "be ill spent…$"
 
 ViridianCity_Text_CitySign::
-	.string "VIRIDIAN CITY \n"
+	.string "Viridian City \n"
 	.string "The Eternally Green Paradise$"
 
 ViridianCity_Text_CatchMonsForEasierBattles::
-	.string "TRAINER TIPS\p"
+	.string "Trainer Tips\p"
 	.string "Catch POKéMON and expand your\n"
 	.string "collection.\p"
 	.string "The more you have, the easier it\n"
 	.string "is to battle.$"
 
 ViridianCity_Text_MovesLimitedByPP::
-	.string "TRAINER TIPS\p"
+	.string "Trainer Tips\p"
 	.string "The battle moves of POKéMON are\n"
-	.string "limited by their POWER POINTS, PP.\p"
+	.string "limited by their Power Points, PP.\p"
 	.string "To replenish PP, rest your tired\n"
-	.string "POKéMON at a POKéMON CENTER.$"
+	.string "POKéMON at a POKéMON Center.$"
 
 ViridianCity_Text_GymSign::
-	.string "VIRIDIAN CITY POKéMON GYM$"
+	.string "Viridian City POKéMON Gym$"
 
 ViridianCity_Text_GymDoorsAreLocked::
-	.string "VIRIDIAN GYM's doors are locked…$"
+	.string "Viridian Gym's doors are locked…$"
 

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "reset_system.h"
+#include "new_game.h"
 #include "pokemon_storage_system.h"
 #include "event_data.h"
 #include "item.h"
@@ -206,6 +207,7 @@ void Special_ArchiveResetPlusInventory(void)
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     sDifficultySnapshot.active = FALSE;
     BossRoster_OnReset();
+    Special_MarkResetPlusRun();
 }
 
 static void PourStoredItem(bool8 toPc, enum Item itemId, u16 quantity)

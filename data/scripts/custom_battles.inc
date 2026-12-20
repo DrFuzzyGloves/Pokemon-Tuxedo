@@ -90,10 +90,10 @@ Text_BossRoster_ChooseFormat:
     .string "How would you like to battle?$"
 
 Text_BossRoster_Single:
-    .string "SINGLE$"
+    .string "Single$"
 
 Text_BossRoster_Double:
-    .string "DOUBLE$"
+    .string "Double$"
 
 Text_BossRoster_LetsBattle:
     .string "Let's battle!$"

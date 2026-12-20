@@ -33,8 +33,12 @@
 #include "constants/layouts.h"
 #include "constants/map_groups.h"
 #include "constants/weather.h"
+#include "constants/pokemon.h"
+#include "player_level.h"
 
 extern const u8 EventScript_SprayWoreOff[];
+
+static void TryGiveWildHeldItem(struct Pokemon *mon);
 
 #define MAX_ENCOUNTER_RATE 2880
 
@@ -796,6 +800,61 @@ void CreateWildMon(enum Species species, u8 level)
 
     // 2. Grant the moveset
     GiveMonInitialMoveset(&gParties[B_TRAINER_1][0]);
+
+    TryGiveWildHeldItem(&gParties[B_TRAINER_1][0]);
+}
+
+// Held-item drop tables. Each tier is ITEM_NONE plus one placeholder until seeded.
+static const enum Item sWildDropTier1[] = { ITEM_NONE, ITEM_ORAN_BERRY };
+static const enum Item sWildDropTier2[] = { ITEM_NONE, ITEM_POTION };
+static const enum Item sWildDropTier3[] = { ITEM_NONE, ITEM_SUPER_POTION };
+static const enum Item sWildDropTier4[] = { ITEM_NONE, ITEM_SITRUS_BERRY };
+static const enum Item sWildDropTier5[] = { ITEM_NONE, ITEM_LEFTOVERS };
+
+static u16 LuckLoweredThreshold(u16 threshold)
+{
+    u8 luck = GetPlayerLuckBonus();
+
+    if (luck >= threshold)
+        return 0;
+    return threshold - luck;
+}
+
+static enum Item PickWildDropItem(const enum Item *table, u32 count)
+{
+    if (count == 0)
+        return ITEM_NONE;
+    return table[Random() % count];
+}
+
+static void TryGiveWildHeldItem(struct Pokemon *mon)
+{
+    u16 holdRoll = Random() & 0xFF;
+    u16 tierRoll;
+    enum Item item = ITEM_NONE;
+    u16 itemId;
+
+    // x > 235 grants a held item. Luck lowers that cutoff.
+    if (holdRoll <= LuckLoweredThreshold(235))
+        return;
+
+    tierRoll = Random() % 1024;
+    if (tierRoll > 1015)
+        item = PickWildDropItem(sWildDropTier5, ARRAY_COUNT(sWildDropTier5));
+    else if (tierRoll > 970)
+        item = PickWildDropItem(sWildDropTier4, ARRAY_COUNT(sWildDropTier4));
+    else if (tierRoll > 900)
+        item = PickWildDropItem(sWildDropTier3, ARRAY_COUNT(sWildDropTier3));
+    else if (tierRoll > 700)
+        item = PickWildDropItem(sWildDropTier2, ARRAY_COUNT(sWildDropTier2));
+    else
+        item = PickWildDropItem(sWildDropTier1, ARRAY_COUNT(sWildDropTier1));
+
+    if (item == ITEM_NONE)
+        return;
+
+    itemId = item;
+    SetMonData(mon, MON_DATA_HELD_ITEM, &itemId);
 }
 
 #ifdef BUGFIX

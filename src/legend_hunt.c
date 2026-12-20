@@ -19,6 +19,9 @@
 #include "constants/rematches.h"
 #include "constants/wild_families.h"
 #include "constants/region_map_sections.h"
+#include "constants/map_groups.h"
+#include "regions.h"
+#include "constants/regions.h"
 
 // 0x4F drops a hunt record from before this roster, including 0x4E.
 // The party and the dex stay. Only the hunt's own record is rebuilt.
@@ -71,7 +74,58 @@ static u16 StoryFlagFor(enum Species species)
         return FLAG_DEFEATED_REGICE;
     if (species == SPECIES_REGISTEEL)
         return FLAG_DEFEATED_REGISTEEL;
+    if (species == SPECIES_ARTICUNO)
+        return FLAG_FOUGHT_ARTICUNO;
+    if (species == SPECIES_ZAPDOS)
+        return FLAG_FOUGHT_ZAPDOS;
+    if (species == SPECIES_MOLTRES)
+        return FLAG_FOUGHT_MOLTRES;
+    if (species == SPECIES_MEWTWO)
+        return FLAG_FOUGHT_MEWTWO;
+    if (species == SPECIES_GROUDON)
+        return FLAG_DEFEATED_GROUDON;
+    if (species == SPECIES_KYOGRE)
+        return FLAG_DEFEATED_KYOGRE;
+    if (species == SPECIES_RAYQUAZA)
+        return FLAG_DEFEATED_RAYQUAZA;
     return 0;
+}
+
+static bool8 RegionChampion(u8 region)
+{
+    bool8 hoenn = FlagGet(FLAG_HOENN_CHAMPION);
+    bool8 kanto = FlagGet(FLAG_KANTO_CHAMPION);
+
+    // Saves from before the regional clear flags still use the shared champion mark.
+    if (!hoenn && !kanto && FlagGet(FLAG_SYS_GAME_CLEAR))
+        return TRUE;
+    if (region == REGION_KANTO)
+        return kanto;
+    return hoenn;
+}
+
+static bool8 HuntAllowsRegion(u8 region)
+{
+    bool8 hoenn = RegionChampion(REGION_HOENN);
+    bool8 kanto = RegionChampion(REGION_KANTO);
+
+    if (hoenn && kanto)
+        return TRUE;
+    if (region != GetCurrentRegion())
+        return FALSE;
+    return RegionChampion(region);
+}
+
+static u8 LegendRegionWeight(enum Species species)
+{
+    enum NationalDexOrder dex = SpeciesToNationalPokedexNum(species);
+    u8 region = GetCurrentRegion();
+
+    if (region == REGION_KANTO && dex >= NATIONAL_DEX_BULBASAUR && dex <= NATIONAL_DEX_MEW)
+        return 5;
+    if (region == REGION_HOENN && dex >= NATIONAL_DEX_TREECKO && dex <= NATIONAL_DEX_DEOXYS)
+        return 5;
+    return 1;
 }
 
 static u16 LegendHuntCount(void)
@@ -410,8 +464,17 @@ static bool8 HeaderExcludedFromLegendHunt(const struct WildPokemonHeader *header
 
 static bool8 HeaderEligibleForLegendHunt(const struct WildPokemonHeader *header, bool8 water)
 {
+    const struct MapHeader *mapHeader;
+
     if (HeaderExcludedFromLegendHunt(header))
         return FALSE;
+
+    mapHeader = Overworld_GetMapHeaderByGroupAndId(header->mapGroup, header->mapNum);
+    if (!PointerInRom(mapHeader))
+        return FALSE;
+    if (!HuntAllowsRegion(GetRegionForSectionId(mapHeader->regionMapSectionId)))
+        return FALSE;
+
     return water ? HeaderHasWater(header) : HeaderHasLand(header);
 }
 
@@ -433,7 +496,7 @@ static u16 PickZone(bool8 water)
     }
 
     if (count == 0)
-        return MAP_ROUTE101;
+        return GetCurrentRegion() == REGION_KANTO ? MAP_ROUTE1 : MAP_ROUTE101;
 
     pick = Random() % count;
     for (i = 0; i < 512 && GetWildMonHeaders()[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
@@ -513,32 +576,55 @@ static bool8 TierAllowed(u8 tier, u8 rating)
 static bool8 IsSelectable(u8 index, u8 exclude)
 {
     struct LegendHuntSave *save = &gSaveBlock1Ptr->legendHunt;
+    u16 flag;
 
     if (index == exclude || index == save->active)
         return FALSE;
     if (FamilyLineCaught(LegendAt(index)))
         return FALSE;
-    if (!HuntBit(save->unlocked, index))
+    flag = StoryFlagFor(LegendSpecies(index));
+    if (flag != 0)
+    {
+        // Static legends enter the pool only after that story battle is won or caught.
+        if (!HuntBit(save->unlocked, index) || !FlagGet(flag))
+            return FALSE;
+    }
+    else if (!HuntBit(save->unlocked, index))
+    {
         return FALSE;
+    }
     return TierAllowed(HuntTier(LegendAt(index)->tier), save->rating);
 }
 
 static s32 PickFromTier(u8 tier, u8 exclude)
 {
-    u8 *matches = sTierMatches;
-    u8 count = 0;
+    u16 totalWeight = 0;
+    u16 roll;
     u16 total = LegendHuntCount();
     u32 i;
 
     for (i = 0; i < total; i++)
     {
-        if (HuntTier(LegendAt(i)->tier) == tier && IsSelectable(i, exclude) && count < LEGEND_HUNT_MAX)
-            matches[count++] = i;
+        if (HuntTier(LegendAt(i)->tier) == tier && IsSelectable(i, exclude))
+            totalWeight += LegendRegionWeight(LegendSpecies(i));
     }
 
-    if (count == 0)
+    if (totalWeight == 0)
         return -1;
-    return matches[Random() % count];
+
+    roll = Random() % totalWeight;
+    for (i = 0; i < total; i++)
+    {
+        u8 weight;
+
+        if (HuntTier(LegendAt(i)->tier) != tier || !IsSelectable(i, exclude))
+            continue;
+        weight = LegendRegionWeight(LegendSpecies(i));
+        if (roll < weight)
+            return i;
+        roll -= weight;
+    }
+    return -1;
 }
 
 // - TTTT5 - Legend Hunt - Roll and tier gates
@@ -639,6 +725,9 @@ void LegendHunt_OnStoryReset(void)
 {
     struct LegendHuntSave *save;
 
+    save = &gSaveBlock1Ptr->legendHunt;
+    // Rebuild unlocks from the flags left after the reset wipe.
+    save->magic = 0;
     EnsureInit();
     save = &gSaveBlock1Ptr->legendHunt;
     memset(save->caught, 0, sizeof(save->caught));
@@ -659,6 +748,9 @@ void LegendHunt_OnBattleEnd(void)
 
         if (gBattleOutcome == B_OUTCOME_CAUGHT && index >= 0)
             MarkCaught(index);
+        else if ((gBattleOutcome == B_OUTCOME_WON || gBattleOutcome == B_OUTCOME_CAUGHT) && index >= 0
+              && StoryFlagFor(sHuntSpecies) != 0 && FlagGet(StoryFlagFor(sHuntSpecies)))
+            HuntSetBit(gSaveBlock1Ptr->legendHunt.unlocked, index);
         else if (gBattleOutcome == B_OUTCOME_WON)
             gSaveBlock1Ptr->legendHunt.active = LEGEND_HUNT_NONE;
 
@@ -667,7 +759,8 @@ void LegendHunt_OnBattleEnd(void)
         return;
     }
 
-    if ((gBattleTypeFlags & BATTLE_TYPE_LEGENDARY) && gBattleOutcome == B_OUTCOME_WON)
+    if ((gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
+     && (gBattleOutcome == B_OUTCOME_WON || gBattleOutcome == B_OUTCOME_CAUGHT))
     {
         enum Species species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
         s32 index = FindSpecies(species);
@@ -938,6 +1031,12 @@ void Special_LegendHunt_HasActive(void)
 {
     EnsureInit();
     gSpecialVar_Result = gSaveBlock1Ptr->legendHunt.active != LEGEND_HUNT_NONE;
+}
+
+void Special_LegendHunt_CurrentRegionReady(void)
+{
+    EnsureInit();
+    gSpecialVar_Result = RegionChampion(GetCurrentRegion());
 }
 
 void Special_LegendHunt_BufferActive(void)

@@ -191,6 +191,38 @@ u16 GetPlayerXp(void)
     return gSaveBlock2Ptr->playerXp;
 }
 
+void BankPlayerXpForReset(void)
+{
+    u32 banked;
+
+    if (gSaveBlock2Ptr == NULL || gSaveBlock3Ptr == NULL)
+        return;
+
+    banked = (u32)gSaveBlock3Ptr->bankedPlayerXp + gSaveBlock2Ptr->playerXp;
+    if (banked > 511)
+        banked = 511;
+    gSaveBlock3Ptr->bankedPlayerXp = banked;
+    gSaveBlock2Ptr->playerXp = 0;
+    gSaveBlock2Ptr->playerLevel = PLAYER_LEVEL_MIN;
+}
+
+void RestoreBankedPlayerXp(void)
+{
+    u32 xp;
+
+    if (gSaveBlock2Ptr == NULL || gSaveBlock3Ptr == NULL)
+        return;
+    if (gSaveBlock3Ptr->bankedPlayerXp == 0)
+        return;
+
+    xp = (u32)gSaveBlock2Ptr->playerXp + gSaveBlock3Ptr->bankedPlayerXp;
+    if (xp > 511)
+        xp = 511;
+    gSaveBlock2Ptr->playerXp = xp;
+    gSaveBlock3Ptr->bankedPlayerXp = 0;
+    RecalculatePlayerLevel();
+}
+
 u16 GetPlayerXpIntoLevel(void)
 {
     u8 level = GetPlayerLevel();

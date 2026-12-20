@@ -56,7 +56,31 @@ void ApplyDynamicBossScaling(struct Pokemon *pool, u8 poolSize)
 {
     // 1. Classic Bypass
     if (gSaveBlock2Ptr->diffLevel == 0)
+    {
+        for (u8 i = 0; i < poolSize; i++)
+        {
+            u8 level;
+            u8 varied;
+            u16 species;
+            u32 newExp;
+            u16 maxHP;
+
+            if (GetMonData(&pool[i], MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(&pool[i], MON_DATA_IS_EGG))
+                continue;
+            level = GetMonData(&pool[i], MON_DATA_LEVEL);
+            varied = ApplyEncounterLevelVariance(level);
+            if (varied == level)
+                continue;
+            SetMonData(&pool[i], MON_DATA_LEVEL, &varied);
+            species = GetMonData(&pool[i], MON_DATA_SPECIES);
+            newExp = gExperienceTables[gSpeciesInfo[species].growthRate][varied];
+            SetMonData(&pool[i], MON_DATA_EXP, &newExp);
+            CalculateMonStats(&pool[i]);
+            maxHP = GetMonData(&pool[i], MON_DATA_MAX_HP);
+            SetMonData(&pool[i], MON_DATA_HP, &maxHP);
+        }
         return;
+    }
 
     // 2. Fetch Player Anchor and Calculate Dynamic Bounds
     u8 playerAvg = GetPlayerEffectiveAverage();
@@ -101,7 +125,7 @@ void ApplyDynamicBossScaling(struct Pokemon *pool, u8 poolSize)
             if (targetLevel > MAX_LEVEL) targetLevel = MAX_LEVEL;
 
             // Save the new level back to the Pokemon
-            u8 finalLevel = (u8)targetLevel;
+            u8 finalLevel = ApplyEncounterLevelVariance((u8)targetLevel);
             SetMonData(&pool[i], MON_DATA_LEVEL, &finalLevel);
 
             // - HHHH3 - Level Scaling - XP Update

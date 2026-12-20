@@ -287,18 +287,40 @@ class WildEncounterAssembler:
             self.WritePokemonHeaders(headers)
 
 
-def ConvertToHeaderFile(json_data):
-    with open('src/data/wild_encounters.h', 'w') as output_file:
+def RenameExpandedSymbols(path):
+    with open(path, 'r') as header_file:
+        text = header_file.read()
+    text = text.replace('ENCOUNTER_CHANCE_', 'EXPANDED_ENCOUNTER_CHANCE_')
+    text = re.sub(r'\bg([A-Z])', r'gExpanded\1', text)
+    text = re.sub(r'\bs([A-Z])', r'sExpanded\1', text)
+    text = text.replace('gExpandedWildMonHeaders', 'gWildMonHeadersExpanded')
+    with open(path, 'w') as header_file:
+        header_file.write(text)
+
+def ConvertToHeaderFile(json_data, output_path='src/data/wild_encounters.h', expanded=False):
+    with open(output_path, 'w') as output_file:
         config = Config(json_data)
         assembler = WildEncounterAssembler(output_file, json_data, config)
         assembler.WriteHeader()
         assembler.WriteMacros()
         assembler.WriteEncounters()
+    if expanded:
+        RenameExpandedSymbols(output_path)
 
 def main():
-    with open('src/data/wild_encounters.json', 'r') as json_file:
+    import sys
+    json_path = 'src/data/wild_encounters.json'
+    output_path = 'src/data/wild_encounters.h'
+    expanded = False
+    if len(sys.argv) >= 2:
+        json_path = sys.argv[1]
+    if len(sys.argv) >= 3:
+        output_path = sys.argv[2]
+    if len(sys.argv) >= 4 and sys.argv[3] == 'expanded':
+        expanded = True
+    with open(json_path, 'r') as json_file:
         json_data = json.load(json_file)
-        ConvertToHeaderFile(json_data)
+        ConvertToHeaderFile(json_data, output_path, expanded)
 
 
 if __name__ == '__main__':

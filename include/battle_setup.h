@@ -52,6 +52,7 @@ extern u16 gPartnerTrainerId;
 
 u8 GetPlayerEffectiveAverage(void);
 void ApplyDynamicTrainerScaling(struct Pokemon *party); // - HHHH2 -
+u8 ApplyEncounterLevelVariance(u8 level);
 void BattleSetup_StartWildBattle(void);
 void BattleSetup_StartDoubleWildBattle(void);
 void BattleSetup_StartBattlePikeWildBattle(void);

@@ -45,7 +45,7 @@ struct WildPokemonHeader
 
 
 extern const struct WildPokemonHeader gWildMonHeaders[];
-// gWildMonHeadersExpanded omitted — Expanded mode falls back to Classic headers.
+extern const struct WildPokemonHeader gWildMonHeadersExpanded[];
 extern bool8 gIsFishingEncounter;
 extern bool8 gIsSurfingEncounter;
 extern u8 gChainFishingDexNavStreak;

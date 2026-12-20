@@ -2230,13 +2230,60 @@ u8 GetPlayerEffectiveAverage(void)
   //================================================================//
  // - HHHH2 - Level Scaling - Enemy Adjust Start                   //
 //================================================================//
+u8 ApplyEncounterLevelVariance(u8 level)
+{
+    u16 roll = Random() & 1023;
+    s16 varied = level;
+
+    if (roll <= 255)
+        varied--;
+    else if (roll >= 767)
+        varied++;
+
+    if (varied < 1)
+        varied = 1;
+    else if (varied > MAX_LEVEL)
+        varied = MAX_LEVEL;
+
+    return (u8)varied;
+}
+
+static void ApplyVarianceToPartyMon(struct Pokemon *mon)
+{
+    u8 level;
+    u8 varied;
+    u16 species;
+    u32 newExp;
+    u16 maxHP;
+
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return;
+
+    level = GetMonData(mon, MON_DATA_LEVEL);
+    varied = ApplyEncounterLevelVariance(level);
+    if (varied == level)
+        return;
+
+    SetMonData(mon, MON_DATA_LEVEL, &varied);
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    newExp = gExperienceTables[gSpeciesInfo[species].growthRate][varied];
+    SetMonData(mon, MON_DATA_EXP, &newExp);
+    CalculateMonStats(mon);
+    maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+    SetMonData(mon, MON_DATA_HP, &maxHP);
+}
+
 void ApplyDynamicTrainerScaling(struct Pokemon *party)
 {
     u8 i;
 
     // 1. Classic Bypass
     if (gSaveBlock2Ptr->diffLevel == 0)
+    {
+        for (i = 0; i < PARTY_SIZE; i++)
+            ApplyVarianceToPartyMon(&party[i]);
         return;
+    }
 
     // 2. Fetch Player Anchor and Calculate Dynamic Bounds
     {
@@ -2286,7 +2333,7 @@ void ApplyDynamicTrainerScaling(struct Pokemon *party)
 
                 // Save the new level back to the Pokemon
                 {
-                    u8 finalLevel = (u8)targetLevel;
+                    u8 finalLevel = ApplyEncounterLevelVariance((u8)targetLevel);
                     SetMonData(&party[i], MON_DATA_LEVEL, &finalLevel);
 
                     // - HHHH3 - Level Scaling - XP Update

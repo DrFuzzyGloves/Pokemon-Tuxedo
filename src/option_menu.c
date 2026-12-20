@@ -61,6 +61,7 @@ enum
     MENUITEM_ROOT_CONTROLS,
     MENUITEM_ROOT_SOUND,
     MENUITEM_ROOT_APPEARANCE,
+    MENUITEM_ROOT_EXPERIENCE,
     MENUITEM_ROOT_GAMEPLAY,
     MENUITEM_ROOT_EXIT,
     MENUITEM_ROOT_COUNT,
@@ -106,7 +107,6 @@ enum
 enum
 {
     MENUITEM_GP_DIFFICULTY,
-    MENUITEM_GP_EXPERIENCE,
     MENUITEM_GP_LEVELING,
     MENUITEM_GP_ENCOUNTERS,
     MENUITEM_GP_DATA,
@@ -463,6 +463,7 @@ static const u8 *const sRootMenuNames[MENUITEM_ROOT_COUNT] =
     [MENUITEM_ROOT_CONTROLS]    = COMPOUND_STRING("CONTROLS"),
     [MENUITEM_ROOT_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_ROOT_APPEARANCE]  = COMPOUND_STRING("APPEARANCE"),
+    [MENUITEM_ROOT_EXPERIENCE]  = COMPOUND_STRING("EXPERIENCE"),
     [MENUITEM_ROOT_GAMEPLAY]    = COMPOUND_STRING("GAMEPLAY"),
     [MENUITEM_ROOT_EXIT]        = COMPOUND_STRING("EXIT"),
 };
@@ -498,7 +499,6 @@ static const u8 *const sSoundMenuNames[MENUITEM_SND_COUNT] =
 static const u8 *const sGameplayNames[MENUITEM_GP_COUNT] =
 {
     [MENUITEM_GP_DIFFICULTY]  = COMPOUND_STRING("DIFFICULTY"),
-    [MENUITEM_GP_EXPERIENCE]  = COMPOUND_STRING("EXPERIENCE"),
     [MENUITEM_GP_LEVELING]    = COMPOUND_STRING("LEVELING"),
     [MENUITEM_GP_ENCOUNTERS]  = COMPOUND_STRING("ENCOUNTERS"),
     [MENUITEM_GP_DATA]        = COMPOUND_STRING("DATA"),
@@ -2129,6 +2129,11 @@ static void Task_RootMenuProcessInput(u8 taskId)
             sRootSelection = selection;
             Task_ShowAppearanceMenu(taskId);
             break;
+        case MENUITEM_ROOT_EXPERIENCE:
+            PlaySE(SE_SELECT);
+            sRootSelection = selection;
+            Task_ShowExperienceMenu(taskId);
+            break;
         case MENUITEM_ROOT_GAMEPLAY:
             if (gSaveBlock2Ptr->isDifficultyLocked)
             {
@@ -2423,9 +2428,6 @@ static void Task_GameplayMenuProcessInput(u8 taskId)
         case MENUITEM_GP_DIFFICULTY:
             Task_ShowDifficultyMenu(taskId);
             break;
-        case MENUITEM_GP_EXPERIENCE:
-            Task_ShowExperienceMenu(taskId);
-            break;
         case MENUITEM_GP_LEVELING:
             Task_ShowLevelingMenu(taskId);
             break;
@@ -2537,7 +2539,7 @@ static void Task_ExperienceMenuProcessInput(u8 taskId)
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        Task_ShowGameplayMenu(taskId);
+        Task_ShowRootMenu(taskId);
         return;
     }
     if (ProcessVerticalCursor(taskId, MENUITEM_XPRATE_COUNT - 1))

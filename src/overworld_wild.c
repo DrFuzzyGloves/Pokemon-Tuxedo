@@ -346,10 +346,10 @@ static bool8 MapAllowsWildSpawns(void)
         return TRUE;
 
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-    if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo != NULL)
+    if (GetWildMonHeaders()[headerId].encounterTypes[timeOfDay].landMonsInfo != NULL)
         return TRUE;
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
-    if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo != NULL)
+    if (GetWildMonHeaders()[headerId].encounterTypes[timeOfDay].waterMonsInfo != NULL)
         return TRUE;
     return FALSE;
 }

@@ -51,14 +51,27 @@ static void PrintOakTextWithMainBgDarkened(enum BattlerId battler, const u8 *tex
 static void HandleInputChooseAction(enum BattlerId battler);
 
 static const u8 sText_ForPetesSake[] = _("OAK: Oh, for Pete's sake…\nSo pushy, as always.\p{B_PLAYER_NAME}.\pYou've never had a POKéMON battle\nbefore, have you?\pA POKéMON battle is when TRAINERS\npit their POKéMON against each\lother.\p");
+static const u8 sText_BirchNeverBattled[] = _("PROF. BIRCH: {B_PLAYER_NAME}!\pYou've never been in a battle\nbefore, have you?\p");
+static const u8 sText_BattleIsWhenTrainers[] = _("A POKéMON battle is when TRAINERS\npit their POKéMON against each\lother.\p");
 static const u8 sText_HowDissapointing[] = _("OAK: Hm…\nHow disappointing…\pIf you win, you earn prize money,\nand your POKéMON grow.\pBut if you lose, {B_PLAYER_NAME}, you end\nup paying prize money…\pHowever, since you had no warning\nthis time, I'll pay for you.\pBut things won't be this way once\nyou step outside these doors.\pThat's why you must strengthen your\nPOKéMON by battling wild POKéMON.\p");
+static const u8 sText_BirchHowDisappointing[] = _("PROF. BIRCH: Hm…\nThat didn't go well…\pIf you win, you earn prize money,\nand your POKéMON grow.\pBut if you lose, {B_PLAYER_NAME}, you end\nup paying prize money…\pSince you had no warning this time,\nI'll cover it.\pYou'll need to strengthen your\nPOKéMON by battling wild POKéMON.\p");
 static const u8 sText_InflictingDamageIsKey[] = _("OAK: Inflicting damage on the foe\nis the key to any battle.\p");
+static const u8 sText_BirchInflictingDamageIsKey[] = _("PROF. BIRCH: Inflicting damage on the foe\nis the key to any battle.\p");
 static const u8 sText_KeepAnEyeOnHP[] = _("OAK: Keep your eyes on your\nPOKéMON's HP.\pIt will faint if the HP drops to\n“0.”\p");
+static const u8 sText_BirchKeepAnEyeOnHP[] = _("PROF. BIRCH: Keep your eyes on your\nPOKéMON's HP.\pIt will faint if the HP drops to\n“0.”\p");
 static const u8 sText_LoweringStats[] = _("OAK: Lowering the foe's stats\nwill put you at an advantage.\p");
+static const u8 sText_BirchLoweringStats[] = _("PROF. BIRCH: Lowering the foe's stats\nwill put you at an advantage.\p");
 static const u8 sText_OakNoRunningFromATrainer[] = _("OAK: No! There's no running away\nfrom a TRAINER POKéMON battle!\p");
+static const u8 sText_BirchNoRunning[] = _("PROF. BIRCH: Don't run!\nI need you to finish this battle!\p");
 static const u8 sText_TheTrainerThat[] = _("The TRAINER that makes the other\nTRAINER's POKéMON faint by lowering\ltheir HP to “0,” wins.\p");
 static const u8 sText_TryBattling[] = _("But rather than talking about it,\nyou'll learn more from experience.\pTry battling and see for yourself.\p");
 static const u8 sText_WinEarnsPrizeMoney[] = _("OAK: Hm! Excellent!\pIf you win, you earn prize money,\nand your POKéMON will grow!\pBattle other TRAINERS and make\nyour POKéMON strong!\p");
+static const u8 sText_BirchWinEarnsPrizeMoney[] = _("PROF. BIRCH: Excellent!\pIf you win, you earn prize money,\nand your POKéMON will grow!\pBattle other TRAINERS and make\nyour POKéMON strong!\p");
+
+static const u8 *TutorialVoiceText(const u8 *oakText, const u8 *birchText)
+{
+    return isFrlg ? oakText : birchText;
+}
 static const u8 gText_WhatWillOldManDo[] = _("What will the\nold man do?");
 
 static void (*const sOakOldManBufferCommands[CONTROLLER_CMDS_COUNT])(enum BattlerId battler) =
@@ -434,7 +447,7 @@ static void PrintOakText_ForPetesSake(enum BattlerId battler)
         }
         break;
     case 2:
-        BattleStringExpandPlaceholdersToDisplayedString(sText_ForPetesSake);
+        BattleStringExpandPlaceholdersToDisplayedString(isFrlg ? sText_ForPetesSake : sText_BirchNeverBattled);
         BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_OAK_OLD_MAN);
         ++gBattleStruct->simulatedInputState0;
         break;
@@ -447,8 +460,20 @@ static void PrintOakText_ForPetesSake(enum BattlerId battler)
                                    8,
                                    0,
                                    RGB_BLACK);
+            gBattleStruct->simulatedInputState0 = isFrlg ? 4 : 9;
+        }
+        break;
+    case 9:
+        if (!gPaletteFade.active)
+        {
+            BattleStringExpandPlaceholdersToDisplayedString(sText_BattleIsWhenTrainers);
+            BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_OAK_OLD_MAN);
             ++gBattleStruct->simulatedInputState0;
         }
+        break;
+    case 10:
+        if (!IsTextPrinterActiveOnWindow(B_WIN_OAK_OLD_MAN))
+            gBattleStruct->simulatedInputState0 = 4;
         break;
     case 4:
         if (!gPaletteFade.active)
@@ -503,27 +528,27 @@ static void PrintOakText_ForPetesSake(enum BattlerId battler)
 
 void PrintOakText_InflictingDamageIsKey(enum BattlerId battler)
 {
-    PrintOakTextWithMainBgDarkened(battler, sText_InflictingDamageIsKey, 1);
+    PrintOakTextWithMainBgDarkened(battler, TutorialVoiceText(sText_InflictingDamageIsKey, sText_BirchInflictingDamageIsKey), 1);
 }
 
 static void PrintOakText_LoweringStats(enum BattlerId battler)
 {
-    PrintOakTextWithMainBgDarkened(battler, sText_LoweringStats, 64);
+    PrintOakTextWithMainBgDarkened(battler, TutorialVoiceText(sText_LoweringStats, sText_BirchLoweringStats), 64);
 }
 
 void PrintOakText_OakNoRunningFromATrainer(enum BattlerId battler)
 {
-    PrintOakTextWithMainBgDarkened(battler, sText_OakNoRunningFromATrainer, 1);
+    PrintOakTextWithMainBgDarkened(battler, TutorialVoiceText(sText_OakNoRunningFromATrainer, sText_BirchNoRunning), 1);
 }
 
 static void PrintOakText_WinEarnsPrizeMoney(enum BattlerId battler)
 {
-    PrintOakTextWithMainBgDarkened(battler, sText_WinEarnsPrizeMoney, 64);
+    PrintOakTextWithMainBgDarkened(battler, TutorialVoiceText(sText_WinEarnsPrizeMoney, sText_BirchWinEarnsPrizeMoney), 64);
 }
 
 void PrintOakText_HowDisappointing(enum BattlerId battler)
 {
-    PrintOakTextWithMainBgDarkened(battler, sText_HowDissapointing, 64);
+    PrintOakTextWithMainBgDarkened(battler, TutorialVoiceText(sText_HowDissapointing, sText_BirchHowDisappointing), 64);
 }
 
 static void PrintOakTextWithMainBgDarkened(enum BattlerId battler, const u8 *text, u8 delay)
@@ -625,7 +650,7 @@ static void PrintOakText_KeepAnEyeOnHP(enum BattlerId battler)
         }
         break;
     case 3:
-        BattleStringExpandPlaceholdersToDisplayedString(sText_KeepAnEyeOnHP);
+        BattleStringExpandPlaceholdersToDisplayedString(TutorialVoiceText(sText_KeepAnEyeOnHP, sText_BirchKeepAnEyeOnHP));
         BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_OAK_OLD_MAN);
         ++gBattleStruct->simulatedInputState0;
         break;

@@ -1177,4 +1177,5 @@ const u8 gText_Marshbadge[] = _("Marshbadge");
 const u8 gText_Volcanobadge[] = _("Volcanobadge");
 const u8 gText_Earthbadge[] = _("Earthbadge");
 const u8 gText_OakImportantToGetToKnowPokemonThroughly[] = _("Oak: It's important to get to know\nyour POKéMON thoroughly.\p");
+const u8 gText_BirchImportantToGetToKnowPokemonThroughly[] = _("PROF. BIRCH: It's important to get to know\nyour POKéMON thoroughly.\p");
 const u8 gText_OakThisIsListOfPokemon[] = _("This is a list of your POKéMON,\n{PLAYER}.\pOpen this to check the skills\nand moves of your POKéMON.\pYou also choose POKéMON here if\nyou want to use an item on one.{PAUSE_UNTIL_PRESS}");

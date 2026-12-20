@@ -2152,6 +2152,7 @@ extern const u8 gText_Marshbadge[];
 extern const u8 gText_Volcanobadge[];
 extern const u8 gText_Earthbadge[];
 extern const u8 gText_OakImportantToGetToKnowPokemonThroughly[];
+extern const u8 gText_BirchImportantToGetToKnowPokemonThroughly[];
 extern const u8 gText_OakThisIsListOfPokemon[];
 
 extern const u8 gText_Boy[];

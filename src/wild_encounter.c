@@ -834,6 +834,9 @@ static void TryGiveWildHeldItem(struct Pokemon *mon)
     enum Item item = ITEM_NONE;
     u16 itemId;
 
+    if (gSaveBlock2Ptr->playerLevelMode == OPTIONS_PLAYER_LEVEL_CLASSIC)
+        return;
+
     // x > 235 grants a held item. Luck lowers that cutoff.
     if (holdRoll <= LuckLoweredThreshold(235))
         return;

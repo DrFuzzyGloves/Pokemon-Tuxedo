@@ -5748,6 +5748,39 @@ static void HandleEndTurn_FinishBattle(void)
     }
 }
 
+// Enemy parties are cleared before the overworld callback, so held items
+// have to be collected while the defeated wild Pokemon are still present.
+static void CollectDefeatedWildHeldItems(void)
+{
+    u32 i;
+
+    if (gBattleOutcome != B_OUTCOME_WON)
+        return;
+    if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_SAFARI | BATTLE_TYPE_PYRAMID | BATTLE_TYPE_PIKE | BATTLE_TYPE_LINK))
+        return;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_1][i];
+        enum Item item;
+
+        if (!GetMonData(mon, MON_DATA_SPECIES) || GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        if (GetMonData(mon, MON_DATA_HP) != 0)
+            continue;
+
+        item = GetMonData(mon, MON_DATA_HELD_ITEM);
+        if (item == ITEM_NONE || item == ITEM_ENIGMA_BERRY_E_READER)
+            continue;
+
+        if (AddBagItem(item, 1) || AddPCItem(item, 1))
+        {
+            enum Item none = ITEM_NONE;
+            SetMonData(mon, MON_DATA_HELD_ITEM, &none);
+        }
+    }
+}
+
 static void FreeResetData_ReturnToOvOrDoEvolutions(void)
 {
     if (!gPaletteFade.active)
@@ -5792,6 +5825,7 @@ static void FreeResetData_ReturnToOvOrDoEvolutions(void)
         // The ZeroEnemyPartyMons() call happens in SaveXXXChallenge function (eg. SaveFactoryChallenge)
         if (!(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_ROAMER)))
         {
+            CollectDefeatedWildHeldItems();
             ZeroEnemyPartyMons();
         }
         ResetDynamicAiFunctions();
@@ -5847,6 +5881,10 @@ static void WaitForEvoSceneToFinish(void)
 
 static void ReturnFromBattleToOverworld(void)
 {
+    // Some exits skip the enemy-party clear in FreeResetData, so collect again
+    // before anything else can wipe the defeated wild Pokemon.
+    CollectDefeatedWildHeldItems();
+
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
     {
         CalculatePlayerPartyCount();
@@ -5863,6 +5901,7 @@ static void ReturnFromBattleToOverworld(void)
 
     if (gBattleTypeFlags & BATTLE_TYPE_ROAMER)
     {
+        CollectDefeatedWildHeldItems();
         UpdateRoamerHPStatus(&gParties[B_TRAINER_1][0]);
         ZeroEnemyPartyMons();
 

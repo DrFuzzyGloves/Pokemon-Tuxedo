@@ -51,6 +51,11 @@ enum {
     SURVEY_STEP_WILD,
     SURVEY_STEP_WEIGHT,
     SURVEY_STEP_STATS,
+    SURVEY_STEP_GIMMICKS,
+    SURVEY_STEP_GIMMICK_Z,
+    SURVEY_STEP_GIMMICK_MEGA,
+    SURVEY_STEP_GIMMICK_DYNAMAX,
+    SURVEY_STEP_GIMMICK_TERA,
     SURVEY_STEP_HINT,
     SURVEY_STEP_DONE,
 };
@@ -81,6 +86,11 @@ struct NewGameSurveyStaging
     u8 diffBossRosters;
     bool8 wildWeightsOff;
     u8 diffStatEvolve;
+    bool8 gimmicksOn;
+    u8 gimmickZ;
+    u8 gimmickMega;
+    u8 gimmickDynamax;
+    u8 gimmickTera;
 };
 
 static EWRAM_DATA struct NewGameSurveyStaging sSurveyStaging;
@@ -192,6 +202,15 @@ static const u8 sText_Weighted[] = _("Weighted");
 static const u8 sText_Independent[] = _("Independent");
 static const u8 sText_StatsAsk[] = _("Do you want classic POKéMON stats or rebalanced?");
 static const u8 sText_Rebalanced[] = _("Rebalanced");
+static const u8 sText_GimmickAsk[] = _("Would you like to play with gimmicks?");
+static const u8 sText_GimmickZAsk[] = _("Z Moves?");
+static const u8 sText_GimmickMegaAsk[] = _("Mega Evolve?");
+static const u8 sText_GimmickDynamaxAsk[] = _("D/G Max?");
+static const u8 sText_GimmickTeraAsk[] = _("Terastalize?");
+static const u8 sText_GimmickOff[] = _("Off");
+static const u8 sText_GimmickOn[] = _("ON");
+static const u8 sText_GimmickPermanent[] = _("Permanent");
+static const u8 sText_GimmickRefresh[] = _("Refresh");
 static const u8 sText_SettingsHint[] = _("You can visit Settings to change any of these later.");
 static const u8 sText_Yes[] = _("Yes");
 static const u8 sText_No[] = _("NO");
@@ -230,6 +249,18 @@ static const u8 sDesc_WeightsOn[] = _("Weighted tiers and table slots. Weaker ar
 static const u8 sDesc_WeightsOff[] = _("Equal odds for each avalable Pokemon in the pool.");
 static const u8 sDesc_StatClassic[] = _("Stock base stats and evolution methods.");
 static const u8 sDesc_StatRebalanced[] = _("Rebalanced base stats and evolution methods.");
+static const u8 sDesc_GimmickYes[] = _("Play with Z Moves, Mega Evolution, D/G Max, and Terastallize.");
+static const u8 sDesc_GimmickNo[] = _("Play without battle gimmicks.");
+static const u8 sDesc_GimmickZOff[] = _("Z-Moves cannot be used.");
+static const u8 sDesc_GimmickZOn[] = _("Z-Moves can be used in battle.");
+static const u8 sDesc_GimmickMOff[] = _("Mega Evolution cannot be used.");
+static const u8 sDesc_GimmickMOn[] = _("Mega Evolution can be used in battle.");
+static const u8 sDesc_GimmickMPermanent[] = _("Mega forms stay after battle until this setting is changed.");
+static const u8 sDesc_GimmickDOff[] = _("Dynamax and Gigantamax cannot be used.");
+static const u8 sDesc_GimmickDOn[] = _("Dynamax and Gigantamax can be used in battle.");
+static const u8 sDesc_GimmickTOff[] = _("Terastallization cannot be used.");
+static const u8 sDesc_GimmickTOn[] = _("Terastallization can be used in battle.");
+static const u8 sDesc_GimmickTRefresh[] = _("Recharges Terastallize after each battle.");
 
 static const u8 *const sGrindLabels[] =
 {
@@ -655,8 +686,28 @@ static void Survey_GoBack(u8 taskId)
     case SURVEY_STEP_STATS:
         next = SURVEY_STEP_WEIGHT;
         break;
+    case SURVEY_STEP_GIMMICKS:
+        next = SURVEY_STEP_STATS;
+        break;
+    case SURVEY_STEP_GIMMICK_Z:
+        next = SURVEY_STEP_GIMMICKS;
+        break;
+    case SURVEY_STEP_GIMMICK_MEGA:
+        next = SURVEY_STEP_GIMMICK_Z;
+        break;
+    case SURVEY_STEP_GIMMICK_DYNAMAX:
+        next = SURVEY_STEP_GIMMICK_MEGA;
+        break;
+    case SURVEY_STEP_GIMMICK_TERA:
+        next = SURVEY_STEP_GIMMICK_DYNAMAX;
+        break;
     case SURVEY_STEP_HINT:
-        next = sSurveyHintFromDiveIn ? SURVEY_STEP_DIVE_IN : SURVEY_STEP_STATS;
+        if (sSurveyHintFromDiveIn)
+            next = SURVEY_STEP_DIVE_IN;
+        else if (sSurveyStaging.gimmicksOn)
+            next = SURVEY_STEP_GIMMICK_TERA;
+        else
+            next = SURVEY_STEP_GIMMICKS;
         break;
     default:
         return;
@@ -754,6 +805,14 @@ void ApplyStagedNewGameSurvey(void)
     gSaveBlock2Ptr->diffBossRosters = sSurveyStaging.diffBossRosters;
     gSaveBlock2Ptr->wildWeightsOff = sSurveyStaging.wildWeightsOff;
     gSaveBlock2Ptr->diffStatEvolve = sSurveyStaging.diffStatEvolve;
+    gSaveBlock2Ptr->gimmickZMoves = sSurveyStaging.gimmickZ;
+    gSaveBlock2Ptr->gimmickMega = (sSurveyStaging.gimmickMega != 0);
+    gSaveBlock3Ptr->gimmickMegaPermanent = (sSurveyStaging.gimmickMega == 2);
+    gSaveBlock2Ptr->gimmickDynamax = sSurveyStaging.gimmickDynamax;
+    gSaveBlock2Ptr->gimmickTera = (sSurveyStaging.gimmickTera != 0);
+    gSaveBlock3Ptr->gimmickTeraRefresh = (sSurveyStaging.gimmickTera == 2);
+    if (gSaveBlock2Ptr->gimmickTera)
+        FlagSet(FLAG_TERA_ORB_CHARGED);
 
     if (sSurveyStaging.locked)
     {
@@ -790,6 +849,11 @@ void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
     sSurveyStaging.diffBossRosters = 1;
     sSurveyStaging.wildWeightsOff = FALSE;
     sSurveyStaging.diffStatEvolve = 1;
+    sSurveyStaging.gimmicksOn = FALSE;
+    sSurveyStaging.gimmickZ = 0;
+    sSurveyStaging.gimmickMega = 0;
+    sSurveyStaging.gimmickDynamax = 0;
+    sSurveyStaging.gimmickTera = 0;
 
     sSurveyResumeFunc = resumeFunc;
     sSurveyStep = SURVEY_STEP_DIVE_IN;
@@ -894,6 +958,15 @@ static void Survey_BeginStep(u8 taskId)
     static const u8 *const sWeightDescs[] = { sDesc_WeightsOn, sDesc_WeightsOff };
     static const u8 *const sStatsLabels[] = { sText_Classic, sText_Rebalanced };
     static const u8 *const sStatsDescs[] = { sDesc_StatClassic, sDesc_StatRebalanced };
+    static const u8 *const sGimmickAskLabels[] = { sText_Yes, sText_No };
+    static const u8 *const sGimmickAskDescs[] = { sDesc_GimmickYes, sDesc_GimmickNo };
+    static const u8 *const sGimmickToggleLabels[] = { sText_GimmickOff, sText_GimmickOn };
+    static const u8 *const sGimmickZDescs[] = { sDesc_GimmickZOff, sDesc_GimmickZOn };
+    static const u8 *const sGimmickMegaLabels[] = { sText_GimmickOff, sText_GimmickOn, sText_GimmickPermanent };
+    static const u8 *const sGimmickMegaDescs[] = { sDesc_GimmickMOff, sDesc_GimmickMOn, sDesc_GimmickMPermanent };
+    static const u8 *const sGimmickDDescs[] = { sDesc_GimmickDOff, sDesc_GimmickDOn };
+    static const u8 *const sGimmickTeraLabels[] = { sText_GimmickOff, sText_GimmickOn, sText_GimmickRefresh };
+    static const u8 *const sGimmickTeraDescs[] = { sDesc_GimmickTOff, sDesc_GimmickTOn, sDesc_GimmickTRefresh };
 
     sSurveyPhase = SURVEY_PHASE_MENU;
 
@@ -951,6 +1024,26 @@ static void Survey_BeginStep(u8 taskId)
         Survey_PrintQuestion(sText_StatsAsk);
         Survey_ShowMenu(sStatsLabels, sStatsDescs, 2, 1);
         break;
+    case SURVEY_STEP_GIMMICKS:
+        Survey_PrintQuestion(sText_GimmickAsk);
+        Survey_ShowMenu(sGimmickAskLabels, sGimmickAskDescs, 2, 1);
+        break;
+    case SURVEY_STEP_GIMMICK_Z:
+        Survey_PrintQuestion(sText_GimmickZAsk);
+        Survey_ShowMenu(sGimmickToggleLabels, sGimmickZDescs, 2, sSurveyStaging.gimmickZ);
+        break;
+    case SURVEY_STEP_GIMMICK_MEGA:
+        Survey_PrintQuestion(sText_GimmickMegaAsk);
+        Survey_ShowMenu(sGimmickMegaLabels, sGimmickMegaDescs, 3, sSurveyStaging.gimmickMega);
+        break;
+    case SURVEY_STEP_GIMMICK_DYNAMAX:
+        Survey_PrintQuestion(sText_GimmickDynamaxAsk);
+        Survey_ShowMenu(sGimmickToggleLabels, sGimmickDDescs, 2, sSurveyStaging.gimmickDynamax);
+        break;
+    case SURVEY_STEP_GIMMICK_TERA:
+        Survey_PrintQuestion(sText_GimmickTeraAsk);
+        Survey_ShowMenu(sGimmickTeraLabels, sGimmickTeraDescs, 3, sSurveyStaging.gimmickTera);
+        break;
     case SURVEY_STEP_HINT:
         sSurveyPhase = SURVEY_PHASE_HINT;
         sSurveyChoiceCount = 0;
@@ -960,6 +1053,19 @@ static void Survey_BeginStep(u8 taskId)
     default:
         Survey_Finish(taskId);
         return;
+    }
+}
+
+static void Survey_AdvanceAfterGimmicks(void)
+{
+    if (!sSurveyStaging.locked)
+    {
+        sSurveyHintFromDiveIn = FALSE;
+        sSurveyStep = SURVEY_STEP_HINT;
+    }
+    else
+    {
+        sSurveyStep = SURVEY_STEP_DONE;
     }
 }
 
@@ -1039,13 +1145,39 @@ static void Survey_HandleMenuChoice(u8 taskId, u8 choice)
         break;
     case SURVEY_STEP_STATS:
         sSurveyStaging.diffStatEvolve = choice;
-        if (!sSurveyStaging.locked)
+        sSurveyStep = SURVEY_STEP_GIMMICKS;
+        break;
+    case SURVEY_STEP_GIMMICKS:
+        if (choice == 0)
         {
-            sSurveyHintFromDiveIn = FALSE;
-            sSurveyStep = SURVEY_STEP_HINT;
+            sSurveyStaging.gimmicksOn = TRUE;
+            sSurveyStep = SURVEY_STEP_GIMMICK_Z;
         }
         else
-            sSurveyStep = SURVEY_STEP_DONE;
+        {
+            sSurveyStaging.gimmicksOn = FALSE;
+            sSurveyStaging.gimmickZ = 0;
+            sSurveyStaging.gimmickMega = 0;
+            sSurveyStaging.gimmickDynamax = 0;
+            sSurveyStaging.gimmickTera = 0;
+            Survey_AdvanceAfterGimmicks();
+        }
+        break;
+    case SURVEY_STEP_GIMMICK_Z:
+        sSurveyStaging.gimmickZ = choice;
+        sSurveyStep = SURVEY_STEP_GIMMICK_MEGA;
+        break;
+    case SURVEY_STEP_GIMMICK_MEGA:
+        sSurveyStaging.gimmickMega = choice;
+        sSurveyStep = SURVEY_STEP_GIMMICK_DYNAMAX;
+        break;
+    case SURVEY_STEP_GIMMICK_DYNAMAX:
+        sSurveyStaging.gimmickDynamax = choice;
+        sSurveyStep = SURVEY_STEP_GIMMICK_TERA;
+        break;
+    case SURVEY_STEP_GIMMICK_TERA:
+        sSurveyStaging.gimmickTera = choice;
+        Survey_AdvanceAfterGimmicks();
         break;
     default:
         sSurveyStep = SURVEY_STEP_DONE;

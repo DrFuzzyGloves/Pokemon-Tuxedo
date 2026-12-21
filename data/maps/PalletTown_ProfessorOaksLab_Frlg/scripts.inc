@@ -86,6 +86,7 @@ PalletTown_ProfessorOaksLab_EventScript_LaterVisitStarterTalk::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_LaterVisitChoiceAbort::
+	callnative Special_ClearRegionTravelLabReturn
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 12
 	releaseall
 	end

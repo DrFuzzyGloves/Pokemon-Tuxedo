@@ -1020,6 +1020,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_BirchLaterVisitWelcome::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BirchLaterVisitAbort::
+	callnative Special_ClearRegionTravelLabReturn
 	release
 	end
 

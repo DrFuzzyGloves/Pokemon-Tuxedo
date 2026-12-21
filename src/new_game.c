@@ -115,6 +115,11 @@ void Special_TakeRegionTravelLabReturn(void)
     sRegionTravelLabReturn = REGION_NONE;
 }
 
+void Special_ClearRegionTravelLabReturn(void)
+{
+    sRegionTravelLabReturn = REGION_NONE;
+}
+
 void Special_GetCurrentRegionForTravel(void)
 {
     gSpecialVar_Result = GetCurrentRegion();

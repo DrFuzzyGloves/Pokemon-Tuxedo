@@ -84,6 +84,7 @@ PalletTown_ProfessorOaksLab_2f_frlg_EventScript_LegendHunt_Release::
 @ - RRRR5 - Oak Lab 2F ResetMachine script
 PalletTown_ProfessorOaksLab_2f_frlg_OakLab2F_EventScript_ResetMachine::
     lockall
+    callnative Special_ClearRegionTravelLabReturn
     callnative Special_SetResetStartKanto
     goto_if_unset FLAG_SYS_GAME_CLEAR, PalletTown_ProfessorOaksLab_2f_frlg_OakLab2F_EventScript_ResetMachineOffline
     msgbox OakLab2F_Text_Terminal_Init, MSGBOX_DEFAULT
@@ -157,11 +158,13 @@ OakLab2F_EventScript_Reset_DaycareReady::
     goto OakLab2F_EventScript_ResetStandard_Warp
 
 OakLab2F_EventScript_Reset_DaycareDeclined::
+    callnative Special_ClearRegionTravelLabReturn
     msgbox OakLab2F_Text_Terminal_DaycareDeclined, MSGBOX_DEFAULT
     releaseall
     end
 
 OakLab2F_EventScript_Reset_DaycareNoRoom::
+    callnative Special_ClearRegionTravelLabReturn
     msgbox OakLab2F_Text_Terminal_DaycareNoRoom, MSGBOX_DEFAULT
     releaseall
     end
@@ -279,18 +282,21 @@ OakLab2F_EventScript_ResetPlus_StandardMin::
     return
 
 OakLab2F_EventScript_ResetPlus_Abort::
+    callnative Special_ClearRegionTravelLabReturn
     callnative Special_RestoreResetDifficulty
     msgbox OakLab2F_Text_Terminal_ResetCancelled, MSGBOX_DEFAULT
     releaseall
     end
 
 OakLab2F_EventScript_ResetPlus_NeedRoom::
+    callnative Special_ClearRegionTravelLabReturn
     callnative Special_RestoreResetDifficulty
     msgbox OakLab2F_Text_Terminal_NeedBoxSpace, MSGBOX_DEFAULT
     releaseall
     end
 
 OakLab2F_EventScript_ResetPlus_AlreadyStored::
+    callnative Special_ClearRegionTravelLabReturn
     callnative Special_RestoreResetDifficulty
     msgbox OakLab2F_Text_Terminal_ArchivePending, MSGBOX_DEFAULT
     releaseall

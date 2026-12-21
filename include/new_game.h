@@ -24,6 +24,7 @@ void Special_BufferRivalName(void);
 void Special_EnsureRivalNamedGary(void);
 void Special_SetRegionTravelLabReturn(void);
 void Special_TakeRegionTravelLabReturn(void);
+void Special_ClearRegionTravelLabReturn(void);
 void Special_GetCurrentRegionForTravel(void);
 void ApplyBattleStyleFromAiDifficulty(void);
 void SyncClockToSystemTime(void);

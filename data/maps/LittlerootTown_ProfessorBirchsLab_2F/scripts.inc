@@ -84,6 +84,7 @@ LittlerootTown_ProfessorBirchsLab_2F_EventScript_LegendHunt_Release::
 @ - RRRR5 - Birch Lab 2F ResetMachine script
 LittlerootTown_ProfessorBirchsLab_2F_EventScript_ResetMachine::
     lockall
+    callnative Special_ClearRegionTravelLabReturn
     callnative Special_SetResetStartHoenn
     goto_if_unset FLAG_SYS_GAME_CLEAR, LittlerootTown_ProfessorBirchsLab_2F_EventScript_ResetMachineOffline
     msgbox Text_Terminal_Init, MSGBOX_DEFAULT
@@ -157,11 +158,13 @@ EventScript_Reset_DaycareReady::
     goto EventScript_ResetStandard_Warp
 
 EventScript_Reset_DaycareDeclined::
+    callnative Special_ClearRegionTravelLabReturn
     msgbox Text_Terminal_DaycareDeclined, MSGBOX_DEFAULT
     releaseall
     end
 
 EventScript_Reset_DaycareNoRoom::
+    callnative Special_ClearRegionTravelLabReturn
     msgbox Text_Terminal_DaycareNoRoom, MSGBOX_DEFAULT
     releaseall
     end
@@ -279,18 +282,21 @@ EventScript_ResetPlus_StandardMin::
     return
 
 EventScript_ResetPlus_Abort::
+    callnative Special_ClearRegionTravelLabReturn
     callnative Special_RestoreResetDifficulty
     msgbox Text_Terminal_ResetCancelled, MSGBOX_DEFAULT
     releaseall
     end
 
 EventScript_ResetPlus_NeedRoom::
+    callnative Special_ClearRegionTravelLabReturn
     callnative Special_RestoreResetDifficulty
     msgbox Text_Terminal_NeedBoxSpace, MSGBOX_DEFAULT
     releaseall
     end
 
 EventScript_ResetPlus_AlreadyStored::
+    callnative Special_ClearRegionTravelLabReturn
     callnative Special_RestoreResetDifficulty
     msgbox Text_Terminal_ArchivePending, MSGBOX_DEFAULT
     releaseall

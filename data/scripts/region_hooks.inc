@@ -144,6 +144,7 @@ RegionTravel_EventScript_LabChoice::
 	goto_if_eq RegionTravel_EventScript_CuratedParty
 	compare VAR_RESULT, 0
 	goto_if_ne Common_EventScript_NopReturn
+	callnative Special_ClearRegionTravelLabReturn
 	clearflag FLAG_REGION_TRAVEL_PENDING
 	setflag FLAG_REGION_LAB_CHOICE_DONE
 	return

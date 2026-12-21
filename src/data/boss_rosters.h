@@ -18,26 +18,26 @@ static const struct BossEncounterLevel sRoxanneEncounters[] = {
 // - Normal Pool
 static const enum Species sRoxanneViableFamilies[] =
 {
-    SPECIES_GEODUDE,        // 1
-    SPECIES_GEODUDE_ALOLA,  // 2
-    SPECIES_ROGGENROLA,     // 3
-    SPECIES_DWEBBLE,        // 4
-    SPECIES_NACLI,          // 5
-    SPECIES_RHYHORN,        // 6
-    SPECIES_STONJOURNER,    // 7
-    SPECIES_BINACLE,        // 8
-    SPECIES_ANORITH,        // 9
-    SPECIES_LILEEP,         // 10
-    SPECIES_SUDOWOODO,      // 11
-    SPECIES_RELICANTH,      // 12
-    SPECIES_ROLYCOLY,       // 13
-    SPECIES_AMAURA,         // 14
-    SPECIES_CORSOLA,        // 15
-    SPECIES_TIRTOUGA,       // 16
-    SPECIES_KLAWF,          // 17
-    SPECIES_SHUCKLE,        // 18
-    SPECIES_LARVITAR,       // 19
-    SPECIES_ARON,           // 20
+    SPECIES_GEODUDE,       // 1
+    SPECIES_GEODUDE_ALOLA, // 2
+    SPECIES_ROGGENROLA,    // 3
+    SPECIES_DWEBBLE,       // 4
+    SPECIES_NACLI,         // 5
+    SPECIES_RHYHORN,       // 6
+    SPECIES_STONJOURNER,   // 7
+    SPECIES_BINACLE,       // 8
+    SPECIES_ANORITH,       // 9
+    SPECIES_LILEEP,        // 10
+    SPECIES_SUDOWOODO,     // 11
+    SPECIES_RELICANTH,     // 12
+    SPECIES_ROLYCOLY,      // 13
+    SPECIES_AMAURA,        // 14
+    SPECIES_CORSOLA,       // 15
+    SPECIES_TIRTOUGA,      // 16
+    SPECIES_KLAWF,         // 17
+    SPECIES_SHUCKLE,       // 18
+    SPECIES_LARVITAR,      // 19
+    SPECIES_ARON,          // 20
     SPECIES_NONE,
 };
 
@@ -295,21 +295,21 @@ static const struct BossEncounterLevel sBrawlyEncounters[] = {
 // - Normal Pool
 static const enum Species sBrawlyViableFamilies[] =
 {
-    SPECIES_MANKEY,                // 1
-    SPECIES_MACHOP,                // 2
-    SPECIES_TAUROS_PALDEA_COMBAT,  // 3
-    SPECIES_TYROGUE,               // 4
-    SPECIES_POLIWAG,               // 5
-    SPECIES_THROH,                 // 6
-    SPECIES_SAWK,                  // 7
-    SPECIES_PANCHAM,               // 8
-    SPECIES_CRABRAWLER,            // 9
-    SPECIES_TIMBURR,               // 10
-    SPECIES_FALINKS,               // 11
-    SPECIES_CLOBBOPUS,             // 12
-    SPECIES_SCRAGGY,               // 13
-    SPECIES_MIENFOO,               // 14
-    SPECIES_SHROOMISH,             // 15
+    SPECIES_MANKEY,               // 1
+    SPECIES_MACHOP,               // 2
+    SPECIES_TAUROS_PALDEA_COMBAT, // 3
+    SPECIES_TYROGUE,              // 4
+    SPECIES_POLIWAG,              // 5
+    SPECIES_THROH,                // 6
+    SPECIES_SAWK,                 // 7
+    SPECIES_PANCHAM,              // 8
+    SPECIES_CRABRAWLER,           // 9
+    SPECIES_TIMBURR,              // 10
+    SPECIES_FALINKS,              // 11
+    SPECIES_CLOBBOPUS,            // 12
+    SPECIES_SCRAGGY,              // 13
+    SPECIES_MIENFOO,              // 14
+    SPECIES_SHROOMISH,            // 15
     SPECIES_NONE,
 };
 
@@ -340,13 +340,13 @@ const struct BossRosterPool gBrawlyBossPool =
                 .moves = {MOVE_DRAIN_PUNCH, MOVE_KNOCK_OFF, MOVE_BULLET_PUNCH, MOVE_BULK_UP},
                 .heldItem = ITEM_BLACK_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HARIYAMA,
             },
             {
                 .moves = {MOVE_CLOSE_COMBAT, MOVE_KNOCK_OFF, MOVE_FACADE, MOVE_BULLET_PUNCH},
                 .heldItem = ITEM_FLAME_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HARIYAMA,
             }
             },
         },
@@ -456,13 +456,13 @@ const struct BossRosterPool gBrawlyBossPool =
                 .moves = {MOVE_CLOSE_COMBAT, MOVE_METEOR_MASH, MOVE_EXTREME_SPEED, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LUCARIO,
             },
             {
                 .moves = {MOVE_CLOSE_COMBAT, MOVE_METEOR_MASH, MOVE_EXTREME_SPEED, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LUCARIO,
             }
             },
         },
@@ -479,19 +479,19 @@ const struct BossRosterPool gBrawlyBossPool =
                 .moves = {MOVE_FLAME_CHARGE, MOVE_ARM_THRUST, MOVE_ASSURANCE, MOVE_BULK_UP},
                 .heldItem = ITEM_CHARCOAL,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_PIGNITE,
             },
             {
                 .moves = {MOVE_FLARE_BLITZ, MOVE_BRICK_BREAK, MOVE_WILD_CHARGE, MOVE_TRAILBLAZE},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_PIGNITE,
             },
             {
                 .moves = {MOVE_FLARE_BLITZ, MOVE_CLOSE_COMBAT, MOVE_WILD_CHARGE, MOVE_SUCKER_PUNCH},
                 .heldItem = ITEM_CHOICE_BAND,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_EMBOAR,
             }
             },
         },
@@ -567,21 +567,21 @@ static const struct BossEncounterLevel sWattsonEncounters[] = {
 // - Normal Pool
 static const enum Species sWattsonViableFamilies[] =
 {
-    SPECIES_CHINCHOU,       // 1
-    SPECIES_JOLTIK,         // 2
-    SPECIES_GEODUDE_ALOLA,  // 3
-    SPECIES_PACHIRISU,      // 4
-    SPECIES_TYNAMO,         // 5
-    SPECIES_HELIOPTILE,     // 6
-    SPECIES_EMOLGA,         // 7
-    SPECIES_PAWMI,          // 8
-    SPECIES_TOXEL,          // 9
-    SPECIES_MAREEP,         // 10
-    SPECIES_VOLTORB,        // 11
-    SPECIES_YAMPER,         // 12
-    SPECIES_TOGEDEMARU,     // 13
-    SPECIES_WATTREL,        // 14
-    SPECIES_PIKACHU,        // 15
+    SPECIES_CHINCHOU,      // 1
+    SPECIES_JOLTIK,        // 2
+    SPECIES_GEODUDE_ALOLA, // 3
+    SPECIES_PACHIRISU,     // 4
+    SPECIES_TYNAMO,        // 5
+    SPECIES_HELIOPTILE,    // 6
+    SPECIES_EMOLGA,        // 7
+    SPECIES_PAWMI,         // 8
+    SPECIES_TOXEL,         // 9
+    SPECIES_MAREEP,        // 10
+    SPECIES_VOLTORB,       // 11
+    SPECIES_YAMPER,        // 12
+    SPECIES_TOGEDEMARU,    // 13
+    SPECIES_WATTREL,       // 14
+    SPECIES_PIKACHU,       // 15
     SPECIES_NONE,
 };
 
@@ -612,13 +612,13 @@ const struct BossRosterPool gWattsonBossPool =
                 .moves = {MOVE_THUNDERBOLT, MOVE_VOLT_SWITCH, MOVE_FLAMETHROWER, MOVE_SNARL},
                 .heldItem = ITEM_WISE_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MANECTRIC,
             },
             {
                 .moves = {MOVE_THUNDERBOLT, MOVE_VOLT_SWITCH, MOVE_OVERHEAT, MOVE_SNARL},
                 .heldItem = ITEM_CHOICE_SPECS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MANECTRIC,
             }
             },
         },
@@ -641,13 +641,13 @@ const struct BossRosterPool gWattsonBossPool =
                 .moves = {MOVE_THUNDERBOLT, MOVE_FLASH_CANNON, MOVE_VOLT_SWITCH, MOVE_THUNDER_WAVE},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MAGNETON,
             },
             {
                 .moves = {MOVE_THUNDERBOLT, MOVE_FLASH_CANNON, MOVE_IRON_DEFENSE, MOVE_BODY_PRESS},
                 .heldItem = ITEM_AIR_BALLOON,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MAGNEZONE,
             }
             },
         },
@@ -658,25 +658,25 @@ const struct BossRosterPool gWattsonBossPool =
                 .moves = {MOVE_QUICK_ATTACK, MOVE_THUNDER_SHOCK, MOVE_LOW_KICK, MOVE_LEER},
                 .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ELECTABUZZ,
             },
             {
                 .moves = {MOVE_THUNDER_PUNCH, MOVE_LOW_KICK, MOVE_SWIFT, MOVE_LIGHT_SCREEN},
                 .heldItem = ITEM_MAGNET,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ELECTABUZZ,
             },
             {
                 .moves = {MOVE_WILD_CHARGE, MOVE_ICE_PUNCH, MOVE_FIRE_PUNCH, MOVE_LOW_KICK},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ELECTIVIRE,
             },
             {
                 .moves = {MOVE_WILD_CHARGE, MOVE_ICE_PUNCH, MOVE_EARTHQUAKE, MOVE_CROSS_CHOP},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ELECTIVIRE,
             }
             },
         },
@@ -722,19 +722,19 @@ const struct BossRosterPool gWattsonBossPool =
                 .moves = {MOVE_SHOCK_WAVE, MOVE_WATER_PULSE, MOVE_ACID_SPRAY, MOVE_MUD_SHOT},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BELLIBOLT,
             },
             {
                 .moves = {MOVE_PARABOLIC_CHARGE, MOVE_MUDDY_WATER, MOVE_ACID_SPRAY, MOVE_SLACK_OFF},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BELLIBOLT,
             },
             {
                 .moves = {MOVE_PARABOLIC_CHARGE, MOVE_MUDDY_WATER, MOVE_ACID_SPRAY, MOVE_VOLT_SWITCH},
                 .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BELLIBOLT,
             }
             },
         },
@@ -751,19 +751,19 @@ const struct BossRosterPool gWattsonBossPool =
                 .moves = {MOVE_THUNDER_FANG, MOVE_BITE, MOVE_ICE_FANG, MOVE_HOWL},
                 .heldItem = ITEM_MAGNET,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LUXIO,
             },
             {
                 .moves = {MOVE_WILD_CHARGE, MOVE_CRUNCH, MOVE_ICE_FANG, MOVE_TRAILBLAZE},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LUXRAY,
             },
             {
                 .moves = {MOVE_FACADE, MOVE_WILD_CHARGE, MOVE_CRUNCH, MOVE_ICE_FANG},
                 .heldItem = ITEM_FLAME_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LUXRAY,
             }
             },
         },
@@ -786,13 +786,13 @@ const struct BossRosterPool gWattsonBossPool =
                 .moves = {MOVE_WILD_CHARGE, MOVE_FLAME_CHARGE, MOVE_HIGH_HORSEPOWER, MOVE_VOLT_SWITCH},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ZEBSTRIKA,
             },
             {
                 .moves = {MOVE_WILD_CHARGE, MOVE_OVERHEAT, MOVE_HIGH_HORSEPOWER, MOVE_VOLT_SWITCH},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ZEBSTRIKA,
             }
             },
         },
@@ -839,15 +839,15 @@ static const struct BossEncounterLevel sFlanneryEncounters[] = {
 // - Normal Pool
 static const enum Species sFlanneryViableFamilies[] =
 {
-    SPECIES_SALANDIT,    // 1
-    SPECIES_NUMEL,       // 2
-    SPECIES_DARUMAKA,    // 3
-    SPECIES_FLETCHLING,  // 4
-    SPECIES_SLUGMA,      // 5
-    SPECIES_LITLEO,      // 6
-    SPECIES_ROLYCOLY,    // 7
-    SPECIES_LITWICK,     // 8
-    SPECIES_HOUNDOUR,    // 9
+    SPECIES_SALANDIT,   // 1
+    SPECIES_NUMEL,      // 2
+    SPECIES_DARUMAKA,   // 3
+    SPECIES_FLETCHLING, // 4
+    SPECIES_SLUGMA,     // 5
+    SPECIES_LITLEO,     // 6
+    SPECIES_ROLYCOLY,   // 7
+    SPECIES_LITWICK,    // 8
+    SPECIES_HOUNDOUR,   // 9
     SPECIES_NONE,
 };
 
@@ -901,19 +901,19 @@ const struct BossRosterPool gFlanneryBossPool =
                 .moves = {MOVE_FLAMETHROWER, MOVE_WILL_O_WISP, MOVE_HEX, MOVE_CONFUSE_RAY},
                 .heldItem = ITEM_CHARCOAL,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NINETALES,
             },
             {
                 .moves = {MOVE_FLAMETHROWER, MOVE_SOLAR_BEAM, MOVE_SCORCHING_SANDS, MOVE_NASTY_PLOT},
                 .heldItem = ITEM_HEAT_ROCK,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NINETALES,
             },
             {
                 .moves = {MOVE_FIRE_BLAST, MOVE_SOLAR_BEAM, MOVE_SCORCHING_SANDS, MOVE_NASTY_PLOT},
                 .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NINETALES,
             }
             },
         },
@@ -936,13 +936,13 @@ const struct BossRosterPool gFlanneryBossPool =
                 .moves = {MOVE_FLAMETHROWER, MOVE_THUNDERBOLT, MOVE_PSYCHIC, MOVE_FOCUS_BLAST},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MAGMORTAR,
             },
             {
                 .moves = {MOVE_FIRE_BLAST, MOVE_THUNDERBOLT, MOVE_SCORCHING_SANDS, MOVE_FOCUS_BLAST},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MAGMORTAR,
             }
             },
         },
@@ -988,19 +988,19 @@ const struct BossRosterPool gFlanneryBossPool =
                 .moves = {MOVE_FLAME_WHEEL, MOVE_QUICK_ATTACK, MOVE_ROLLOUT, MOVE_WILL_O_WISP},
                 .heldItem = ITEM_CHARCOAL,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_QUILAVA,
             },
             {
                 .moves = {MOVE_FLAMETHROWER, MOVE_SCORCHING_SANDS, MOVE_EXTRASENSORY, MOVE_FOCUS_BLAST},
                 .heldItem = ITEM_WISE_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_TYPHLOSION,
             },
             {
                 .moves = {MOVE_ERUPTION, MOVE_FLAMETHROWER, MOVE_SCORCHING_SANDS, MOVE_FOCUS_BLAST},
                 .heldItem = ITEM_CHOICE_SCARF,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_TYPHLOSION,
             }
             },
         },
@@ -1105,22 +1105,22 @@ static const struct BossEncounterLevel sNormanEncounters[] = {
 // - Normal Pool
 static const enum Species sNormanViableFamilies[] =
 {
-    SPECIES_KECLEON,    // 1
-    SPECIES_ORANGURU,   // 2
-    SPECIES_TAUROS,     // 3
-    SPECIES_BUNEARY,    // 4
-    SPECIES_KOMALA,     // 5
-    SPECIES_CHANSEY,    // 6
-    SPECIES_DUNSPARCE,  // 7
-    SPECIES_AIPOM,      // 8
-    SPECIES_GIRAFARIG,  // 9
-    SPECIES_WOOLOO,     // 10
-    SPECIES_WHISMUR,    // 11
-    SPECIES_SPINDA,     // 12
-    SPECIES_DITTO,      // 13
-    SPECIES_GLAMEOW,    // 14
-    SPECIES_MINCCINO,   // 15
-    SPECIES_SKWOVET,    // 16
+    SPECIES_KECLEON,   // 1
+    SPECIES_ORANGURU,  // 2
+    SPECIES_TAUROS,    // 3
+    SPECIES_BUNEARY,   // 4
+    SPECIES_KOMALA,    // 5
+    SPECIES_CHANSEY,   // 6
+    SPECIES_DUNSPARCE, // 7
+    SPECIES_AIPOM,     // 8
+    SPECIES_GIRAFARIG, // 9
+    SPECIES_WOOLOO,    // 10
+    SPECIES_WHISMUR,   // 11
+    SPECIES_SPINDA,    // 12
+    SPECIES_DITTO,     // 13
+    SPECIES_GLAMEOW,   // 14
+    SPECIES_MINCCINO,  // 15
+    SPECIES_SKWOVET,   // 16
     SPECIES_NONE,
 };
 
@@ -1145,19 +1145,19 @@ const struct BossRosterPool gNormanBossPool =
                 .moves = {MOVE_SLASH, MOVE_KNOCK_OFF, MOVE_YAWN, MOVE_SLACK_OFF},
                 .heldItem = ITEM_SILK_SCARF,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VIGOROTH,
             },
             {
                 .moves = {MOVE_FACADE, MOVE_SHADOW_CLAW, MOVE_HAMMER_ARM, MOVE_SLACK_OFF},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VIGOROTH,
             },
             {
                 .moves = {MOVE_GIGA_IMPACT, MOVE_EARTHQUAKE, MOVE_KNOCK_OFF, MOVE_PLAY_ROUGH},
                 .heldItem = ITEM_CHOICE_BAND,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SLAKING,
             }
             },
         },
@@ -1267,13 +1267,13 @@ const struct BossRosterPool gNormanBossPool =
                 .moves = {MOVE_BODY_SLAM, MOVE_KNOCK_OFF, MOVE_POWER_WHIP, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LICKILICKY,
             },
             {
                 .moves = {MOVE_BODY_SLAM, MOVE_KNOCK_OFF, MOVE_EARTHQUAKE, MOVE_POWER_WHIP},
                 .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LICKILICKY,
             }
             },
         },
@@ -1296,13 +1296,13 @@ const struct BossRosterPool gNormanBossPool =
                 .moves = {MOVE_TRI_ATTACK, MOVE_ICE_BEAM, MOVE_THUNDERBOLT, MOVE_RECOVER},
                 .heldItem = ITEM_EVIOLITE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_PORYGON2,
             },
             {
                 .moves = {MOVE_TRI_ATTACK, MOVE_ICE_BEAM, MOVE_THUNDERBOLT, MOVE_SHADOW_BALL},
                 .heldItem = ITEM_CHOICE_SPECS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_PORYGON_Z,
             }
             },
         },
@@ -1325,13 +1325,13 @@ const struct BossRosterPool gNormanBossPool =
                 .moves = {MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_CRUNCH, MOVE_BULK_UP},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_URSARING,
             },
             {
                 .moves = {MOVE_FACADE, MOVE_HEADLONG_RUSH, MOVE_CRUNCH, MOVE_DRAIN_PUNCH},
                 .heldItem = ITEM_FLAME_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_URSALUNA,
             }
             },
         },
@@ -1378,23 +1378,23 @@ static const struct BossEncounterLevel sWinonaEncounters[] = {
 // - Normal Pool
 static const enum Species sWinonaViableFamilies[] =
 {
-    SPECIES_TROPIUS,       // 1
-    SPECIES_PIDGEY,        // 2
-    SPECIES_STARLY,        // 3
-    SPECIES_PIDOVE,        // 4
-    SPECIES_WINGULL,       // 5
-    SPECIES_SIGILYPH,      // 6
-    SPECIES_TAILLOW,       // 7
-    SPECIES_PIKIPEK,       // 8
-    SPECIES_SQUAWKABILLY,  // 9
-    SPECIES_NOIBAT,        // 10
-    SPECIES_BOMBIRDIER,    // 11
-    SPECIES_CHATOT,        // 12
-    SPECIES_WOOBAT,        // 13
-    SPECIES_SPEAROW,       // 14
-    SPECIES_NATU,          // 15
-    SPECIES_DELIBIRD,      // 16
-    SPECIES_FARFETCHD,     // 17
+    SPECIES_TROPIUS,      // 1
+    SPECIES_PIDGEY,       // 2
+    SPECIES_STARLY,       // 3
+    SPECIES_PIDOVE,       // 4
+    SPECIES_WINGULL,      // 5
+    SPECIES_SIGILYPH,     // 6
+    SPECIES_TAILLOW,      // 7
+    SPECIES_PIKIPEK,      // 8
+    SPECIES_SQUAWKABILLY, // 9
+    SPECIES_NOIBAT,       // 10
+    SPECIES_BOMBIRDIER,   // 11
+    SPECIES_CHATOT,       // 12
+    SPECIES_WOOBAT,       // 13
+    SPECIES_SPEAROW,      // 14
+    SPECIES_NATU,         // 15
+    SPECIES_DELIBIRD,     // 16
+    SPECIES_FARFETCHD,    // 17
     SPECIES_NONE,
 };
 
@@ -1431,7 +1431,7 @@ const struct BossRosterPool gWinonaBossPool =
                 .moves = {MOVE_DRAGON_DANCE, MOVE_DUAL_WINGBEAT, MOVE_EARTHQUAKE, MOVE_ROOST},
                 .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ALTARIA,
             }
             },
         },
@@ -1460,7 +1460,7 @@ const struct BossRosterPool gWinonaBossPool =
                 .moves = {MOVE_ACROBATICS, MOVE_STONE_EDGE, MOVE_EARTHQUAKE, MOVE_U_TURN},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ARCHEOPS,
             }
             },
         },
@@ -1483,13 +1483,13 @@ const struct BossRosterPool gWinonaBossPool =
                 .moves = {MOVE_BUG_BUZZ, MOVE_AIR_SLASH, MOVE_ANCIENT_POWER, MOVE_DETECT},
                 .heldItem = ITEM_WISE_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_YANMEGA,
             },
             {
                 .moves = {MOVE_BUG_BUZZ, MOVE_AIR_SLASH, MOVE_GIGA_DRAIN, MOVE_PROTECT},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_YANMEGA,
             }
             },
         },
@@ -1506,19 +1506,19 @@ const struct BossRosterPool gWinonaBossPool =
                 .moves = {MOVE_PLUCK, MOVE_STEEL_WING, MOVE_HONE_CLAWS, MOVE_ROOST},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CORVISQUIRE,
             },
             {
                 .moves = {MOVE_BRAVE_BIRD, MOVE_IRON_HEAD, MOVE_U_TURN, MOVE_ROOST},
                 .heldItem = ITEM_ROCKY_HELMET,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CORVISQUIRE,
             },
             {
                 .moves = {MOVE_IRON_DEFENSE, MOVE_BODY_PRESS, MOVE_BRAVE_BIRD, MOVE_ROOST},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CORVIKNIGHT,
             }
             },
         },
@@ -1541,13 +1541,13 @@ const struct BossRosterPool gWinonaBossPool =
                 .moves = {MOVE_EARTHQUAKE, MOVE_FACADE, MOVE_KNOCK_OFF, MOVE_PROTECT},
                 .heldItem = ITEM_TOXIC_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GLISCOR,
             },
             {
                 .moves = {MOVE_SWORDS_DANCE, MOVE_EARTHQUAKE, MOVE_FACADE, MOVE_PROTECT},
                 .heldItem = ITEM_TOXIC_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GLISCOR,
             }
             },
         },
@@ -1652,22 +1652,22 @@ static const struct BossEncounterLevel sTateAndLizaEncounters[] = {
 // - Normal Pool
 static const enum Species sTateAndLizaViableFamilies[] =
 {
-    SPECIES_JYNX,            // 1
-    SPECIES_MR_MIME,         // 2
-    SPECIES_MR_MIME_GALAR,   // 3
-    SPECIES_PONYTA_GALAR,    // 4
-    SPECIES_FLITTLE,         // 5
-    SPECIES_SLOWPOKE,        // 6
-    SPECIES_SLOWPOKE_GALAR,  // 7
-    SPECIES_DROWZEE,         // 8
-    SPECIES_EXEGGCUTE,       // 9
-    SPECIES_BLIPBUG,         // 10
-    SPECIES_HATENNA,         // 11
-    SPECIES_SPOINK,          // 12
-    SPECIES_INDEEDEE,        // 13
-    SPECIES_VELUZA,          // 14
-    SPECIES_ORICORIO_PAU,    // 15
-    SPECIES_ELGYEM,          // 16
+    SPECIES_JYNX,           // 1
+    SPECIES_MR_MIME,        // 2
+    SPECIES_MR_MIME_GALAR,  // 3
+    SPECIES_PONYTA_GALAR,   // 4
+    SPECIES_FLITTLE,        // 5
+    SPECIES_SLOWPOKE,       // 6
+    SPECIES_SLOWPOKE_GALAR, // 7
+    SPECIES_DROWZEE,        // 8
+    SPECIES_EXEGGCUTE,      // 9
+    SPECIES_BLIPBUG,        // 10
+    SPECIES_HATENNA,        // 11
+    SPECIES_SPOINK,         // 12
+    SPECIES_INDEEDEE,       // 13
+    SPECIES_VELUZA,         // 14
+    SPECIES_ORICORIO_PAU,   // 15
+    SPECIES_ELGYEM,         // 16
     SPECIES_NONE,
 };
 
@@ -1750,19 +1750,19 @@ const struct BossRosterPool gTateAndLizaBossPool =
                 .moves = {MOVE_PSYBEAM, MOVE_DAZZLING_GLEAM, MOVE_ENERGY_BALL, MOVE_RECOVER},
                 .heldItem = ITEM_TWISTED_SPOON,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KADABRA,
             },
             {
                 .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_DAZZLING_GLEAM, MOVE_PROTECT},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ALAKAZAM,
             },
             {
                 .moves = {MOVE_PSYCHIC, MOVE_DAZZLING_GLEAM, MOVE_FOCUS_BLAST, MOVE_PROTECT},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ALAKAZAM,
             }
             },
         },
@@ -1779,19 +1779,19 @@ const struct BossRosterPool gTateAndLizaBossPool =
                 .moves = {MOVE_PSYSHOCK, MOVE_DRAINING_KISS, MOVE_CALM_MIND, MOVE_PROTECT},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KIRLIA,
             },
             {
                 .moves = {MOVE_PSYCHIC, MOVE_DAZZLING_GLEAM, MOVE_MYSTICAL_FIRE, MOVE_PROTECT},
                 .heldItem = ITEM_WISE_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GARDEVOIR,
             },
             {
                 .moves = {MOVE_DAZZLING_GLEAM, MOVE_MOONBLAST, MOVE_PSYCHIC, MOVE_MYSTICAL_FIRE},
                 .heldItem = ITEM_CHOICE_SCARF,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GARDEVOIR,
             }
             },
         },
@@ -1820,7 +1820,7 @@ const struct BossRosterPool gTateAndLizaBossPool =
                 .moves = {MOVE_EARTH_POWER, MOVE_ICE_BEAM, MOVE_REFLECT, MOVE_LIGHT_SCREEN},
                 .heldItem = ITEM_LIGHT_CLAY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CLAYDOL,
             }
             },
         },
@@ -1849,7 +1849,7 @@ const struct BossRosterPool gTateAndLizaBossPool =
                 .moves = {MOVE_IRON_DEFENSE, MOVE_BODY_PRESS, MOVE_HEAVY_SLAM, MOVE_TRICK_ROOM},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BRONZONG,
             }
             },
         },
@@ -1872,13 +1872,13 @@ const struct BossRosterPool gTateAndLizaBossPool =
                 .moves = {MOVE_SURF, MOVE_PSYCHIC, MOVE_ICE_BEAM, MOVE_THUNDERBOLT},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_STARMIE,
             },
             {
                 .moves = {MOVE_HYDRO_PUMP, MOVE_PSYCHIC, MOVE_ICE_BEAM, MOVE_THUNDERBOLT},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_STARMIE,
             }
             },
         },
@@ -1901,13 +1901,13 @@ const struct BossRosterPool gTateAndLizaBossPool =
                 .moves = {MOVE_PSYCHIC, MOVE_MOONBLAST, MOVE_CALM_MIND, MOVE_MOONLIGHT},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MUSHARNA,
             },
             {
                 .moves = {MOVE_PSYCHIC, MOVE_MOONBLAST, MOVE_TRICK_ROOM, MOVE_HELPING_HAND},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MUSHARNA,
             }
             },
         }
@@ -1925,20 +1925,20 @@ static const struct BossEncounterLevel sJuanEncounters[] = {
 // - Normal Pool
 static const enum Species sJuanViableFamilies[] =
 {
-    SPECIES_TYMPOLE,     // 1
-    SPECIES_DUCKLETT,    // 2
-    SPECIES_ARROKUDA,    // 3
-    SPECIES_CORSOLA,     // 4
-    SPECIES_WOOPER,      // 5
-    SPECIES_MARILL,      // 6
-    SPECIES_GOLDEEN,     // 7
-    SPECIES_SKRELP,      // 8
-    SPECIES_FINIZEN,     // 9
-    SPECIES_LOTAD,       // 10
-    SPECIES_POPPLIO,     // 11
-    SPECIES_WISHIWASHI,  // 12
-    SPECIES_BUIZEL,      // 13
-    SPECIES_HORSEA,      // 14
+    SPECIES_TYMPOLE,    // 1
+    SPECIES_DUCKLETT,   // 2
+    SPECIES_ARROKUDA,   // 3
+    SPECIES_CORSOLA,    // 4
+    SPECIES_WOOPER,     // 5
+    SPECIES_MARILL,     // 6
+    SPECIES_GOLDEEN,    // 7
+    SPECIES_SKRELP,     // 8
+    SPECIES_FINIZEN,    // 9
+    SPECIES_LOTAD,      // 10
+    SPECIES_POPPLIO,    // 11
+    SPECIES_WISHIWASHI, // 12
+    SPECIES_BUIZEL,     // 13
+    SPECIES_HORSEA,     // 14
     SPECIES_NONE,
 };
 
@@ -1969,13 +1969,13 @@ const struct BossRosterPool gJuanBossPool =
                 .moves = {MOVE_HYDRO_PUMP, MOVE_DRACO_METEOR, MOVE_ICE_BEAM, MOVE_FOCUS_ENERGY},
                 .heldItem = ITEM_SCOPE_LENS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SEADRA,
             },
             {
                 .moves = {MOVE_HYDRO_PUMP, MOVE_DRACO_METEOR, MOVE_HURRICANE, MOVE_FOCUS_ENERGY},
                 .heldItem = ITEM_SCOPE_LENS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KINGDRA,
             }
             },
         },
@@ -2050,19 +2050,19 @@ const struct BossRosterPool gJuanBossPool =
                 .moves = {MOVE_WATERFALL, MOVE_ICE_FANG, MOVE_CRUNCH, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_MYSTIC_WATER,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CROCONAW,
             },
             {
                 .moves = {MOVE_DRAGON_DANCE, MOVE_LIQUIDATION, MOVE_ICE_PUNCH, MOVE_CRUNCH},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_FERALIGATR,
             },
             {
                 .moves = {MOVE_DRAGON_DANCE, MOVE_LIQUIDATION, MOVE_ICE_PUNCH, MOVE_CRUNCH},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_FERALIGATR,
             }
             },
         },
@@ -2085,13 +2085,13 @@ const struct BossRosterPool gJuanBossPool =
                 .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_FLAMETHROWER, MOVE_ENERGY_BALL},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_OCTILLERY,
             },
             {
                 .moves = {MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_FIRE_BLAST, MOVE_ENERGY_BALL},
                 .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_OCTILLERY,
             }
             },
         },
@@ -2166,19 +2166,19 @@ const struct BossRosterPool gJuanBossPool =
                 .moves = {MOVE_ICICLE_SPEAR, MOVE_RAZOR_SHELL, MOVE_ICE_SHARD, MOVE_PROTECT},
                 .heldItem = ITEM_NEVER_MELT_ICE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CLOYSTER,
             },
             {
                 .moves = {MOVE_SHELL_SMASH, MOVE_ICICLE_SPEAR, MOVE_ROCK_BLAST, MOVE_ICE_SHARD},
                 .heldItem = ITEM_KINGS_ROCK,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CLOYSTER,
             },
             {
                 .moves = {MOVE_SHELL_SMASH, MOVE_ICICLE_SPEAR, MOVE_ROCK_BLAST, MOVE_DRILL_RUN},
                 .heldItem = ITEM_FOCUS_SASH,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CLOYSTER,
             }
             },
         }
@@ -2196,19 +2196,19 @@ static const struct BossEncounterLevel sSidneyEncounters[] = {
 // - Normal Pool
 static const enum Species sSidneyViableFamilies[] =
 {
-    SPECIES_SEEDOT,         // 1
-    SPECIES_MEOWTH_ALOLA,   // 2
-    SPECIES_SKORUPI,        // 3
-    SPECIES_STUNKY,         // 4
-    SPECIES_VULLABY,        // 5
-    SPECIES_MORPEKO,        // 6
-    SPECIES_IMPIDIMP,       // 7
-    SPECIES_MASCHIFF,       // 8
-    SPECIES_PANCHAM,        // 9
-    SPECIES_CACNEA,         // 10
-    SPECIES_PURRLOIN,       // 11
-    SPECIES_RATTATA_ALOLA,  // 12
-    SPECIES_SABLEYE,        // 13
+    SPECIES_SEEDOT,        // 1
+    SPECIES_MEOWTH_ALOLA,  // 2
+    SPECIES_SKORUPI,       // 3
+    SPECIES_STUNKY,        // 4
+    SPECIES_VULLABY,       // 5
+    SPECIES_MORPEKO,       // 6
+    SPECIES_IMPIDIMP,      // 7
+    SPECIES_MASCHIFF,      // 8
+    SPECIES_PANCHAM,       // 9
+    SPECIES_CACNEA,        // 10
+    SPECIES_PURRLOIN,      // 11
+    SPECIES_RATTATA_ALOLA, // 12
+    SPECIES_SABLEYE,       // 13
     SPECIES_NONE,
 };
 
@@ -2256,25 +2256,25 @@ const struct BossRosterPool gSidneyBossPool =
                 .moves = {MOVE_TACKLE, MOVE_QUICK_ATTACK, MOVE_SAND_ATTACK, MOVE_BABY_DOLL_EYES},
                 .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_UMBREON,
             },
             {
                 .moves = {MOVE_FOUL_PLAY, MOVE_MOONLIGHT, MOVE_CONFUSE_RAY, MOVE_TOXIC},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_UMBREON,
             },
             {
                 .moves = {MOVE_FOUL_PLAY, MOVE_TOXIC, MOVE_MOONLIGHT, MOVE_PROTECT},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_UMBREON,
             },
             {
                 .moves = {MOVE_FOUL_PLAY, MOVE_WISH, MOVE_PROTECT, MOVE_TOXIC},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_UMBREON,
             }
             },
         },
@@ -2297,13 +2297,13 @@ const struct BossRosterPool gSidneyBossPool =
                 .moves = {MOVE_DARK_PULSE, MOVE_DRACO_METEOR, MOVE_FLAMETHROWER, MOVE_U_TURN},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ZWEILOUS,
             },
             {
                 .moves = {MOVE_DARK_PULSE, MOVE_DRACO_METEOR, MOVE_FLASH_CANNON, MOVE_FLAMETHROWER},
                 .heldItem = ITEM_CHOICE_SPECS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HYDREIGON,
             }
             },
         },
@@ -2326,13 +2326,13 @@ const struct BossRosterPool gSidneyBossPool =
                 .moves = {MOVE_BARB_BARRAGE, MOVE_CRUNCH, MOVE_LIQUIDATION, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_OVERQWIL,
             },
             {
                 .moves = {MOVE_GUNK_SHOT, MOVE_CRUNCH, MOVE_LIQUIDATION, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_OVERQWIL,
             }
             },
         },
@@ -2355,13 +2355,13 @@ const struct BossRosterPool gSidneyBossPool =
                 .moves = {MOVE_KOWTOW_CLEAVE, MOVE_IRON_HEAD, MOVE_SUCKER_PUNCH, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_BLACK_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BISHARP,
             },
             {
                 .moves = {MOVE_KOWTOW_CLEAVE, MOVE_SUCKER_PUNCH, MOVE_IRON_HEAD, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_BLACK_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KINGAMBIT,
             }
             },
         },
@@ -2384,13 +2384,13 @@ const struct BossRosterPool gSidneyBossPool =
                 .moves = {MOVE_DARK_PULSE, MOVE_FLAMETHROWER, MOVE_SLUDGE_BOMB, MOVE_NASTY_PLOT},
                 .heldItem = ITEM_FOCUS_SASH,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ZOROARK,
             },
             {
                 .moves = {MOVE_NASTY_PLOT, MOVE_DARK_PULSE, MOVE_SLUDGE_BOMB, MOVE_FLAMETHROWER},
                 .heldItem = ITEM_FOCUS_SASH,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ZOROARK,
             }
             },
         },
@@ -2413,13 +2413,13 @@ const struct BossRosterPool gSidneyBossPool =
                 .moves = {MOVE_EARTHQUAKE, MOVE_CRUNCH, MOVE_STONE_EDGE, MOVE_BULK_UP},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KROKOROK,
             },
             {
                 .moves = {MOVE_EARTHQUAKE, MOVE_KNOCK_OFF, MOVE_CLOSE_COMBAT, MOVE_STONE_EDGE},
                 .heldItem = ITEM_CHOICE_SCARF,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KROOKODILE,
             }
             },
         },
@@ -2442,13 +2442,13 @@ const struct BossRosterPool gSidneyBossPool =
                 .moves = {MOVE_BRAVE_BIRD, MOVE_SUCKER_PUNCH, MOVE_NIGHT_SLASH, MOVE_ROOST},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HONCHKROW,
             },
             {
                 .moves = {MOVE_BRAVE_BIRD, MOVE_SUCKER_PUNCH, MOVE_SUPERPOWER, MOVE_HEAT_WAVE},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HONCHKROW,
             }
             },
         }
@@ -2466,17 +2466,17 @@ static const struct BossEncounterLevel sPhoebeEncounters[] = {
 // - Normal Pool
 static const enum Species sPhoebeViableFamilies[] =
 {
-    SPECIES_SHUPPET,          // 1
-    SPECIES_GOLETT,           // 2
-    SPECIES_PHANTUMP,         // 3
-    SPECIES_SANDYGAST,        // 4
-    SPECIES_GREAVARD,         // 5
-    SPECIES_DRIFLOON,         // 6
-    SPECIES_YAMASK,           // 7
-    SPECIES_PUMPKABOO_SUPER,  // 8
-    SPECIES_SABLEYE,          // 9
-    SPECIES_ZORUA_HISUI,      // 10
-    SPECIES_LITWICK,          // 11
+    SPECIES_SHUPPET,         // 1
+    SPECIES_GOLETT,          // 2
+    SPECIES_PHANTUMP,        // 3
+    SPECIES_SANDYGAST,       // 4
+    SPECIES_GREAVARD,        // 5
+    SPECIES_DRIFLOON,        // 6
+    SPECIES_YAMASK,          // 7
+    SPECIES_PUMPKABOO_SUPER, // 8
+    SPECIES_SABLEYE,         // 9
+    SPECIES_ZORUA_HISUI,     // 10
+    SPECIES_LITWICK,         // 11
     SPECIES_NONE,
 };
 
@@ -2501,19 +2501,19 @@ const struct BossRosterPool gPhoebeBossPool =
                 .moves = {MOVE_NIGHT_SHADE, MOVE_WILL_O_WISP, MOVE_SHADOW_SNEAK, MOVE_PAIN_SPLIT},
                 .heldItem = ITEM_EVIOLITE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DUSCLOPS,
             },
             {
                 .moves = {MOVE_POLTERGEIST, MOVE_SHADOW_SNEAK, MOVE_EARTHQUAKE, MOVE_WILL_O_WISP},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DUSCLOPS,
             },
             {
                 .moves = {MOVE_POLTERGEIST, MOVE_SHADOW_SNEAK, MOVE_EARTHQUAKE, MOVE_ICE_PUNCH},
                 .heldItem = ITEM_CHOICE_BAND,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DUSKNOIR,
             }
             },
         },
@@ -2594,13 +2594,13 @@ const struct BossRosterPool gPhoebeBossPool =
                 .moves = {MOVE_SHADOW_BALL, MOVE_DAZZLING_GLEAM, MOVE_MYSTICAL_FIRE, MOVE_NASTY_PLOT},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MISMAGIUS,
             },
             {
                 .moves = {MOVE_NASTY_PLOT, MOVE_SHADOW_BALL, MOVE_DAZZLING_GLEAM, MOVE_MYSTICAL_FIRE},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MISMAGIUS,
             }
             },
         },
@@ -2623,13 +2623,13 @@ const struct BossRosterPool gPhoebeBossPool =
                 .moves = {MOVE_MAKE_IT_RAIN, MOVE_SHADOW_BALL, MOVE_RECOVER, MOVE_NASTY_PLOT},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GHOLDENGO,
             },
             {
                 .moves = {MOVE_NASTY_PLOT, MOVE_MAKE_IT_RAIN, MOVE_SHADOW_BALL, MOVE_RECOVER},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GHOLDENGO,
             }
             },
         },
@@ -2658,7 +2658,7 @@ const struct BossRosterPool gPhoebeBossPool =
                 .moves = {MOVE_NIGHT_SHADE, MOVE_WILL_O_WISP, MOVE_STRENGTH_SAP, MOVE_HAZE},
                 .heldItem = ITEM_EVIOLITE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CURSOLA,
             }
             },
         },
@@ -2710,13 +2710,13 @@ const struct BossRosterPool gPhoebeBossPool =
                 .moves = {MOVE_SHELL_SMASH, MOVE_SHADOW_BALL, MOVE_GIGA_DRAIN, MOVE_STORED_POWER},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_POLTEAGEIST,
             },
             {
                 .moves = {MOVE_SHELL_SMASH, MOVE_SHADOW_BALL, MOVE_GIGA_DRAIN, MOVE_STORED_POWER},
                 .heldItem = ITEM_FOCUS_SASH,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_POLTEAGEIST,
             }
             },
         }
@@ -2734,18 +2734,18 @@ static const struct BossEncounterLevel sGlaciaEncounters[] = {
 // - Normal Pool
 static const enum Species sGlaciaViableFamilies[] =
 {
-    SPECIES_SANDSHREW_ALOLA,  // 1
-    SPECIES_SNOVER,           // 2
-    SPECIES_AMAURA,           // 3
-    SPECIES_SNOM,             // 4
-    SPECIES_SWINUB,           // 5
-    SPECIES_SNORUNT,          // 6
-    SPECIES_VANILLITE,        // 7
-    SPECIES_EISCUE,           // 8
-    SPECIES_ARCTOZOLT,        // 9
-    SPECIES_BERGMITE,         // 10
-    SPECIES_JYNX,             // 11
-    SPECIES_ROTOM_FROST,      // 12
+    SPECIES_SANDSHREW_ALOLA, // 1
+    SPECIES_SNOVER,          // 2
+    SPECIES_AMAURA,          // 3
+    SPECIES_SNOM,            // 4
+    SPECIES_SWINUB,          // 5
+    SPECIES_SNORUNT,         // 6
+    SPECIES_VANILLITE,       // 7
+    SPECIES_EISCUE,          // 8
+    SPECIES_ARCTOZOLT,       // 9
+    SPECIES_BERGMITE,        // 10
+    SPECIES_JYNX,            // 11
+    SPECIES_ROTOM_FROST,     // 12
     SPECIES_NONE,
 };
 
@@ -2776,13 +2776,13 @@ const struct BossRosterPool gGlaciaBossPool =
                 .moves = {MOVE_ICE_BEAM, MOVE_SURF, MOVE_YAWN, MOVE_PROTECT},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SEALEO,
             },
             {
                 .moves = {MOVE_ICE_BEAM, MOVE_SURF, MOVE_ENCORE, MOVE_PROTECT},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_WALREIN,
             }
             },
         },
@@ -2834,13 +2834,13 @@ const struct BossRosterPool gGlaciaBossPool =
                 .moves = {MOVE_AVALANCHE, MOVE_BODY_PRESS, MOVE_RAPID_SPIN, MOVE_RECOVER},
                 .heldItem = ITEM_ROCKY_HELMET,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_AVALUGG,
             },
             {
                 .moves = {MOVE_IRON_DEFENSE, MOVE_BODY_PRESS, MOVE_AVALANCHE, MOVE_RECOVER},
                 .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_AVALUGG,
             }
             },
         },
@@ -2892,13 +2892,13 @@ const struct BossRosterPool gGlaciaBossPool =
                 .moves = {MOVE_ICE_SPINNER, MOVE_EARTHQUAKE, MOVE_LIQUIDATION, MOVE_ICE_SHARD},
                 .heldItem = ITEM_NEVER_MELT_ICE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CETITAN,
             },
             {
                 .moves = {MOVE_BELLY_DRUM, MOVE_ICE_SPINNER, MOVE_EARTHQUAKE, MOVE_ICE_SHARD},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CETITAN,
             }
             },
         },
@@ -2927,7 +2927,7 @@ const struct BossRosterPool gGlaciaBossPool =
                 .moves = {MOVE_SWORDS_DANCE, MOVE_ICICLE_CRASH, MOVE_EARTHQUAKE, MOVE_AQUA_JET},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BEARTIC,
             }
             },
         },
@@ -2950,13 +2950,13 @@ const struct BossRosterPool gGlaciaBossPool =
                 .moves = {MOVE_TRIPLE_AXEL, MOVE_KNOCK_OFF, MOVE_ICE_SHARD, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_WEAVILE,
             },
             {
                 .moves = {MOVE_SWORDS_DANCE, MOVE_TRIPLE_AXEL, MOVE_KNOCK_OFF, MOVE_ICE_SHARD},
                 .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_WEAVILE,
             }
             },
         },
@@ -3003,18 +3003,18 @@ static const struct BossEncounterLevel sDrakeEncounters[] = {
 // - Normal Pool
 static const enum Species sDrakeViableFamilies[] =
 {
-    SPECIES_MAGIKARP,  // 1
-    SPECIES_DRAMPA,    // 2
-    SPECIES_APPLIN,    // 3
-    SPECIES_SKRELP,    // 4
-    SPECIES_TYRUNT,    // 5
-    SPECIES_NOIBAT,    // 6
-    SPECIES_JANGMO_O,  // 7
-    SPECIES_CYCLIZAR,  // 8
-    SPECIES_DRATINI,   // 9
-    SPECIES_TRAPINCH,  // 10
-    SPECIES_AXEW,      // 11
-    SPECIES_SWABLU,    // 12
+    SPECIES_MAGIKARP, // 1
+    SPECIES_DRAMPA,   // 2
+    SPECIES_APPLIN,   // 3
+    SPECIES_SKRELP,   // 4
+    SPECIES_TYRUNT,   // 5
+    SPECIES_NOIBAT,   // 6
+    SPECIES_JANGMO_O, // 7
+    SPECIES_CYCLIZAR, // 8
+    SPECIES_DRATINI,  // 9
+    SPECIES_TRAPINCH, // 10
+    SPECIES_AXEW,     // 11
+    SPECIES_SWABLU,   // 12
     SPECIES_NONE,
 };
 
@@ -3045,13 +3045,13 @@ const struct BossRosterPool gDrakeBossPool =
                 .moves = {MOVE_DRAGON_DANCE, MOVE_DRAGON_CLAW, MOVE_DUAL_WINGBEAT, MOVE_EARTHQUAKE},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SHELGON,
             },
             {
                 .moves = {MOVE_DRAGON_DANCE, MOVE_OUTRAGE, MOVE_DUAL_WINGBEAT, MOVE_EARTHQUAKE},
                 .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SALAMENCE,
             }
             },
         },
@@ -3074,13 +3074,13 @@ const struct BossRosterPool gDrakeBossPool =
                 .moves = {MOVE_DRACO_METEOR, MOVE_SLUDGE_BOMB, MOVE_FLAMETHROWER, MOVE_MUDDY_WATER},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SLIGGOO,
             },
             {
                 .moves = {MOVE_DRACO_METEOR, MOVE_FLAMETHROWER, MOVE_SLUDGE_BOMB, MOVE_ICE_BEAM},
                 .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GOODRA,
             }
             },
         },
@@ -3103,13 +3103,13 @@ const struct BossRosterPool gDrakeBossPool =
                 .moves = {MOVE_DRAGON_DARTS, MOVE_PHANTOM_FORCE, MOVE_U_TURN, MOVE_FLAMETHROWER},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DRAKLOAK,
             },
             {
                 .moves = {MOVE_DRACO_METEOR, MOVE_SHADOW_BALL, MOVE_FLAMETHROWER, MOVE_U_TURN},
                 .heldItem = ITEM_CHOICE_SPECS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DRAGAPULT,
             }
             },
         },
@@ -3132,13 +3132,13 @@ const struct BossRosterPool gDrakeBossPool =
                 .moves = {MOVE_DRAGON_DANCE, MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_EXTREME_SPEED},
                 .heldItem = ITEM_LUM_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DRAGONAIR,
             },
             {
                 .moves = {MOVE_DRAGON_DANCE, MOVE_EXTREME_SPEED, MOVE_EARTHQUAKE, MOVE_FIRE_PUNCH},
                 .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DRAGONITE,
             }
             },
         },
@@ -3161,13 +3161,13 @@ const struct BossRosterPool gDrakeBossPool =
                 .moves = {MOVE_EARTHQUAKE, MOVE_DRAGON_CLAW, MOVE_STONE_EDGE, MOVE_SWORDS_DANCE},
                 .heldItem = ITEM_ROCKY_HELMET,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GABITE,
             },
             {
                 .moves = {MOVE_SWORDS_DANCE, MOVE_SCALE_SHOT, MOVE_EARTHQUAKE, MOVE_FIRE_FANG},
                 .heldItem = ITEM_LOADED_DICE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GARCHOMP,
             }
             },
         },
@@ -3219,13 +3219,13 @@ const struct BossRosterPool gDrakeBossPool =
                 .moves = {MOVE_DRAGON_DANCE, MOVE_GLAIVE_RUSH, MOVE_ICICLE_CRASH, MOVE_ICE_SHARD},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ARCTIBAX,
             },
             {
                 .moves = {MOVE_DRAGON_DANCE, MOVE_ICICLE_SPEAR, MOVE_GLAIVE_RUSH, MOVE_EARTHQUAKE},
                 .heldItem = ITEM_LOADED_DICE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BAXCALIBUR,
             }
             },
         },
@@ -3242,19 +3242,19 @@ const struct BossRosterPool gDrakeBossPool =
                 .moves = {MOVE_FLAMETHROWER, MOVE_AIR_CUTTER, MOVE_DRAGON_BREATH, MOVE_WILL_O_WISP},
                 .heldItem = ITEM_CHARCOAL,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CHARMELEON,
             },
             {
                 .moves = {MOVE_FLAMETHROWER, MOVE_AIR_SLASH, MOVE_DRAGON_PULSE, MOVE_FOCUS_BLAST},
                 .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CHARIZARD,
             },
             {
                 .moves = {MOVE_FIRE_BLAST, MOVE_AIR_SLASH, MOVE_DRAGON_PULSE, MOVE_ROOST},
                 .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CHARIZARD,
             }
             },
         }
@@ -3272,19 +3272,19 @@ static const struct BossEncounterLevel sWallaceEncounters[] = {
 // - Normal Pool
 static const enum Species sWallaceViableFamilies[] =
 {
-    SPECIES_SHELLDER,   // 1
-    SPECIES_STARYU,     // 2
-    SPECIES_WAILMER,    // 3
-    SPECIES_BARBOACH,   // 4
-    SPECIES_SHELLOS,    // 5
-    SPECIES_CLAUNCHER,  // 6
-    SPECIES_CHEWTLE,    // 7
-    SPECIES_KABUTO,     // 8
-    SPECIES_WOOPER,     // 9
-    SPECIES_BIDOOF,     // 10
-    SPECIES_KRABBY,     // 11
-    SPECIES_PYUKUMUKU,  // 12
-    SPECIES_SQUIRTLE,   // 13
+    SPECIES_SHELLDER,  // 1
+    SPECIES_STARYU,    // 2
+    SPECIES_WAILMER,   // 3
+    SPECIES_BARBOACH,  // 4
+    SPECIES_SHELLOS,   // 5
+    SPECIES_CLAUNCHER, // 6
+    SPECIES_CHEWTLE,   // 7
+    SPECIES_KABUTO,    // 8
+    SPECIES_WOOPER,    // 9
+    SPECIES_BIDOOF,    // 10
+    SPECIES_KRABBY,    // 11
+    SPECIES_PYUKUMUKU, // 12
+    SPECIES_SQUIRTLE,  // 13
     SPECIES_NONE,
 };
 
@@ -3309,19 +3309,19 @@ const struct BossRosterPool gWallaceBossPool =
                 .moves = {MOVE_SCALD, MOVE_ICE_BEAM, MOVE_RECOVER, MOVE_HAZE},
                 .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MILOTIC,
             },
             {
                 .moves = {MOVE_SCALD, MOVE_ICE_BEAM, MOVE_RECOVER, MOVE_HAZE},
                 .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MILOTIC,
             },
             {
                 .moves = {MOVE_SCALD, MOVE_ICE_BEAM, MOVE_RECOVER, MOVE_HAZE},
                 .heldItem = ITEM_FLAME_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MILOTIC,
             }
             },
         },
@@ -3425,19 +3425,19 @@ const struct BossRosterPool gWallaceBossPool =
                 .moves = {MOVE_WATERFALL, MOVE_CRUNCH, MOVE_ICE_FANG, MOVE_DRAGON_DANCE},
                 .heldItem = ITEM_MYSTIC_WATER,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GYARADOS,
             },
             {
                 .moves = {MOVE_DRAGON_DANCE, MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_FANG},
                 .heldItem = ITEM_LUM_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GYARADOS,
             },
             {
                 .moves = {MOVE_DRAGON_DANCE, MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_FANG},
                 .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GYARADOS,
             }
             },
         },
@@ -3483,19 +3483,19 @@ const struct BossRosterPool gWallaceBossPool =
                 .moves = {MOVE_SNIPE_SHOT, MOVE_AIR_SLASH, MOVE_U_TURN, MOVE_SUCKER_PUNCH},
                 .heldItem = ITEM_MYSTIC_WATER,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DRIZZILE,
             },
             {
                 .moves = {MOVE_SNIPE_SHOT, MOVE_ICE_BEAM, MOVE_AIR_SLASH, MOVE_FOCUS_ENERGY},
                 .heldItem = ITEM_SCOPE_LENS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_INTELEON,
             },
             {
                 .moves = {MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_DARK_PULSE, MOVE_U_TURN},
                 .heldItem = ITEM_CHOICE_SPECS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_INTELEON,
             }
             },
         },
@@ -3518,13 +3518,13 @@ const struct BossRosterPool gWallaceBossPool =
                 .moves = {MOVE_SCALD, MOVE_TOXIC, MOVE_HAZE, MOVE_RECOVER},
                 .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_TOXAPEX,
             },
             {
                 .moves = {MOVE_SCALD, MOVE_TOXIC, MOVE_HAZE, MOVE_RECOVER},
                 .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_TOXAPEX,
             }
             },
         }
@@ -3545,6 +3545,18 @@ static const struct BossEncounterLevel sRivalEncounters[] = {
 // - Normal Pool
 static const enum Species sRivalViableFamilies[] =
 {
+    SPECIES_WAILMER,        // 1
+    SPECIES_NUMEL,          // 2
+    SPECIES_SHROOMISH,      // 3
+    SPECIES_TAILLOW,        // 4
+    SPECIES_YAMPER,         // 5
+    SPECIES_GIRAFARIG,      // 6
+    SPECIES_SWINUB,         // 7
+    SPECIES_APPLIN,         // 8
+    SPECIES_SCYTHER,        // 9
+    SPECIES_TRAPINCH,       // 10
+    SPECIES_MUDBRAY,        // 11
+    SPECIES_SLOWPOKE_GALAR, // 12
     SPECIES_NONE,
 };
 
@@ -3569,7 +3581,7 @@ const struct BossRosterPool gRivalBossPool =
                 .moves = {MOVE_LEAF_BLADE, MOVE_AERIAL_ACE, MOVE_X_SCISSOR, MOVE_QUICK_ATTACK},
                 .heldItem = ITEM_MIRACLE_SEED,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GROVYLE,
             },
             {
                 .moves = {MOVE_ENERGY_BALL, MOVE_DRAGON_PULSE, MOVE_FOCUS_BLAST, MOVE_GIGA_DRAIN},
@@ -3658,6 +3670,17 @@ static const struct BossEncounterLevel sWallyEncounters[] = {
 // - Normal Pool
 static const enum Species sWallyViableFamilies[] =
 {
+    SPECIES_SWABLU,    // 1
+    SPECIES_SKITTY,    // 2
+    SPECIES_BUDEW,     // 3
+    SPECIES_MAGNEMITE, // 4
+    SPECIES_DEDENNE,   // 5
+    SPECIES_MAWILE,    // 6
+    SPECIES_CHIKORITA, // 7
+    SPECIES_EEVEE,     // 8
+    SPECIES_KLEFKI,    // 9
+    SPECIES_TYNAMO,    // 10
+    SPECIES_JOLTIK,    // 11
     SPECIES_NONE,
 };
 
@@ -3697,209 +3720,6 @@ const struct BossRosterPool gWallyBossPool =
                 .forcedSpecies = SPECIES_NONE,
             }
             },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
         }
     },
 };
@@ -3914,17 +3734,17 @@ static const struct BossEncounterLevel sArchieEncounters[] = {
 // - Normal Pool
 static const enum Species sArchieViableFamilies[] =
 {
-    SPECIES_POOCHYENA,        // 1
-    SPECIES_INKAY,            // 2
-    SPECIES_ZIGZAGOON_GALAR,  // 3
-    SPECIES_MASCHIFF,         // 4
-    SPECIES_DEWPIDER,         // 5
-    SPECIES_WIGLETT,          // 6
-    SPECIES_MANTINE,          // 7
-    SPECIES_BINACLE,          // 8
-    SPECIES_CHEWTLE,          // 9
-    SPECIES_RELICANTH,        // 10
-    SPECIES_MAREANIE,         // 11
+    SPECIES_POOCHYENA,       // 1
+    SPECIES_INKAY,           // 2
+    SPECIES_ZIGZAGOON_GALAR, // 3
+    SPECIES_MASCHIFF,        // 4
+    SPECIES_DEWPIDER,        // 5
+    SPECIES_WIGLETT,         // 6
+    SPECIES_MANTINE,         // 7
+    SPECIES_BINACLE,         // 8
+    SPECIES_CHEWTLE,         // 9
+    SPECIES_RELICANTH,       // 10
+    SPECIES_MAREANIE,        // 11
     SPECIES_NONE,
 };
 
@@ -4183,6 +4003,20 @@ static const struct BossEncounterLevel sMaxieEncounters[] = {
 // - Normal Pool
 static const enum Species sMaxieViableFamilies[] =
 {
+    SPECIES_POOCHYENA,  // 1
+    SPECIES_ZUBAT,      // 2
+    SPECIES_WOOBAT,     // 3
+    SPECIES_NUMEL,      // 4
+    SPECIES_SALANDIT,   // 5
+    SPECIES_NIDORAN_M,  // 6
+    SPECIES_KOFFING,    // 7
+    SPECIES_GEODUDE,    // 8
+    SPECIES_SANDYGAST,  // 9
+    SPECIES_PHANPY,     // 10
+    SPECIES_ROLYCOLY,   // 11
+    SPECIES_HOUNDOUR,   // 12
+    SPECIES_MAGMAR,     // 13
+    SPECIES_FLETCHLING, // 14
     SPECIES_NONE,
 };
 
@@ -4439,6 +4273,18 @@ static const struct BossEncounterLevel sMattEncounters[] = {
 // - Normal Pool
 static const enum Species sMattViableFamilies[] =
 {
+    SPECIES_POOCHYENA, // 1
+    SPECIES_CARVANHA,  // 2
+    SPECIES_OMANYTE,   // 3
+    SPECIES_KABUTO,    // 4
+    SPECIES_FINNEON,   // 5
+    SPECIES_WIGLETT,   // 6
+    SPECIES_TENTACOOL, // 7
+    SPECIES_GOLDEEN,   // 8
+    SPECIES_LOTAD,     // 9
+    SPECIES_SHELLOS,   // 10
+    SPECIES_ARROKUDA,  // 11
+    SPECIES_BIDOOF,    // 12
     SPECIES_NONE,
 };
 
@@ -4696,6 +4542,18 @@ static const struct BossEncounterLevel sShellyEncounters[] = {
 // - Normal Pool
 static const enum Species sShellyViableFamilies[] =
 {
+    SPECIES_CARVANHA,     // 1
+    SPECIES_POOCHYENA,    // 2
+    SPECIES_PANCHAM,      // 3
+    SPECIES_MEOWTH_ALOLA, // 4
+    SPECIES_MASCHIFF,     // 5
+    SPECIES_INKAY,        // 6
+    SPECIES_SCRAGGY,      // 7
+    SPECIES_POLIWAG,      // 8
+    SPECIES_QUAXLY,       // 9
+    SPECIES_MIENFOO,      // 10
+    SPECIES_MACHOP,       // 11
+    SPECIES_CROAGUNK,     // 12
     SPECIES_NONE,
 };
 
@@ -4954,6 +4812,16 @@ static const struct BossEncounterLevel sTabithaEncounters[] = {
 // - Normal Pool
 static const enum Species sTabithaViableFamilies[] =
 {
+    SPECIES_NUMEL,               // 1
+    SPECIES_ROLYCOLY,            // 2
+    SPECIES_HEATMOR,             // 3
+    SPECIES_TORKOAL,             // 4
+    SPECIES_HOUNDOUR,            // 5
+    SPECIES_TAUROS_PALDEA_BLAZE, // 6
+    SPECIES_PONYTA,              // 7
+    SPECIES_LITLEO,              // 8
+    SPECIES_SALANDIT,            // 9
+    SPECIES_CUBONE,              // 10
     SPECIES_NONE,
 };
 
@@ -5210,20 +5078,20 @@ static const struct BossEncounterLevel sStevenEncounters[] = {
 // - Normal Pool
 static const enum Species sStevenViableFamilies[] =
 {
-    SPECIES_MAWILE,         // 1
-    SPECIES_FERROSEED,      // 2
-    SPECIES_VAROOM,         // 3
-    SPECIES_SHIELDON,       // 4
-    SPECIES_DIGLETT_ALOLA,  // 5
-    SPECIES_PINECO,         // 6
-    SPECIES_ARON,           // 7
-    SPECIES_KARRABLAST,     // 8
-    SPECIES_HONEDGE,        // 9
-    SPECIES_ORTHWORM,       // 10
-    SPECIES_GOOMY,          // 11
-    SPECIES_GLIMMET,        // 12
-    SPECIES_CARBINK,        // 13
-    SPECIES_STONJOURNER,    // 14
+    SPECIES_MAWILE,        // 1
+    SPECIES_FERROSEED,     // 2
+    SPECIES_VAROOM,        // 3
+    SPECIES_SHIELDON,      // 4
+    SPECIES_DIGLETT_ALOLA, // 5
+    SPECIES_PINECO,        // 6
+    SPECIES_ARON,          // 7
+    SPECIES_KARRABLAST,    // 8
+    SPECIES_HONEDGE,       // 9
+    SPECIES_ORTHWORM,      // 10
+    SPECIES_GOOMY,         // 11
+    SPECIES_GLIMMET,       // 12
+    SPECIES_CARBINK,       // 13
+    SPECIES_STONJOURNER,   // 14
     SPECIES_NONE,
 };
 
@@ -5479,6 +5347,14 @@ static const struct BossEncounterLevel sBrockEncounters[] = {
 
 static const enum Species sBrockViableFamilies[] =
 {
+    SPECIES_DWEBBLE,       // 1
+    SPECIES_CORSOLA,       // 2
+    SPECIES_GEODUDE,       // 3
+    SPECIES_GEODUDE_ALOLA, // 4
+    SPECIES_NACLI,         // 5
+    SPECIES_NOSEPASS,      // 6
+    SPECIES_KLAWF,         // 7
+    SPECIES_SUDOWOODO,     // 8
     SPECIES_NONE,
 };
 
@@ -5493,231 +5369,231 @@ const struct BossRosterPool gBrockBossPool =
             .family = SPECIES_ONIX,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_ROCK_TOMB, MOVE_BIND, MOVE_HARDEN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ROCK_SLIDE, MOVE_BULLDOZE, MOVE_GYRO_BALL, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_SOFT_SAND,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_STEELIX,
+            },
+            {
+                .moves = {MOVE_HEAVY_SLAM, MOVE_EARTHQUAKE, MOVE_STEALTH_ROCK, MOVE_CURSE},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_STEELIX,
+            },
+            {
+                .moves = {MOVE_IRON_DEFENSE, MOVE_BODY_PRESS, MOVE_EARTHQUAKE, MOVE_HEAVY_SLAM},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_STEELIX,
+            }
+            },
+        },
+        {
+            .family = SPECIES_SHIELDON,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_ROCK_TOMB, MOVE_METAL_SOUND, MOVE_PROTECT},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ROCK_SLIDE, MOVE_IRON_HEAD, MOVE_STEALTH_ROCK, MOVE_PROTECT},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_IRON_DEFENSE, MOVE_BODY_PRESS, MOVE_HEAVY_SLAM, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_BASTIODON,
+            },
+            {
+                .moves = {MOVE_IRON_DEFENSE, MOVE_BODY_PRESS, MOVE_HEAVY_SLAM, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_BASTIODON,
+            }
+            },
+        },
+        {
+            .family = SPECIES_SHUCKLE,
+            .bands = {
+            {
+                .moves = {MOVE_WRAP, MOVE_ROLLOUT, MOVE_STRUGGLE_BUG, MOVE_WITHDRAW},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_INFESTATION, MOVE_TOXIC, MOVE_STICKY_WEB, MOVE_PROTECT},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_STICKY_WEB, MOVE_STEALTH_ROCK, MOVE_TOXIC, MOVE_INFESTATION},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_STICKY_WEB, MOVE_STEALTH_ROCK, MOVE_TOXIC, MOVE_ENCORE},
+                .heldItem = ITEM_MENTAL_HERB,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_GLIMMET,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ACID_SPRAY, MOVE_ROCK_THROW, MOVE_MUD_SHOT, MOVE_HARDEN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ANCIENT_POWER, MOVE_VENOSHOCK, MOVE_ACID_SPRAY, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POWER_GEM, MOVE_SLUDGE_WAVE, MOVE_EARTH_POWER, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GLIMMORA,
+            },
+            {
+                .moves = {MOVE_MORTAL_SPIN, MOVE_POWER_GEM, MOVE_SLUDGE_WAVE, MOVE_EARTH_POWER},
+                .heldItem = ITEM_RED_CARD,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GLIMMORA,
+            }
+            },
+        },
+        {
+            .family = SPECIES_STONJOURNER,
+            .bands = {
+            {
+                .moves = {MOVE_ROCK_THROW, MOVE_TACKLE, MOVE_STOMP, MOVE_HARDEN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ROCK_SLIDE, MOVE_STOMPING_TANTRUM, MOVE_HEAVY_SLAM, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_HARD_STONE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_STONE_EDGE, MOVE_EARTHQUAKE, MOVE_HEAT_CRASH, MOVE_ROCK_POLISH},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_STONE_EDGE, MOVE_EARTHQUAKE, MOVE_HEAT_CRASH, MOVE_ROCK_POLISH},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_RHYHORN,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_HORN_ATTACK, MOVE_ROCK_TOMB, MOVE_MUD_SLAP, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ROCK_SLIDE, MOVE_BULLDOZE, MOVE_ICE_FANG, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_SOFT_SAND,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_STONE_EDGE, MOVE_ICE_PUNCH, MOVE_SWORDS_DANCE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ROCK_POLISH, MOVE_EARTHQUAKE, MOVE_STONE_EDGE, MOVE_ICE_PUNCH},
+                .heldItem = ITEM_WEAKNESS_POLICY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_RHYPERIOR,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_TIRTOUGA,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_GUN, MOVE_ROCK_THROW, MOVE_AQUA_JET, MOVE_WITHDRAW},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AQUA_JET, MOVE_ROCK_SLIDE, MOVE_LIQUIDATION, MOVE_CURSE},
+                .heldItem = ITEM_HARD_STONE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHELL_SMASH, MOVE_LIQUIDATION, MOVE_STONE_EDGE, MOVE_AQUA_JET},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CARRACOSTA,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHELL_SMASH, MOVE_LIQUIDATION, MOVE_STONE_EDGE, MOVE_EARTHQUAKE},
+                .heldItem = ITEM_WHITE_HERB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CARRACOSTA,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_AMAURA,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POWDER_SNOW, MOVE_ROCK_THROW, MOVE_ICY_WIND, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FREEZE_DRY, MOVE_ANCIENT_POWER, MOVE_THUNDER_WAVE, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_NEVER_MELT_ICE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AURORA_VEIL, MOVE_FREEZE_DRY, MOVE_EARTH_POWER, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_LIGHT_CLAY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_AURORUS,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BLIZZARD, MOVE_FREEZE_DRY, MOVE_EARTH_POWER, MOVE_POWER_GEM},
+                .heldItem = ITEM_CHOICE_SPECS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_AURORUS,
             }
             },
         }
@@ -5733,6 +5609,18 @@ static const struct BossEncounterLevel sMistyEncounters[] = {
 
 static const enum Species sMistyViableFamilies[] =
 {
+    SPECIES_WOOPER,    // 1
+    SPECIES_GOLDEEN,   // 2
+    SPECIES_FINIZEN,   // 3
+    SPECIES_CORPHISH,  // 4
+    SPECIES_CHEWTLE,   // 5
+    SPECIES_KRABBY,    // 6
+    SPECIES_HORSEA,    // 7
+    SPECIES_PSYDUCK,   // 8
+    SPECIES_STARYU,    // 9
+    SPECIES_BUIZEL,    // 10
+    SPECIES_TENTACOOL, // 11
+    SPECIES_CLAUNCHER, // 12
     SPECIES_NONE,
 };
 
@@ -5747,231 +5635,231 @@ const struct BossRosterPool gMistyBossPool =
             .family = SPECIES_STARYU,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_GUN, MOVE_SWIFT, MOVE_RAPID_SPIN, MOVE_RECOVER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_PULSE, MOVE_PSYBEAM, MOVE_ICY_WIND, MOVE_RECOVER},
+                .heldItem = ITEM_MYSTIC_WATER,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SURF, MOVE_PSYCHIC, MOVE_ICE_BEAM, MOVE_THUNDERBOLT},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_STARMIE,
+            },
+            {
+                .moves = {MOVE_HYDRO_PUMP, MOVE_PSYCHIC, MOVE_ICE_BEAM, MOVE_THUNDERBOLT},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_STARMIE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TOGEPI,
+            .bands = {
+            {
+                .moves = {MOVE_FAIRY_WIND, MOVE_CHARM, MOVE_SWEET_KISS, MOVE_YAWN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DAZZLING_GLEAM, MOVE_AIR_SLASH, MOVE_THUNDER_WAVE, MOVE_ROOST},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_AIR_SLASH, MOVE_DAZZLING_GLEAM, MOVE_THUNDER_WAVE, MOVE_ROOST},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_TOGEKISS,
+            },
+            {
+                .moves = {MOVE_NASTY_PLOT, MOVE_AIR_SLASH, MOVE_DAZZLING_GLEAM, MOVE_FLAMETHROWER},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_TOGEKISS,
+            }
+            },
+        },
+        {
+            .family = SPECIES_PSYDUCK,
+            .bands = {
+            {
+                .moves = {MOVE_WATER_GUN, MOVE_CONFUSION, MOVE_DISABLE, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_WATER_PULSE, MOVE_ZEN_HEADBUTT, MOVE_ICY_WIND, MOVE_CALM_MIND},
+                .heldItem = ITEM_MYSTIC_WATER,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_PSYCHIC, MOVE_FOCUS_BLAST},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GOLDUCK,
+            },
+            {
+                .moves = {MOVE_NASTY_PLOT, MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_FOCUS_BLAST},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GOLDUCK,
+            }
+            },
+        },
+        {
+            .family = SPECIES_LAPRAS,
+            .bands = {
+            {
+                .moves = {MOVE_WATER_GUN, MOVE_ICE_SHARD, MOVE_SING, MOVE_GROWL},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_WATER_PULSE, MOVE_FREEZE_DRY, MOVE_ICE_SHARD, MOVE_PERISH_SONG},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_SURF, MOVE_FREEZE_DRY, MOVE_THUNDERBOLT, MOVE_PROTECT},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_HYDRO_PUMP, MOVE_FREEZE_DRY, MOVE_THUNDERBOLT, MOVE_ICE_SHARD},
+                .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_EEVEE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_QUICK_ATTACK, MOVE_SAND_ATTACK, MOVE_BABY_DOLL_EYES},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_PULSE, MOVE_AURORA_BEAM, MOVE_WISH, MOVE_PROTECT},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VAPOREON,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCALD, MOVE_ICE_BEAM, MOVE_WISH, MOVE_PROTECT},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VAPOREON,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCALD, MOVE_CALM_MIND, MOVE_WISH, MOVE_PROTECT},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VAPOREON,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_PIPLUP,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POUND, MOVE_WATER_GUN, MOVE_PECK, MOVE_METAL_CLAW},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_PULSE, MOVE_FLASH_CANNON, MOVE_ICY_WIND, MOVE_ROOST},
+                .heldItem = ITEM_MYSTIC_WATER,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_PRINPLUP,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SURF, MOVE_FLASH_CANNON, MOVE_ICE_BEAM, MOVE_ROOST},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_EMPOLEON,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_HYDRO_PUMP, MOVE_FLASH_CANNON, MOVE_ICE_BEAM, MOVE_FLIP_TURN},
+                .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_EMPOLEON,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_POLIWAG,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_GUN, MOVE_MUD_SHOT, MOVE_HYPNOSIS, MOVE_POUND},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCALD, MOVE_ICY_WIND, MOVE_HYPNOSIS, MOVE_ENCORE},
+                .heldItem = ITEM_DAMP_ROCK,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WEATHER_BALL, MOVE_ICE_BEAM, MOVE_EARTH_POWER, MOVE_ENCORE},
+                .heldItem = ITEM_DAMP_ROCK,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_POLIWRATH,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCALD, MOVE_ICE_BEAM, MOVE_EARTH_POWER, MOVE_ENCORE},
+                .heldItem = ITEM_DAMP_ROCK,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_POLIWRATH,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_CHINCHOU,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_GUN, MOVE_SPARK, MOVE_THUNDER_WAVE, MOVE_CONFUSE_RAY},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCALD, MOVE_VOLT_SWITCH, MOVE_ICE_BEAM, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCALD, MOVE_VOLT_SWITCH, MOVE_ICE_BEAM, MOVE_HEAL_BELL},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LANTURN,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCALD, MOVE_VOLT_SWITCH, MOVE_ICE_BEAM, MOVE_THUNDERBOLT},
+                .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LANTURN,
             }
             },
         }
@@ -5987,6 +5875,18 @@ static const struct BossEncounterLevel sLtSurgeEncounters[] = {
 
 static const enum Species sLtSurgeViableFamilies[] =
 {
+    SPECIES_YAMPER,           // 1
+    SPECIES_DEDENNE,          // 2
+    SPECIES_PINCURCHIN,       // 3
+    SPECIES_EMOLGA,           // 4
+    SPECIES_VOLTORB,          // 5
+    SPECIES_PIKACHU,          // 6
+    SPECIES_JOLTIK,           // 7
+    SPECIES_PACHIRISU,        // 8
+    SPECIES_HELIOPTILE,       // 9
+    SPECIES_MORPEKO,          // 10
+    SPECIES_MAREEP,           // 11
+    SPECIES_ORICORIO_POM_POM, // 12
     SPECIES_NONE,
 };
 
@@ -6001,231 +5901,231 @@ const struct BossRosterPool gLtSurgeBossPool =
             .family = SPECIES_PIKACHU,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_QUICK_ATTACK, MOVE_THUNDER_SHOCK, MOVE_THUNDER_WAVE, MOVE_DOUBLE_TEAM},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_THUNDERBOLT, MOVE_QUICK_ATTACK, MOVE_BRICK_BREAK, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_MAGNET,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_NASTY_PLOT, MOVE_THUNDERBOLT, MOVE_SURF, MOVE_GRASS_KNOT},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_RAICHU,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_NASTY_PLOT, MOVE_THUNDERBOLT, MOVE_SURF, MOVE_FOCUS_BLAST},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_RAICHU,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_VOLTORB,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_SWIFT, MOVE_SPARK, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_VOLT_SWITCH, MOVE_FOUL_PLAY, MOVE_TAUNT, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_MAGNET,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_REFLECT, MOVE_LIGHT_SCREEN, MOVE_VOLT_SWITCH, MOVE_EXPLOSION},
+                .heldItem = ITEM_LIGHT_CLAY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ELECTRODE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_REFLECT, MOVE_LIGHT_SCREEN, MOVE_VOLT_SWITCH, MOVE_EXPLOSION},
+                .heldItem = ITEM_LIGHT_CLAY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ELECTRODE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_MAGNEMITE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_THUNDER_SHOCK, MOVE_SUPERSONIC, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHOCK_WAVE, MOVE_MIRROR_SHOT, MOVE_VOLT_SWITCH, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_EVIOLITE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_THUNDERBOLT, MOVE_FLASH_CANNON, MOVE_VOLT_SWITCH, MOVE_TRI_ATTACK},
+                .heldItem = ITEM_MAGNET,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MAGNEZONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_THUNDERBOLT, MOVE_FLASH_CANNON, MOVE_VOLT_SWITCH, MOVE_TRI_ATTACK},
+                .heldItem = ITEM_CHOICE_SPECS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MAGNEZONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_ELECTABUZZ,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_QUICK_ATTACK, MOVE_THUNDER_SHOCK, MOVE_LOW_KICK, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_THUNDER_PUNCH, MOVE_LOW_KICK, MOVE_SWIFT, MOVE_LIGHT_SCREEN},
+                .heldItem = ITEM_MAGNET,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WILD_CHARGE, MOVE_ICE_PUNCH, MOVE_FIRE_PUNCH, MOVE_LOW_KICK},
+                .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ELECTIVIRE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SUPERCELL_SLAM, MOVE_ICE_PUNCH, MOVE_EARTHQUAKE, MOVE_KNOCK_OFF},
+                .heldItem = ITEM_CHOICE_SCARF,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ELECTIVIRE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_EEVEE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_QUICK_ATTACK, MOVE_SAND_ATTACK, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHOCK_WAVE, MOVE_QUICK_ATTACK, MOVE_DOUBLE_KICK, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_MAGNET,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_JOLTEON,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_THUNDERBOLT, MOVE_VOLT_SWITCH, MOVE_SHADOW_BALL, MOVE_CALM_MIND},
+                .heldItem = ITEM_WISE_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_JOLTEON,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CALM_MIND, MOVE_THUNDERBOLT, MOVE_SHADOW_BALL, MOVE_ALLURING_VOICE},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_JOLTEON,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_TYNAMO,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_SPARK, MOVE_CHARGE_BEAM, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DISCHARGE, MOVE_CRUNCH, MOVE_ACID_SPRAY, MOVE_COIL},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_COIL, MOVE_WILD_CHARGE, MOVE_DRAIN_PUNCH, MOVE_KNOCK_OFF},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_EELEKTROSS,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_VOLT_SWITCH, MOVE_FLAMETHROWER, MOVE_GIGA_DRAIN, MOVE_KNOCK_OFF},
+                .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_EELEKTROSS,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_GRUBBIN,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_STRING_SHOT, MOVE_BUG_BITE, MOVE_SPARK, MOVE_MUD_SLAP},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BUG_BUZZ, MOVE_THUNDERBOLT, MOVE_VOLT_SWITCH, MOVE_STICKY_WEB},
+                .heldItem = ITEM_SILVER_POWDER,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_CHARJABUG,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BUG_BUZZ, MOVE_THUNDERBOLT, MOVE_ENERGY_BALL, MOVE_STICKY_WEB},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VIKAVOLT,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_STICKY_WEB, MOVE_BUG_BUZZ, MOVE_THUNDERBOLT, MOVE_ENERGY_BALL},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VIKAVOLT,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_WATTREL,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PECK, MOVE_THUNDER_SHOCK, MOVE_QUICK_ATTACK, MOVE_GROWL},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AIR_SLASH, MOVE_VOLT_SWITCH, MOVE_FEATHER_DANCE, MOVE_ROOST},
+                .heldItem = ITEM_SHARP_BEAK,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_THUNDERBOLT, MOVE_AIR_SLASH, MOVE_VOLT_SWITCH, MOVE_ROOST},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KILOWATTREL,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_THUNDERBOLT, MOVE_HURRICANE, MOVE_VOLT_SWITCH, MOVE_ROOST},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KILOWATTREL,
             }
             },
         }
@@ -6241,6 +6141,17 @@ static const struct BossEncounterLevel sErikaEncounters[] = {
 
 static const enum Species sErikaViableFamilies[] =
 {
+    SPECIES_BELLSPROUT, // 1
+    SPECIES_ODDISH,     // 2
+    SPECIES_SMOLIV,     // 3
+    SPECIES_ROSELIA,    // 4
+    SPECIES_HOPPIP,     // 5
+    SPECIES_FOMANTIS,   // 6
+    SPECIES_FOONGUS,    // 7
+    SPECIES_CARNIVINE,  // 8
+    SPECIES_TOEDSCOOL,  // 9
+    SPECIES_SHROOMISH,  // 10
+    SPECIES_SUNKERN,    // 11
     SPECIES_NONE,
 };
 
@@ -6252,234 +6163,234 @@ const struct BossRosterPool gErikaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_VILEPLUME,
+            .family = SPECIES_ODDISH,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ABSORB, MOVE_ACID, MOVE_POISON_POWDER, MOVE_SLEEP_POWDER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_GIGA_DRAIN, MOVE_SLUDGE_BOMB, MOVE_SLEEP_POWDER, MOVE_STRENGTH_SAP},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GLOOM,
+            },
+            {
+                .moves = {MOVE_GIGA_DRAIN, MOVE_SLUDGE_BOMB, MOVE_MOONBLAST, MOVE_STRENGTH_SAP},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_VILEPLUME,
+            },
+            {
+                .moves = {MOVE_GIGA_DRAIN, MOVE_SLUDGE_BOMB, MOVE_SLEEP_POWDER, MOVE_STRENGTH_SAP},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_VILEPLUME,
+            }
+            },
+        },
+        {
+            .family = SPECIES_EEVEE,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_QUICK_ATTACK, MOVE_RAZOR_LEAF, MOVE_SAND_ATTACK},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_LEAF_BLADE, MOVE_QUICK_ATTACK, MOVE_X_SCISSOR, MOVE_SWORDS_DANCE},
+                .heldItem = ITEM_MIRACLE_SEED,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_LEAFEON,
+            },
+            {
+                .moves = {MOVE_SWORDS_DANCE, MOVE_LEAF_BLADE, MOVE_KNOCK_OFF, MOVE_X_SCISSOR},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_LEAFEON,
+            },
+            {
+                .moves = {MOVE_SWORDS_DANCE, MOVE_LEAF_BLADE, MOVE_KNOCK_OFF, MOVE_DOUBLE_EDGE},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_LEAFEON,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TANGELA,
+            .bands = {
+            {
+                .moves = {MOVE_ABSORB, MOVE_VINE_WHIP, MOVE_GROWTH, MOVE_SLEEP_POWDER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_GIGA_DRAIN, MOVE_KNOCK_OFF, MOVE_SLUDGE_BOMB, MOVE_SYNTHESIS},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_TANGROWTH,
+            },
+            {
+                .moves = {MOVE_GIGA_DRAIN, MOVE_KNOCK_OFF, MOVE_EARTHQUAKE, MOVE_SLEEP_POWDER},
+                .heldItem = ITEM_ROCKY_HELMET,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_TANGROWTH,
+            },
+            {
+                .moves = {MOVE_GIGA_DRAIN, MOVE_KNOCK_OFF, MOVE_EARTHQUAKE, MOVE_SLUDGE_BOMB},
+                .heldItem = ITEM_ASSAULT_VEST,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_TANGROWTH,
+            }
+            },
+        },
+        {
+            .family = SPECIES_SNIVY,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_VINE_WHIP, MOVE_GROWTH, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_GIGA_DRAIN, MOVE_GLARE, MOVE_LEECH_SEED, MOVE_SUBSTITUTE},
+                .heldItem = ITEM_MIRACLE_SEED,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_SERVINE,
+            },
+            {
+                .moves = {MOVE_LEAF_STORM, MOVE_GLARE, MOVE_LEECH_SEED, MOVE_SUBSTITUTE},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_SERPERIOR,
+            },
+            {
+                .moves = {MOVE_LEAF_STORM, MOVE_GLARE, MOVE_LEECH_SEED, MOVE_SUBSTITUTE},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_SERPERIOR,
+            }
+            },
+        },
+        {
+            .family = SPECIES_BOUNSWEET,
+            .bands = {
+            {
+                .moves = {MOVE_RAPID_SPIN, MOVE_RAZOR_LEAF, MOVE_SWEET_SCENT, MOVE_PLAY_NICE},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_POWER_WHIP, MOVE_RAPID_SPIN, MOVE_LOW_SWEEP, MOVE_U_TURN},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_TSAREENA,
+            },
+            {
+                .moves = {MOVE_POWER_WHIP, MOVE_KNOCK_OFF, MOVE_HIGH_JUMP_KICK, MOVE_U_TURN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_TSAREENA,
+            },
+            {
+                .moves = {MOVE_POWER_WHIP, MOVE_HIGH_JUMP_KICK, MOVE_KNOCK_OFF, MOVE_TRIPLE_AXEL},
+                .heldItem = ITEM_CHOICE_BAND,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_TSAREENA,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TROPIUS,
+            .bands = {
+            {
+                .moves = {MOVE_GUST, MOVE_RAZOR_LEAF, MOVE_GROWTH, MOVE_SWEET_SCENT},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_AIR_SLASH, MOVE_GIGA_DRAIN, MOVE_LEECH_SEED, MOVE_SYNTHESIS},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_LEECH_SEED, MOVE_SUBSTITUTE, MOVE_AIR_SLASH, MOVE_PROTECT},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_LEECH_SEED, MOVE_SUBSTITUTE, MOVE_AIR_SLASH, MOVE_PROTECT},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_MARACTUS,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ABSORB, MOVE_PECK, MOVE_PIN_MISSILE, MOVE_SPIKES},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_GIGA_DRAIN, MOVE_DRAIN_PUNCH, MOVE_SPIKES, MOVE_LEECH_SEED},
+                .heldItem = ITEM_MIRACLE_SEED,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_LEAF_STORM, MOVE_EARTH_POWER, MOVE_SPIKES, MOVE_KNOCK_OFF},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SPIKES, MOVE_ENDEAVOR, MOVE_SUCKER_PUNCH, MOVE_LEAF_STORM},
+                .heldItem = ITEM_FOCUS_SASH,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_GROOKEY,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCRATCH, MOVE_BRANCH_POKE, MOVE_KNOCK_OFF, MOVE_TAUNT},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WOOD_HAMMER, MOVE_GRASSY_GLIDE, MOVE_KNOCK_OFF, MOVE_U_TURN},
+                .heldItem = ITEM_MIRACLE_SEED,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_THWACKEY,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_GRASSY_GLIDE, MOVE_WOOD_HAMMER, MOVE_HIGH_HORSEPOWER, MOVE_U_TURN},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_RILLABOOM,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_GRASSY_GLIDE, MOVE_WOOD_HAMMER, MOVE_KNOCK_OFF, MOVE_U_TURN},
+                .heldItem = ITEM_CHOICE_BAND,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_RILLABOOM,
             }
             },
         }
@@ -6495,6 +6406,16 @@ static const struct BossEncounterLevel sKogaEncounters[] = {
 
 static const enum Species sKogaViableFamilies[] =
 {
+    SPECIES_VENONAT,      // 1
+    SPECIES_WEEDLE,       // 2
+    SPECIES_VENIPEDE,     // 3
+    SPECIES_GRIMER,       // 4
+    SPECIES_GRIMER_ALOLA, // 5
+    SPECIES_SHROODLE,     // 6
+    SPECIES_ZUBAT,        // 7
+    SPECIES_STUNKY,       // 8
+    SPECIES_EKANS,        // 9
+    SPECIES_FROAKIE,      // 10
     SPECIES_NONE,
 };
 
@@ -6506,234 +6427,234 @@ const struct BossRosterPool gKogaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_WEEZING,
+            .family = SPECIES_KOFFING,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_SMOG, MOVE_POISON_GAS, MOVE_SMOKESCREEN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SLUDGE_BOMB, MOVE_WILL_O_WISP, MOVE_TOXIC_SPIKES, MOVE_PAIN_SPLIT},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SLUDGE_BOMB, MOVE_FLAMETHROWER, MOVE_WILL_O_WISP, MOVE_PAIN_SPLIT},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SLUDGE_BOMB, MOVE_WILL_O_WISP, MOVE_TOXIC_SPIKES, MOVE_PAIN_SPLIT},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_WEEZING,
+            }
+            },
+        },
+        {
+            .family = SPECIES_GRIMER,
+            .bands = {
+            {
+                .moves = {MOVE_POUND, MOVE_POISON_GAS, MOVE_SLUDGE, MOVE_DISABLE},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_POISON_JAB, MOVE_SHADOW_SNEAK, MOVE_DRAIN_PUNCH, MOVE_MINIMIZE},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_POISON_JAB, MOVE_DRAIN_PUNCH, MOVE_ICE_PUNCH, MOVE_SHADOW_SNEAK},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_GUNK_SHOT, MOVE_DRAIN_PUNCH, MOVE_ICE_PUNCH, MOVE_SHADOW_SNEAK},
+                .heldItem = ITEM_ASSAULT_VEST,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_MUK,
+            }
+            },
+        },
+        {
+            .family = SPECIES_ZUBAT,
+            .bands = {
+            {
+                .moves = {MOVE_ASTONISH, MOVE_WING_ATTACK, MOVE_POISON_FANG, MOVE_SUPERSONIC},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_CROSS_POISON, MOVE_WING_ATTACK, MOVE_U_TURN, MOVE_ROOST},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_CROBAT,
+            },
+            {
+                .moves = {MOVE_BRAVE_BIRD, MOVE_CROSS_POISON, MOVE_U_TURN, MOVE_ROOST},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_CROBAT,
+            },
+            {
+                .moves = {MOVE_BRAVE_BIRD, MOVE_U_TURN, MOVE_TAUNT, MOVE_ROOST},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_CROBAT,
+            }
+            },
+        },
+        {
+            .family = SPECIES_GASTLY,
+            .bands = {
+            {
+                .moves = {MOVE_LICK, MOVE_NIGHT_SHADE, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_SHADOW_BALL, MOVE_SLUDGE_BOMB, MOVE_HEX, MOVE_WILL_O_WISP},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GENGAR,
+            },
+            {
+                .moves = {MOVE_NASTY_PLOT, MOVE_SHADOW_BALL, MOVE_SLUDGE_WAVE, MOVE_FOCUS_BLAST},
+                .heldItem = ITEM_FOCUS_SASH,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GENGAR,
+            },
+            {
+                .moves = {MOVE_NASTY_PLOT, MOVE_SHADOW_BALL, MOVE_SLUDGE_WAVE, MOVE_FOCUS_BLAST},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GENGAR,
+            }
+            },
+        },
+        {
+            .family = SPECIES_SEVIPER,
+            .bands = {
+            {
+                .moves = {MOVE_WRAP, MOVE_BITE, MOVE_POISON_TAIL, MOVE_GLARE},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_POISON_JAB, MOVE_CRUNCH, MOVE_GLARE, MOVE_COIL},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_POISON_JAB, MOVE_EARTHQUAKE, MOVE_SUCKER_PUNCH, MOVE_COIL},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_GUNK_SHOT, MOVE_EARTHQUAKE, MOVE_SUCKER_PUNCH, MOVE_COIL},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_SNEASEL_HISUI,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCRATCH, MOVE_QUICK_ATTACK, MOVE_ROCK_SMASH, MOVE_POISON_STING},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DIRE_CLAW, MOVE_BRICK_BREAK, MOVE_ACROBATICS, MOVE_SWORDS_DANCE},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SNEASLER,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CLOSE_COMBAT, MOVE_DIRE_CLAW, MOVE_ACROBATICS, MOVE_SWORDS_DANCE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SNEASLER,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CLOSE_COMBAT, MOVE_DIRE_CLAW, MOVE_ACROBATICS, MOVE_SWORDS_DANCE},
+                .heldItem = ITEM_WHITE_HERB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SNEASLER,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_QWILFISH_HISUI,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POISON_STING, MOVE_BITE, MOVE_TACKLE, MOVE_HARDEN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BARB_BARRAGE, MOVE_BITE, MOVE_TOXIC_SPIKES, MOVE_AQUA_JET},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_OVERQWIL,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BARB_BARRAGE, MOVE_CRUNCH, MOVE_LIQUIDATION, MOVE_TOXIC_SPIKES},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_OVERQWIL,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BARB_BARRAGE, MOVE_CRUNCH, MOVE_LIQUIDATION, MOVE_TOXIC_SPIKES},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_OVERQWIL,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_CROAGUNK,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ASTONISH, MOVE_POISON_STING, MOVE_MUD_SLAP, MOVE_FAKE_OUT},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POISON_JAB, MOVE_DRAIN_PUNCH, MOVE_SUCKER_PUNCH, MOVE_SWORDS_DANCE},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SWORDS_DANCE, MOVE_GUNK_SHOT, MOVE_DRAIN_PUNCH, MOVE_SUCKER_PUNCH},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SWORDS_DANCE, MOVE_GUNK_SHOT, MOVE_CLOSE_COMBAT, MOVE_SUCKER_PUNCH},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_TOXICROAK,
             }
             },
         }
@@ -6749,6 +6670,17 @@ static const struct BossEncounterLevel sSabrinaEncounters[] = {
 
 static const enum Species sSabrinaViableFamilies[] =
 {
+    SPECIES_JYNX,      // 1
+    SPECIES_GOTHITA,   // 2
+    SPECIES_NATU,      // 3
+    SPECIES_FLITTLE,   // 4
+    SPECIES_EXEGGCUTE, // 5
+    SPECIES_ELGYEM,    // 6
+    SPECIES_SLOWPOKE,  // 7
+    SPECIES_INDEEDEE,  // 8
+    SPECIES_VELUZA,    // 9
+    SPECIES_ORANGURU,  // 10
+    SPECIES_SPOINK,    // 11
     SPECIES_NONE,
 };
 
@@ -6760,234 +6692,234 @@ const struct BossRosterPool gSabrinaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_ALAKAZAM,
+            .family = SPECIES_ABRA,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PSYBEAM, MOVE_DAZZLING_GLEAM, MOVE_THUNDER_WAVE, MOVE_PROTECT},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PSYBEAM, MOVE_SHADOW_BALL, MOVE_DAZZLING_GLEAM, MOVE_RECOVER},
+                .heldItem = ITEM_TWISTED_SPOON,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ALAKAZAM,
+            },
+            {
+                .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_FOCUS_BLAST, MOVE_RECOVER},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ALAKAZAM,
+            },
+            {
+                .moves = {MOVE_NASTY_PLOT, MOVE_PSYCHIC, MOVE_FOCUS_BLAST, MOVE_SHADOW_BALL},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ALAKAZAM,
+            }
+            },
+        },
+        {
+            .family = SPECIES_HATENNA,
+            .bands = {
+            {
+                .moves = {MOVE_CONFUSION, MOVE_DISARMING_VOICE, MOVE_DRAINING_KISS, MOVE_LIFE_DEW},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PSYSHOCK, MOVE_DRAINING_KISS, MOVE_MYSTICAL_FIRE, MOVE_CALM_MIND},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CALM_MIND, MOVE_PSYSHOCK, MOVE_DRAINING_KISS, MOVE_MYSTICAL_FIRE},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HATTREM,
+            },
+            {
+                .moves = {MOVE_CALM_MIND, MOVE_PSYSHOCK, MOVE_DRAINING_KISS, MOVE_MYSTICAL_FIRE},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HATTERENE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_FENNEKIN,
+            .bands = {
+            {
+                .moves = {MOVE_SCRATCH, MOVE_EMBER, MOVE_PSYBEAM, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FLAMETHROWER, MOVE_PSYSHOCK, MOVE_WILL_O_WISP, MOVE_CALM_MIND},
+                .heldItem = ITEM_CHARCOAL,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_BRAIXEN,
+            },
+            {
+                .moves = {MOVE_FLAMETHROWER, MOVE_PSYCHIC, MOVE_DAZZLING_GLEAM, MOVE_GRASS_KNOT},
+                .heldItem = ITEM_EXPERT_BELT,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_DELPHOX,
+            },
+            {
+                .moves = {MOVE_FIRE_BLAST, MOVE_PSYCHIC, MOVE_DAZZLING_GLEAM, MOVE_TRICK},
+                .heldItem = ITEM_CHOICE_SPECS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_DELPHOX,
+            }
+            },
+        },
+        {
+            .family = SPECIES_EEVEE,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_QUICK_ATTACK, MOVE_SAND_ATTACK, MOVE_BABY_DOLL_EYES},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_PSYBEAM, MOVE_DAZZLING_GLEAM, MOVE_CALM_MIND, MOVE_MORNING_SUN},
+                .heldItem = ITEM_TWISTED_SPOON,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ESPEON,
+            },
+            {
+                .moves = {MOVE_REFLECT, MOVE_LIGHT_SCREEN, MOVE_PSYCHIC, MOVE_DAZZLING_GLEAM},
+                .heldItem = ITEM_LIGHT_CLAY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ESPEON,
+            },
+            {
+                .moves = {MOVE_PSYCHIC, MOVE_DAZZLING_GLEAM, MOVE_SHADOW_BALL, MOVE_ALLURING_VOICE},
+                .heldItem = ITEM_CHOICE_SPECS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ESPEON,
+            }
+            },
+        },
+        {
+            .family = SPECIES_MR_MIME,
+            .bands = {
+            {
+                .moves = {MOVE_CONFUSION, MOVE_FAIRY_WIND, MOVE_ENCORE, MOVE_REFLECT},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_PSYSHOCK, MOVE_DAZZLING_GLEAM, MOVE_REFLECT, MOVE_LIGHT_SCREEN},
+                .heldItem = ITEM_LIGHT_CLAY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NASTY_PLOT, MOVE_PSYCHIC, MOVE_DAZZLING_GLEAM, MOVE_FOCUS_BLAST},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_PSYCHIC, MOVE_DAZZLING_GLEAM, MOVE_FOCUS_BLAST, MOVE_TRICK},
+                .heldItem = ITEM_CHOICE_SCARF,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_DROWZEE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POUND, MOVE_CONFUSION, MOVE_HYPNOSIS, MOVE_DISABLE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PSYSHOCK, MOVE_DRAIN_PUNCH, MOVE_HYPNOSIS, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HYPNO,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PSYCHIC, MOVE_FOCUS_BLAST, MOVE_THUNDER_WAVE, MOVE_NASTY_PLOT},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HYPNO,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PSYCHIC, MOVE_DRAIN_PUNCH, MOVE_KNOCK_OFF, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HYPNO,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_MUNNA,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PSYBEAM, MOVE_DEFENSE_CURL, MOVE_YAWN, MOVE_MOONLIGHT},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PSYSHOCK, MOVE_CALM_MIND, MOVE_YAWN, MOVE_MOONLIGHT},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CALM_MIND, MOVE_STORED_POWER, MOVE_MOONBLAST, MOVE_MOONLIGHT},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MUSHARNA,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CALM_MIND, MOVE_STORED_POWER, MOVE_MOONBLAST, MOVE_MOONLIGHT},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MUSHARNA,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_INKAY,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_PECK, MOVE_FOUL_PLAY, MOVE_HYPNOSIS},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_KNOCK_OFF, MOVE_PSYCHO_CUT, MOVE_SUPERPOWER, MOVE_REST},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SUPERPOWER, MOVE_KNOCK_OFF, MOVE_PSYCHO_CUT, MOVE_REST},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MALAMAR,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SUPERPOWER, MOVE_KNOCK_OFF, MOVE_PSYCHO_CUT, MOVE_REST},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MALAMAR,
             }
             },
         }
@@ -7003,6 +6935,16 @@ static const struct BossEncounterLevel sBlaineEncounters[] = {
 
 static const enum Species sBlaineViableFamilies[] =
 {
+    SPECIES_TEPIG,           // 1
+    SPECIES_HEATMOR,         // 2
+    SPECIES_GROWLITHE,       // 3
+    SPECIES_GROWLITHE_HISUI, // 4
+    SPECIES_PONYTA,          // 5
+    SPECIES_HOUNDOUR,        // 6
+    SPECIES_NUMEL,           // 7
+    SPECIES_LITLEO,          // 8
+    SPECIES_VULPIX,          // 9
+    SPECIES_MAGMAR,          // 10
     SPECIES_NONE,
 };
 
@@ -7014,234 +6956,234 @@ const struct BossRosterPool gBlaineBossPool =
     .aces =
     {
         {
-            .family = SPECIES_ARCANINE,
+            .family = SPECIES_GROWLITHE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EMBER, MOVE_BITE, MOVE_FLAME_WHEEL, MOVE_ROAR},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FLARE_BLITZ, MOVE_EXTREME_SPEED, MOVE_CRUNCH, MOVE_WILL_O_WISP},
+                .heldItem = ITEM_CHARCOAL,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FLARE_BLITZ, MOVE_EXTREME_SPEED, MOVE_WILD_CHARGE, MOVE_MORNING_SUN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ARCANINE,
+            },
+            {
+                .moves = {MOVE_FLARE_BLITZ, MOVE_EXTREME_SPEED, MOVE_CLOSE_COMBAT, MOVE_WILD_CHARGE},
+                .heldItem = ITEM_CHOICE_BAND,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ARCANINE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_CHARCADET,
+            .bands = {
+            {
+                .moves = {MOVE_EMBER, MOVE_ASTONISH, MOVE_CLEAR_SMOG, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FLAME_CHARGE, MOVE_PSYSHOCK, MOVE_CLEAR_SMOG, MOVE_WILL_O_WISP},
+                .heldItem = ITEM_TWISTED_SPOON,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_ARMOR_CANNON, MOVE_PSYSHOCK, MOVE_ENERGY_BALL, MOVE_AURA_SPHERE},
+                .heldItem = ITEM_EXPERT_BELT,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ARMAROUGE,
+            },
+            {
+                .moves = {MOVE_ARMOR_CANNON, MOVE_PSYCHIC, MOVE_ENERGY_BALL, MOVE_AURA_SPHERE},
+                .heldItem = ITEM_CHOICE_SPECS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ARMAROUGE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_PONYTA,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_EMBER, MOVE_FLAME_CHARGE, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FLAME_CHARGE, MOVE_LOW_KICK, MOVE_HIGH_HORSEPOWER, MOVE_MORNING_SUN},
+                .heldItem = ITEM_CHARCOAL,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FLARE_BLITZ, MOVE_HIGH_HORSEPOWER, MOVE_WILD_CHARGE, MOVE_MORNING_SUN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_SWORDS_DANCE, MOVE_FLARE_BLITZ, MOVE_HIGH_HORSEPOWER, MOVE_WILD_CHARGE},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_RAPIDASH,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TAUROS_PALDEA_BLAZE,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_FLAME_CHARGE, MOVE_DOUBLE_KICK, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_RAGING_BULL, MOVE_CLOSE_COMBAT, MOVE_TRAILBLAZE, MOVE_WILL_O_WISP},
+                .heldItem = ITEM_CHARCOAL,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_RAGING_BULL, MOVE_CLOSE_COMBAT, MOVE_EARTHQUAKE, MOVE_BULK_UP},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_BULK_UP, MOVE_RAGING_BULL, MOVE_CLOSE_COMBAT, MOVE_EARTHQUAKE},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_GROWLITHE_HISUI,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EMBER, MOVE_ROCK_THROW, MOVE_BITE, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FLARE_BLITZ, MOVE_ROCK_SLIDE, MOVE_EXTREME_SPEED, MOVE_CRUNCH},
+                .heldItem = ITEM_HARD_STONE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FLARE_BLITZ, MOVE_HEAD_SMASH, MOVE_EXTREME_SPEED, MOVE_MORNING_SUN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ARCANINE_HISUI,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FLARE_BLITZ, MOVE_HEAD_SMASH, MOVE_EXTREME_SPEED, MOVE_MORNING_SUN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ARCANINE_HISUI,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_LARVESTA,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EMBER, MOVE_STRUGGLE_BUG, MOVE_LEECH_LIFE, MOVE_STRING_SHOT},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FIERY_DANCE, MOVE_BUG_BUZZ, MOVE_GIGA_DRAIN, MOVE_MORNING_SUN},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_QUIVER_DANCE, MOVE_FIERY_DANCE, MOVE_BUG_BUZZ, MOVE_GIGA_DRAIN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_QUIVER_DANCE, MOVE_FIERY_DANCE, MOVE_BUG_BUZZ, MOVE_GIGA_DRAIN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VOLCARONA,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_EEVEE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_QUICK_ATTACK, MOVE_SAND_ATTACK, MOVE_BABY_DOLL_EYES},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FLAME_CHARGE, MOVE_QUICK_ATTACK, MOVE_BITE, MOVE_TRAILBLAZE},
+                .heldItem = ITEM_CHARCOAL,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_FLAREON,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FACADE, MOVE_FLARE_BLITZ, MOVE_QUICK_ATTACK, MOVE_TRAILBLAZE},
+                .heldItem = ITEM_TOXIC_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_FLAREON,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FACADE, MOVE_FLARE_BLITZ, MOVE_SUPERPOWER, MOVE_QUICK_ATTACK},
+                .heldItem = ITEM_TOXIC_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_FLAREON,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_HOUNDOUR,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EMBER, MOVE_BITE, MOVE_SMOG, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FLAMETHROWER, MOVE_DARK_PULSE, MOVE_SNARL, MOVE_NASTY_PLOT},
+                .heldItem = ITEM_BLACK_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HOUNDOOM,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FIRE_BLAST, MOVE_DARK_PULSE, MOVE_SLUDGE_BOMB, MOVE_OVERHEAT},
+                .heldItem = ITEM_WISE_GLASSES,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HOUNDOOM,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_OVERHEAT, MOVE_FIRE_BLAST, MOVE_DARK_PULSE, MOVE_SLUDGE_BOMB},
+                .heldItem = ITEM_CHOICE_SCARF,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HOUNDOOM,
             }
             },
         }
@@ -7259,6 +7201,16 @@ static const struct BossEncounterLevel sGiovanniEncounters[] = {
 
 static const enum Species sGiovanniViableFamilies[] =
 {
+    SPECIES_SILICOBRA,      // 1
+    SPECIES_TRAPINCH,       // 2
+    SPECIES_SANDSHREW,      // 3
+    SPECIES_CUBONE,         // 4
+    SPECIES_WOOPER_PALDEA,  // 5
+    SPECIES_BALTOY,         // 6
+    SPECIES_TURTWIG,        // 7
+    SPECIES_TOEDSCOOL,      // 8
+    SPECIES_STUNFISK_GALAR, // 9
+    SPECIES_MEOWTH,         // 10
     SPECIES_NONE,
 };
 
@@ -7273,231 +7225,231 @@ const struct BossRosterPool gGiovanniBossPool =
             .family = SPECIES_RHYHORN,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_HORN_ATTACK, MOVE_ROCK_TOMB, MOVE_MUD_SLAP, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ROCK_SLIDE, MOVE_BULLDOZE, MOVE_ICE_FANG, MOVE_MEGAHORN},
+                .heldItem = ITEM_SOFT_SAND,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_STONE_EDGE, MOVE_ICE_PUNCH, MOVE_MEGAHORN},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_STONE_EDGE, MOVE_MEGAHORN, MOVE_ICE_PUNCH},
+                .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_RHYPERIOR,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_HIPPOPOTAS,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_SAND_ATTACK, MOVE_BITE, MOVE_YAWN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_YAWN, MOVE_STEALTH_ROCK, MOVE_SLACK_OFF},
+                .heldItem = ITEM_SOFT_SAND,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_WHIRLWIND, MOVE_STEALTH_ROCK, MOVE_SLACK_OFF},
+                .heldItem = ITEM_SMOOTH_ROCK,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_STEALTH_ROCK, MOVE_EARTHQUAKE, MOVE_ICE_FANG, MOVE_SLACK_OFF},
+                .heldItem = ITEM_SMOOTH_ROCK,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HIPPOWDON,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_DRILBUR,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCRATCH, MOVE_MUD_SLAP, MOVE_METAL_CLAW, MOVE_RAPID_SPIN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_IRON_HEAD, MOVE_ROCK_SLIDE, MOVE_RAPID_SPIN},
+                .heldItem = ITEM_SOFT_SAND,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_IRON_HEAD, MOVE_ROCK_SLIDE, MOVE_SWORDS_DANCE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SWORDS_DANCE, MOVE_EARTHQUAKE, MOVE_IRON_HEAD, MOVE_ROCK_SLIDE},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_EXCADRILL,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_PHANPY,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_MUD_SLAP, MOVE_ROLLOUT, MOVE_DEFENSE_CURL},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_ICE_SHARD, MOVE_RAPID_SPIN, MOVE_KNOCK_OFF},
+                .heldItem = ITEM_SOFT_SAND,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DONPHAN,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_ICE_SPINNER, MOVE_RAPID_SPIN, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DONPHAN,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_ICE_SHARD, MOVE_KNOCK_OFF, MOVE_RAPID_SPIN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_DONPHAN,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_NIDORAN_M,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_PECK, MOVE_POISON_STING, MOVE_DOUBLE_KICK, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTH_POWER, MOVE_SLUDGE_BOMB, MOVE_ICE_BEAM, MOVE_THUNDERBOLT},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NIDORINO,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTH_POWER, MOVE_SLUDGE_WAVE, MOVE_ICE_BEAM, MOVE_THUNDERBOLT},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NIDORINO,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTH_POWER, MOVE_SLUDGE_WAVE, MOVE_ICE_BEAM, MOVE_FLAMETHROWER},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NIDOKING,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_NIDORAN_F,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCRATCH, MOVE_POISON_STING, MOVE_DOUBLE_KICK, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTH_POWER, MOVE_SLUDGE_BOMB, MOVE_ICE_BEAM, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NIDORINA,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTH_POWER, MOVE_SLUDGE_WAVE, MOVE_ICE_BEAM, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NIDORINA,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTH_POWER, MOVE_SLUDGE_WAVE, MOVE_ICE_BEAM, MOVE_FIRE_BLAST},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_NIDOQUEEN,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_SANDILE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BITE, MOVE_SAND_TOMB, MOVE_MUD_SLAP, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CRUNCH, MOVE_BULLDOZE, MOVE_ROCK_TOMB, MOVE_HONE_CLAWS},
+                .heldItem = ITEM_SOFT_SAND,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_KNOCK_OFF, MOVE_STONE_EDGE, MOVE_BULK_UP},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KROKOROK,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_KNOCK_OFF, MOVE_CLOSE_COMBAT, MOVE_STONE_EDGE},
+                .heldItem = ITEM_CHOICE_BAND,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KROOKODILE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_MUDBRAY,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_MUD_SLAP, MOVE_DOUBLE_KICK, MOVE_ROCK_SMASH, MOVE_IRON_DEFENSE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_HIGH_HORSEPOWER, MOVE_HEAVY_SLAM, MOVE_BODY_PRESS, MOVE_ROCK_SLIDE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_BODY_PRESS, MOVE_HEAVY_SLAM, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_BODY_PRESS, MOVE_HEAVY_SLAM, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_MUDSDALE,
             }
             },
         }
@@ -7514,6 +7466,19 @@ static const struct BossEncounterLevel sLoreleiEncounters[] = {
 
 static const enum Species sLoreleiViableFamilies[] =
 {
+    SPECIES_SNOVER,          // 1
+    SPECIES_JYNX,            // 2
+    SPECIES_SANDSHREW_ALOLA, // 3
+    SPECIES_SNOM,            // 4
+    SPECIES_SNEASEL,         // 5
+    SPECIES_SWINUB,          // 6
+    SPECIES_SHELLDER,        // 7
+    SPECIES_SNORUNT,         // 8
+    SPECIES_CRABRAWLER,      // 9
+    SPECIES_SLOWPOKE,        // 10
+    SPECIES_SEEL,            // 11
+    SPECIES_CETODDLE,        // 12
+    SPECIES_EISCUE,          // 13
     SPECIES_NONE,
 };
 
@@ -7528,231 +7493,231 @@ const struct BossRosterPool gLoreleiBossPool =
             .family = SPECIES_LAPRAS,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_GUN, MOVE_ICE_SHARD, MOVE_SING, MOVE_GROWL},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_PULSE, MOVE_FREEZE_DRY, MOVE_ICE_SHARD, MOVE_CONFUSE_RAY},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SURF, MOVE_FREEZE_DRY, MOVE_THUNDERBOLT, MOVE_PROTECT},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_FREEZE_DRY, MOVE_SPARKLING_ARIA, MOVE_THUNDERBOLT, MOVE_ICE_SHARD},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_VULPIX_ALOLA,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POWDER_SNOW, MOVE_FAIRY_WIND, MOVE_ICE_SHARD, MOVE_BABY_DOLL_EYES},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AURORA_VEIL, MOVE_FREEZE_DRY, MOVE_MOONBLAST, MOVE_ENCORE},
+                .heldItem = ITEM_LIGHT_CLAY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AURORA_VEIL, MOVE_FREEZE_DRY, MOVE_MOONBLAST, MOVE_ENCORE},
+                .heldItem = ITEM_LIGHT_CLAY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NINETALES_ALOLA,
+            },
+            {
+                .moves = {MOVE_AURORA_VEIL, MOVE_BLIZZARD, MOVE_MOONBLAST, MOVE_ENCORE},
+                .heldItem = ITEM_LIGHT_CLAY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NINETALES_ALOLA,
+            }
+            },
+        },
+        {
+            .family = SPECIES_EEVEE,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_QUICK_ATTACK, MOVE_SAND_ATTACK, MOVE_BABY_DOLL_EYES},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ICY_WIND, MOVE_FREEZE_DRY, MOVE_SHADOW_BALL, MOVE_SNOWSCAPE},
+                .heldItem = ITEM_NEVER_MELT_ICE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GLACEON,
+            },
+            {
+                .moves = {MOVE_CALM_MIND, MOVE_BLIZZARD, MOVE_FREEZE_DRY, MOVE_SHADOW_BALL},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GLACEON,
+            },
+            {
+                .moves = {MOVE_CALM_MIND, MOVE_BLIZZARD, MOVE_FREEZE_DRY, MOVE_SHADOW_BALL},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GLACEON,
+            }
+            },
+        },
+        {
+            .family = SPECIES_CRYOGONAL,
+            .bands = {
+            {
+                .moves = {MOVE_ICE_SHARD, MOVE_RAPID_SPIN, MOVE_BIND, MOVE_MIST},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FREEZE_DRY, MOVE_RAPID_SPIN, MOVE_RECOVER, MOVE_REFLECT},
+                .heldItem = ITEM_NEVER_MELT_ICE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FREEZE_DRY, MOVE_FLASH_CANNON, MOVE_RAPID_SPIN, MOVE_RECOVER},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FREEZE_DRY, MOVE_FLASH_CANNON, MOVE_ACID_ARMOR, MOVE_RECOVER},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_SWINUB,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_POWDER_SNOW, MOVE_MUD_SLAP, MOVE_ICE_SHARD},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ICICLE_CRASH, MOVE_BULLDOZE, MOVE_ICE_SHARD, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_NEVER_MELT_ICE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ICICLE_CRASH, MOVE_EARTHQUAKE, MOVE_ICE_SHARD, MOVE_KNOCK_OFF},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_MAMOSWINE,
+            },
+            {
+                .moves = {MOVE_ICICLE_CRASH, MOVE_EARTHQUAKE, MOVE_ICE_SHARD, MOVE_KNOCK_OFF},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_MAMOSWINE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_ARCTOVISH,
+            .bands = {
+            {
+                .moves = {MOVE_POWDER_SNOW, MOVE_WATER_GUN, MOVE_TACKLE, MOVE_PROTECT},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AURORA_BEAM, MOVE_WATER_PULSE, MOVE_FREEZE_DRY, MOVE_BITE},
+                .heldItem = ITEM_NEVER_MELT_ICE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FISHIOUS_REND, MOVE_ICICLE_CRASH, MOVE_FREEZE_DRY, MOVE_PSYCHIC_FANGS},
+                .heldItem = ITEM_MYSTIC_WATER,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FISHIOUS_REND, MOVE_ICICLE_CRASH, MOVE_FREEZE_DRY, MOVE_PSYCHIC_FANGS},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_SPHEAL,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POWDER_SNOW, MOVE_WATER_GUN, MOVE_DEFENSE_CURL, MOVE_ROLLOUT},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AURORA_BEAM, MOVE_BRINE, MOVE_ENCORE, MOVE_SNOWSCAPE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BLIZZARD, MOVE_SURF, MOVE_SUPER_FANG, MOVE_ROAR},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SEALEO,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_BLIZZARD, MOVE_SURF, MOVE_SUPER_FANG, MOVE_ROAR},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_WALREIN,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_FRIGIBAX,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_DRAGON_TAIL, MOVE_ICY_WIND, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_CLAW, MOVE_ICICLE_SPEAR, MOVE_ICE_SHARD, MOVE_BITE},
+                .heldItem = ITEM_NEVER_MELT_ICE,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_DANCE, MOVE_GLAIVE_RUSH, MOVE_ICICLE_CRASH, MOVE_ICE_SHARD},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_ARCTIBAX,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_GLAIVE_RUSH, MOVE_ICICLE_CRASH, MOVE_EARTHQUAKE, MOVE_ICE_SHARD},
+                .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BAXCALIBUR,
             }
             },
         }
@@ -7769,6 +7734,17 @@ static const struct BossEncounterLevel sBrunoKantoEncounters[] = {
 
 static const enum Species sBrunoKantoViableFamilies[] =
 {
+    SPECIES_CROAGUNK,             // 1
+    SPECIES_PANCHAM,              // 2
+    SPECIES_GEODUDE,              // 3
+    SPECIES_MAKUHITA,             // 4
+    SPECIES_MACHOP,               // 5
+    SPECIES_TIMBURR,              // 6
+    SPECIES_THROH,                // 7
+    SPECIES_SAWK,                 // 8
+    SPECIES_TAUROS_PALDEA_COMBAT, // 9
+    SPECIES_CHIMCHAR,             // 10
+    SPECIES_HERACROSS,            // 11
     SPECIES_NONE,
 };
 
@@ -7780,234 +7756,234 @@ const struct BossRosterPool gBrunoKantoBossPool =
     .aces =
     {
         {
-            .family = SPECIES_MACHAMP,
+            .family = SPECIES_MACHOP,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_LOW_KICK, MOVE_KARATE_CHOP, MOVE_FOCUS_ENERGY, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DYNAMIC_PUNCH, MOVE_KNOCK_OFF, MOVE_BULLET_PUNCH, MOVE_BULK_UP},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DYNAMIC_PUNCH, MOVE_KNOCK_OFF, MOVE_STONE_EDGE, MOVE_BULLET_PUNCH},
+                .heldItem = ITEM_ASSAULT_VEST,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_MACHAMP,
+            },
+            {
+                .moves = {MOVE_DYNAMIC_PUNCH, MOVE_KNOCK_OFF, MOVE_STONE_EDGE, MOVE_BULLET_PUNCH},
+                .heldItem = ITEM_ASSAULT_VEST,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_MACHAMP,
+            }
+            },
+        },
+        {
+            .family = SPECIES_ONIX,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_ROCK_TOMB, MOVE_BIND, MOVE_HARDEN},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ROCK_SLIDE, MOVE_BULLDOZE, MOVE_GYRO_BALL, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_SOFT_SAND,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_STEELIX,
+            },
+            {
+                .moves = {MOVE_HEAVY_SLAM, MOVE_EARTHQUAKE, MOVE_STONE_EDGE, MOVE_STEALTH_ROCK},
+                .heldItem = ITEM_ROCKY_HELMET,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_STEELIX,
+            },
+            {
+                .moves = {MOVE_HEAVY_SLAM, MOVE_EARTHQUAKE, MOVE_STONE_EDGE, MOVE_ICE_FANG},
+                .heldItem = ITEM_CHOICE_BAND,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_STEELIX,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TYROGUE,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_MACH_PUNCH, MOVE_FAKE_OUT, MOVE_HELPING_HAND},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_DRAIN_PUNCH, MOVE_MACH_PUNCH, MOVE_THUNDER_PUNCH, MOVE_BULK_UP},
+                .heldItem = ITEM_PUNCHING_GLOVE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONCHAN,
+            },
+            {
+                .moves = {MOVE_CLOSE_COMBAT, MOVE_ICE_PUNCH, MOVE_THUNDER_PUNCH, MOVE_MACH_PUNCH},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONCHAN,
+            },
+            {
+                .moves = {MOVE_CLOSE_COMBAT, MOVE_ICE_PUNCH, MOVE_THUNDER_PUNCH, MOVE_MACH_PUNCH},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONCHAN,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TYROGUE,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_MACH_PUNCH, MOVE_FAKE_OUT, MOVE_FOCUS_ENERGY},
+                .heldItem = ITEM_MUSCLE_BAND,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_BRICK_BREAK, MOVE_LOW_SWEEP, MOVE_FAKE_OUT, MOVE_BULLET_PUNCH},
+                .heldItem = ITEM_WIDE_LENS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONLEE,
+            },
+            {
+                .moves = {MOVE_HIGH_JUMP_KICK, MOVE_KNOCK_OFF, MOVE_BLAZE_KICK, MOVE_BULLET_PUNCH},
+                .heldItem = ITEM_BLACK_BELT,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONLEE,
+            },
+            {
+                .moves = {MOVE_HIGH_JUMP_KICK, MOVE_KNOCK_OFF, MOVE_POISON_JAB, MOVE_EARTHQUAKE},
+                .heldItem = ITEM_CHOICE_BAND,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONLEE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TYROGUE,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_MACH_PUNCH, MOVE_FAKE_OUT, MOVE_HELPING_HAND},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_MACH_PUNCH, MOVE_FAKE_OUT, MOVE_RAPID_SPIN, MOVE_BULLET_PUNCH},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONTOP,
+            },
+            {
+                .moves = {MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH, MOVE_TRIPLE_AXEL, MOVE_RAPID_SPIN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONTOP,
+            },
+            {
+                .moves = {MOVE_FAKE_OUT, MOVE_MACH_PUNCH, MOVE_TRIPLE_AXEL, MOVE_RAPID_SPIN},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_HITMONTOP,
+            }
+            },
+        },
+        {
+            .family = SPECIES_TAUROS,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_ASSURANCE, MOVE_WORK_UP, MOVE_TAIL_WHIP},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_ZEN_HEADBUTT, MOVE_WORK_UP},
+                .heldItem = ITEM_SILK_SCARF,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_CLOSE_COMBAT, MOVE_THROAT_CHOP},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_THROAT_CHOP, MOVE_CLOSE_COMBAT},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_JANGMO_O,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_DRAGON_TAIL, MOVE_ROCK_TOMB, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAIN_PUNCH, MOVE_DRAGON_CLAW, MOVE_IRON_HEAD, MOVE_WORK_UP},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CLANGOROUS_SOUL, MOVE_CLANGING_SCALES, MOVE_AURA_SPHERE, MOVE_FLAMETHROWER},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HAKAMO_O,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CLANGOROUS_SOUL, MOVE_CLANGING_SCALES, MOVE_AURA_SPHERE, MOVE_FLAMETHROWER},
+                .heldItem = ITEM_THROAT_SPRAY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_KOMMO_O,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_RIOLU,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_QUICK_ATTACK, MOVE_FORCE_PALM, MOVE_METAL_CLAW, MOVE_BITE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AURA_SPHERE, MOVE_FLASH_CANNON, MOVE_DARK_PULSE, MOVE_WORK_UP},
+                .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LUCARIO,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_NASTY_PLOT, MOVE_AURA_SPHERE, MOVE_FLASH_CANNON, MOVE_VACUUM_WAVE},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LUCARIO,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_NASTY_PLOT, MOVE_AURA_SPHERE, MOVE_FLASH_CANNON, MOVE_VACUUM_WAVE},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_LUCARIO,
             }
             },
         }
@@ -8024,6 +8000,16 @@ static const struct BossEncounterLevel sAgathaEncounters[] = {
 
 static const enum Species sAgathaViableFamilies[] =
 {
+    SPECIES_MISDREAVUS,   // 1
+    SPECIES_GASTLY,       // 2
+    SPECIES_SABLEYE,      // 3
+    SPECIES_PHANTUMP,     // 4
+    SPECIES_GREAVARD,     // 5
+    SPECIES_LITWICK,      // 6
+    SPECIES_YAMASK_GALAR, // 7
+    SPECIES_SHUPPET,      // 8
+    SPECIES_SNORUNT,      // 9
+    SPECIES_CUBONE,       // 10
     SPECIES_NONE,
 };
 
@@ -8035,234 +8021,234 @@ const struct BossRosterPool gAgathaBossPool =
     .aces =
     {
         {
-            .family = SPECIES_GENGAR,
+            .family = SPECIES_GASTLY,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_LICK, MOVE_NIGHT_SHADE, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHADOW_BALL, MOVE_SLUDGE_BOMB, MOVE_ENERGY_BALL, MOVE_DAZZLING_GLEAM},
+                .heldItem = ITEM_BLACK_SLUDGE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GENGAR,
+            },
+            {
+                .moves = {MOVE_SHADOW_BALL, MOVE_SLUDGE_WAVE, MOVE_FOCUS_BLAST, MOVE_TRICK},
+                .heldItem = ITEM_WISE_GLASSES,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GENGAR,
+            },
+            {
+                .moves = {MOVE_SHADOW_BALL, MOVE_SLUDGE_WAVE, MOVE_FOCUS_BLAST, MOVE_TRICK},
+                .heldItem = ITEM_CHOICE_SPECS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_GENGAR,
+            }
+            },
+        },
+        {
+            .family = SPECIES_SPIRITOMB,
+            .bands = {
+            {
+                .moves = {MOVE_ASTONISH, MOVE_SHADOW_SNEAK, MOVE_CONFUSE_RAY, MOVE_SPITE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POLTERGEIST, MOVE_SUCKER_PUNCH, MOVE_FOUL_PLAY, MOVE_WILL_O_WISP},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_POLTERGEIST, MOVE_SUCKER_PUNCH, MOVE_FOUL_PLAY, MOVE_PAIN_SPLIT},
+                .heldItem = ITEM_BLACK_GLASSES,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_POLTERGEIST, MOVE_SUCKER_PUNCH, MOVE_FOUL_PLAY, MOVE_SHADOW_SNEAK},
+                .heldItem = ITEM_ASSAULT_VEST,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_MISDREAVUS,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_ASTONISH, MOVE_PSYBEAM, MOVE_CONFUSE_RAY, MOVE_GROWL},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHADOW_BALL, MOVE_DAZZLING_GLEAM, MOVE_MYSTICAL_FIRE, MOVE_WILL_O_WISP},
+                .heldItem = ITEM_SPELL_TAG,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHADOW_BALL, MOVE_DAZZLING_GLEAM, MOVE_MYSTICAL_FIRE, MOVE_POWER_GEM},
+                .heldItem = ITEM_EXPERT_BELT,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_MISMAGIUS,
+            },
+            {
+                .moves = {MOVE_SHADOW_BALL, MOVE_DAZZLING_GLEAM, MOVE_MYSTICAL_FIRE, MOVE_TRICK},
+                .heldItem = ITEM_CHOICE_SPECS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_MISMAGIUS,
+            }
+            },
+        },
+        {
+            .family = SPECIES_HONEDGE,
+            .bands = {
+            {
+                .moves = {MOVE_TACKLE, MOVE_SHADOW_SNEAK, MOVE_METAL_SOUND, MOVE_SWORDS_DANCE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_IRON_HEAD, MOVE_SHADOW_CLAW, MOVE_SHADOW_SNEAK, MOVE_KINGS_SHIELD},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_KINGS_SHIELD, MOVE_SHADOW_BALL, MOVE_IRON_HEAD, MOVE_SHADOW_SNEAK},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_AEGISLASH_SHIELD,
+            },
+            {
+                .moves = {MOVE_KINGS_SHIELD, MOVE_SWORDS_DANCE, MOVE_IRON_HEAD, MOVE_SHADOW_SNEAK},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_AEGISLASH_SHIELD,
+            }
+            },
+        },
+        {
+            .family = SPECIES_ZORUA_HISUI,
+            .bands = {
+            {
+                .moves = {MOVE_SCRATCH, MOVE_SHADOW_SNEAK, MOVE_SNARL, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_BITTER_MALICE, MOVE_HYPER_VOICE, MOVE_U_TURN, MOVE_WILL_O_WISP},
+                .heldItem = ITEM_SPELL_TAG,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_SHADOW_BALL, MOVE_HYPER_VOICE, MOVE_FLAMETHROWER, MOVE_NASTY_PLOT},
+                .heldItem = ITEM_LIFE_ORB,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ZOROARK_HISUI,
+            },
+            {
+                .moves = {MOVE_SHADOW_BALL, MOVE_HYPER_VOICE, MOVE_FLAMETHROWER, MOVE_FOCUS_BLAST},
+                .heldItem = ITEM_CHOICE_SPECS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_ZOROARK_HISUI,
+            }
+            },
+        },
+        {
+            .family = SPECIES_DUSKULL,
+            .bands = {
+            {
+                .moves = {MOVE_ASTONISH, MOVE_SHADOW_SNEAK, MOVE_DISABLE, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_NIGHT_SHADE, MOVE_WILL_O_WISP, MOVE_SHADOW_SNEAK, MOVE_PAIN_SPLIT},
+                .heldItem = ITEM_EVIOLITE,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_POLTERGEIST, MOVE_WILL_O_WISP, MOVE_PAIN_SPLIT, MOVE_EARTHQUAKE},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_DUSKNOIR,
+            },
+            {
+                .moves = {MOVE_POLTERGEIST, MOVE_WILL_O_WISP, MOVE_PAIN_SPLIT, MOVE_SHADOW_SNEAK},
+                .heldItem = ITEM_LEFTOVERS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_DUSKNOIR,
+            }
+            },
+        },
+        {
+            .family = SPECIES_MIMIKYU,
+            .bands = {
+            {
+                .moves = {MOVE_ASTONISH, MOVE_SHADOW_SNEAK, MOVE_COPYCAT, MOVE_BABY_DOLL_EYES},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_SHADOW_CLAW, MOVE_SHADOW_SNEAK, MOVE_PLAY_ROUGH, MOVE_HONE_CLAWS},
+                .heldItem = ITEM_SPELL_TAG,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_SWORDS_DANCE, MOVE_PLAY_ROUGH, MOVE_SHADOW_CLAW, MOVE_SHADOW_SNEAK},
+                .heldItem = ITEM_SITRUS_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_SWORDS_DANCE, MOVE_PLAY_ROUGH, MOVE_SHADOW_CLAW, MOVE_SHADOW_SNEAK},
+                .heldItem = ITEM_LUM_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_GASTLY,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_LICK, MOVE_NIGHT_SHADE, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_HEX, MOVE_WILL_O_WISP, MOVE_SLUDGE_BOMB, MOVE_SUBSTITUTE},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GENGAR,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_HEX, MOVE_WILL_O_WISP, MOVE_SLUDGE_BOMB, MOVE_DESTINY_BOND},
+                .heldItem = ITEM_FOCUS_SASH,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GENGAR,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_HEX, MOVE_WILL_O_WISP, MOVE_SLUDGE_WAVE, MOVE_DESTINY_BOND},
+                .heldItem = ITEM_FOCUS_SASH,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GENGAR,
             }
             },
         }
@@ -8279,6 +8265,16 @@ static const struct BossEncounterLevel sLanceKantoEncounters[] = {
 
 static const enum Species sLanceKantoViableFamilies[] =
 {
+    SPECIES_SWABLU,     // 1
+    SPECIES_HORSEA,     // 2
+    SPECIES_DRATINI,    // 3
+    SPECIES_MAGIKARP,   // 4
+    SPECIES_DRUDDIGON,  // 5
+    SPECIES_JANGMO_O,   // 6
+    SPECIES_DRACOVISH,  // 7
+    SPECIES_DREEPY,     // 8
+    SPECIES_TRAPINCH,   // 9
+    SPECIES_AERODACTYL, // 10
     SPECIES_NONE,
 };
 
@@ -8290,234 +8286,234 @@ const struct BossRosterPool gLanceKantoBossPool =
     .aces =
     {
         {
-            .family = SPECIES_DRAGONITE,
+            .family = SPECIES_DRATINI,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WRAP, MOVE_TWISTER, MOVE_AQUA_JET, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_TAIL, MOVE_AQUA_JET, MOVE_WING_ATTACK, MOVE_THUNDER_WAVE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_OUTRAGE, MOVE_EARTHQUAKE, MOVE_EXTREME_SPEED, MOVE_FIRE_PUNCH},
+                .heldItem = ITEM_LUM_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_DRAGONAIR,
+            },
+            {
+                .moves = {MOVE_OUTRAGE, MOVE_EXTREME_SPEED, MOVE_EARTHQUAKE, MOVE_FIRE_PUNCH},
+                .heldItem = ITEM_CHOICE_BAND,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_DRAGONITE,
+            }
+            },
+        },
+        {
+            .family = SPECIES_NOIBAT,
+            .bands = {
+            {
+                .moves = {MOVE_GUST, MOVE_BITE, MOVE_WING_ATTACK, MOVE_SUPERSONIC},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_AIR_SLASH, MOVE_DRAGON_PULSE, MOVE_U_TURN, MOVE_ROOST},
+                .heldItem = ITEM_SHARP_BEAK,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_DRACO_METEOR, MOVE_HURRICANE, MOVE_FLAMETHROWER, MOVE_U_TURN},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_DRACO_METEOR, MOVE_HURRICANE, MOVE_FLAMETHROWER, MOVE_SWITCHEROO},
+                .heldItem = ITEM_CHOICE_SPECS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NOIVERN,
+            }
+            },
+        },
+        {
+            .family = SPECIES_GYARADOS,
+            .bands = {
+            {
+                .moves = {MOVE_BITE, MOVE_WATER_PULSE, MOVE_TWISTER, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_WATERFALL, MOVE_CRUNCH, MOVE_ICE_FANG, MOVE_DRAGON_DANCE},
+                .heldItem = ITEM_MYSTIC_WATER,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_DRAGON_DANCE, MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_FANG},
+                .heldItem = ITEM_LUM_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_DRAGON_DANCE, MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_CRUNCH},
+                .heldItem = ITEM_LUM_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_GIBLE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_SAND_TOMB, MOVE_DRAGON_BREATH, MOVE_SAND_ATTACK},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_CLAW, MOVE_BULLDOZE, MOVE_ROCK_TOMB, MOVE_SANDSTORM},
+                .heldItem = ITEM_SOFT_SAND,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GABITE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_OUTRAGE, MOVE_STONE_EDGE, MOVE_FIRE_FANG},
+                .heldItem = ITEM_ROCKY_HELMET,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GABITE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EARTHQUAKE, MOVE_OUTRAGE, MOVE_STONE_EDGE, MOVE_IRON_HEAD},
+                .heldItem = ITEM_CHOICE_SCARF,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GARCHOMP,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_BAGON,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_EMBER, MOVE_BITE, MOVE_HEADBUTT, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_BREATH, MOVE_CRUNCH, MOVE_AERIAL_ACE, MOVE_PROTECT},
+                .heldItem = ITEM_DRAGON_FANG,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_DANCE, MOVE_DRAGON_CLAW, MOVE_DUAL_WINGBEAT, MOVE_EARTHQUAKE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SHELGON,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRACO_METEOR, MOVE_HURRICANE, MOVE_FIRE_BLAST, MOVE_ROOST},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SALAMENCE,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_GOOMY,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_WATER_GUN, MOVE_ABSORB, MOVE_DRAGON_BREATH},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_PULSE, MOVE_MUDDY_WATER, MOVE_ACID_SPRAY, MOVE_PROTECT},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRACO_METEOR, MOVE_SLUDGE_BOMB, MOVE_FLAMETHROWER, MOVE_HYDRO_PUMP},
+                .heldItem = ITEM_LEFTOVERS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_SLIGGOO,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRACO_METEOR, MOVE_FIRE_BLAST, MOVE_SLUDGE_WAVE, MOVE_HYDRO_PUMP},
+                .heldItem = ITEM_CHOICE_SPECS,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_GOODRA,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_DEINO,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_BITE, MOVE_DRAGON_BREATH, MOVE_FOCUS_ENERGY},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_CRUNCH, MOVE_DRAGON_PULSE, MOVE_WORK_UP, MOVE_ROAR},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DARK_PULSE, MOVE_DRACO_METEOR, MOVE_FLAMETHROWER, MOVE_NASTY_PLOT},
+                .heldItem = ITEM_EXPERT_BELT,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_NASTY_PLOT, MOVE_DARK_PULSE, MOVE_DRACO_METEOR, MOVE_FLAMETHROWER},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HYDREIGON,
             }
             },
         },
         {
-            .family = SPECIES_NONE,
+            .family = SPECIES_AXEW,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SCRATCH, MOVE_BREAKING_SWIPE, MOVE_ASSURANCE, MOVE_LEER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_CLAW, MOVE_FIRST_IMPRESSION, MOVE_NIGHT_SLASH, MOVE_DRAGON_DANCE},
+                .heldItem = ITEM_DRAGON_FANG,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_DRAGON_DANCE, MOVE_OUTRAGE, MOVE_EARTHQUAKE, MOVE_POISON_JAB},
+                .heldItem = ITEM_LUM_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_FRAXURE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SWORDS_DANCE, MOVE_SCALE_SHOT, MOVE_EARTHQUAKE, MOVE_POISON_JAB},
+                .heldItem = ITEM_LOADED_DICE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_NONE,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_HAXORUS,
             }
             },
         }
@@ -8542,6 +8538,20 @@ static const struct BossEncounterLevel sRivalKantoEncounters[] = {
 
 static const enum Species sRivalKantoViableFamilies[] =
 {
+    SPECIES_PIDGEY,     // 1
+    SPECIES_ABRA,       // 2
+    SPECIES_RHYHORN,    // 3
+    SPECIES_EXEGGCUTE,  // 4
+    SPECIES_MAGIKARP,   // 5
+    SPECIES_VULPIX,     // 6
+    SPECIES_EEVEE,      // 7
+    SPECIES_DURALUDON,  // 8
+    SPECIES_LAPRAS,     // 9
+    SPECIES_ELECTABUZZ, // 10
+    SPECIES_RIOLU,      // 11
+    SPECIES_SCYTHER,    // 12
+    SPECIES_LARVITAR,   // 13
+    SPECIES_KANGASKHAN, // 14
     SPECIES_NONE,
 };
 
@@ -8556,57 +8566,28 @@ const struct BossRosterPool gRivalKantoBossPool =
             .family = SPECIES_BULBASAUR,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_VINE_WHIP, MOVE_LEECH_SEED, MOVE_SLEEP_POWDER},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_GIGA_DRAIN, MOVE_SLUDGE_BOMB, MOVE_LEECH_SEED, MOVE_SLEEP_POWDER},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_IVYSAUR,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_GIGA_DRAIN, MOVE_SLUDGE_BOMB, MOVE_EARTH_POWER, MOVE_SLEEP_POWDER},
+                .heldItem = ITEM_BLACK_SLUDGE,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VENUSAUR,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SLEEP_POWDER, MOVE_GIGA_DRAIN, MOVE_SLUDGE_BOMB, MOVE_EARTH_POWER},
+                .heldItem = ITEM_LIFE_ORB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            }
-            },
-        },
-        {
-            .family = SPECIES_CHARMANDER,
-            .bands = {
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
-            },
-            {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
-                .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_VENUSAUR,
             }
             },
         },
@@ -8614,30 +8595,59 @@ const struct BossRosterPool gRivalKantoBossPool =
             .family = SPECIES_SQUIRTLE,
             .bands = {
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_TACKLE, MOVE_WATER_GUN, MOVE_RAPID_SPIN, MOVE_WITHDRAW},
+                .heldItem = ITEM_ORAN_BERRY,
                 .abilityNum = 0,
                 .forcedSpecies = SPECIES_NONE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_WATER_PULSE, MOVE_ICE_BEAM, MOVE_RAPID_SPIN, MOVE_PROTECT},
+                .heldItem = ITEM_MYSTIC_WATER,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_WARTORTLE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHELL_SMASH, MOVE_SURF, MOVE_ICE_BEAM, MOVE_AURA_SPHERE},
+                .heldItem = ITEM_SITRUS_BERRY,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BLASTOISE,
             },
             {
-                .moves = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
-                .heldItem = ITEM_NONE,
+                .moves = {MOVE_SHELL_SMASH, MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_AURA_SPHERE},
+                .heldItem = ITEM_WHITE_HERB,
                 .abilityNum = 0,
-                .forcedSpecies = SPECIES_NONE,
+                .forcedSpecies = SPECIES_BLASTOISE,
             }
             },
         },
+        {
+            .family = SPECIES_CHARMANDER,
+            .bands = {
+            {
+                .moves = {MOVE_SCRATCH, MOVE_EMBER, MOVE_DRAGON_BREATH, MOVE_SMOKESCREEN},
+                .heldItem = ITEM_ORAN_BERRY,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_NONE,
+            },
+            {
+                .moves = {MOVE_FLAMETHROWER, MOVE_AIR_CUTTER, MOVE_DRAGON_BREATH, MOVE_WILL_O_WISP},
+                .heldItem = ITEM_CHARCOAL,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_CHARMELEON,
+            },
+            {
+                .moves = {MOVE_FLAMETHROWER, MOVE_AIR_SLASH, MOVE_DRAGON_PULSE, MOVE_FOCUS_BLAST},
+                .heldItem = ITEM_HEAVY_DUTY_BOOTS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_CHARIZARD,
+            },
+            {
+                .moves = {MOVE_FIRE_BLAST, MOVE_HURRICANE, MOVE_FOCUS_BLAST, MOVE_DRAGON_PULSE},
+                .heldItem = ITEM_CHOICE_SPECS,
+                .abilityNum = 0,
+                .forcedSpecies = SPECIES_CHARIZARD,
+            }
+            },
+        }
     },
 };

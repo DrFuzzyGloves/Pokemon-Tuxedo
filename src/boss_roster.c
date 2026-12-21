@@ -343,23 +343,34 @@ u8 GetLeaderIdFromTrainerId(u16 trainerId)
 
 
 // - HHHH - Helpers for (D)Evolution
+// GetSpeciesEvolutions returns the classic table or the rebalanced table for the Stat & Evolve choice.
+static u8 EvolutionLevelTrigger(u16 method, u16 param)
+{
+    if (method != EVO_LEVEL && method != EVO_LEVEL_BATTLE_ONLY)
+        return 0;
+    if (param == 0 || param > MAX_LEVEL)
+        return 0;
+    return param;
+}
+
 static u8 GetRequiredEvolutionLevel(u16 preEvo, u16 targetSpecies)
 {
     const struct Evolution *evolutions = GetSpeciesEvolutions(preEvo);
-    
-    if (evolutions == NULL) 
+    u8 requiredLevel;
+    int i;
+
+    if (evolutions == NULL)
         return 0;
-        
-    for (int i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+
+    targetSpecies = SanitizeSpeciesId(targetSpecies);
+    for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
     {
-        if (evolutions[i].targetSpecies == targetSpecies)
-        {
-            // Obtaining Evolution method
-            if (evolutions[i].method == EVO_LEVEL) 
-            {
-                return evolutions[i].param;
-            }
-        }
+        if (SanitizeSpeciesId(evolutions[i].targetSpecies) != targetSpecies)
+            continue;
+
+        requiredLevel = EvolutionLevelTrigger(evolutions[i].method, evolutions[i].param);
+        if (requiredLevel > 0)
+            return requiredLevel;
     }
     return 0;
 }
@@ -439,6 +450,7 @@ void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
         u16 possibleEvoTypes[16];
         u8 validEvos = 0;
 
+        // Selected Stat & Evolve table: rebalanced triggers when that option is on, otherwise classic.
         const struct Evolution *evolutions = GetSpeciesEvolutions(currentSpecies);
 
         if (evolutions != NULL)
@@ -451,7 +463,7 @@ void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
                 u8 requiredLevel;
                 u8 evoType;
 
-                if (target == SPECIES_NONE)
+                if (SanitizeSpeciesId(target) == SPECIES_NONE)
                     continue;
 
                 // - HHHH10 - Level Scaling - A solo way to evolve
@@ -496,12 +508,14 @@ void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
                     requiredLevel = zeroEvoLevel;
                     evoType = 1;
                 }
+                else if (EvolutionLevelTrigger(method, param) > 0)
+                {
+                    requiredLevel = EvolutionLevelTrigger(method, param);
+                    evoType = 0;
+                }
                 else if (method == EVO_LEVEL || method == EVO_LEVEL_BATTLE_ONLY)
                 {
-                    if (param > MAX_LEVEL)
-                        continue;
-                    requiredLevel = param;
-                    evoType = 0;
+                    continue;
                 }
                 else
                 {

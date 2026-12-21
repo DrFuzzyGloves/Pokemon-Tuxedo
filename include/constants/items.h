@@ -1187,6 +1187,8 @@ enum __attribute__((packed)) Item
     ITEM_TM228,
     ITEM_TM229,
 
+    ITEM_REGION_TICKET,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

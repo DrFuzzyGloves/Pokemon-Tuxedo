@@ -17135,6 +17135,22 @@ const struct ItemInfo gItemsInfo[] =
 		.iconPic = gItemIcon_VsSeeker,
 		.iconPalette = gItemIconPalette_VsSeeker,
 	},
+
+	[ITEM_REGION_TICKET] =
+	{
+		.name = ITEM_NAME("Region Ticket"),
+		.price = 0,
+		.description = COMPOUND_STRING(
+			"A champion's ticket\n"
+			"for travel to\n"
+			"another region."),
+		.importance = 1,
+		.pocket = POCKET_KEY_ITEMS,
+		.type = ITEM_USE_BAG_MENU,
+		.fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+		.iconPic = gItemIcon_SSTicket,
+		.iconPalette = gItemIconPalette_SSTicket,
+	},
 };
 
 #undef ITEM_NAME

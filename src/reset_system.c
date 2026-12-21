@@ -319,3 +319,30 @@ void Special_GetPlayerGender(void)
 {
     gSpecialVar_Result = gSaveBlock2Ptr->playerGender;
 }
+
+void Special_HasRegionTicket(void)
+{
+    struct ResetArchive *archive;
+    u32 i;
+
+    if (CheckBagHasItem(ITEM_REGION_TICKET, 1))
+    {
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+
+    archive = GetResetArchive();
+    if (archive->magic == RESET_ARCHIVE_MAGIC && archive->pending)
+    {
+        for (i = 0; i < BAG_KEYITEMS_COUNT; i++)
+        {
+            if (archive->keyItems[i].itemId == ITEM_REGION_TICKET && archive->keyItems[i].quantity > 0)
+            {
+                gSpecialVar_Result = TRUE;
+                return;
+            }
+        }
+    }
+
+    gSpecialVar_Result = FALSE;
+}

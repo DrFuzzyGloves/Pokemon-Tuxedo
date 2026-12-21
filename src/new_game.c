@@ -61,6 +61,7 @@
 #include "follower_npc.h"
 #include "player_level.h"
 #include "constants/regions.h"
+#include "regions.h"
 
 static EWRAM_DATA u8 sResetStartRegion;
 static EWRAM_DATA bool8 sResetPlusRun;
@@ -93,6 +94,30 @@ void Special_GetResetStartRegion(void)
 void Special_BufferRivalName(void)
 {
     StringCopy(gStringVar1, gSaveBlock2Ptr->rivalName);
+}
+
+void Special_EnsureRivalNamedGary(void)
+{
+    if (gSaveBlock2Ptr->rivalName[0] == EOS)
+        StringCopy(gSaveBlock2Ptr->rivalName, COMPOUND_STRING("Gary"));
+}
+
+static EWRAM_DATA u8 sRegionTravelLabReturn;
+
+void Special_SetRegionTravelLabReturn(void)
+{
+    sRegionTravelLabReturn = gSpecialVar_0x8004;
+}
+
+void Special_TakeRegionTravelLabReturn(void)
+{
+    gSpecialVar_Result = sRegionTravelLabReturn;
+    sRegionTravelLabReturn = REGION_NONE;
+}
+
+void Special_GetCurrentRegionForTravel(void)
+{
+    gSpecialVar_Result = GetCurrentRegion();
 }
 
 extern const u8 EventScript_ResetAllMapFlags[];

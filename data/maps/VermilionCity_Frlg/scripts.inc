@@ -49,8 +49,19 @@ VermilionCity_EventScript_OldMan1SSAnneLeft::
 VermilionCity_EventScript_FerrySailor::
 	lock
 	faceplayer
+	call RegionTravel_EventScript_CanOfferHoenn
+	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_AskRegionTravelTalk
 	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_CheckSeagallopPresent
 	msgbox VermilionCity_Text_WelcomeToTheSSAnne
+	release
+	end
+
+VermilionCity_EventScript_AskRegionTravelTalk::
+	msgbox RegionTicket_Text_AskTravelHoenn, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, RegionTravel_EventScript_GoHoenn
+	closemessage
+	applymovement LOCALID_PLAYER, VermilionCity_Movement_WalkUp
+	waitmovement 0
 	release
 	end
 
@@ -190,12 +201,21 @@ VermilionCity_EventScript_CheckTicket::
 	applymovement LOCALID_VERMILION_FERRY_SAILOR, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
+	call RegionTravel_EventScript_CanOfferHoenn
+	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_AskRegionTravelPier
 	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_CheckSeagallopPresentTrigger
 	msgbox VermilionCity_Text_DoYouHaveATicket
 	goto_if_unset FLAG_GOT_SS_TICKET, VermilionCity_EventScript_DontHaveSSTicket
 	msgbox VermilionCity_Text_FlashedSSTicket
 	setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 1
 	releaseall
+	end
+
+VermilionCity_EventScript_AskRegionTravelPier::
+	msgbox RegionTicket_Text_AskTravelHoenn, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, RegionTravel_EventScript_GoHoenn
+	closemessage
+	goto VermilionCity_EventScript_WalkUpPier
 	end
 
 VermilionCity_EventScript_DontHaveSSTicket::

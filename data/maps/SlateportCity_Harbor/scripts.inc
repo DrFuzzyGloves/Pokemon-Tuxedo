@@ -157,8 +157,16 @@ SlateportCity_Harbor_Movement_PlayerWalkUp:
 SlateportCity_Harbor_EventScript_FerryAttendant::
 	lock
 	faceplayer
+	call RegionTravel_EventScript_CanOfferKanto
+	goto_if_eq VAR_RESULT, TRUE, SlateportCity_Harbor_EventScript_AskRegionTravel
 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_Harbor_EventScript_AskForTicket
 	msgbox SlateportCity_Harbor_Text_FerryServiceUnavailable, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_Harbor_EventScript_AskRegionTravel::
+	msgbox RegionTicket_Text_AskTravelKanto, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, RegionTravel_EventScript_GoKanto
 	release
 	end
 

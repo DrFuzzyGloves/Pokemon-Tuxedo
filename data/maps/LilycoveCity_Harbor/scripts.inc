@@ -9,7 +9,18 @@ LilycoveCity_Harbor_OnTransition:
 LilycoveCity_Harbor_EventScript_FerryAttendant::
 	lock
 	faceplayer
+	call RegionTravel_EventScript_CanOfferKanto
+	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_AskRegionTravel
 	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_FerryUnavailable
+	goto LilycoveCity_Harbor_EventScript_FerryAttendantAfterTravel
+
+LilycoveCity_Harbor_EventScript_AskRegionTravel::
+	msgbox RegionTicket_Text_AskTravelKanto, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, RegionTravel_EventScript_GoKanto
+	release
+	end
+
+LilycoveCity_Harbor_EventScript_FerryAttendantAfterTravel::
 	call LilycoveCity_Harbor_EventScript_GetEonTicketState
 	call LilycoveCity_Harbor_EventScript_GetAuroraTicketState
 	call LilycoveCity_Harbor_EventScript_GetOldSeaMapState

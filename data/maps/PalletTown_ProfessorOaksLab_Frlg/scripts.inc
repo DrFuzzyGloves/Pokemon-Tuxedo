@@ -13,6 +13,7 @@ PalletTown_ProfessorOaksLab_Frlg_MapScripts::
 
 PalletTown_ProfessorOaksLab_OnTransition::
 	call RegionHooks_EventScript_PrepareKantoLaterVisit
+	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 12, PalletTown_ProfessorOaksLab_EventScript_RetryLaterVisitChoice
 	call_if_set FLAG_KANTO_LATER_VISIT, PalletTown_ProfessorOaksLab_EventScript_ReadyLaterVisitLab
 	setflag FLAG_VISITED_OAKS_LAB
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForStarterScene
@@ -54,6 +55,10 @@ PalletTown_ProfessorOaksLab_OnFrame::
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 10, PalletTown_ProfessorOaksLab_EventScript_LaterVisitStarterScene
 	.2byte 0
 
+PalletTown_ProfessorOaksLab_EventScript_RetryLaterVisitChoice::
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 0
+	return
+
 PalletTown_ProfessorOaksLab_EventScript_ReadyLaterVisitLab::
 	goto_if_set FLAG_KANTO_LATER_STARTER_CHOSEN, Common_EventScript_NopReturn
 	goto_if_ne VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 0, Common_EventScript_NopReturn
@@ -67,9 +72,21 @@ PalletTown_ProfessorOaksLab_EventScript_ReadyLaterVisitLab::
 
 PalletTown_ProfessorOaksLab_EventScript_LaterVisitStarterScene::
 	lockall
+	callnative Special_EnsureRivalNamedGary
+	goto_if_unset FLAG_REGION_TRAVEL_PENDING, PalletTown_ProfessorOaksLab_EventScript_LaterVisitStarterTalk
+	goto_if_set FLAG_REGION_LAB_CHOICE_DONE, PalletTown_ProfessorOaksLab_EventScript_LaterVisitStarterTalk
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 12
+	call RegionTravel_EventScript_LabChoice
+	goto_if_unset FLAG_REGION_LAB_CHOICE_DONE, PalletTown_ProfessorOaksLab_EventScript_LaterVisitChoiceAbort
+PalletTown_ProfessorOaksLab_EventScript_LaterVisitStarterTalk::
 	msgbox PalletTown_ProfessorOaksLab_Text_LaterVisitOakIntro
 	msgbox PalletTown_ProfessorOaksLab_Text_LaterVisitOakNeedDialog
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_LaterVisitChoiceAbort::
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 12
 	releaseall
 	end
 
@@ -1664,7 +1681,9 @@ PalletTown_ProfessorOaksLab_Text_LaterVisitOakIntro::
 	.string "He's also taking off on his journey.$"
 
 PalletTown_ProfessorOaksLab_Text_LaterVisitOakNeedDialog::
-	.string "you need to write this dialog$"
+	.string "Oak: Gary just left as well.\n"
+	.string "Choose the starter you want, and\l"
+	.string "your journey can begin.$"
 
 PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData::
 	.string "… … …  … … …\p"

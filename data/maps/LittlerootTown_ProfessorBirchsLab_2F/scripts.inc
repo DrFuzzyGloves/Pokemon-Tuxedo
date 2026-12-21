@@ -315,6 +315,11 @@ EventScript_ExecuteWarp::
     compare VAR_TEMP_4, 1
     call_if_eq EventScript_ResetPlus_StoreInventory
     callnative ResetPlusInitData
+    callnative Special_TakeRegionTravelLabReturn
+    compare VAR_RESULT, REGION_HOENN
+    goto_if_eq RegionTravel_EventScript_FinishLabReturn
+    compare VAR_RESULT, REGION_KANTO
+    goto_if_eq RegionTravel_EventScript_FinishLabReturn
     callnative Special_GetResetStartRegion
     compare VAR_RESULT, REGION_KANTO
     goto_if_eq EventScript_ResetWarp_Kanto

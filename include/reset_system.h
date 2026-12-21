@@ -14,5 +14,6 @@ void Special_RestoreResetDifficulty(void);
 void Special_ResetPlusHasRoom(void);
 void Special_ArchiveResetPlusInventory(void);
 void Special_GetPlayerGender(void);
+void Special_HasRegionTicket(void);
 
 #endif // GUARD_RESET_SYSTEM_H

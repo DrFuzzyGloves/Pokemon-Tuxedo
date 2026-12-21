@@ -26,6 +26,7 @@ PokemonLeague_HallOfFame_EventScript_EnterRoom::
 	delay 18
 	msgbox PokemonLeague_HallOfFame_Text_OakCongratulations
 	closemessage
+	call RegionTicket_EventScript_GiveOak
 	applymovement LOCALID_HALL_OF_FAME_PROF_OAK, Common_Movement_WalkInPlaceFasterUp
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0

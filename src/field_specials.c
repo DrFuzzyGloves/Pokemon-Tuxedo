@@ -2464,7 +2464,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_SS_TIDAL_DESTINATION:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 7;
+        task->tNumItems = GetLilycoveSSTidalOptionCount();
         task->tLeft = 19;
         task->tTop = 1;
         task->tWidth = 10;
@@ -2713,6 +2713,8 @@ static void Task_ShowScrollableMultichoice(u8 taskId)
     for (width = 0, i = 0; i < task->tNumItems; i++)
     {
         const u8 *text = sScrollableMultichoiceOptions[gSpecialVar_0x8004][i];
+        if (gSpecialVar_0x8004 == SCROLL_MULTI_SS_TIDAL_DESTINATION)
+            text = GetLilycoveSSTidalOptionText(i);
         sScrollableMultichoice_ListMenuItem[i].name = text;
         sScrollableMultichoice_ListMenuItem[i].id = i;
         width = DisplayTextAndGetWidth(text, width);

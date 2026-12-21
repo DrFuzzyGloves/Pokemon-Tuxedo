@@ -9,16 +9,8 @@ LilycoveCity_Harbor_OnTransition:
 LilycoveCity_Harbor_EventScript_FerryAttendant::
 	lock
 	faceplayer
-	call RegionTravel_EventScript_CanOfferKanto
-	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_AskRegionTravel
 	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_FerryUnavailable
 	goto LilycoveCity_Harbor_EventScript_FerryAttendantAfterTravel
-
-LilycoveCity_Harbor_EventScript_AskRegionTravel::
-	msgbox RegionTicket_Text_AskTravelKanto, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, RegionTravel_EventScript_GoKanto
-	release
-	end
 
 LilycoveCity_Harbor_EventScript_FerryAttendantAfterTravel::
 	call LilycoveCity_Harbor_EventScript_GetEonTicketState
@@ -58,7 +50,14 @@ LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect::
 	case 4, LilycoveCity_Harbor_EventScript_GoToBirthIsland
 	case 5, LilycoveCity_Harbor_EventScript_GoToFarawayIsland
 	case 6, LilycoveCity_Harbor_EventScript_ExitSailSelect
+	case 7, LilycoveCity_Harbor_EventScript_GoToKanto
 	case MULTI_B_PRESSED, LilycoveCity_Harbor_EventScript_ExitSailSelect
+	end
+
+LilycoveCity_Harbor_EventScript_GoToKanto::
+	msgbox RegionTicket_Text_AskTravelKanto, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
+	goto RegionTravel_EventScript_GoKanto
 	end
 
 LilycoveCity_Harbor_EventScript_GoToSouthernIsland::

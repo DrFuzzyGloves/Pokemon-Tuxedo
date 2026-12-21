@@ -46,5 +46,7 @@ int DisplayTextAndGetWidth(const u8 *str, int prevWidth);
 int ScriptMenu_AdjustLeftCoordFromWidth(int left, int width);
 bool16 ScriptMenu_CreatePCMultichoice(void);
 void ScriptMenu_DisplayPCStartupPrompt(void);
+u8 GetLilycoveSSTidalOptionCount(void);
+const u8 *GetLilycoveSSTidalOptionText(u8 index);
 
 #endif //GUARD_SCRIPT_MENU_H

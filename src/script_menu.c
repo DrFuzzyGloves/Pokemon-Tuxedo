@@ -18,6 +18,7 @@
 #include "util.h"
 #include "item_icon.h"
 #include "constants/field_specials.h"
+#include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
@@ -47,6 +48,7 @@ static EWRAM_DATA struct DynamicMultichoiceStack *sDynamicMultiChoiceStack = NUL
 static EWRAM_DATA u16 *sDynamicMenuEventScratchPad = NULL;
 
 static u8 sLilycoveSSTidalSelections[SSTIDAL_SELECTION_COUNT];
+static u8 sLilycoveSSTidalOptionCount;
 
 static void FreeListMenuItems(struct ListMenuItem *items, u32 count);
 static void Task_HandleScrollingMultichoiceInput(u8 taskId);
@@ -798,6 +800,7 @@ static void CreateLilycoveSSTidalMultichoice(void)
     u8 windowId;
     u8 i;
     u32 j;
+    s16 windowTop;
 
     for (i = 0; i < SSTIDAL_SELECTION_COUNT; i++)
     {
@@ -882,16 +885,20 @@ static void CreateLilycoveSSTidalMultichoice(void)
         }
     }
 
+    if (gSpecialVar_0x8004 == 0
+     && CheckBagHasItem(ITEM_REGION_TICKET, 1)
+     && (FlagGet(FLAG_HOENN_CHAMPION) || FlagGet(FLAG_SYS_GAME_CLEAR)))
+    {
+        sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_KANTO;
+        selectionCount++;
+    }
+
     sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_EXIT;
     selectionCount++;
 
-    if (gSpecialVar_0x8004 == 0 && FlagGet(FLAG_MET_SCOTT_ON_SS_TIDAL) == TRUE)
-    {
-        count = selectionCount;
-    }
-
     count = selectionCount;
-    if (count == SSTIDAL_SELECTION_COUNT)
+    sLilycoveSSTidalOptionCount = count;
+    if (count >= 7)
     {
         gSpecialVar_0x8004 = SCROLL_MULTI_SS_TIDAL_DESTINATION;
         ShowScrollableMultichoice();
@@ -910,7 +917,10 @@ static void CreateLilycoveSSTidalMultichoice(void)
         }
 
         width = ConvertPixelWidthToTileWidth(pixelWidth);
-        windowId = CreateWindowFromRect(MAX_MULTICHOICE_WIDTH - width, (6 - count) * 2, width, count * 2);
+        windowTop = (6 - count) * 2;
+        if (windowTop < 0)
+            windowTop = 0;
+        windowId = CreateWindowFromRect(MAX_MULTICHOICE_WIDTH - width, windowTop, width, count * 2);
         SetStandardWindowBorderStyle(windowId, FALSE);
 
         for (selectionCount = 0, i = 0; i < SSTIDAL_SELECTION_COUNT; i++)
@@ -934,6 +944,19 @@ void GetLilycoveSSTidalSelection(void)
     {
         gSpecialVar_Result = sLilycoveSSTidalSelections[gSpecialVar_Result];
     }
+}
+
+u8 GetLilycoveSSTidalOptionCount(void)
+{
+    return sLilycoveSSTidalOptionCount;
+}
+
+const u8 *GetLilycoveSSTidalOptionText(u8 index)
+{
+    if (index >= sLilycoveSSTidalOptionCount)
+        return gText_Exit;
+
+    return sLilycoveSSTidalDestinations[sLilycoveSSTidalSelections[index]];
 }
 
 #define tState       data[0]

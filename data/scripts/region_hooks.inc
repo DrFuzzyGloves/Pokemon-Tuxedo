@@ -96,9 +96,9 @@ RegionTravel_EventScript_CanOfferKanto::
 	setvar VAR_RESULT, FALSE
 	checkitem ITEM_REGION_TICKET
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
-	goto_if_unset FLAG_HOENN_CHAMPION, RegionTravel_EventScript_OfferNo
-	setvar VAR_RESULT, TRUE
-	return
+	goto_if_set FLAG_HOENN_CHAMPION, RegionTravel_EventScript_OfferYes
+	goto_if_unset FLAG_SYS_GAME_CLEAR, RegionTravel_EventScript_OfferNo
+	goto RegionTravel_EventScript_OfferYes
 
 RegionTravel_EventScript_OfferNo::
 	setvar VAR_RESULT, FALSE

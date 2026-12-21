@@ -157,16 +157,8 @@ SlateportCity_Harbor_Movement_PlayerWalkUp:
 SlateportCity_Harbor_EventScript_FerryAttendant::
 	lock
 	faceplayer
-	call RegionTravel_EventScript_CanOfferKanto
-	goto_if_eq VAR_RESULT, TRUE, SlateportCity_Harbor_EventScript_AskRegionTravel
 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_Harbor_EventScript_AskForTicket
 	msgbox SlateportCity_Harbor_Text_FerryServiceUnavailable, MSGBOX_DEFAULT
-	release
-	end
-
-SlateportCity_Harbor_EventScript_AskRegionTravel::
-	msgbox RegionTicket_Text_AskTravelKanto, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, RegionTravel_EventScript_GoKanto
 	release
 	end
 
@@ -178,6 +170,8 @@ SlateportCity_Harbor_EventScript_AskForTicket::
 	end
 
 SlateportCity_Harbor_EventScript_ChooseDestination::
+	call RegionTravel_EventScript_CanOfferKanto
+	goto_if_eq VAR_RESULT, TRUE, SlateportCity_Harbor_EventScript_ChooseDestinationWithKanto
 	goto_if_set FLAG_MET_SCOTT_ON_SS_TIDAL, SlateportCity_Harbor_EventScript_ChooseDestinationWithBattleFrontier
 	multichoicedefault 18, 8, MULTI_SSTIDAL_SLATEPORT_NO_BF, 2, FALSE
 	switch VAR_RESULT
@@ -193,6 +187,32 @@ SlateportCity_Harbor_EventScript_ChooseDestinationWithBattleFrontier::
 	case 1, SlateportCity_Harbor_EventScript_BattleFrontier
 	case 2, SlateportCity_Harbor_EventScript_CancelDestinationSelect
 	case MULTI_B_PRESSED, SlateportCity_Harbor_EventScript_CancelDestinationSelect
+	end
+
+SlateportCity_Harbor_EventScript_ChooseDestinationWithKanto::
+	goto_if_set FLAG_MET_SCOTT_ON_SS_TIDAL, SlateportCity_Harbor_EventScript_ChooseDestinationWithBattleFrontierKanto
+	multichoicedefault 18, 6, MULTI_SSTIDAL_SLATEPORT_NO_BF_KANTO, 2, FALSE
+	switch VAR_RESULT
+	case 0, SlateportCity_Harbor_EventScript_Lilycove
+	case 1, SlateportCity_Harbor_EventScript_Kanto
+	case 2, SlateportCity_Harbor_EventScript_CancelDestinationSelect
+	case MULTI_B_PRESSED, SlateportCity_Harbor_EventScript_CancelDestinationSelect
+	end
+
+SlateportCity_Harbor_EventScript_ChooseDestinationWithBattleFrontierKanto::
+	multichoicedefault 17, 4, MULTI_SSTIDAL_SLATEPORT_WITH_BF_KANTO, 3, FALSE
+	switch VAR_RESULT
+	case 0, SlateportCity_Harbor_EventScript_Lilycove
+	case 1, SlateportCity_Harbor_EventScript_BattleFrontier
+	case 2, SlateportCity_Harbor_EventScript_Kanto
+	case 3, SlateportCity_Harbor_EventScript_CancelDestinationSelect
+	case MULTI_B_PRESSED, SlateportCity_Harbor_EventScript_CancelDestinationSelect
+	end
+
+SlateportCity_Harbor_EventScript_Kanto::
+	msgbox RegionTicket_Text_AskTravelKanto, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SlateportCity_Harbor_EventScript_ChooseNewDestination
+	goto RegionTravel_EventScript_GoKanto
 	end
 
 @ Unused. Should be impossible for player to reach Ferry without having received SS Tidal ticket

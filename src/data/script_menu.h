@@ -322,6 +322,21 @@ static const struct MenuAction MultichoiceList_SSTidalSlateportNoBF[] =
     {gText_Exit},
 };
 
+static const struct MenuAction MultichoiceList_SSTidalSlateportNoBFKanto[] =
+{
+    {gText_LilycoveCity},
+    {COMPOUND_STRING("KANTO")},
+    {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_SSTidalSlateportWithBFKanto[] =
+{
+    {gText_LilycoveCity},
+    {gText_BattleFrontier},
+    {COMPOUND_STRING("KANTO")},
+    {gText_Exit},
+};
+
 static const struct MenuAction MultichoiceList_Floors[] =
 {
     {gText_5F},
@@ -1303,6 +1318,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
 	[MULTI_FLIGHTCALL_REGIONS]                           = MULTICHOICE(sMultichoiceList_FlightCallRegions),
+    [MULTI_SSTIDAL_SLATEPORT_NO_BF_KANTO]                 = MULTICHOICE(MultichoiceList_SSTidalSlateportNoBFKanto),
+    [MULTI_SSTIDAL_SLATEPORT_WITH_BF_KANTO]               = MULTICHOICE(MultichoiceList_SSTidalSlateportWithBFKanto),
 };
 
 const u8 *const gStdStrings[] =
@@ -1375,6 +1392,7 @@ static const u8 *const sLilycoveSSTidalDestinations[SSTIDAL_SELECTION_COUNT] =
     [SSTIDAL_SELECTION_BIRTH_ISLAND]    = gText_BirthIsland,
     [SSTIDAL_SELECTION_FARAWAY_ISLAND]  = gText_FarawayIsland,
     [SSTIDAL_SELECTION_EXIT]            = gText_Exit,
+    [SSTIDAL_SELECTION_KANTO]           = COMPOUND_STRING("KANTO"),
 };
 
 static const u8 *const sCableClubOptions_WithRecordMix[] =
